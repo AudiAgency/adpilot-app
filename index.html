@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>AdPilot Meta Ads</title>
 <meta name="theme-color" content="#0f2142">
 <meta name="application-name" content="AdPilot">
@@ -1860,7 +1861,7 @@ html{scroll-behavior:auto}
       <section class="card step" id="s1" style="--ac:#7c6fd0">
         <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-layers"/></svg></span><h2>1. โครงสร้างและการตั้งชื่อ</h2></div>
         <div class="g2">
-          <div><label class="f" for="brand">ชื่อแบรนด์ / ตัวย่อ</label><input class="inp" id="brand" value="LMC"></div>
+          <div><label class="f" for="brand">ชื่อแบรนด์ / ตัวย่อ</label><input class="inp" id="brand" value="ADC"></div>
           <div><label class="f" for="tpl">เทมเพลตการตั้งชื่อ</label>
             <select class="inp" id="tpl"><option value="0">มาตรฐาน (แบรนด์_เป้าหมาย_วันที่)</option><option value="1">ละเอียด (ใส่กลุ่มเป้าหมายและพื้นที่)</option><option value="2">สั้น (สำหรับทีมเล็ก)</option><option value="c">กำหนดเอง</option></select></div>
         </div>
@@ -2068,7 +2069,7 @@ html{scroll-behavior:auto}
           <div><label class="f" for="rW">ช่วงข้อมูล</label><select class="inp" id="rW"><option value="today">วันนี้</option><option value="3d" selected>3 วันล่าสุด</option><option value="7d">7 วันล่าสุด</option></select></div>
           <div><label class="f" for="rA">ให้ระบบ</label><select class="inp" id="rA"><option value="pause">ปิดแอด</option><option value="inc">เพิ่มงบ</option><option value="dec">ลดงบ</option><option value="notify">แจ้งเตือนอย่างเดียว</option></select></div>
           <div id="rXw" hidden><label class="f" for="rX">เปลี่ยนงบ (%)</label><input class="inp num" id="rX" type="number" value="20" min="5" max="100" step="5"></div>
-          <div><label class="f" for="rS">ใช้กับ</label><select class="inp" id="rS"><option>ทุก Ad set ที่เปิดอยู่</option><option>Campaign LMC_SALES_251120</option><option>Campaign LMC_MSG_251105</option><option>ทุก Ad (Creative)</option></select></div>
+          <div><label class="f" for="rS">ใช้กับ</label><select class="inp" id="rS"><option>ทุก Ad set ที่เปิดอยู่</option><option>ทุก Ad (Creative)</option></select></div>
           <div><label class="f" for="rF">ตรวจทุก</label><select class="inp" id="rF"><option>30 นาที</option><option selected>1 ชั่วโมง</option><option>วันละครั้ง (09:00)</option></select></div>
         </div>
         <div class="sent" id="rPrev"></div>
@@ -2076,7 +2077,7 @@ html{scroll-behavior:auto}
       </section>
       <section class="card">
         <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-clock"/></svg></span><h2>ตั้งเวลาเปิด-ปิดแอด</h2></div>
-        <div class="g2" style="align-items:end"><div><label class="f" for="schC">ใช้กับ</label><select class="inp" id="schC"><option>LMC_MSG_251105 (ทัก IB)</option><option>LMC_SALES_251120</option></select></div>
+        <div class="g2" style="align-items:end"><div><label class="f" for="schC">ใช้กับ</label><select class="inp" id="schC"></select></div>
         <div class="seg" id="schP"><button data-p="all">เปิดตลอด</button><button data-p="night">ปิดตี 1-6</button><button data-p="admin">เวลาแอดมิน</button><button data-p="ai" class="on">AI แนะนำ</button></div></div>
         <div class="hbc"><div class="hbc-h"><b>ผลลัพธ์และต้นทุนรายชั่วโมง</b><span class="hbc-lg"><span><i style="background:var(--ok)"></i>CPA ต่ำ</span><span><i style="background:var(--warn)"></i>ปานกลาง</span><span><i style="background:var(--bad)"></i>CPA สูง</span><span><i class="off"></i>ปิดอยู่</span></span></div>
           <div class="hbc-c" id="hbc"></div><p class="xs mut" style="margin:6px 0 0">ความสูงแท่ง = จำนวนแชทเฉลี่ยต่อชั่วโมง · สี = ต้นทุนต่อผลลัพธ์ · แตะแท่งเพื่อเปิด/ปิดชั่วโมงนั้นทุกวัน</p></div>
@@ -2135,10 +2136,98 @@ html{scroll-behavior:auto}
 </div>
 <div class="mbar" id="mbar"><span id="mtxt"></span><button onclick="goStep('s6')" aria-label="ไปขั้นตอนตั้งค่า"><svg class="vi"><use href="#i-arrow"/></svg></button></div>
 
+<style>
+#fbg{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#eef1f6;font-family:Prompt,system-ui,sans-serif;color:#0f2142;padding:16px}
+#fbg[hidden]{display:none}
+#fbg .bx{width:min(400px,100%);background:#fff;border-radius:22px;box-shadow:0 10px 40px rgba(15,33,66,.08);padding:32px 28px;text-align:center}
+#fbg .lo{width:56px;height:56px;border-radius:16px;display:block;margin:0 auto 14px}
+#fbg h1{font-size:20px;font-weight:600;margin:0 0 4px}
+#fbg p{font-size:13px;color:#5b6b85;margin:0 0 20px;line-height:1.6}
+#fbg .fbb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;background:#0f2142;color:#fff;font:500 14px Prompt,system-ui,sans-serif;padding:12px 18px;cursor:pointer}
+#fbg .fbb:disabled{opacity:.6;cursor:default}
+#fbg .fbb.fbac{background:#f3f6fb;color:#0f2142;justify-content:space-between;margin-top:8px;text-align:left}
+#fbg .fbb.fbac small{color:#5b6b85;font-size:11px}
+#fbg .st{font-size:12px;color:#5b6b85;margin-top:14px;min-height:18px}
+#fbg .er{color:#b42318}
+#fbg .ft{font-size:11px;color:#8a97ab;margin-top:18px;display:flex;gap:6px;align-items:center;justify-content:center}
+</style>
+<div id="fbg"><div class="bx">
+ <img class="lo" src="icons/icon-192.png" alt="AdPilot">
+ <h1>AdPilot</h1>
+ <p>เข้าสู่ระบบด้วย Facebook ที่มีสิทธิ์ในบัญชีโฆษณา<br>ระบบจะดึงข้อมูลสดจาก Meta แบบอ่านอย่างเดียว</p>
+ <div id="fbgBody"><button class="fbb" id="fbgLogin" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z"/></svg><span>เข้าสู่ระบบด้วย Facebook</span></button></div>
+ <div class="st" id="fbgSt">กำลังเตรียมระบบ...</div>
+ <div class="ft"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>ไม่มีข้อมูลโฆษณาเก็บไว้ในหน้านี้</span></div>
+</div></div>
 <script>
+(()=>{
+const APP_ID='1160094993550454',V='v23.0',GR='https://graph.facebook.com/'+V+'/';
+const $g=id=>document.getElementById(id);let TOK=null,ME='';
+const st=(t,err)=>{const e=$g('fbgSt');e.textContent=t;e.className='st'+(err?' er':'');};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function G(path,params){let url=GR+path+'?'+new URLSearchParams({...params,access_token:TOK});const out=[];
+ while(url){const r=await fetch(url);const j=await r.json();if(j.error)throw new Error(j.error.message);if(!Array.isArray(j.data))return j;out.push(...j.data);url=j.paging&&j.paging.next;}return out;}
+const num=v=>v==null?0:+v||0;
+const act=(a,t)=>{const x=(a||[]).find(y=>y.action_type===t);return x?num(x.value):0;};
+const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const NODEC=['JPY','KRW','VND','IDR','CLP','COP','CRC','HUF','ISK','PYG','TWD'];
+async function pull(acc){
+ const id='act_'+acc.account_id,now=new Date(),u=new Date(now),s0=new Date(now);u.setDate(u.getDate()-1);s0.setDate(s0.getDate()-30);
+ const since=ymd(s0),until=ymd(u),tr=JSON.stringify({since,until});
+ const ck='ap-live-'+id;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<10*60e3)return c.d;}catch(e){}
+ const div=NODEC.includes(acc.currency)?1:100;const bud=v=>v?num(v)/div:0;
+ const IF='spend,impressions,reach,ctr,inline_link_clicks,actions,video_thruplay_watched_actions,video_play_actions,video_continuous_2_sec_watched_actions';
+ const ins=(level,extra,more)=>G(id+'/insights',{level,time_range:tr,fields:extra+','+IF,limit:500,...(more||{})});
+ st('กำลังดึงข้อมูลแคมเปญ...');
+ const [C,A,D,IC,IA,ID,DY,AG]=await Promise.all([
+  G(id+'/campaigns',{fields:'id,name,effective_status,daily_budget,objective',limit:500}),
+  G(id+'/adsets',{fields:'id,name,campaign_id,effective_status,daily_budget,optimization_goal',limit:500}),
+  G(id+'/ads',{fields:'id,name,adset_id,effective_status',limit:500}),
+  ins('campaign','campaign_id'),ins('adset','adset_id'),ins('ad','ad_id'),
+  ins('account','date_start',{time_increment:1}),ins('account','date_start',{breakdowns:'age,gender'})]);
+ const m=(rows,k)=>Object.fromEntries(rows.map(r=>[r[k],r]));const mc=m(IC,'campaign_id'),ma=m(IA,'adset_id'),md=m(ID,'ad_id');
+ const base=r=>({sp:num(r&&r.spend),imp:num(r&&r.impressions),reach:num(r&&r.reach),ctr:+num(r&&r.ctr).toFixed(2),chat:act(r&&r.actions,'onsite_conversion.messaging_conversation_started_7d')});
+ const v3=r=>act(r&&r.actions,'video_view'),tp=r=>sumA(r&&r.video_thruplay_watched_actions);
+ const pur=r=>act(r&&r.actions,'omni_purchase')||act(r&&r.actions,'purchase');
+ const keep=x=>x.sp>0||x.st==='ACTIVE';
+ const campaigns=C.map(c=>{const r=mc[c.id],sets=A.filter(a=>a.campaign_id===c.id);const isTp=sets.length&&sets.every(a=>a.optimization_goal==='THRUPLAY');
+  const o={id:c.id,n:c.name,st:c.effective_status,bud:bud(c.daily_budget),...base(r),rt:isTp?'tp':'msg',clk:num(r&&r.inline_link_clicks),v3:v3(r),tp:tp(r),pur:pur(r)};o.res=isTp?o.tp:o.chat;return o;}).filter(keep);
+ const adsets=A.map(a=>{const r=ma[a.id];return{id:a.id,n:a.name,cid:a.campaign_id,st:a.effective_status,bud:bud(a.daily_budget),...base(r),v3:v3(r),tp:tp(r)};}).filter(keep);
+ const ads=D.map(d=>{const r=md[d.id];const v2=r&&r.video_continuous_2_sec_watched_actions?sumA(r.video_continuous_2_sec_watched_actions):null;
+  return{id:d.id,n:d.name,aid:d.adset_id,st:d.effective_status,...base(r),v2,tp:tp(r),plays:sumA(r&&r.video_play_actions)};}).filter(x=>x.sp>0);
+ const dm=m(DY,'date_start'),daily=[];for(let d=new Date(s0);ymd(d)<=until;d.setDate(d.getDate()+1)){const k=ymd(d),r=dm[k];const b=base(r);delete b.reach;daily.push({sp:b.sp,imp:b.imp,reach:num(r&&r.reach),ctr:b.ctr,chat:b.chat,pur:pur(r),d:k});}
+ const GM={female:'F',male:'M',unknown:'U'},agegender={};
+ AG.forEach(r=>{const g=GM[r.gender]||'U';(agegender[r.age]=agegender[r.age]||{})[g]=[num(r.spend),num(r.impressions),act(r.actions,'onsite_conversion.messaging_conversation_started_7d')];});
+ const d={account:{id:acc.account_id,name:acc.name,currency:acc.currency},pulled_at:new Date().toISOString(),range:{since,until},campaigns,adsets,ads,daily,agegender};
+ try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d}));}catch(e){}
+ return d;}
+function start(d){window.__REAL=d;try{sessionStorage.setItem('ap-user','owner.adpilot@gmail.com');}catch(e){}
+ const sc=document.createElement('script');sc.textContent=$g('appMain').textContent;document.body.appendChild(sc);
+ $g('fbg').hidden=true;
+ if(ME){const n=$g('uName'),r=$g('uRole'),a=$g('uAv');if(n)n.textContent=ME;if(r)r.textContent='Facebook · เจ้าของระบบ';if(a)a.textContent=ME.slice(0,2).toUpperCase();}
+ const lo=$g('logout');if(lo)lo.onclick=()=>{try{sessionStorage.clear();localStorage.removeItem('ap-live-acc');}catch(e){}window.FB?FB.logout(()=>location.reload()):location.reload();};}
+async function go(acc){$g('fbgBody').innerHTML='';try{const d=await pull(acc);st('');start(d);}catch(e){st('ดึงข้อมูลไม่สำเร็จ: '+e.message,1);}}
+async function afterLogin(){st('กำลังตรวจสิทธิ์บัญชีโฆษณา...');
+ try{try{ME=(await G('me',{fields:'name'})).name||'';}catch(e){}const L=(await G('me/adaccounts',{fields:'account_id,name,currency,account_status',limit:200})).filter(a=>a.account_status!==2&&a.account_status!==101);
+  if(!L.length){st('บัญชี Facebook นี้ยังไม่มีสิทธิ์ในบัญชีโฆษณาใดเลย',1);return;}
+  let saved=null;try{saved=localStorage.getItem('ap-live-acc');}catch(e){}
+  const pick=L.find(a=>a.account_id===saved);if(pick||L.length===1)return go(pick||L[0]);
+  st('เลือกบัญชีโฆษณาที่ต้องการดู');
+  $g('fbgBody').innerHTML=L.map((a,i)=>'<button class="fbb fbac" data-i="'+i+'"><span>'+esc(a.name)+'<br><small>act_'+esc(a.account_id)+' · '+esc(a.currency)+'</small></span><span>›</span></button>').join('');
+  $g('fbgBody').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const a=L[+b.dataset.i];try{localStorage.setItem('ap-live-acc',a.account_id);}catch(x){}go(a);};
+ }catch(e){st('ตรวจสิทธิ์ไม่สำเร็จ: '+e.message,1);}}
+function onStatus(r){if(r&&r.status==='connected'){TOK=r.authResponse.accessToken;afterLogin();}else{st('');$g('fbgLogin').disabled=false;}}
+window.fbAsyncInit=()=>{FB.init({appId:APP_ID,cookie:true,xfbml:false,version:V});FB.getLoginStatus(onStatus);};
+$g('fbgLogin').onclick=()=>{$g('fbgLogin').disabled=true;st('กำลังเปิดหน้าต่าง Facebook...');FB.login(r=>{if(r.authResponse)onStatus(r);else{st('ยังไม่ได้เข้าสู่ระบบ',1);$g('fbgLogin').disabled=false;}},{scope:'ads_read'});};
+if(location.protocol==='file:'&&!window.__FBMOCK){st('เปิดผ่านลิงก์ https เท่านั้น',1);return;}
+const s=document.createElement('script');s.async=true;s.defer=true;s.crossOrigin='anonymous';s.src='https://connect.facebook.net/en_US/sdk.js';s.onerror=()=>st('โหลด Facebook ไม่สำเร็จ ลองปิดตัวบล็อกโฆษณาแล้วรีเฟรช',1);document.head.appendChild(s);
+})();
+</script>
+<script type="text/plain" id="appMain">
 /* REAL_DATA: snapshot from Meta Ads (read-only). Rebuild with tools/embed.py */
-const REAL=/*REAL*/{"account":{"id":"0","name":"","currency":"THB"},"pulled_at":"","range":{"since":"","until":""},"campaigns":[],"adsets":[],"ads":[],"daily":[],"agegender":{}}/*/REAL*/;
-const REALON=false;const RID='act_'+REAL.account.id;
+const REAL=/*REAL*/window.__REAL/*/REAL*/;
+const REALON=true;const RID='act_'+REAL.account.id;
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2178,6 +2267,10 @@ const EXIST=[{n:'LMC_SALES_251120',obj:'sales',btype:'CBO',bud:1500,sets:[{n:'SA
 const GT={f:'หญิง',m:'ชาย',all:'ทุกเพศ'};
 const SORTBY={broad:'score',int:'ctr',lal:'roas',rt:'ib'};
 function topCr(a,n,skip){const k=S.obj==='msg'?'ib':SORTBY[a]||'score';return CR.filter(c=>!(skip||[]).includes(c.id)&&crRel(c)>=0).sort((x,y)=>(crRel(y)-crRel(x))||(k==='score'?score(y)-score(x):y[k]-x[k])).slice(0,n).map(c=>c.id);}
+if(REALON){const ga=n=>/RTG|RT\b|retarget/i.test(n)?'rt':/LAL|lookalike/i.test(n)?'lal':/INT|interest/i.test(n)?'int':'broad';
+ const RX=REAL.campaigns.filter(c=>c.sp>0||c.st==='ACTIVE').map(c=>{const sets=REAL.adsets.filter(a=>a.cid===c.id);return{n:c.n,obj:c.rt==='tp'?'aware':'msg',btype:c.bud>0?'CBO':'ABO',bud:c.bud||sets.reduce((t,a)=>t+(a.bud||0),0)||500,
+  sets:(sets.length?sets:[{id:'',n:'Ad set 1'}]).map(a=>({n:a.n,aud:ga(a.n),crs:[],ads:REAL.ads.filter(d=>d.aid===a.id).map(d=>d.n)}))};});
+ if(RX.length){EXIST.length=0;EXIST.push(...RX);}}
 function suggestAud(){const E=EXIST[S.ec];const used=E.sets.map(x=>x.aud).concat(S.mode==='adset'?S.sets.map(x=>x.aud):[]);return(AUD.find(a=>!used.includes(a.k))||AUD[1]).k;}
 function curLabel(){if(S.mode==='creative')return'Creative ใหม่ · '+S.tg.length+' Ad set';const a=AUD.find(x=>x.k===S.aud);return(S.mode==='adset'?'Ad set ใหม่ ':'Ad set ')+(S.cur+1)+' · '+a.t.split(' ')[0];}
 const TOK=['{brand}','{obj}','{date}','{set}','{aud}','{age}','{gender}','{geo}','{place}','{cr}','{format}','{hook}','{ver}'];
@@ -2488,14 +2581,14 @@ function aiSvg(st,pal,txt,ratio){const W=200,H=ratio==='1:1'?200:ratio==='4:5'?2
  g+='<circle cx="'+(W*.85)+'" cy="'+(H*.12)+'" r="40" fill="#fff" opacity=".35"/><circle cx="'+(W*.1)+'" cy="'+(H*.9)+'" r="30" fill="'+ac+'" opacity=".12"/>';
  const face=(x,y,sc,op)=>'<g transform="translate('+x+' '+y+') scale('+sc+')" opacity="'+op+'"><path d="M0 -38c-20 0-34 16-34 38 0 26 16 46 34 46s34-20 34-46C34-22 20-38 0-38z" fill="#fff"/><path d="M-34 0c0-30 18-46 38-44 22 2 34 20 30 44-6-12-16-22-34-24C-14-22-28-12-34 0z" fill="'+ac+'" opacity=".55"/><path d="M-30 46c-10 6-22 18-26 44h112c-4-26-16-38-26-44-8 8-18 12-30 12s-22-4-30-12z" fill="#fff" opacity=".9"/></g>';
  if(st==='ba'){g+='<rect x="'+(W/2-.5)+'" y="0" width="1" height="'+H+'" fill="#fff"/>'+face(W*.27,H*.42,.9,.75)+face(W*.73,H*.42,.9,1)+'<rect x="12" y="12" width="44" height="18" rx="9" fill="#00000055"/><text x="34" y="25" text-anchor="middle" font-size="10" fill="#fff">ก่อน</text><rect x="'+(W-56)+'" y="12" width="44" height="18" rx="9" fill="'+ac+'"/><text x="'+(W-34)+'" y="25" text-anchor="middle" font-size="10" fill="#fff">หลัง</text>';}
- else if(st==='dr'){g+=face(W*.5,H*.4,1.1,1)+'<path d="M'+(W*.5-20)+' '+(H*.4+60)+'q20 26 40 0" fill="none" stroke="'+ac+'" stroke-width="3"/><circle cx="'+(W*.5+20)+'" cy="'+(H*.4+62)+'" r="5" fill="'+ac+'"/><rect x="'+(W*.5-30)+'" y="'+(H*.4-62)+'" width="60" height="14" rx="7" fill="'+ac+'"/><text x="'+(W*.5)+'" y="'+(H*.4-52)+'" text-anchor="middle" font-size="9" fill="#fff">Dr. LMC</text>';}
+ else if(st==='dr'){g+=face(W*.5,H*.4,1.1,1)+'<path d="M'+(W*.5-20)+' '+(H*.4+60)+'q20 26 40 0" fill="none" stroke="'+ac+'" stroke-width="3"/><circle cx="'+(W*.5+20)+'" cy="'+(H*.4+62)+'" r="5" fill="'+ac+'"/><rect x="'+(W*.5-30)+'" y="'+(H*.4-62)+'" width="60" height="14" rx="7" fill="'+ac+'"/><text x="'+(W*.5)+'" y="'+(H*.4-52)+'" text-anchor="middle" font-size="9" fill="#fff">Dr.</text>';}
  else if(st==='promo'){g+=face(W*.32,H*.45,.95,1)+'<circle cx="'+(W*.75)+'" cy="'+(H*.34)+'" r="36" fill="'+ac+'"/><text x="'+(W*.75)+'" y="'+(H*.34+8)+'" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">'+(txt.pct||'-40%')+'</text>';}
  else{g+=face(W*.5,H*.42,1.05,1)+'<path d="M'+(W*.2)+' '+(H*.18)+'l4 -10 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4z" fill="#fff"/><path d="M'+(W*.8)+' '+(H*.6)+'l3 -7 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3z" fill="'+ac+'" opacity=".7"/>';}
  g+='<rect x="10" y="'+(H-46)+'" width="'+(W-20)+'" height="34" rx="10" fill="#ffffffd9"/><text x="'+(W/2)+'" y="'+(H-25)+'" text-anchor="middle" font-size="12" font-weight="600" fill="'+ac+'">'+esc(txt.h.slice(0,22))+'</text>';
  return g+'</svg>';}
 function aiParse(p){const sv=findSvc(p);const svc=sv?sv.sh:(p.match(/โบท็อกซ์|ฟิลเลอร์|HIFU|เลเซอร์|ร้อยไหม|ทรีตเมนต์|Thermage|Pico/i)||[VARS.product])[0];const pct=(p.match(/(\d{1,2})\s*%/)||[])[1];return{svc,pct:pct?'-'+pct+'%':'',pctT:pct?'ลด '+pct+'%':VARS.promo};}
 function aiCaps(p){const a=aiParse(p);const ct=S.obj==='msg'?'ทักแชทจองคิวได้เลย':'กดดูรายละเอียดเลย';return[
- {h:a.svc+' '+a.pctT+' เดือนนี้',p:'อยากหน้าดูสดใสขึ้นแบบเป็นธรรมชาติ?\n'+a.svc+' ที่ Lumière Clinic ดูแลโดยแพทย์ทุกเคส\nโปร '+a.pctT+' '+VARS.deadline+'\n'+ct},
+ {h:a.svc+' '+a.pctT+' เดือนนี้',p:'อยากหน้าดูสดใสขึ้นแบบเป็นธรรมชาติ?\n'+a.svc+' ที่คลินิกเรา ดูแลโดยแพทย์ทุกเคส\nโปร '+a.pctT+' '+VARS.deadline+'\n'+ct},
  {h:'15 นาที เห็นความต่าง',p:a.svc+' ใช้เวลาไม่นาน ไม่ต้องพักฟื้น กลับไปทำงานต่อได้\nปรึกษาคุณหมอฟรีก่อนตัดสินใจ\n'+ct},
  {h:'รีวิวจริงจากลูกค้า',p:'"ทำครั้งแรกก็ประทับใจ หน้าดูเรียวขึ้นจริง"\nรีวิวจริงจากลูกค้า '+a.svc+'\n'+a.pctT+' '+VARS.deadline+' · '+ct}];}
 function aiTitle(p){const a=aiParse(p);return a.svc+' · '+{clean:'มินิมอล',ba:'ก่อน-หลัง',dr:'คุณหมอแนะนำ',promo:'โปรโมชัน'}[AIG.s];}
@@ -2742,7 +2835,7 @@ $('pOk').onclick=()=>{const t=new Date();const hm=String(t.getHours()).padStart(
 /* rules */
 const MN={cpa:['CPA','฿'],roas:['ROAS',''],spend:['ค่าใช้จ่าย','฿'],freq:['ความถี่',''],ctr:['CTR','%'],res0:['ใช้เงินแล้วยังไม่มียอด เกิน','฿']};
 const WN={today:'วันนี้','3d':'3 วันล่าสุด','7d':'7 วันล่าสุด'};
-const RULES=[{on:true,n:'หยุดแอดที่ CPA แพง',m:'cpa',op:'>',v:250,w:'3d',a:'pause',x:0,sc:'ทุก Ad set ที่เปิดอยู่',f:'1 ชั่วโมง',last:'ตรวจล่าสุด 20:00 · ไม่มีรายการเข้าเงื่อนไข'},{on:true,n:'เพิ่มงบตัวที่ ROAS ดี',m:'roas',op:'>',v:4,w:'3d',a:'inc',x:20,sc:'Campaign LMC_SALES_251120',f:'วันละครั้ง (09:00)',last:'ทำงานล่าสุด 20:41 · เพิ่มงบ 1 รายการ'},{on:true,n:'ตัดงบที่ใช้เงินแต่ไม่มียอด',m:'res0',op:'>',v:600,w:'today',a:'pause',x:0,sc:'ทุก Ad (Creative)',f:'30 นาที',last:'ตรวจล่าสุด 20:30'},{on:false,n:'เตือนความถี่สูง',m:'freq',op:'>',v:3,w:'7d',a:'notify',x:0,sc:'ทุก Ad set ที่เปิดอยู่',f:'วันละครั้ง (09:00)',last:'ปิดอยู่'}];
+const RULES=[{on:true,n:'หยุดแอดที่ CPA แพง',m:'cpa',op:'>',v:250,w:'3d',a:'pause',x:0,sc:'ทุก Ad set ที่เปิดอยู่',f:'1 ชั่วโมง',last:'ตรวจล่าสุด 20:00 · ไม่มีรายการเข้าเงื่อนไข'},{on:true,n:'เพิ่มงบตัวที่ ROAS ดี',m:'roas',op:'>',v:4,w:'3d',a:'inc',x:20,sc:'ทุก Campaign ที่เปิดอยู่',f:'วันละครั้ง (09:00)',last:'ทำงานล่าสุด 20:41 · เพิ่มงบ 1 รายการ'},{on:true,n:'ตัดงบที่ใช้เงินแต่ไม่มียอด',m:'res0',op:'>',v:600,w:'today',a:'pause',x:0,sc:'ทุก Ad (Creative)',f:'30 นาที',last:'ตรวจล่าสุด 20:30'},{on:false,n:'เตือนความถี่สูง',m:'freq',op:'>',v:3,w:'7d',a:'notify',x:0,sc:'ทุก Ad set ที่เปิดอยู่',f:'วันละครั้ง (09:00)',last:'ปิดอยู่'}];
 function sentence(r){const m=MN[r.m];const act={pause:'ปิดแอด',inc:'เพิ่มงบ '+r.x+'%',dec:'ลดงบ '+r.x+'%',notify:'แจ้งเตือน'}[r.a];
  return(r.m==='res0'?'ถ้า'+m[0]+' '+fm(r.v)+' ฿':'ถ้า '+m[0]+' '+(r.op==='>'?'มากกว่า':'น้อยกว่า')+' '+r.v+(m[1]?' '+m[1]:''))+' ('+WN[r.w]+') ให้'+act+' · '+r.sc+' · ตรวจทุก '+r.f;}
 function rCond(r){const m=MN[r.m];return r.m==='res0'?'ใช้เงิน > '+fm(r.v)+' ฿ ไม่มียอด':m[0]+' '+r.op+' '+r.v+(m[1]?' '+m[1]:'');}
@@ -2898,12 +2991,10 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
 
 
 /* ---- auth + permissions (prototype) ---- */
-const OWNER={email:'owner.adpilot@gmail.com',name:'เจ้าของระบบ'};
+const OWNER={emails:/*OWNERS*/['owner.adpilot@gmail.com']/*/OWNERS*/,name:'เจ้าของระบบ'};
 const COS=[
- {id:'sg',n:'Lumière Clinic',emails:['lumiere.clinic@gmail.com','admin.lumiere@gmail.com'],quota:3,on:true,approve:false,hours:null,exp:'2027-06-30',accts:[{n:'Lumière Clinic - Main',id:'act_1029384756',st:'active',by:'owner'},{n:'Lumière Clinic - สาขาทองหล่อ',id:'act_5566778899',st:'active',by:'company'}]},
- {id:'um',n:'SkinLab Aesthetic',emails:['skinlab.aesthetic@gmail.com'],quota:2,on:true,approve:true,hours:['09:00','18:00'],exp:'2027-01-31',accts:[{n:'SkinLab Ads',id:'act_2233445566',st:'active',by:'owner'},{n:'SkinLab สาขาบางนา',id:'act_7788990011',st:'pending',by:'company'}]},
- {id:'bb',n:'Smile Beauty Phuket',emails:['smilebeauty.pk@gmail.com'],quota:1,on:false,approve:false,hours:null,exp:'2026-12-31',accts:[]}];
-const ALOG=[['21:40','SkinLab Aesthetic ขอเพิ่มบัญชี SkinLab สาขาบางนา (act_7788990011)'],['18:05','ปรับโควตา Lumière Clinic จาก 2 เป็น 3 บัญชี'],['10:12','พักการใช้งาน Smile Beauty Phuket']];
+ {id:'real',n:REAL.account.name+' (บัญชีจริง)',emails:[],quota:1,on:true,approve:false,hours:null,exp:'2027-12-31',accts:[{n:REAL.account.name,id:RID,st:'active',by:'owner'}]}];
+const ALOG=[];
 let USER=null,ACT=null;
 const coOf=e=>COS.find(c=>c.emails.includes(e));
 const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
@@ -2911,12 +3002,12 @@ const inHours=c=>!c.hours||(nowHM()>=c.hours[0]&&nowHM()<c.hours[1]);
 const hm=()=>nowHM();
 function logA(t){ALOG.unshift([hm(),t]);}
 function myAccts(){if(!USER)return[];if(USER.role==='owner')return COS.flatMap(c=>c.accts.filter(a=>a.st==='active').map(a=>({...a,co:c.n})));const c=coOf(USER.email);return c?c.accts.filter(a=>a.st==='active').map(a=>({...a,co:c.n})):[];}
-function renderLogin(err){const demo=[[OWNER.email,'เจ้าของระบบ · จัดการได้ทุกบริษัท']].concat(COS.flatMap(c=>c.emails.slice(0,1).map(e=>[e,c.n+(c.on?'':' · ถูกพักใช้งาน')+(c.hours?' · ใช้ได้ '+c.hours.join('-'):'')])));
+function renderLogin(err){const demo=OWNER.emails.map(e=>[e,'เจ้าของระบบ · จัดการได้ทุกบริษัท']).concat(COS.flatMap(c=>c.emails.slice(0,1).map(e=>[e,c.n+(c.on?'':' · ถูกพักใช้งาน')+(c.hours?' · ใช้ได้ '+c.hours.join('-'):'')])));
  $('lgBody').innerHTML=(err?'<div class="lg-err">'+I('lock','s')+'<span>'+esc(err)+'</span></div>':'')+'<div class="lg-g">'+I('mail')+'<span>เข้าสู่ระบบด้วย Gmail</span></div><div class="lg-list">'+demo.map(d=>'<button class="lg-acc" data-e="'+esc(d[0])+'"><b>'+esc(d[0][0]).toUpperCase()+'</b><span><span class="lg-e">'+esc(d[0])+'</span><small>'+esc(d[1])+'</small></span>'+I('arrow','s')+'</button>').join('')+'</div><form class="lg-other" id="lgForm"><input class="inp" id="lgMail" type="email" placeholder="หรือพิมพ์ Gmail อื่น" aria-label="Gmail"><button class="btn pri">เข้าสู่ระบบ</button></form>';
  $('lgForm').onsubmit=e=>{e.preventDefault();login(($('lgMail').value||'').trim().toLowerCase());};}
 $('lgBody').addEventListener('click',e=>{const b=e.target.closest('.lg-acc');if(b)login(b.dataset.e);});
 function login(email){if(!/^[^@\s]+@(gmail\.com|googlemail\.com)$/.test(email)){renderLogin('กรุณาใช้อีเมล Gmail');return;}
- if(email===OWNER.email){USER={email,role:'owner',name:OWNER.name};}
+ if(OWNER.emails.includes(email)){USER={email,role:'owner',name:OWNER.name};}
  else{const c=coOf(email);if(!c){renderLogin(email+' ยังไม่ได้รับสิทธิ์ ติดต่อผู้ดูแลระบบเพื่อเพิ่มอีเมลนี้');return;}
   if(!c.on){renderLogin(c.n+' ถูกพักการใช้งานชั่วคราว');return;}
   if(new Date(c.exp+'T23:59:59')<new Date()){renderLogin('สิทธิ์ของ '+c.n+' หมดอายุแล้ว');return;}
@@ -2929,7 +3020,7 @@ function applyUser(){$('uAv').textContent=USER.role==='owner'?'OW':USER.name.sli
  renderActSel();renderAccess();route();}
 function renderActSel(){const L=myAccts();if(!L.find(a=>a.id===ACT))ACT=L[0]?(L.find(a=>(a.id===RID)===REALON)||L[0]).id:null;
  $('actSel').innerHTML=L.length?(USER.role==='owner'?COS.filter(c=>c.accts.some(a=>a.st==='active')).map(c=>'<optgroup label="'+esc(c.n)+'">'+c.accts.filter(a=>a.st==='active').map(a=>'<option value="'+a.id+'"'+(a.id===ACT?' selected':'')+'>'+esc(a.n)+' · '+a.id+'</option>').join('')+'</optgroup>').join(''):L.map(a=>'<option value="'+a.id+'"'+(a.id===ACT?' selected':'')+'>'+esc(a.n)+' · '+a.id+'</option>').join('')):'<option>ยังไม่มีบัญชีโฆษณา</option>';}
-$('actSel').onchange=e=>{ACT=e.target.value;if((ACT===RID)!==REALON){location.search=ACT===RID?'':'?demo=1';return;}const a=myAccts().find(x=>x.id===ACT);if(a)toast('ใช้บัญชี '+a.n,1);};
+$('actSel').onchange=e=>{ACT=e.target.value;const a=myAccts().find(x=>x.id===ACT);if(a)toast('ใช้บัญชี '+a.n,1);};
 $('logout').onclick=()=>{USER=null;document.body.classList.remove('sb-open');try{sessionStorage.removeItem('ap-user');}catch(e){}renderLogin();$('login').hidden=false;};
 const okId=v=>{v=v.trim();if(/^\d{6,20}$/.test(v))v='act_'+v;return /^act_\d{6,20}$/.test(v)?v:null;};
 function dupId(id){return COS.find(c=>c.accts.some(a=>a.id===id));}
@@ -2971,7 +3062,7 @@ $('accBody').addEventListener('change',e=>{const el=e.target;const sec=el.closes
  if(a==='hmode'){c.hours=el.value==='set'?['09:00','18:00']:null;}else if(a==='h0'||a==='h1'){c.hours[a==='h0'?0:1]=el.value;}else if(a==='exp'){c.exp=el.value;}else if(a==='appr'){c.approve=el.checked;}else return;
  logA('แก้การตั้งค่าสิทธิ์ของ '+c.n);renderAccess();});
 $('accBody').addEventListener('submit',e=>{const f=e.target;if(f.id==='coNew')return;e.preventDefault();const c=coById(f.dataset.c);if(!c)return;
- if(f.classList.contains('em-add')){const em=f.querySelector('input').value.trim().toLowerCase();if(!/^[^@\s]+@gmail\.com$/.test(em)){toast('กรุณาใช้อีเมล Gmail');return;}if(coOf(em)||em===OWNER.email){toast('อีเมลนี้มีสิทธิ์อยู่แล้ว');return;}c.emails.push(em);logA('เพิ่ม '+em+' ให้ '+c.n);renderAccess();return;}
+ if(f.classList.contains('em-add')){const em=f.querySelector('input').value.trim().toLowerCase();if(!/^[^@\s]+@gmail\.com$/.test(em)){toast('กรุณาใช้อีเมล Gmail');return;}if(coOf(em)||OWNER.emails.includes(em)){toast('อีเมลนี้มีสิทธิ์อยู่แล้ว');return;}c.emails.push(em);logA('เพิ่ม '+em+' ให้ '+c.n);renderAccess();return;}
  const n=f.elements.n.value.trim(),id=okId(f.elements.id.value);if(!n||!id){toast('กรอกชื่อและเลขบัญชีให้ถูกต้อง เช่น act_1234567890');return;}
  const d=dupId(id);if(d){toast(d===c?'บัญชีนี้เชื่อมไว้แล้ว':'บัญชีนี้ผูกกับบริษัทอื่นแล้ว');return;}
  if(c.accts.filter(a=>a.st!=='off').length>=c.quota){toast('ครบโควตาแล้ว');return;}
@@ -2991,6 +3082,7 @@ renderMode();renderAll();renderPerf();renderCtl();renderRules();rPrev();preset('
 {let u=null;try{u=sessionStorage.getItem('ap-user');}catch(e){}if(u)login(u);if(!USER){renderLogin();$('login').hidden=false;}}
 if(REALON){const t=new Date(REAL.pulled_at);const b=document.createElement('span');b.className='live-b';b.title='ข้อมูลจริงจาก Meta Ads (อ่านอย่างเดียว) ช่วง '+REAL.range.since+' ถึง '+REAL.range.until;b.innerHTML=I('check','s')+'ข้อมูลจริง · อัปเดต '+t.toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});const r=document.querySelector('.top .r');if(r)r.prepend(b);
  const n=document.createElement('div');n.className='ro-note';n.innerHTML=I('lock','s')+'<span>โหมดข้อมูลจริง: หน้านี้อ่านอย่างเดียว การเปิด/ปิดแอดหรือปรับงบจริง ให้สั่งผ่าน Claude ในแชท ปุ่มในหน้านี้ยังเป็นการจำลอง</span>';$('dTitle').textContent='ภาพรวม 14 วันล่าสุด';document.querySelectorAll('.dsrc').forEach(e=>e.textContent='ข้อมูลจริง 30 วัน ('+REAL.range.since.slice(8)+'-'+REAL.range.until.slice(8)+' พ.ย.) · Hook ราย Creative มีเฉพาะตัวที่ Meta ให้ข้อมูลวิดีโอ 2 วินาที');const pd=$('pfDate');if(pd)pd.innerHTML='<option>30 วันล่าสุด (1-30 พ.ย.)</option>';
+ const rs=$('rS');if(rs)rs.innerHTML='<option>ทุก Ad set ที่เปิดอยู่</option>'+REAL.campaigns.filter(c=>c.st==='ACTIVE').map(c=>'<option>Campaign '+esc(c.n)+'</option>').join('')+'<option>ทุก Ad (Creative)</option>';
  const sc=$('schC');if(sc)sc.innerHTML=REAL.campaigns.filter(c=>c.st==='ACTIVE').map(c=>'<option>'+esc(c.n)+'</option>').join('');
  HIST.length=0;HIST.push([t.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),'ดึงข้อมูลจริงจากบัญชี '+REAL.account.name+' (อ่านอย่างเดียว) '+REAL.campaigns.length+' แคมเปญ']);$('hist').innerHTML=HIST.map(h=>'<div><time>'+h[0]+'</time><span>'+esc(h[1])+'</span></div>').join('');
 const ct=$('ctl');const cd=ct&&(ct.closest('.card')||ct);if(cd)cd.before(n);}
