@@ -1874,7 +1874,7 @@ html{scroll-behavior:auto}
 .cg-l{display:flex;flex-wrap:wrap;gap:4px}.cg-l label{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 8px;border-radius:999px;background:var(--sf);cursor:pointer}.cg-l label.on{background:color-mix(in srgb,var(--hc) 14%,var(--bg));color:var(--ink)}.cg-l .cb{width:14px;height:14px}
 .colp-l li{box-shadow:inset 3px 0 0 var(--hc,transparent)}
 .colp-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.colp-f .inp{flex:1;min-width:160px;height:34px}.colp-f .pri{margin-left:auto}
-#perf thead th.sortable{box-shadow:inset 0 2px 0 color-mix(in srgb,var(--hc) 70%,transparent)}
+
 .dwho{align-self:stretch}.dwho .ch-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dwho .abk{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:4px}.dwho .abk i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px}
 #who{display:grid;gap:10px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -1963,6 +1963,11 @@ html{scroll-behavior:auto}
 .aib .aim{font-size:11px;color:#1f5fcf;display:inline-flex;align-items:center;gap:2px}.aib .aim .vi{width:10px;height:10px}
 @media(min-width:900px){.pft td.pfn,.pft th.pfn-h{position:sticky;left:0;z-index:2;background:var(--bg);box-shadow:1px 0 0 var(--line)}.pft tr.sel td.pfn,.pft tr.ck-on td.pfn{background:color-mix(in srgb,#1f5fcf 6%,var(--bg))}.pft th.pfn-h{z-index:3}.pfn{max-width:320px;min-width:250px}.pfn b{white-space:normal!important;line-height:1.35}}
 .pft td.aic{min-width:240px;max-width:280px}
+
+.pft thead th{background:var(--bg)!important;position:sticky;top:0;z-index:4;box-shadow:inset 0 -1px 0 var(--line),0 6px 12px -10px rgba(15,33,66,.35)}
+#perf thead th.sortable{box-shadow:inset 0 2px 0 color-mix(in srgb,var(--hc) 70%,transparent),inset 0 -1px 0 var(--line),0 6px 12px -10px rgba(15,33,66,.35)}
+.pft thead th.pfn-h,.pft thead th.ck{z-index:6}
+header.top{z-index:40!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
