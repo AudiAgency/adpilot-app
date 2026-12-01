@@ -2305,6 +2305,13 @@ header.top{background:light-dark(rgba(244,242,251,.94),rgba(13,11,26,.94))!impor
 .aln-i>div b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .aln-i>div span{font-size:11.5px}.aln-i>div em{font-size:11px;font-style:normal;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .aln-i .aln-go{width:22px!important;height:22px!important;margin:0!important}.aln-i .aln-go .vi{width:12px;height:12px}
+
+/* R44 control sub-tab cards: no inner scroll, use width */
+#v-control .ct-lay [data-ctp],#v-control .ct-lay [data-ctp] .card,#v-control .ct-lay>div{max-height:none!important;overflow:visible!important;height:auto!important}
+#v-control [data-ctp="rule"] .rb{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important;gap:12px 14px!important}
+#v-control [data-ctp="rule"] .rb>div{grid-column:auto!important}
+#v-control{height:auto!important;max-height:none!important;overflow:visible!important}#v-control .ct-lay{height:auto!important;max-height:none!important;flex:none!important}
+#v-control .ct-lay .card{contain:none!important;min-height:0!important}#v-control .ct-lay #rules{max-height:none!important;overflow:visible!important}#v-control .ct-lay .hist{max-height:none!important;overflow:visible!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
