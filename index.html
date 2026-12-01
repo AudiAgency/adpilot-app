@@ -1833,6 +1833,63 @@ html{scroll-behavior:auto}
 .crp-i .pill{align-self:flex-start}
 .crp-l{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
 @media(max-width:640px){.crp{grid-template-columns:minmax(0,1fr)}.crp-m{max-width:360px;width:100%;margin:0 auto;aspect-ratio:16/10}.crp-m.on{aspect-ratio:auto}}
+
+/* R21: KPI group panels + who card */
+.kgs .kg{background:color-mix(in srgb,var(--gc) 7%,var(--bg));border-radius:20px;padding:8px 8px 8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gc) 18%,transparent)}
+.kgs .kgh{color:var(--gc);padding:2px 6px 0}.kgs .kgh small{color:var(--mut);margin-left:auto;font-size:11px}
+.kgs .kpi{padding:9px 10px!important;box-shadow:0 1px 2px rgba(15,33,66,.05)}
+.kgs .kpi .kl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;padding-right:26px}
+.kgs .kpi .v{white-space:nowrap!important;font-size:17px!important;overflow:hidden;text-overflow:ellipsis}
+.kgs .kpi .c{font-size:11px;white-space:nowrap}
+.kgs .kav{background:var(--bg)!important}
+.dgrid .dal{grid-row:auto!important}
+.dwho{align-self:stretch}.dwho .ch-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dwho .abk{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:4px}.dwho .abk i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px}
+#who{display:grid;gap:10px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.wb{background:var(--sf);border-radius:16px;padding:12px}
+.wb-h{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}.wb-t{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;margin-right:auto}.wb-t .vi{color:var(--ic)}.wb-h b{font-size:18px}
+.wsx{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;background:var(--line)}.wsx i{display:block;min-width:2px}
+.wsl{display:flex;gap:4px 10px;margin:6px 0 8px;flex-wrap:wrap}.wag{gap:6px!important}
+.wag{display:grid;gap:4px}
+.wr{display:grid;grid-template-columns:38px 1fr 1fr;gap:5px;align-items:center;font-size:11.5px}
+.wa{color:var(--mut)}
+.wc{display:flex;align-items:center;gap:4px;height:22px;background:var(--bg);border-radius:6px;padding-right:4px;min-width:0}
+.wc i{display:block;height:100%;border-radius:6px}.wc span{font-size:11px;font-weight:600}
+.wtop{display:block;margin:8px 0 0;color:var(--ink);line-height:1.5}.wtop .vi{color:var(--ic);width:12px;height:12px;vertical-align:-1px;margin-right:4px}.wtop b{white-space:nowrap}
+.wnone{margin:4px 0 0}
+
+/* R21: performance filter groups, Meta-style tabs, tree thumbs */
+.pf-bar{gap:8px!important;align-items:flex-end}
+.fg{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fg .fl{font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--mut);padding-left:10px}
+.fg .seg{box-shadow:inset 0 0 0 1px var(--line)}
+.fg .typ{background:color-mix(in srgb,#7c6fd0 7%,var(--bg))}
+.fg .pst{background:color-mix(in srgb,#3f9a72 7%,var(--bg))}
+.fg #pfView{background:color-mix(in srgb,#3d6fd6 7%,var(--bg))}
+.fg-r{flex-direction:row;align-items:center;gap:10px;margin-left:auto}
+.pf-tabs{display:flex;align-items:stretch;gap:4px;margin:12px 0 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pf-tabs>button[data-l]{display:inline-flex;align-items:center;gap:8px;border:0;font:inherit;font-size:14px;font-weight:500;color:var(--mut);background:color-mix(in srgb,var(--ink) 4%,transparent);padding:10px 18px;border-radius:14px 14px 0 0;cursor:pointer;min-width:190px;position:relative;transition:background-color .2s,color .2s}
+.pf-tabs>button[data-l]:hover{color:var(--ink)}
+.pf-tabs>button[data-l].on{background:var(--bg);color:#1f5fcf;font-weight:600;box-shadow:0 -1px 0 var(--line),1px 0 0 var(--line),-1px 0 0 var(--line)}
+.pf-tabs>button[data-l].on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--bg)}
+.pf-tabs .pt-n{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--sf);color:var(--mut)}
+.pf-tabs .on .pt-n{background:color-mix(in srgb,#1f5fcf 12%,var(--bg));color:#1f5fcf}
+.pf-tabs .pt-s{font-size:11px;font-weight:500;color:#1f5fcf}
+.pf-tabs .pt-clr{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;border:0;font:inherit;font-size:12.5px;color:#1f5fcf;background:color-mix(in srgb,#1f5fcf 9%,var(--bg));padding:6px 12px;border-radius:99px;cursor:pointer}
+.pf-tabs .pt-h{margin-left:auto;align-self:center}
+#v-performance.is-tree .pf-tabs{display:none}
+#v-performance:not(.is-tree) .pfk{margin-top:10px}
+.pft th.ck,.pft td.ck{width:36px;padding-left:14px!important;padding-right:0!important;text-align:left}
+.pft tr.ck-on td{background:color-mix(in srgb,#1f5fcf 6%,var(--bg))}
+.tr-th{position:relative;overflow:hidden;width:44px!important;height:44px!important;border-radius:10px!important}
+.tr-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tr-th .tr-pl{position:absolute;right:3px;bottom:3px;width:16px;height:16px;border-radius:50%;background:rgba(15,33,66,.6);display:grid;place-items:center;color:#fff}
+.tr-th .tr-pl .vi{width:9px;height:9px}
+.tr-lk{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:1px 8px;border-radius:99px;background:#eef3fc;color:#2f5fbf;text-decoration:none;font-size:11px;font-weight:500;vertical-align:1px}
+.tr-lk:hover{background:#dfe8fa}.tr-lk .vi{width:11px;height:11px}
+@media(min-width:1101px){.tr-m{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:70px}}
+@media(min-width:1101px) and (max-width:1400px){.tr-m{grid-auto-columns:62px}}
+@media(min-width:1101px) and (max-width:1599px){.kgs{grid-template-columns:minmax(0,5fr) minmax(0,3fr)!important}.kgs>.kg:nth-child(2){order:3;grid-column:1/-1}.kgs>.kg:nth-child(3){order:2}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2107,9 +2164,10 @@ html{scroll-behavior:auto}
       <div class="fig" id="chart"></div>
       <div class="ch-lg" id="chLg"></div></section>
     <section class="card dal" style="--ic:#c8933a"><h2><svg class="vi"><use href="#i-bulb"/></svg>AI แจ้งเตือน</h2><div class="plan al" id="alerts"></div></section>
-  <section class="card dga" style="--ic:#d0708a"><div class="ch-h"><h2><svg class="vi"><use href="#i-gender"/></svg>เพศและอายุ</h2><div class="seg" id="gaM"></div></div>
+  <section class="card dga" style="--ic:#d0708a"><div class="ch-h"><h2><svg class="vi"><use href="#i-gender"/></svg>เพศและอายุ <small class="xs mut">ใครเห็นโฆษณา</small></h2><div class="seg" id="gaM"></div></div>
     <div class="ga2"><div class="g2c"><div class="g2h">เพศ</div><div id="gDonut"></div><div class="glg2" id="gLg"></div></div><div class="a2c"><div class="g2h">ช่วงอายุ <span class="abk"><i style="background:#d0708a"></i>หญิง<i style="background:#4a74d9"></i>ชาย</span></div><div class="acol" id="dAgeBars"></div></div></div>
     <div class="why" id="gaWhy"></div></section>
+  <section class="card dwho" style="--ic:#3f9a72"><div class="ch-h"><h2><svg class="vi"><use href="#i-users"/></svg>ใครซื้อ ใครทัก</h2><span class="abk"><i style="background:#d0708a"></i>หญิง<i style="background:#4a74d9"></i>ชาย</span></div><div id="who"></div></section>
   <div class="dsk">
     <div class="skel" style="--ic:#3f9a72"><h3><svg class="vi s"><use href="#i-up"/></svg>Top Campaign</h3>ตารางสรุป 5 แคมเปญที่ผลงานดีสุด</div>
     <div class="skel" style="--ic:#e07a4f"><h3><svg class="vi s"><use href="#i-layout"/></svg>สัดส่วนงบตาม Placement</h3>Feed, Reels, Stories</div>
@@ -2122,12 +2180,12 @@ html{scroll-behavior:auto}
   <div class="hd"><div><h1>Performance และคำแนะนำ</h1><p class="mut">กรองตามประเภทแคมเปญ แตะแถวเพื่อดู Funnel และสิ่งที่ควรทำต่อ</p></div>
     <div class="pf-ctl"><div class="rg" data-rg="live"></div></div></div>
   <div class="pf-bar">
-    <div class="seg typ" id="ptype"></div>
-    <div class="seg pst" id="pst"></div>
-    <div class="seg" id="lvl"><button data-l="c" class="on">Campaign</button><button data-l="a">Ad set</button><button data-l="d">Creative</button></div>
-    <div class="seg" id="pfView"><button data-pv="tree"><svg class="vi s"><use href="#i-layers"/></svg>โครงสร้าง</button><button data-pv="card"><svg class="vi s"><use href="#i-layout"/></svg>การ์ด</button><button data-pv="table"><svg class="vi s"><use href="#i-rule"/></svg>ตาราง</button></div>
-    <label class="pf-all"><input type="checkbox" class="cb" id="pfAll">ทุกคอลัมน์</label><select class="inp pf-sort" id="pfSort" aria-label="เรียงตาม"></select>
+    <div class="fg"><span class="fl">ประเภทแคมเปญ</span><div class="seg typ" id="ptype"></div></div>
+    <div class="fg"><span class="fl">สถานะ</span><div class="seg pst" id="pst"></div></div>
+    <div class="fg"><span class="fl">มุมมอง</span><div class="seg" id="pfView"><button data-pv="tree"><svg class="vi s"><use href="#i-layers"/></svg>โครงสร้าง</button><button data-pv="card"><svg class="vi s"><use href="#i-layout"/></svg>การ์ด</button><button data-pv="table"><svg class="vi s"><use href="#i-rule"/></svg>ตาราง</button></div></div>
+    <div class="fg fg-r"><label class="pf-all"><input type="checkbox" class="cb" id="pfAll">ทุกคอลัมน์</label><select class="inp pf-sort" id="pfSort" aria-label="เรียงตาม"></select></div>
   </div>
+  <div class="pf-tabs" id="lvl" role="tablist"></div>
   <div class="kpis pfk" id="pfk"></div>
   <div class="ptree" id="pfTree"></div>
   <div class="pf-cards" id="pfCards"></div>
@@ -2454,7 +2512,7 @@ async function pull(acc){
   return{id:d.id,n:d.name,aid:d.adset_id,st:d.effective_status,...base(r),v2,v3:v3(r),pur:pur(r),clk:num(r&&r.inline_link_clicks),tp:tp(r),plays:sumA(r&&r.video_play_actions),cr};}).filter(x=>x.sp>0);
  const dm=m(DY,'date_start'),daily=[];for(let d=new Date(s0);ymd(d)<=until;d.setDate(d.getDate()+1)){const k=ymd(d),r=dm[k];const b=base(r);delete b.reach;daily.push({sp:b.sp,imp:b.imp,reach:num(r&&r.reach),ctr:b.ctr,chat:b.chat,pur:pur(r),d:k});}
  const GM={female:'F',male:'M',unknown:'U'},agegender={};
- AG.forEach(r=>{const g=GM[r.gender]||'U';(agegender[r.age]=agegender[r.age]||{})[g]=[num(r.spend),num(r.impressions),act(r.actions,'onsite_conversion.messaging_conversation_started_7d')];});
+ AG.forEach(r=>{const g=GM[r.gender]||'U';(agegender[r.age]=agegender[r.age]||{})[g]=[num(r.spend),num(r.impressions),act(r.actions,'onsite_conversion.messaging_conversation_started_7d')||act(r.actions,'onsite_conversion.messaging_first_reply'),pur(r),num(r.reach)];});
  const d={account:{id:acc.account_id,name:acc.name,currency:acc.currency},pulled_at:new Date().toISOString(),range:{since,until},campaigns,adsets,ads,daily,agegender};
  try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d}));}catch(e){}
  return d;}
@@ -2947,12 +3005,13 @@ function mfmt(k,v,short){const u=MC[k][3];if(k==='f')return v.toFixed(2);if(k===
  if(short){if(v>=1e6)return(v/1e6).toFixed(1)+'M';if(v>=1e3)return(v/1e3).toFixed(v>=1e4?0:1)+'k';return v<10?v.toFixed(1):Math.round(v)+'';}
  return(v<100&&u==='฿'?v.toFixed(1):fm(Math.round(v)))+(u==='฿'?' ฿':'');}
 let CM='sp',CL=REALON?'msg':'pur';
-const KG=[['ผลลัพธ์หลัก','spark',['sp','pur','cpp','msg','cpmsg']],['การเข้าถึง','users',['reach','imp','f','ctr','cpm']]];
-const KAV=[['sp','ค่าใช้จ่ายเฉลี่ย/วัน','wallet'],['pur','การซื้อเฉลี่ย/วัน','cart'],['msg','ข้อความเฉลี่ย/วัน','msg']];
-function kcard(k){const m=MC[k],d=DDL[k];return'<button class="kpi'+(k===CM?' on':'')+'" data-m="'+k+'" style="--kc:'+m[2]+'" title="ดูในกราฟ"><span class="ki">'+I(m[1],'s')+'</span><span class="kl">'+m[0]+'</span><b class="v num">'+mfmt(k,DTOT[k])+'</b><span class="c '+(d[1]>0?'up':d[1]<0?'dn':'neu')+'">'+d[0]+' <small>'+DCMP+'</small></span></button>';}
+const KG=[['ผลลัพธ์หลัก','spark',['sp','pur','cpp','msg','cpmsg'],'#3d6fd6'],['การเข้าถึง','users',['reach','imp','f','ctr','cpm'],'#3a9aa3']];
+const KSL={sp:'ค่าใช้จ่าย',pur:'การซื้อ',cpp:'ทุน/ซื้อ',msg:'ข้อความ',cpmsg:'ทุน/ข้อความ',reach:'Reach',imp:'Impressions',f:'Frequency',ctr:'CTR',cpm:'CPM'};
+const KAV=[['sp','ใช้จ่าย/วัน','wallet'],['pur','ซื้อ/วัน','cart'],['msg','ข้อความ/วัน','msg']];
+function kcard(k){const m=MC[k],d=DDL[k];return'<button class="kpi'+(k===CM?' on':'')+'" data-m="'+k+'" style="--kc:'+m[2]+'" title="ดูในกราฟ"><span class="ki">'+I(m[1],'s')+'</span><span class="kl" title="'+m[0]+'">'+(KSL[k]||m[0])+'</span><b class="v num">'+mfmt(k,DTOT[k])+'</b><span class="c '+(d[1]>0?'up':d[1]<0?'dn':'neu')+'">'+d[0]+'</span></button>';}
 function renderKpis(){const av=k=>REALON?DAVG[k]:DTOT[k]/7,ad=k=>REALON?DAVD[k]:DDL[k];
- $('kpis').innerHTML=KG.map(g=>'<div class="kg kg'+g[2].length+'"><div class="kgh">'+I(g[1],'s')+g[0]+'</div><div class="kgc">'+g[2].map(kcard).join('')+'</div></div>').join('')+
- '<div class="kg kg3"><div class="kgh">'+I('clock','s')+'ค่าเฉลี่ยต่อวัน <small>'+(REALON?rgDays(RG):7)+' วัน</small></div><div class="kgc">'+KAV.map(([k,n,ic])=>{const d=ad(k);return'<button class="kpi kav'+(k===CM?' on':'')+'" data-m="'+k+'" style="--kc:'+MC[k][2]+'" title="ดู'+MC[k][0]+'ในกราฟ"><span class="ki">'+I(ic,'s')+'</span><span class="kl">'+n+'</span><b class="v num">'+(k==='sp'?mfmt('sp',av(k)):av(k).toFixed(av(k)<10?1:0))+'</b><span class="c '+(d[1]>0?'up':d[1]<0?'dn':'neu')+'">'+d[0]+' <small>'+(DCMP||'')+'</small></span></button>';}).join('')+'</div></div>';}
+ const cmp=DCMP?'<small>% '+DCMP.replace('จาก','เทียบ')+'</small>':'';$('kpis').innerHTML=KG.map(g=>'<div class="kg kg'+g[2].length+'" style="--gc:'+g[3]+'"><div class="kgh">'+I(g[1],'s')+g[0]+cmp+'</div><div class="kgc">'+g[2].map(kcard).join('')+'</div></div>').join('')+
+ '<div class="kg kg3" style="--gc:#c8933a"><div class="kgh">'+I('clock','s')+'ค่าเฉลี่ยต่อวัน <small>'+(REALON?rgDays(RG):7)+' วัน</small></div><div class="kgc">'+KAV.map(([k,n,ic])=>{const d=ad(k);return'<button class="kpi kav'+(k===CM?' on':'')+'" data-m="'+k+'" style="--kc:'+MC[k][2]+'" title="ดู'+MC[k][0]+'ในกราฟ"><span class="ki">'+I(ic,'s')+'</span><span class="kl">'+n+'</span><b class="v num">'+(k==='sp'?mfmt('sp',av(k)):av(k).toFixed(av(k)<10?1:0))+'</b><span class="c '+(d[1]>0?'up':d[1]<0?'dn':'neu')+'">'+d[0]+'</span></button>';}).join('')+'</div></div>';}
 function renderChCtl(){$('chM').innerHTML=Object.keys(MC).map(k=>'<button role="tab" aria-selected="'+(k===CM)+'" class="'+(k===CM?'on':'')+'" data-m="'+k+'" style="--kc:'+MC[k][2]+'"><i></i>'+MC[k][0]+'</button>').join('');
  $('chL').innerHTML='<option value="">ไม่เทียบ</option>'+Object.keys(MC).filter(k=>k!==CM).map(k=>'<option value="'+k+'"'+(k===CL?' selected':'')+'>'+MC[k][0]+'</option>').join('');
  const a=MC[CM],b=CL&&MC[CL];$('chLg').innerHTML='<span><i class="sq" style="background:'+a[2]+'"></i>'+a[0]+' (แท่ง)</span>'+(b?'<span><i class="ln" style="background:'+b[2]+'"></i>'+b[0]+' (เส้น)</span>':'');}
@@ -2973,10 +3032,21 @@ let roW=0;const roC=new ResizeObserver(()=>{const w=ch.clientWidth;if(Math.abs(w
 /* gender & age */
 const DAGES=['18-24','25-34','35-44','45-54','55+'];
 const GA={F:{n:'หญิง',c:'#d0708a',d:[[4200,18,160],[11800,82,390],[8600,54,250],[3300,16,110],[900,3,40]]},M:{n:'ชาย',c:'#4a74d9',d:[[2600,8,70],[5200,30,140],[3400,18,80],[1300,5,30],[400,1,10]]},U:{n:'ไม่ระบุ',c:'#94a3b8',d:[[680,1,4]]}};
-const GAM={sp:['ค่าใช้จ่าย',0],pur:['การซื้อ',1],cpp:['ทุนต่อการซื้อ',null],msg:['ข้อความ',2],cpmsg:['ทุนต่อข้อความ',null]};let GK='pur';
-if(REALON){const g=REAL.agegender;const row=(a,x)=>(a==='55+'?['55-64','65+']:[a]).reduce((r,k)=>{const v=(g[k]||{})[x]||[0,0,0];return[r[0]+v[0],0,r[2]+v[2]];},[0,0,0]);GA.F.d=DAGES.map(a=>row(a,'F'));GA.M.d=DAGES.map(a=>row(a,'M'));GA.U.d=[Object.keys(g).reduce((r,k)=>{const v=g[k].U||[0,0,0];return[r[0]+v[0],0,r[2]+v[2]];},[0,0,0])];GK='msg';}
+const GAM=REALON?{sp:['ค่าใช้จ่าย',0],reach:['Reach',4],imp:['Impressions',3]}:{sp:['ค่าใช้จ่าย',0],pur:['การซื้อ',1],cpp:['ทุนต่อการซื้อ',null],msg:['ข้อความ',2],cpmsg:['ทุนต่อข้อความ',null]};let GK=REALON?'sp':'pur';
+if(REALON){const g=REAL.agegender;const ad=(r,v)=>[r[0]+(v[0]||0),r[1]+(v[3]||0),r[2]+(v[2]||0),r[3]+(v[1]||0),r[4]+(v[4]||0)];const Z=[0,0,0,0,0];const row=(a,x)=>(a==='55+'?['55-64','65+']:[a]).reduce((r,k)=>ad(r,(g[k]||{})[x]||Z),Z);GA.F.d=DAGES.map(a=>row(a,'F'));GA.M.d=DAGES.map(a=>row(a,'M'));GA.U.d=[Object.keys(g).reduce((r,k)=>ad(r,g[k].U||Z),Z)];GK='sp';}
 const gv=(row,k)=>k==='cpp'?(row[1]?row[0]/row[1]:null):k==='cpmsg'?(row[2]?row[0]/row[2]:null):row[GAM[k][1]];
-const gsum=g=>g.d.reduce((a,r)=>[a[0]+r[0],a[1]+r[1],a[2]+r[2]],[0,0,0]);
+const gsum=g=>g.d.reduce((a,r)=>a.map((v,i)=>v+(r[i]||0)),[0,0,0,0,0]);
+const fmk=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e4?(v/1e3).toFixed(1)+'K':fm(Math.round(v));
+function renderWho(){const el=$('who');if(!el)return;const blk=(t,ic,ix,unit)=>{const F=gsum(GA.F)[ix],M=gsum(GA.M)[ix],U=gsum(GA.U)[ix],T=F+M+U;
+ let mx=0;DAGES.forEach((a,i)=>['F','M'].forEach(x=>{mx=Math.max(mx,GA[x].d[i][ix]);}));
+ let top=null;DAGES.forEach((a,i)=>['F','M'].forEach(x=>{const v=GA[x].d[i][ix];if(v&&(!top||v>top[2]))top=[x,a,v];}));
+ const sp=(x,i)=>GA[x].d[i][0],cp=(x,i)=>{const v=GA[x].d[i][ix];return v?mfmt('cpp',sp(x,i)/v,1):'';};
+ return'<div class="wb"><div class="wb-h"><span class="wb-t">'+I(ic,'s')+t+'</span><b class="num">'+fm(T)+'</b><span class="xs mut">'+unit+'</span></div>'+
+ '<div class="wsx"><i style="flex:'+(F||0.0001)+';background:#d0708a"></i><i style="flex:'+(M||0.0001)+';background:#4a74d9"></i>'+(U?'<i style="flex:'+U+';background:#94a3b8"></i>':'')+'</div>'+
+ '<div class="wsl xs"><span><b style="color:#d0708a">หญิง '+fm(F)+'</b> '+(T?Math.round(F/T*100):0)+'%</span><span><b style="color:#4a74d9">ชาย '+fm(M)+'</b> '+(T?Math.round(M/T*100):0)+'%</span>'+(U?'<span class="mut">ไม่ระบุ '+fm(U)+'</span>':'')+'</div>'+
+ (T?'<div class="wag">'+DAGES.map((a,i)=>'<div class="wr"><span class="wa">'+a+'</span>'+['F','M'].map(x=>{const v=GA[x].d[i][ix];return'<div class="wc" title="'+GA[x].n+' '+a+': '+fm(v)+' '+unit+(v?' · ทุน '+cp(x,i)+'/'+unit:'')+'"><i style="width:'+(v&&mx?Math.max(v/mx*78,4):0)+'%;background:'+GA[x].c+'"></i><span class="num">'+(v?fm(v):'')+'</span></div>';}).join('')+'</div>').join('')+'</div>'+
+ (top?'<p class="wtop xs">'+I('spark','s')+'มากสุด: <b>'+GA[top[0]].n+' '+top[1]+'</b> '+fm(top[2])+' '+unit+' · ทุน '+cp(top[0],DAGES.indexOf(top[1]))+'/'+unit+'</p>':''):'<p class="xs mut wnone">ยังไม่มี'+t+'ในช่วงนี้</p>')+'</div>';};
+ el.innerHTML=blk('การซื้อ','cart',1,'ครั้ง')+blk('การทัก (เริ่มแชท)','msg',2,'แชท');}
 function renderGA(){$('gaM').innerHTML=Object.keys(GAM).map(k=>'<button class="'+(k===GK?'on':'')+'" data-k="'+k+'">'+GAM[k][0]+'</button>').join('');
  const ratio=GAM[GK][1]===null;const share=ratio?0:GAM[GK][1];const G=['F','M','U'].map(x=>({x,g:GA[x],t:gsum(GA[x])}));const tot=G.reduce((a,o)=>a+o.t[share],0);
  const arc=(cx,cy,r,a0,a1)=>{const p=a=>[cx+r*Math.cos(a-Math.PI/2),cy+r*Math.sin(a-Math.PI/2)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return'M'+x0.toFixed(2)+' '+y0.toFixed(2)+'A'+r+' '+r+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2);};
@@ -2984,10 +3054,11 @@ function renderGA(){$('gaM').innerHTML=Object.keys(GAM).map(k=>'<button class="'
  G.forEach(o=>{const f=tot?o.t[share]/tot:0;if(f>0.002){const a0=off*2*Math.PI+0.03,a1=(off+f)*2*Math.PI-0.03;if(a1>a0)sv+='<path d="'+arc(70,70,52,a0,a1)+'" fill="none" stroke="'+o.g.c+'" stroke-width="16" stroke-linecap="round"/>';}off+=f;});
  const fs=tot?G[0].t[share]/tot*100:0;sv+='<text x="70" y="68" text-anchor="middle" class="d1">'+fs.toFixed(0)+'%</text><text x="70" y="86" text-anchor="middle" class="d2">หญิง</text></svg>';
  $('gDonut').innerHTML=sv;
- $('gLg').innerHTML=G.filter(o=>o.x!=='U').map(o=>{const v=gv(o.t,GK);const pc=tot?o.t[share]/tot*100:0;return'<div class="gl2" style="--gc:'+o.g.c+'"><span class="gl-n"><i></i>'+o.g.n+'</span><b class="num">'+(v==null?'-':mfmt(GK==='sp'||GK==='cpp'||GK==='cpmsg'?GK:'pur',v))+'</b><span class="gl-p num">'+pc.toFixed(0)+'%</span></div>';}).join('');
+ $('gLg').innerHTML=G.filter(o=>o.x!=='U').map(o=>{const v=gv(o.t,GK);const pc=tot?o.t[share]/tot*100:0;return'<div class="gl2" style="--gc:'+o.g.c+'"><span class="gl-n"><i></i>'+o.g.n+'</span><b class="num">'+(v==null?'-':mfmt(GK==='sp'||GK==='cpp'||GK==='cpmsg'?GK:'pur',v))+'</b><span class="gl-p num">'+pc.toFixed(0)+'%</span></div>';}).join('');const realWhy=()=>{renderWho();let top=null;DAGES.forEach((a,i)=>['F','M'].forEach(x=>{const v=GA[x].d[i][share];if(!top||v>top[2])top=[x,a,v];}));$('gaWhy').innerHTML=top&&tot?I('spark','s')+'<span>'+GAM[GK][0]+'ส่วนใหญ่อยู่ที่ <b>'+GA[top[0]].n+' '+top[1]+'</b> ('+(top[2]/tot*100).toFixed(0)+'%) ดูว่ากลุ่มไหนซื้อและทักจริงได้ที่การ์ด "ใครซื้อ ใครทัก"</span>':'';};
  let mx=0;DAGES.forEach((a,i)=>['F','M'].forEach(x=>{const v=gv(GA[x].d[i],GK);if(v>mx)mx=v;}));
- const fmtv=v=>v==null?'-':(GK==='pur'||GK==='msg')?fm(v):mfmt(GK==='sp'?'sp':'cpp',v,1);
+ const fmtv=v=>v==null?'-':(GK==='sp'||GK==='cpp'||GK==='cpmsg')?mfmt(GK==='sp'?'sp':'cpp',v,1):fmk(v);
  $('dAgeBars').innerHTML=DAGES.map((a,i)=>'<div class="ag2"><div class="ag2b">'+['F','M'].map(x=>{const v=gv(GA[x].d[i],GK);return'<div class="ag2c"><span class="num">'+fmtv(v)+'</span><i style="height:'+(v&&mx?Math.max(v/mx*100,3):0)+'%;background:'+GA[x].c+'"></i></div>';}).join('')+'</div><span class="al">'+a+'</span></div>').join('');
+ if(REALON){realWhy();return;}
  let best=null;DAGES.forEach((a,i)=>['F','M'].forEach(x=>{const r=GA[x].d[i];if(r[1]>=5){const c=r[0]/r[1];if(!best||c<best[2])best=[x,a,c];}}));
  let bm=null;DAGES.forEach((a,i)=>['F','M'].forEach(x=>{const r=GA[x].d[i];const c=r[0]/r[2];if(r[2]>=30&&(!bm||c<bm[2]))bm=[x,a,c];}));
  $('gaWhy').innerHTML=!best?(bm?I('spark','s')+'<span>ทุนต่อข้อความถูกสุดคือ <b>'+GA[bm[0]].n+' '+bm[1]+'</b> ('+bm[2].toFixed(1)+' ฿/ข้อความ) ควรเน้นงบไปที่กลุ่มนี้</span>':''):I('spark','s')+'<span><b>'+GA[best[0]].n+' '+best[1]+'</b> ทุนต่อการซื้อต่ำสุด '+fm(Math.round(best[2]))+' ฿ ควรเพิ่มงบกลุ่มนี้ ส่วนข้อความถูกสุดคือ <b>'+GA[bm[0]].n+' '+bm[1]+'</b> ('+bm[2].toFixed(1)+' ฿/ข้อความ)</span>';}
@@ -3002,8 +3073,8 @@ function setDObj(k){DOK=k;const f=DOBJ[k][2]||{sp:1,pur:1,msg:1,imp:1,reach:1,ct
  ['sp','pur','msg','imp','reach'].forEach(m=>{DV[m]=DV0[m].map(v=>Math.round(v*f[m]));DTOT[m]=Math.round(DT0[m]*f[m]);});DV.ctr=DV0.ctr.map(v=>+(v*f.ctr).toFixed(2));DTOT.ctr=+(DT0.ctr*f.ctr).toFixed(2);
  const dv=(a,b)=>b?a/b:0;DV.cpp=DV.sp.map((v,i)=>dv(v,DV.pur[i]));DV.cpmsg=DV.sp.map((v,i)=>dv(v,DV.msg[i]));DV.f=DV.imp.map((v,i)=>dv(v,DV.reach[i]));DV.cpm=DV.sp.map((v,i)=>dv(v,DV.imp[i])*1000);
  DTOT.cpp=dv(DTOT.sp,DTOT.pur);DTOT.cpmsg=dv(DTOT.sp,DTOT.msg);DTOT.f=dv(DTOT.imp,DTOT.reach);DTOT.cpm=dv(DTOT.sp,DTOT.imp)*1000;
- ['F','M','U'].forEach(x=>{GA[x].d=GA0[x].d.map(r=>[Math.round(r[0]*f.sp),Math.round(r[1]*f.pur),Math.round(r[2]*f.msg)]);});
- if(k==='msg'&&!['msg','cpmsg'].includes(GK))GK='msg';if(k==='sales'&&!['pur','cpp','sp'].includes(GK))GK='pur';if(k==='msg'&&CM==='sp')CM='msg';if(k==='sales'&&CM==='sp')CM='pur';if((k==='aware'||k==='leads')&&!['sp','reach','imp','f','ctr','cpm'].includes(CM))CM='reach';if(k==='aware'||k==='leads')GK='sp';
+ ['F','M','U'].forEach(x=>{GA[x].d=GA0[x].d.map(r=>r.map((v,i)=>Math.round(v*([f.sp,f.pur,f.msg,f.imp,f.reach][i]??1))));});
+ if(k==='msg'&&GAM.msg&&!['msg','cpmsg'].includes(GK))GK='msg';if(k==='sales'&&!['pur','cpp','sp'].includes(GK))GK='pur';if(k==='msg'&&CM==='sp')CM='msg';if(k==='sales'&&CM==='sp')CM='pur';if((k==='aware'||k==='leads')&&!['sp','reach','imp','f','ctr','cpm'].includes(CM))CM='reach';if(k==='aware'||k==='leads')GK='sp';
  renderDObj();renderKpis();renderChCtl();draw();renderGA();countUp($('kpis'));}
 $('dObj').onclick=e=>{const b=e.target.closest('[data-k]');if(b)setDObj(b.dataset.k);};
 renderDObj();renderRG();
@@ -3057,23 +3128,31 @@ function verdict(r){const rec=[];let v=['คงไว้','','ผลอยู่
  if(!REALON&&r.ty==='msg'&&r.chat&&r.pur/r.chat<0.06)rec.push('แชทเยอะแต่ปิดการขายได้ '+(r.pur/r.chat*100).toFixed(0)+'% ตรวจความเร็วตอบของแอดมิน หรือใช้ข้อความต้อนรับอัตโนมัติ');
  if(!rec.length)rec.push('คงค่าเดิม และเตรียม Creative สำรอง 1 ชิ้น');
  return[...v,rec];}
-function pfRows(){let rs=ROWS[LV].filter(r=>(PTY==='all'||r.ty===PTY)&&stOk(r,LV));if(SORT){const[k,d]=SORT;rs=rs.slice().sort((a,b)=>((a[k]??-1)-(b[k]??-1))*d);}return rs;}
-function renderPerf(){[...$('lvl').children].forEach(b=>b.classList.toggle('on',b.dataset.l===LV));
+const SELX={c:new Set(),a:new Set()};const akey=a=>a.par+'\u0001'+a.n;
+function selOk(r,lv){if(lv==='a')return!SELX.c.size||SELX.c.has(r.par);if(lv==='d'){const as=ROWS.a.filter(a=>a.n===r.par);if(SELX.a.size)return as.some(a=>SELX.a.has(akey(a)));if(SELX.c.size)return as.some(a=>SELX.c.has(a.par));}return true;}
+function rowKey(r){return LV==='c'?r.n:akey(r);}
+function pfRows(){let rs=ROWS[LV].filter(r=>(PTY==='all'||r.ty===PTY)&&stOk(r,LV)&&selOk(r,LV));if(SORT){const[k,d]=SORT;rs=rs.slice().sort((a,b)=>((a[k]??-1)-(b[k]??-1))*d);}return rs;}
+function renderTabs(){const T=[['c','แคมเปญ','target'],['a','ชุดโฆษณา','users'],['d','โฆษณา','image']];const nC=SELX.c.size,nA=SELX.a.size;
+ const sub={c:nC?'เลือกแล้ว '+nC:'',a:nA?'เลือกแล้ว '+nA:nC?'ใน '+nC+' แคมเปญ':'',d:nA?'ใน '+nA+' ชุดโฆษณา':nC?'ใน '+nC+' แคมเปญ':''};
+ const n=l=>ROWS[l].filter(r=>(PTY==='all'||r.ty===PTY)&&stOk(r,l)&&selOk(r,l)).length;
+ $('lvl').innerHTML=T.map(([l,t,ic])=>'<button role="tab" aria-selected="'+(l===LV)+'" data-l="'+l+'" class="'+(l===LV?'on':'')+'">'+I(ic,'s')+'<span>'+t+'</span><span class="pt-n num">'+n(l)+'</span>'+(sub[l]?'<small class="pt-s">'+sub[l]+'</small>':'')+'</button>').join('')+
+ (nC||nA?'<button type="button" class="pt-clr" data-x="clr">'+I('x','s')+'ล้างที่เลือก</button>':'<span class="pt-h xs mut">ติ๊กช่องด้านซ้ายในตารางเพื่อดูเฉพาะรายการที่เลือก</span>');}
+function renderPerf(){renderTabs();
  const cnt=t=>ROWS.c.filter(r=>t==='all'||r.ty===t).length;
  $('ptype').innerHTML=[['all','ทั้งหมด']].concat(Object.entries(PT).map(([k,x])=>[k,x.c])).map(([k,t])=>'<button data-t="'+k+'" class="'+(PTY===k?'on':'')+'"'+(k!=='all'?' style="--tc:'+PT[k].col+'"':'')+'>'+(k!=='all'?'<i class="tdot"></i>':'')+t+' <span class="xs mut">'+cnt(k)+'</span></button>').join('');
  const pc=k=>ROWS[LV].filter(r=>(PTY==='all'||r.ty===PTY)&&(k==='all'||(k==='on')===effOn(r,LV))).length;
  $('pst').innerHTML=[['all','ทุกสถานะ'],['on','เปิดอยู่'],['off','ปิดแล้ว']].map(([k,t])=>'<button data-s="'+k+'" class="'+(PST===k?'on':'')+'">'+(k!=='all'?'<i class="sdot '+k+'"></i>':'')+t+' <span class="xs mut">'+pc(k)+'</span></button>').join('');
  const cols=$('pfAll').checked?CSET.all.concat(['tp','cptp','lead','cpl']).filter((x,i,a)=>a.indexOf(x)===i):CSET[PTY];
- const camps=ROWS.c.filter(r=>PTY==='all'||r.ty===PTY);const T=agg(camps);
+ const camps=ROWS.c.filter(r=>(PTY==='all'||r.ty===PTY)&&(!SELX.c.size||SELX.c.has(r.n)));const T=SELX.a.size?agg(ROWS.a.filter(a=>SELX.a.has(akey(a)))):agg(camps);
  const kk=PTY==='msg'?['sp','chat','cpchat','pur','cpa','hook']:PTY==='tp'?['sp','tp','cptp','hook','hold','f']:PTY==='aware'?['sp','reach','imp','cpm','f','hook']:PTY==='leads'?['sp','lead','cpl','ctr','cpm','f']:['sp','chat','cpchat','pur','cpa','cpm'];
  const PKI={sp:['wallet','#4a74d9'],chat:['msg','#7c6fd0'],pur:['cart','#3f9a72'],reach:['users','#4a9bd6'],imp:['eye','#5562c9'],cpm:['tag','#64748b'],f:['repeat','#c8933a'],hook:['eye','#d9825f'],hold:['clock','#3a9aa3'],roas:['up','#3f9a72'],cpa:['coin','#3a9aa3'],cpchat:['coin','#d0708a'],lead:['target','#c8933a'],cpl:['coin','#d0708a'],ctr:['click','#d9825f']};
  $('pfk').innerHTML=kk.map(k=>'<div class="kpi" style="--kc:'+(PKI[k]||['chart','#4a74d9'])[1]+'"><span class="ki">'+I((PKI[k]||['chart'])[0],'s')+'</span><span class="kl">'+COL[k][0]+'</span><div class="v num '+tone(k,T[k],PTY==='all'?'mix':PTY)+'">'+COL[k][1](T[k])+'</div></div>').join('');
  const rows=pfRows();if(SEL>=rows.length)SEL=0;
- const crc=LV==='d';$('perf').innerHTML='<thead><tr><th>ชื่อ</th>'+(crc?'<th>Creative</th>':'')+cols.map(k=>'<th class="n sortable" data-k="'+k+'">'+COL[k][0]+(SORT&&SORT[0]===k?'<i class="sarr'+(SORT[1]<0?'':' u')+'"></i>':'')+'</th>').join('')+'<th>AI แนะนำ</th></tr></thead><tbody>'+
-  rows.map((r,i)=>{const v=verdict(r);return'<tr data-i="'+i+'" class="'+(i===SEL?'sel':'')+'"><td data-l="ชื่อ" class="pfn"><span class="tchip" style="--tc:'+PT[r.ty].col+'">'+PT[r.ty].c+'</span>'+stw(r,LV)+'<b>'+esc(r.n)+'</b>'+(r.par?'<small>'+esc(r.par)+'</small>':'')+'</td>'+(crc?crCell(r):'')+cols.map(k=>'<td class="n '+tone(k,r[k],r.ty)+'" data-l="'+COL[k][0]+'">'+COL[k][1](r[k])+'</td>').join('')+'<td data-l="AI"><span class="pill '+v[1]+'">'+v[0]+'</span></td></tr>';}).join('')+'</tbody>';
+ const crc=LV==='d',ckc=LV!=='d';const SS=LV==='c'?SELX.c:SELX.a;const allOn=ckc&&rows.length&&rows.every(r=>SS.has(rowKey(r)));$('perf').innerHTML='<thead><tr>'+(ckc?'<th class="ck"><input type="checkbox" class="cb" data-ck="all" aria-label="เลือกทั้งหมด"'+(allOn?' checked':'')+'></th>':'')+'<th>ชื่อ</th>'+(crc?'<th>Creative</th>':'')+cols.map(k=>'<th class="n sortable" data-k="'+k+'">'+COL[k][0]+(SORT&&SORT[0]===k?'<i class="sarr'+(SORT[1]<0?'':' u')+'"></i>':'')+'</th>').join('')+'<th>AI แนะนำ</th></tr></thead><tbody>'+
+  rows.map((r,i)=>{const v=verdict(r);const on=ckc&&SS.has(rowKey(r));return'<tr data-i="'+i+'" class="'+(i===SEL?'sel':'')+(on?' ck-on':'')+'">'+(ckc?'<td class="ck"><input type="checkbox" class="cb" data-ck="'+i+'" aria-label="เลือก"'+(on?' checked':'')+'></td>':'')+'<td data-l="ชื่อ" class="pfn"><span class="tchip" style="--tc:'+PT[r.ty].col+'">'+PT[r.ty].c+'</span>'+stw(r,LV)+'<b>'+esc(r.n)+'</b>'+(r.par?'<small>'+esc(r.par)+'</small>':'')+'</td>'+(crc?crCell(r):'')+cols.map(k=>'<td class="n '+tone(k,r[k],r.ty)+'" data-l="'+COL[k][0]+'">'+COL[k][1](r[k])+'</td>').join('')+'<td data-l="AI"><span class="pill '+v[1]+'">'+v[0]+'</span></td></tr>';}).join('')+'</tbody>';
  $('pfSort').innerHTML='<option value="">เรียงตาม: ค่าเริ่มต้น</option>'+cols.map(k=>'<option value="'+k+'"'+(SORT&&SORT[0]===k?' selected':'')+'>เรียงตาม: '+COL[k][0]+' มากไปน้อย</option>').join('');
  $('pfNote').textContent=rows.length+' รายการ · สีเขียว = ดี สีแดง = ควรแก้'+(PV==='table'?' · แตะหัวคอลัมน์เพื่อเรียง แตะแถวเพื่อดูรายละเอียด':'');
- [...$('pfView').children].forEach(b=>b.classList.toggle('on',b.dataset.pv===PV));$('pfCards').hidden=PV!=='card';$('pfTable').hidden=PV!=='table';$('pfTree').hidden=PV!=='tree';document.querySelector('#v-performance .pf-bar').classList.toggle('is-tree',PV==='tree');if(PV==='tree'){renderTree();$('pfNote').textContent='แตะแคมเปญเพื่อย่อหรือขยาย · แตะ Ad set หรือ Creative เพื่อเปิดรายละเอียดและคำแนะนำ';}
+ [...$('pfView').children].forEach(b=>b.classList.toggle('on',b.dataset.pv===PV));$('pfCards').hidden=PV!=='card';$('pfTable').hidden=PV!=='table';$('pfTree').hidden=PV!=='tree';document.querySelector('#v-performance .pf-bar').classList.toggle('is-tree',PV==='tree');$('v-performance').classList.toggle('is-tree',PV==='tree');if(PV==='tree'){renderTree();$('pfNote').textContent='แตะแคมเปญเพื่อย่อหรือขยาย · แตะ Ad set หรือ Creative เพื่อเปิดรายละเอียดและคำแนะนำ';}
  $('pfCards').innerHTML=rows.length?rows.map((r,i)=>cardHtml(r,cols,i)).join(''):'<p class="sm mut">ไม่มีข้อมูลในประเภทนี้</p>';}
 function fnHtml(r){const res=r.ty==='msg'?['แชท',r.chat]:r.ty==='leads'?['Leads',r.lead]:r.ty==='aware'?['Reach',r.reach]:['ซื้อ',r.pur];
  const fn=[['Impressions',r.imp],...(r.v3?[['ดู 3 วินาที',r.v3],['ThruPlay',r.tp]]:[]),['คลิก',r.clk],...(r.ty!=='aware'?[res]:[])];const mx=fn[0][1]||1;
@@ -3090,14 +3169,17 @@ const KEYM={msg:['sp','chat','cpchat','pur','cpa'],tp:['sp','tp','cptp','cpm'],a
 const FMTC={REELS:'#7c6fd0',VIDEO:'#d9825f',IMAGE:'#3f9a72',CAROUSEL:'#4a9bd6'};
 const TCLOSED={};
 function trM(r){return'<div class="tr-m">'+KEYM[r.ty].concat(['hook','hold']).map(k=>'<div><span>'+COL[k][0]+'</span><b class="num '+tone(k,r[k],r.ty)+'">'+COL[k][1](r[k])+'</b></div>').join('')+'</div>';}
+function crUrl(r){const o=crOf(r);const c=o?o.c:{};return c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||'';}
+function trThumb(d,fc){const o=crOf(d);const c=o?o.c:{};const isV=d.fmt==='REELS'||d.fmt==='VIDEO';return'<span class="tr-th" style="--fc:'+fc+'">'+I(isV?'play':'image','s')+(c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+(isV&&c.img?'<i class="tr-pl">'+I('play','s')+'</i>':'')+'</span>';}
+function trLink(d){const u=crUrl(d);return u?'<a class="tr-lk" href="'+esc(u)+'" target="_blank" rel="noopener" title="เปิดโพสต์โฆษณานี้บน Facebook">'+I('ext','s')+'ดูโพสต์</a>':'';}
 function renderTree(){const cs=ROWS.c.filter(r=>(PTY==='all'||r.ty===PTY)&&stOk(r,'c'));
  $('pfTree').innerHTML=cs.length?cs.map((c,ci)=>{const v=verdict(c);const sets=ROWS.a.filter(a=>a.par===c.n&&stOk(a,'a'));const nd=ROWS.d.filter(d=>sets.some(a=>a.n===d.par)).length;if(TCLOSED[c.n]===undefined)TCLOSED[c.n]=ci>0;const open=!TCLOSED[c.n];
   return'<section class="trc'+(open?' open':'')+'" style="--tc:'+PT[c.ty].col+';--d:'+ci+'">'+
   '<button class="tr-r l0" data-c="'+esc(c.n)+'" aria-expanded="'+open+'"><i class="tr-cv">'+I('arrow','s')+'</i><span class="tr-ic">'+I('target','s')+'</span><div class="tr-n"><span class="tchip">'+PT[c.ty].c+'</span>'+stw(c,'c')+'<b>'+esc(c.n)+'</b><small>'+I('layers','s')+sets.length+' Ad set · '+I('image','s')+nd+' Creative</small></div>'+trM(c)+'<span class="pill '+v[1]+'">'+v[0]+'</span></button>'+
   '<div class="tr-k"><div class="tr-in"><button type="button" class="tr-cd" data-go="c" data-n="'+esc(c.n)+'" data-p="">'+I('chart','s')+'ดูรายละเอียดและคำแนะนำของแคมเปญนี้</button>'+sets.map(a=>{const va=verdict(a);const ds=ROWS.d.filter(d=>d.par===a.n&&stOk(d,'d'));
    return'<div class="tra"><div class="tr-r l1" role="button" tabindex="0" data-go="a" data-n="'+esc(a.n)+'" data-p="'+esc(c.n)+'"><span class="tr-ic">'+I('users','s')+'</span><div class="tr-n">'+stw(a,'a')+'<b>'+esc(a.n)+'</b><small>'+ds.length+' Creative'+(a.st==='learning'?' · Learning':'')+'</small></div>'+trM(a)+'<span class="pill '+va[1]+'">'+va[0]+'</span></div>'+
-   '<div class="trd">'+ds.map(d=>{const vd=verdict(d);const fc=FMTC[d.fmt]||'#64748b';return'<div class="tr-r l2" role="button" tabindex="0" data-go="d" data-n="'+esc(d.n)+'" data-p="'+esc(a.n)+'"><span class="tr-th" style="--fc:'+fc+'">'+I(d.fmt==='REELS'||d.fmt==='VIDEO'?'eye':'image','s')+'</span><div class="tr-n">'+stw(d,'d')+'<b>'+esc(d.n)+'</b><small><i class="fdot" style="background:'+fc+'"></i>'+d.fmt+((CR.find(x=>x.id===d.n.slice(0,4))||{}).n?' · '+esc(CR.find(x=>x.id===d.n.slice(0,4)).n):'')+(d.st==='learning'?' · Learning':'')+'</small></div>'+trM(d)+'<span class="pill '+vd[1]+'">'+vd[0]+'</span></div>';}).join('')+'</div></div>';}).join('')+'</div></div></section>';}).join(''):'<p class="sm mut">ไม่มีรายการที่ตรงกับตัวกรองนี้</p>';}
-$('pfTree').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();openPf(g.dataset.go,g.dataset.n,g.dataset.p||'');return;}const t=e.target.closest('[data-c]');if(t){TCLOSED[t.dataset.c]=!TCLOSED[t.dataset.c];const sec=t.closest('.trc');sec.classList.toggle('open');t.setAttribute('aria-expanded',sec.classList.contains('open'));}});
+   '<div class="trd">'+ds.map(d=>{const vd=verdict(d);const fc=FMTC[d.fmt]||'#64748b';return'<div class="tr-r l2" role="button" tabindex="0" data-go="d" data-n="'+esc(d.n)+'" data-p="'+esc(a.n)+'">'+trThumb(d,fc)+'<div class="tr-n">'+stw(d,'d')+'<b>'+esc(d.n)+'</b><small><i class="fdot" style="background:'+fc+'"></i>'+d.fmt+((CR.find(x=>x.id===d.n.slice(0,4))||{}).n?' · '+esc(CR.find(x=>x.id===d.n.slice(0,4)).n):'')+(d.st==='learning'?' · Learning':'')+trLink(d)+'</small></div>'+trM(d)+'<span class="pill '+vd[1]+'">'+vd[0]+'</span></div>';}).join('')+'</div></div>';}).join('')+'</div></div></section>';}).join(''):'<p class="sm mut">ไม่มีรายการที่ตรงกับตัวกรองนี้</p>';}
+$('pfTree').addEventListener('click',e=>{if(e.target.closest('a'))return;const g=e.target.closest('[data-go]');if(g){e.stopPropagation();openPf(g.dataset.go,g.dataset.n,g.dataset.p||'');return;}const t=e.target.closest('[data-c]');if(t){TCLOSED[t.dataset.c]=!TCLOSED[t.dataset.c];const sec=t.closest('.trc');sec.classList.toggle('open');t.setAttribute('aria-expanded',sec.classList.contains('open'));}});
 function pfFind(lv,n,p){return ROWS[lv].find(r=>r.n===n&&(r.par||'')===(p||''));}
 function openPf(lv,n,p){const r=pfFind(lv,n,p);if(!r)return;const cols=$('pfAll').checked?CSET.all.concat(['tp','cptp','lead','cpl']).filter((x,i,a)=>a.indexOf(x)===i):(CSET[r.ty]||CSET.all);
  const LVN={c:'Campaign',a:'Ad set',d:'Creative'};const bc=[];if(lv==='a'){bc.push(['c',r.par,'']);}if(lv==='d'){const a=ROWS.a.find(x=>x.n===r.par);if(a){bc.push(['c',a.par,'']);bc.push(['a',a.n,a.par]);}}
@@ -3129,12 +3211,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePf();});
 addEventListener('hashchange',closePf);
 $('pfTree').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-go]')){e.preventDefault();e.target.click();}});
 $('pfView').onclick=e=>{const b=e.target.closest('button');if(!b)return;PV=b.dataset.pv;renderPerf();};
-$('lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;LV=b.dataset.l;SEL=0;renderPerf();};
+$('lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x==='clr'){SELX.c.clear();SELX.a.clear();SEL=0;renderPerf();return;}LV=b.dataset.l;SEL=0;SORT=null;if(PV==='tree')PV='table';renderPerf();};
 $('ptype').onclick=e=>{const b=e.target.closest('button');if(!b)return;PTY=b.dataset.t;SEL=0;SORT=null;renderPerf();};
 $('pfAll').onchange=renderPerf;
 $('pst').onclick=e=>{const b=e.target.closest('button');if(!b)return;PST=b.dataset.s;SEL=0;renderPerf();};
 $('pfSort').onchange=e=>{SORT=e.target.value?[e.target.value,-1]:null;SEL=0;renderPerf();};
-$('perf').onclick=e=>{if(e.target.closest('a'))return;const th=e.target.closest('th.sortable');if(th){const k=th.dataset.k;SORT=SORT&&SORT[0]===k?[k,-SORT[1]]:[k,-1];SEL=0;renderPerf();return;}const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=pfRows()[+tr.dataset.i];if(r)openPf(LV,r.n,r.par||'');};
+$('perf').onclick=e=>{if(e.target.closest('a'))return;const ck=e.target.closest('[data-ck]');if(ck||e.target.closest('td.ck,th.ck')){if(!ck)return;const rows=pfRows();const SS=LV==='c'?SELX.c:SELX.a;if(ck.dataset.ck==='all'){const all=rows.every(r=>SS.has(rowKey(r)));rows.forEach(r=>all?SS.delete(rowKey(r)):SS.add(rowKey(r)));}else{const r=rows[+ck.dataset.ck];const k=rowKey(r);SS.has(k)?SS.delete(k):SS.add(k);}if(LV==='c')SELX.a.clear();renderPerf();return;}const th=e.target.closest('th.sortable');if(th){const k=th.dataset.k;SORT=SORT&&SORT[0]===k?[k,-SORT[1]]:[k,-1];SEL=0;renderPerf();return;}const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=pfRows()[+tr.dataset.i];if(r)openPf(LV,r.n,r.par||'');};
 
 /* ---- shell: theme + sidebar ---- */
 const VIEWS={setup:'ตั้งค่าแคมเปญด้วย AI',templates:'เทมเพลตข้อความ',naming:'ตั้งชื่อแคมเปญ',dashboard:'แดชบอร์ด',performance:'Performance',control:'ควบคุมแอดและกฎ',access:'สิทธิ์และบัญชีแอด'};
@@ -3420,7 +3502,7 @@ $('parsed').innerHTML=[['เป้าหมาย','ข้อความ / ท�
 renderMode();renderAll();renderPerf();renderCtl();renderRules();rPrev();preset('ai');renderVars();loadT();renderCopySel();route();
 {let u=null;try{u=sessionStorage.getItem('ap-user');}catch(e){}if(u)login(u);if(!USER){renderLogin();$('login').hidden=false;}}
 if(REALON){const t=new Date(REAL.pulled_at);const b=document.createElement('span');b.className='live-b';b.title='ข้อมูลจริงจาก Meta Ads (อ่านอย่างเดียว) ช่วง '+REAL.range.since+' ถึง '+REAL.range.until;b.innerHTML=I('check','s')+'ข้อมูลจริง · อัปเดต '+t.toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});const r=document.querySelector('.top .r');if(r)r.prepend(b);
- const n=document.createElement('div');n.className='ro-note';n.innerHTML=I('lock','s')+'<span>โหมดข้อมูลจริง: หน้านี้อ่านอย่างเดียว การเปิด/ปิดแอดหรือปรับงบจริง ให้สั่งผ่าน Claude ในแชท ปุ่มในหน้านี้ยังเป็นการจำลอง</span>';$('dTitle').textContent='ภาพรวม '+RGL[RG.k];document.querySelectorAll('.dsrc').forEach(e=>e.textContent='ข้อมูลจริง '+rgTxt(REAL.range)+' · Hook ราย Creative มีเฉพาะตัวที่ Meta ให้ข้อมูลวิดีโอ 2 วินาที');const pd=$('pfDate');if(pd)pd.innerHTML='<option>30 วันล่าสุด (1-30 พ.ย.)</option>';
+ const n=document.createElement('div');n.className='ro-note';n.innerHTML=I('lock','s')+'<span>โหมดข้อมูลจริง: หน้านี้อ่านอย่างเดียว การเปิด/ปิดแอดหรือปรับงบจริง ให้สั่งผ่าน Claude ในแชท ปุ่มในหน้านี้ยังเป็นการจำลอง</span>';$('dTitle').textContent='ภาพรวม '+RGL[RG.k];document.querySelectorAll('.dsrc').forEach(e=>e.textContent='ข้อมูลจริง '+rgTxt(REAL.range)+' · โฆษณาภาพนิ่งไม่มี Hook/Hold');const pd=$('pfDate');if(pd)pd.innerHTML='<option>30 วันล่าสุด (1-30 พ.ย.)</option>';
  const rs=$('rS');if(rs)rs.innerHTML='<option>ทุก Ad set ที่เปิดอยู่</option>'+REAL.campaigns.filter(c=>c.st==='ACTIVE').map(c=>'<option>Campaign '+esc(c.n)+'</option>').join('')+'<option>ทุก Ad (Creative)</option>';
  const sc=$('schC');if(sc)sc.innerHTML=REAL.campaigns.filter(c=>c.st==='ACTIVE').map(c=>'<option>'+esc(c.n)+'</option>').join('');
  HIST.length=0;HIST.push([t.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),'ดึงข้อมูลจริงจากบัญชี '+REAL.account.name+' (อ่านอย่างเดียว) '+REAL.campaigns.length+' แคมเปญ']);$('hist').innerHTML=HIST.map(h=>'<div><time>'+h[0]+'</time><span>'+esc(h[1])+'</span></div>').join('');
