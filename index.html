@@ -2021,6 +2021,8 @@ header.top{z-index:40!important}
 .pv-ld{display:grid;place-items:center;gap:8px;color:var(--mut);align-content:center;height:100%}.pv-ld .sp{width:18px;height:18px;border-radius:50%;border:2px solid var(--line,#dfe5ee);border-top-color:#0f2142;animation:pvs 1s linear 8}@keyframes pvs{to{transform:rotate(360deg)}}
 .bcat{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
 .bdg{display:flex;flex-direction:column;gap:5px}.bdg-i{display:flex;align-items:center;gap:8px;font-size:12px}.bdg-i>b{min-width:58px;font-weight:600}.bdg-i small{color:var(--mut)}.bdg-i.u{padding-left:2px}
+.pv-img{position:relative;display:grid;place-items:center;width:100%;height:100%;color:var(--mut);text-decoration:none}.pv-img img{width:100%;height:100%;object-fit:contain;display:block}.pv-play{position:absolute;inset:auto;width:54px;height:54px;border-radius:50%;background:rgba(15,33,66,.72);color:#fff;display:grid;place-items:center}.pv-play .vi{width:22px;height:22px}
+.bc2-pv video,.crp-m video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2481,6 +2483,9 @@ const num=v=>v==null?0:+v||0;
 const act=(a,t)=>{const x=(a||[]).find(y=>y.action_type===t);return x?num(x.value):0;};
 const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+window.__apVid=async vid=>{if(!TOK)throw new Error('ไม่ได้ล็อกอิน Facebook');const j=await F(GR+vid+'?'+new URLSearchParams({fields:'source,picture',access_token:TOK}));if(!j.error&&j.source)return j;
+ const accs=(window.__ACCTS||[]).map(a=>a.id).filter(x=>x&&x!=='act___all');for(const a of accs){try{const k=await F(GR+a+'/advideos?'+new URLSearchParams({fields:'id,source,picture',filtering:JSON.stringify([{field:'id',operator:'IN',value:[vid]}]),access_token:TOK}));const v=k&&k.data&&k.data.find(x=>x.id===vid&&x.source);if(v)return v;}catch(e){}}
+ throw new Error(j.error?j.error.message+' #'+(j.error.code||''):'no source');};
 window.__apPrev=async(adId,fmt)=>{if(!TOK)throw new Error('ไม่ได้ล็อกอิน Facebook');const j=await F(GR+adId+'/previews?'+new URLSearchParams({ad_format:fmt||'MOBILE_FEED_STANDARD',access_token:TOK}));if(j.error)throw new Error(j.error.message);const b=j.data&&j.data[0]&&j.data[0].body||'';const m=b.match(/src="([^"]+)"/);if(!m)throw new Error('Meta ไม่ส่งตัวอย่างโฆษณามา');return m[1].replace(/&amp;/g,'&');};
 /* ---- AdPilot permissions (Supabase). Inserted into fb_gate.html by build_public.py ---- */
 const SBU='https://lnydoaeubctdyyopsckd.supabase.co',SBK='sb_publishable_IUwztcJA9CLyifJVbftakA_ttdKhrI1',PERM_ON=/^https:\/\//.test(SBU);
@@ -3388,17 +3393,20 @@ function acat(n){const T=String(n||'').toUpperCase().split(/[^A-Z0-9%]+/).filter
  if(has(t=>['IN','INT','INTEREST','INTERESTS'].includes(t)))return'int';if(has(t=>/^DEMO/.test(t)))return'demo';if(has(t=>t==='BROAD'||t==='B'||t==='BRD'))return'broad';return'oth';}
 const THM2=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],dShort=d=>{const x=String(d).slice(0,10).split('-');return +x[2]+' '+THM2[+x[1]-1];};
 const PVC={};
-function pvHtml(id,isV,emb,img){const th='<div class="bth2">'+I(isV?'play':'image')+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<small>ไม่มีตัวอย่าง</small></div>';
- const live=typeof window.__apPrev==='function';
- const body=live?'<div class="pv-ld"><span class="sp"></span><small>กำลังโหลดตัวอย่างจาก Meta...</small></div>':emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':th;
- const note=live?'':emb?'<p class="pv-note">ถ้าขึ้นว่า "วิดีโอไม่พร้อมใช้งาน" แปลว่าวิดีโอนี้อัปโหลดไว้ใช้ในโฆษณาเท่านั้น (ไม่ได้โพสต์สาธารณะบนเพจ) Facebook จึงไม่อนุญาตให้ฝังนอก Facebook เปิดผ่านลิงก์ AdPilot บน GitHub ที่ล็อกอิน Facebook แล้วจะแสดงตัวอย่างโฆษณาได้ หรือกดเปิดบน Facebook</p>':'';
- return'<div class="bc2-pw"><div class="bc2-pv'+(isV?' v':'')+'" data-pv="'+esc(id)+'" data-v="'+(isV?1:0)+'" data-emb="'+esc(emb||'')+'">'+body+'</div>'+note+'</div>';}
-async function pvLoad(root){if(typeof window.__apPrev!=='function')return;for(const el of root.querySelectorAll('[data-pv]:not([data-done])')){el.dataset.done=1;const id=el.dataset.pv,isV=el.dataset.v==='1';
- const fm_=isV?['FACEBOOK_REELS_MOBILE','MOBILE_FEED_STANDARD']:['MOBILE_FEED_STANDARD'];let src=PVC[id],err='';
- if(!src)for(const f of fm_){try{src=await window.__apPrev(id,f);PVC[id]=src;break;}catch(e){err=e.message;}}
- if(src){el.innerHTML='<iframe src="'+esc(src)+'" title="ตัวอย่างโฆษณา" allow="encrypted-media; picture-in-picture; fullscreen; autoplay" allowfullscreen scrolling="no"></iframe>';continue;}
- const emb=el.dataset.emb;el.innerHTML=emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':'<div class="bth2">'+I(isV?'play':'image')+'<small>ไม่มีตัวอย่าง</small></div>';
- el.insertAdjacentHTML('afterend','<p class="pv-note">โหลดตัวอย่างโฆษณาจาก Meta ไม่ได้: '+esc(err||'ไม่ทราบสาเหตุ')+(emb?' จึงใช้ตัวฝังจากเพจแทน ถ้าวิดีโอไม่พร้อมใช้งาน แปลว่าวิดีโอนี้ใช้ในโฆษณาเท่านั้น Facebook ไม่อนุญาตให้ฝังนอก Facebook':'')+'</p>');}}
+function pvHtml(id,isV,emb,img,vid,lk){const live=typeof window.__apVid==='function';
+ const body=live?'<div class="pv-ld"><span class="sp"></span><small>กำลังโหลดตัวอย่าง...</small></div>':emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':pvImg(img,isV,lk);
+ const note=live||!emb?'':'<p class="pv-note">ถ้าขึ้นว่า "วิดีโอไม่พร้อมใช้งาน" แปลว่าวิดีโอนี้ใช้ในโฆษณาเท่านั้น Facebook ไม่อนุญาตให้ฝังนอก Facebook เปิดผ่านลิงก์ AdPilot บน GitHub จะเล่นได้ หรือกดเปิดบน Facebook</p>';
+ return'<div class="bc2-pw"><div class="bc2-pv'+(isV?' v':'')+'" data-pvad="'+esc(id)+'" data-v="'+(isV?1:0)+'" data-vid="'+esc(vid||'')+'" data-img="'+esc(img||'')+'" data-lk="'+esc(lk||'')+'">'+body+'</div>'+note+'</div>';}
+function pvImg(img,isV,lk){const inner=(img?'<img src="'+esc(img)+'" alt="ตัวอย่าง Creative" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+(isV?'<span class="pv-play">'+I('play')+'</span>':'')+(img?'':'<small>ไม่มีภาพตัวอย่าง</small>');
+ return lk?'<a class="pv-img" href="'+esc(lk)+'" target="_blank" rel="noopener" title="เปิดบน Facebook">'+inner+'</a>':'<div class="pv-img">'+inner+'</div>';}
+async function pvLoad(root){if(typeof window.__apVid!=='function')return;for(const el of root.querySelectorAll('[data-pvad]:not([data-done])')){el.dataset.done=1;const isV=el.dataset.v==='1',vid=el.dataset.vid,img=el.dataset.img,lk=el.dataset.lk;
+ if(!isV||!vid){el.innerHTML=pvImg(img,false,lk);continue;}
+ let v=null,err='';try{v=await window.__apVid(vid);}catch(e){err=e.message||'';}
+ if(v&&v.source){el.innerHTML='<video controls playsinline preload="metadata"'+(v.picture||img?' poster="'+esc(v.picture||img)+'"':'')+' src="'+esc(v.source)+'"></video>';
+  const ve=el.querySelector('video');ve.onerror=()=>{el.innerHTML=pvImg(img,true,lk);el.insertAdjacentHTML('afterend','<p class="pv-note">เล่นไฟล์วิดีโอไม่ได้ (ลิงก์ไฟล์อาจหมดอายุ) กดที่ภาพเพื่อเปิดบน Facebook หรือรีเฟรชหน้า</p>');};continue;}
+ el.innerHTML=pvImg(img,true,lk);
+ const perm=/permission|not exist|does not exist|Unsupported get request|#10|#200|#100/i.test(err);
+ el.insertAdjacentHTML('afterend','<p class="pv-note">เล่นวิดีโอในแอปไม่ได้: '+(perm?'วิดีโอนี้เป็นของเพจที่บัญชี Facebook ที่ล็อกอินไม่มีสิทธิ์อ่าน (แอปขอแค่สิทธิ์อ่านโฆษณา) ':'Meta ไม่ส่งไฟล์วิดีโอมา ')+'กดที่ภาพเพื่อดูบน Facebook</p>');}}
 function renderBuy(){const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
  if(!REALON||!REAL.ads){ec.innerHTML=ea.innerHTML='<p class="xs mut">ยังไม่มีข้อมูลจริง</p>';return;}
  const T0=new Date(REAL.range.until+'T00:00:00'),pd=x=>x?new Date(String(x).slice(0,10)+'T00:00:00'):null,ageOf=o=>{const c=pd(o.ct);if(!c)return null;return Math.max(0,Math.round(((pd(o.et)||T0)-c)/864e5));};
@@ -3410,7 +3418,7 @@ function renderBuy(){const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
  const st=x=>x.st==='ACTIVE'?'<span class="bst on">เปิด</span>':'<span class="bst">ปิด</span>';
  const GN={F:['หญิง','#d0708a'],M:['ชาย','#4a74d9'],U:['ไม่ระบุ','#94a3b8']};
  ec.innerHTML=ads.length?'<div class="bcr2">'+ads.map(a=>{const c=a.cr||{},u=url(c),isV=c.t==='VIDEO'&&!!c.v,ag=ageOf(a),emb=embOf(c,300),cat=ACAT.find(x=>x[0]===acat(asN(a.aid)))||ACAT[5];
-  const pv=pvHtml(a.id,isV,emb,c.img);
+  const pv=pvHtml(a.id,isV,emb,c.img,c.v,c.pv||u);
   const days=(a.pd||[]).filter(x=>x[1]>0),gs=(a.pg||[]).filter(x=>x[2]>0),pdg=(a.pdg||[]).filter(x=>x[3]>0),miss=Math.round((a.pur||0)-pdg.reduce((t,x)=>t+x[3],0));
   const why=k=>a.perr?'ดึงข้อมูลไม่สำเร็จ ('+esc(a.perr).slice(0,90)+')':!a.pd?'ข้อมูลชุดนี้ยังไม่มีรายละเอียด กดโหลดข้อมูลใหม่อีกครั้ง':k==='d'?'Meta ไม่ได้แยกการซื้อนี้เป็นรายวันในช่วงที่เลือก (การซื้ออาจถูกนับย้อนหลังตามช่วงอ้างอิง)':'Meta ไม่แยกเพศ/อายุให้การซื้อนี้ (มักเป็นการซื้อที่บันทึกผ่านแชทหรือเก็บข้อมูลไม่พอ ระบบจึงซ่อนไว้เพื่อความเป็นส่วนตัว)';
   return'<article class="bc2">'+pv+'<div class="bc2-i">'+
@@ -3468,7 +3476,7 @@ function crPrev(r){const o=crOf(r);if(!o)return'';const c=o.c,ad=o.ad;const pg=(
  const crpInfo=()=>'<div class="crp-i"><span class="pill">'+I(isV?'play':'image','s')+TY+'</span><b>'+esc(ad.n)+'</b><small class="mut">Ad ID '+esc(ad.id)+(po?' · Post ID '+esc(po):'')+'</small>'+
   '<div class="crp-l">'+L.map(x=>'<a class="btn sec sm" href="'+esc(x[0])+'" target="_blank" rel="noopener noreferrer">'+I(x[1],'s')+x[2]+'</a>').join('')+'</div>'+
   '<p class="xs mut">ตัวอย่างโหลดจาก Facebook ต้องล็อกอิน Facebook ในเบราว์เซอร์นี้และมีสิทธิ์ดูเพจ ถ้าไม่ขึ้นให้กดเปิดบน Facebook แทน</p></div></section>';
- if(typeof window.__apPrev==='function'){setTimeout(()=>pvLoad(document),0);return'<section class="crp"><div class="crp-m on'+(isV?' v':'')+'" data-pv="'+esc(ad.id)+'" data-v="'+(isV?1:0)+'" data-emb="'+esc(emb)+'"><div class="pv-ld"><span class="sp"></span><small>กำลังโหลดตัวอย่างจาก Meta...</small></div></div>'+crpInfo();}
+ if(typeof window.__apVid==='function'){setTimeout(()=>pvLoad(document),0);return'<section class="crp"><div class="crp-m on'+(isV?' v':'')+'" data-pvad="'+esc(ad.id)+'" data-v="'+(isV?1:0)+'" data-vid="'+esc(c.v||'')+'" data-img="'+esc(c.img||'')+'" data-lk="'+esc(c.pv||(c.s?'https://www.facebook.com/'+c.s:''))+'"><div class="pv-ld"><span class="sp"></span><small>กำลังโหลดตัวอย่างจาก Meta...</small></div></div>'+crpInfo();}
  return'<section class="crp"><div class="crp-m'+(isV?' v':'')+(emb?' on':'')+'"'+(emb?' data-emb="'+esc(emb)+'"':'')+'>'+(emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" loading="eager" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':media+'<button type="button" class="crp-pl">'+I(isV?'play':'image')+'<span>ไม่มีตัวอย่าง</span></button>')+'</div>'+
   crpInfo();}
 document.addEventListener('click',e=>{const b=e.target.closest('.crp-pl');if(!b)return;const m=b.closest('.crp-m');const u=m&&m.dataset.emb;if(!u)return;
