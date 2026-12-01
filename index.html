@@ -2017,6 +2017,9 @@ header.top{z-index:40!important}
 .cc.cg-h .steps{flex-wrap:wrap}.cc.cg-h .steps::before{width:100%}
 .bc2-pv,.bc2-pv.v{aspect-ratio:9/16;min-height:0!important;height:auto;align-self:start}.bc2-pv iframe,.bc2-pv .bth2{width:100%;height:100%;min-height:0!important}
 .bc2-pv{background:var(--sf)!important;display:grid;place-items:center}.bc2-pv iframe{background:transparent!important}.bc2-pv .bth2{background:var(--sf)!important;color:var(--mut)}.bc2-pv .bth2 img{object-fit:contain!important}
+.bc2-pw{display:flex;flex-direction:column;gap:6px;min-width:0}.pv-note{margin:0;font-size:11px;line-height:1.45;color:var(--mut);background:var(--sf);border-radius:10px;padding:7px 9px}.bwhy{line-height:1.45}
+.pv-ld{display:grid;place-items:center;gap:8px;color:var(--mut);align-content:center;height:100%}.pv-ld .sp{width:18px;height:18px;border-radius:50%;border:2px solid var(--line,#dfe5ee);border-top-color:#0f2142;animation:pvs 1s linear 8}@keyframes pvs{to{transform:rotate(360deg)}}
+.bcat{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2429,6 +2432,13 @@ header.top{z-index:40!important}
 #fbg .fbb.fbsec{background:#f3f6fb;color:#0f2142;margin-top:8px}
 #fbg p.er{color:#b42318;font-size:13px}
 #fbg #fbgBody p{font-size:13px;color:#3b4a63;line-height:1.6}
+#fbg .st .ld{display:flex;align-items:center;justify-content:center;gap:10px}#fbg .st .sp{width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid #dbe4f2;border-top-color:#0f2142;animation:fbgS .8s linear infinite}
+#fbg .st .bar{position:relative;height:6px;border-radius:99px;background:#e8edf5;overflow:hidden;margin:12px auto 0;max-width:320px}#fbg .st .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#0f2142,#3d6fd6);transition:width .6s ease}
+#fbg .st .bar i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:fbgSh 1.4s ease-in-out infinite}
+#fbg .st .bar.ind i{width:35%;animation:fbgI 1.3s ease-in-out infinite}
+#fbg .st .dots{display:none}
+@keyframes fbgS{to{transform:rotate(360deg)}}@keyframes fbgSh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@keyframes fbgI{0%{left:-35%}100%{left:100%}}
+@media(prefers-reduced-motion:reduce){#fbg .st .sp,#fbg .st .bar i,#fbg .st .bar i::after{animation:none}}
 #fbg .st{font-size:12px;color:#5b6b85;margin-top:14px;min-height:18px}
 #fbg .er{color:#b42318}
 #fbg .ft{font-size:11px;color:#8a97ab;margin-top:18px;display:flex;gap:6px;align-items:center;justify-content:center}
@@ -2458,7 +2468,10 @@ header.top{z-index:40!important}
 (()=>{
 const APP_ID='1160094993550454',CFG='',V='v23.0',GR='https://graph.facebook.com/'+V+'/';
 const $g=id=>document.getElementById(id);let TOK=null,ME='';
-const st=(t,err)=>{const e=$g('fbgSt');e.textContent=t;e.className='st'+(err?' er':'');};
+const st=(t,err)=>{const e=$g('fbgSt');e.className='st'+(err?' er':'');const ld=!err&&/^กำลัง/.test(t||'');if(!ld){e.textContent=t;return;}
+ const m=String(t).match(/(\d+)\/(\d+)/),pc=m?Math.min(100,Math.round(m[1]/m[2]*100)):null;
+ if(!e.querySelector('.ld')){e.innerHTML='<div class="ld"><span class="sp"></span><span class="tx"></span></div><div class="bar"><i></i></div><div class="dots"><b></b><b></b><b></b></div>';}
+ e.querySelector('.tx').textContent=t;const bar=e.querySelector('.bar');bar.classList.toggle('ind',pc==null);bar.querySelector('i').style.width=(pc==null?'':Math.max(6,pc)+'%');};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function F(url){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),90e3);try{const r=await fetch(url,{signal:ac.signal});return await r.json();}catch(e){if(e.name==='AbortError')throw new Error('Meta ตอบช้าเกิน 90 วินาที ลองเลือกช่วงวันที่สั้นลง หรือกดลองใหม่');throw e;}finally{clearTimeout(t);}}
 async function G(path,params){let url=GR+path+'?'+new URLSearchParams({...params,access_token:TOK});const out=[];
@@ -2467,6 +2480,7 @@ const num=v=>v==null?0:+v||0;
 const act=(a,t)=>{const x=(a||[]).find(y=>y.action_type===t);return x?num(x.value):0;};
 const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+window.__apPrev=async(adId,fmt)=>{if(!TOK)throw new Error('ไม่ได้ล็อกอิน Facebook');const j=await F(GR+adId+'/previews?'+new URLSearchParams({ad_format:fmt||'MOBILE_FEED_STANDARD',access_token:TOK}));if(j.error)throw new Error(j.error.message);const b=j.data&&j.data[0]&&j.data[0].body||'';const m=b.match(/src="([^"]+)"/);if(!m)throw new Error('Meta ไม่ส่งตัวอย่างโฆษณามา');return m[1].replace(/&amp;/g,'&');};
 /* ---- AdPilot permissions (Supabase). Inserted into fb_gate.html by build_public.py ---- */
 const SBU='https://lnydoaeubctdyyopsckd.supabase.co',SBK='sb_publishable_IUwztcJA9CLyifJVbftakA_ttdKhrI1',PERM_ON=/^https:\/\//.test(SBU);
 let sb=null,PTOK=null;
@@ -2621,7 +2635,7 @@ async function pull(acc,quiet){
  const id='act_'+acc.account_id,RGx=liveRange(),since=RGx.since,until=RGx.until,tr=JSON.stringify({since,until});
  const nd=Math.round((new Date(until+'T00:00:00')-new Date(since+'T00:00:00'))/864e5)+1,s0=new Date(since+'T00:00:00');s0.setDate(s0.getDate()-nd);
  const trD=JSON.stringify({since:ymd(s0),until});
- const ck='ap-live-v2-'+id+'-'+since+'-'+until;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<10*60e3)return c.d;}catch(e){}
+ const ck='ap-live-v3-'+id+'-'+since+'-'+until;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<10*60e3)return c.d;}catch(e){}
  const div=NODEC.includes(acc.currency)?1:100;const bud=v=>v?num(v)/div:0;
  const IF0='spend,impressions,reach,ctr,inline_link_clicks,actions,video_thruplay_watched_actions,video_play_actions,video_continuous_2_sec_watched_actions',IF=IF0+',video_p25_watched_actions,video_p50_watched_actions,video_p75_watched_actions,video_p95_watched_actions,video_p100_watched_actions,video_avg_time_watched_actions';
  const ins=(level,extra,more)=>G(id+'/insights',{level,time_range:tr,fields:extra+','+IF,limit:500,...(more||{})}).catch(e=>{console.warn('insights retry without video depth',level,e);return G(id+'/insights',{level,time_range:tr,fields:extra+','+IF0,limit:500,...(more||{})});});
@@ -2630,7 +2644,7 @@ async function pull(acc,quiet){
  const WIN=k=>G(id+'/insights',{level:'ad',date_preset:'last_'+k+'d',fields:'ad_id,adset_id,campaign_id,spend,actions',limit:500});
  const ACT='["ACTIVE"]';
  const byIds=async(ids,fields,more)=>{const out=[];const L=[...new Set(ids)];const ch=[];for(let k=0;k<L.length;k+=50)ch.push(L.slice(k,k+50));const R=await Promise.all(ch.map(c=>G('',{ids:c.join(','),fields,...(more||{})})));R.forEach(o=>Object.values(o||{}).forEach(x=>{if(x&&x.id)out.push(x);}));return out;};
- let C,A,D,IC,IA,ID,DY,AG,W7,W14,W30,CDY,PDY=[],PGB=[];try{[C,A,IC,IA,ID,DY,AG,W7,W14,W30,CDY]=await Promise.all([
+ let C,A,D,IC,IA,ID,DY,AG,W7,W14,W30,CDY,PDY=[],PGB=[];const PERR={};try{[C,A,IC,IA,ID,DY,AG,W7,W14,W30,CDY]=await Promise.all([
   G(id+'/campaigns',{fields:'id,name,effective_status,daily_budget,objective,created_time,updated_time,stop_time',effective_status:ACT,limit:500}),
   G(id+'/adsets',{fields:'id,name,campaign_id,effective_status,daily_budget,optimization_goal,created_time,updated_time,end_time',effective_status:ACT,limit:500}),
   ins('campaign','campaign_id'),ins('adset','adset_id'),ins('ad','ad_id'),
@@ -2638,7 +2652,7 @@ async function pull(acc,quiet){
   const has=(L,x)=>new Set(L.map(y=>y.id)),hc=has(C),ha=has(A);
   const [C2,A2,D2]=await Promise.all([byIds(IC.map(r=>r.campaign_id).filter(x=>x&&!hc.has(x)),'id,name,effective_status,daily_budget,objective,created_time,updated_time,stop_time'),byIds(IA.map(r=>r.adset_id).filter(x=>x&&!ha.has(x)),'id,name,campaign_id,effective_status,daily_budget,optimization_goal,created_time,updated_time,end_time'),byIds(ID.filter(r=>num(r.spend)>0).map(r=>r.ad_id),'id,name,adset_id,effective_status,created_time,updated_time,preview_shareable_link,creative{object_type,thumbnail_url,image_url,video_id,effective_object_story_id,effective_instagram_media_id,instagram_permalink_url}',{thumbnail_width:600,thumbnail_height:600})].map(tr_));
   C=C.concat(C2);A=A.concat(A2);D=D2;
-  const purA=r=>act(r&&r.actions,'omni_purchase')||act(r&&r.actions,'onsite_conversion.purchase')||act(r&&r.actions,'purchase');const pids=ID.filter(r=>purA(r)>0).map(r=>r.ad_id);if(pids.length){const flt=JSON.stringify([{field:'ad.id',operator:'IN',value:pids.slice(0,100)}]);[PDY,PGB]=await Promise.all([opt(G(id+'/insights',{level:'ad',time_range:tr,time_increment:1,filtering:flt,fields:'ad_id,date_start,actions',limit:500})),opt(G(id+'/insights',{level:'ad',time_range:tr,breakdowns:'age,gender',filtering:flt,fields:'ad_id,actions',limit:500}))]);}
+  const purA=r=>act(r&&r.actions,'omni_purchase')||act(r&&r.actions,'onsite_conversion.purchase')||act(r&&r.actions,'purchase');const pids=ID.filter(r=>purA(r)>0).map(r=>r.ad_id);if(pids.length){const flt=JSON.stringify([{field:'ad.id',operator:'IN',value:pids.slice(0,100)}]);let e1='';[PDY,PGB]=await Promise.all([G(id+'/insights',{level:'ad',time_range:tr,time_increment:1,filtering:flt,fields:'ad_id,date_start,actions',limit:500}).catch(e=>{e1=e.message;return null;}),G(id+'/insights',{level:'ad',time_range:tr,breakdowns:'age,gender',filtering:flt,fields:'ad_id,actions',limit:500}).catch(e=>{e1=e1||e.message;return null;})]);const has=L=>(L||[]).some(x=>purA(x)>0);if(!has(PDY)||!has(PGB)){const q=pids.slice(0,40),pool=async(f)=>{const out=[];let k=0;await Promise.all(Array.from({length:Math.min(6,q.length)},async()=>{while(k<q.length){const x=q[k++];try{out.push(...(await f(x)).map(r=>({...r,ad_id:r.ad_id||x})));}catch(e){PERR[x]=e.message;}}}));return out;};if(!has(PDY))PDY=await pool(x=>G(x+'/insights',{time_range:tr,time_increment:1,fields:'ad_id,date_start,actions',limit:500}));if(!has(PGB))PGB=await pool(x=>G(x+'/insights',{time_range:tr,breakdowns:'age,gender',fields:'ad_id,actions',limit:500}));if(e1)console.warn('purchase breakdown (filtered) failed',e1);}done+=2;prog();}
  }finally{clearInterval(tk);}
  const today=ymd(new Date()),dt=(e,end)=>{const st=e.effective_status;if(st&&st!=='ACTIVE'&&st!=='WITH_ISSUES'&&e.updated_time)return e.updated_time.slice(0,10);if(end&&end.slice(0,10)<=today)return end.slice(0,10);return null;};
  const meta=(e,end)=>({ct:(e.created_time||'').slice(0,10)||null,et:dt(e,end)});
@@ -2655,7 +2669,7 @@ async function pull(acc,quiet){
  const PDM={},PGM={},GMx={female:'F',male:'M',unknown:'U'};(PDY||[]).forEach(x=>{const n=pur(x);if(n)(PDM[x.ad_id]=PDM[x.ad_id]||[]).push([x.date_start,n]);});(PGB||[]).forEach(x=>{const n=pur(x);if(n)(PGM[x.ad_id]=PGM[x.ad_id]||[]).push([GMx[x.gender]||'U',x.age,n]);});
  const ads=D.map(d=>{const r=md[d.id];const v2=r&&r.video_continuous_2_sec_watched_actions?sumA(r.video_continuous_2_sec_watched_actions):null;
   const c=d.creative||{};const cr={t:c.object_type||'',s:c.effective_object_story_id||'',v:c.video_id||'',ig:c.instagram_permalink_url||'',img:c.image_url||c.thumbnail_url||'',pv:d.preview_shareable_link||''};
-  return{id:d.id,n:d.name,aid:d.adset_id,st:d.effective_status,...meta(d),w:WM.ad[d.id]||wz(),...base(r),v2,v3:v3(r),pur:pur(r),clk:num(r&&r.inline_link_clicks),tp:tp(r),plays:sumA(r&&r.video_play_actions),vw:vw(r),cr,...(PDM[d.id]?{pd:PDM[d.id],pg:PGM[d.id]||[]}:{})};}).filter(x=>x.sp>0);
+  return{id:d.id,n:d.name,aid:d.adset_id,st:d.effective_status,...meta(d),w:WM.ad[d.id]||wz(),...base(r),v2,v3:v3(r),pur:pur(r),clk:num(r&&r.inline_link_clicks),tp:tp(r),plays:sumA(r&&r.video_play_actions),vw:vw(r),cr,...(pur(r)>0?{pd:PDM[d.id]||[],pg:PGM[d.id]||[],...(PERR[d.id]?{perr:PERR[d.id]}:{})}:{})};}).filter(x=>x.sp>0);
  const dm=m(DY,'date_start'),daily=[];for(let d=new Date(s0);ymd(d)<=until;d.setDate(d.getDate()+1)){const k=ymd(d),r=dm[k];const b=base(r);delete b.reach;daily.push({sp:b.sp,imp:b.imp,reach:num(r&&r.reach),ctr:b.ctr,chat:b.chat,pur:pur(r),d:k});}
  const GM={female:'F',male:'M',unknown:'U'},agegender={};
  AG.forEach(r=>{const g=GM[r.gender]||'U';(agegender[r.age]=agegender[r.age]||{})[g]=[num(r.spend),num(r.impressions),act(r.actions,'onsite_conversion.messaging_conversation_started_7d')||act(r.actions,'onsite_conversion.messaging_first_reply'),pur(r),num(r.reach)];});
@@ -2683,7 +2697,7 @@ async function go(acc,C){C=C||[acc];const all=C.length>1&&LS.get('ap-live-acc','
  const curId=all?'act___all':'act_'+acc.account_id;
  window.__onAcct=id=>{if(id==='__manage'){try{sessionStorage.setItem('ap-pick','1');}catch(e){}location.reload();return true;}
   if(id!==curId){LS.set('ap-live-acc',id.slice(4));location.reload();return true;}return false;};
- const RGg=liveRange(),LK='ap-live-cache-v2-'+curId+'-'+RGg.since+'-'+RGg.until;let cached=null;try{const c=JSON.parse(localStorage.getItem(LK)||'null');if(c&&c.d&&Date.now()-c.t<12*3600e3)cached=c;}catch(e){}
+ const RGg=liveRange(),LK='ap-live-cache-v3-'+curId+'-'+RGg.since+'-'+RGg.until;let cached=null;try{const c=JSON.parse(localStorage.getItem(LK)||'null');if(c&&c.d&&Date.now()-c.t<12*3600e3)cached=c;}catch(e){}
  const putC=d=>{try{Object.keys(localStorage).filter(k=>k.startsWith('ap-live-cache-')&&k!==LK).forEach(k=>localStorage.removeItem(k));localStorage.setItem(LK,JSON.stringify({t:Date.now(),d}));}catch(e){}};
  if(cached&&Date.now()-cached.t<10*60e3){st('');start(cached.d);return;}
  let bg=false;if(cached){bg=true;st('');start(cached.d);const hm=new Date(cached.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});const b=document.createElement('div');b.id='apUpd';b.className='ap-upd';b.innerHTML='<span class="sp"></span><span>แสดงข้อมูลเมื่อ '+hm+' น. · กำลังอัปเดตข้อมูลล่าสุด...</span>';document.body.appendChild(b);}
@@ -3368,6 +3382,18 @@ function acat(n){const T=String(n||'').toUpperCase().split(/[^A-Z0-9%]+/).filter
  if(has(t=>/^LAL/.test(t)||/^LOOKALIKE/.test(t)||/^LLA/.test(t)))return'lal';if(has(t=>['RTG','RT','RETARGET','RETARGETING','RMK','REMARKETING','RM'].includes(t)))return'rtg';
  if(has(t=>['IN','INT','INTEREST','INTERESTS'].includes(t)))return'int';if(has(t=>/^DEMO/.test(t)))return'demo';if(has(t=>t==='BROAD'||t==='B'||t==='BRD'))return'broad';return'oth';}
 const THM2=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],dShort=d=>{const x=String(d).slice(0,10).split('-');return +x[2]+' '+THM2[+x[1]-1];};
+const PVC={};
+function pvHtml(id,isV,emb,img){const th='<div class="bth2">'+I(isV?'play':'image')+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<small>ไม่มีตัวอย่าง</small></div>';
+ const live=typeof window.__apPrev==='function';
+ const body=live?'<div class="pv-ld"><span class="sp"></span><small>กำลังโหลดตัวอย่างจาก Meta...</small></div>':emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':th;
+ const note=live?'':emb?'<p class="pv-note">ถ้าขึ้นว่า "วิดีโอไม่พร้อมใช้งาน" แปลว่าวิดีโอนี้อัปโหลดไว้ใช้ในโฆษณาเท่านั้น (ไม่ได้โพสต์สาธารณะบนเพจ) Facebook จึงไม่อนุญาตให้ฝังนอก Facebook เปิดผ่านลิงก์ AdPilot บน GitHub ที่ล็อกอิน Facebook แล้วจะแสดงตัวอย่างโฆษณาได้ หรือกดเปิดบน Facebook</p>':'';
+ return'<div class="bc2-pw"><div class="bc2-pv'+(isV?' v':'')+'" data-pv="'+esc(id)+'" data-v="'+(isV?1:0)+'" data-emb="'+esc(emb||'')+'">'+body+'</div>'+note+'</div>';}
+async function pvLoad(root){if(typeof window.__apPrev!=='function')return;for(const el of root.querySelectorAll('[data-pv]:not([data-done])')){el.dataset.done=1;const id=el.dataset.pv,isV=el.dataset.v==='1';
+ const fm_=isV?['FACEBOOK_REELS_MOBILE','MOBILE_FEED_STANDARD']:['MOBILE_FEED_STANDARD'];let src=PVC[id],err='';
+ if(!src)for(const f of fm_){try{src=await window.__apPrev(id,f);PVC[id]=src;break;}catch(e){err=e.message;}}
+ if(src){el.innerHTML='<iframe src="'+esc(src)+'" title="ตัวอย่างโฆษณา" allow="encrypted-media; picture-in-picture; fullscreen; autoplay" allowfullscreen scrolling="no"></iframe>';continue;}
+ const emb=el.dataset.emb;el.innerHTML=emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':'<div class="bth2">'+I(isV?'play':'image')+'<small>ไม่มีตัวอย่าง</small></div>';
+ el.insertAdjacentHTML('afterend','<p class="pv-note">โหลดตัวอย่างโฆษณาจาก Meta ไม่ได้: '+esc(err||'ไม่ทราบสาเหตุ')+(emb?' จึงใช้ตัวฝังจากเพจแทน ถ้าวิดีโอไม่พร้อมใช้งาน แปลว่าวิดีโอนี้ใช้ในโฆษณาเท่านั้น Facebook ไม่อนุญาตให้ฝังนอก Facebook':'')+'</p>');}}
 function renderBuy(){const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
  if(!REALON||!REAL.ads){ec.innerHTML=ea.innerHTML='<p class="xs mut">ยังไม่มีข้อมูลจริง</p>';return;}
  const T0=new Date(REAL.range.until+'T00:00:00'),pd=x=>x?new Date(String(x).slice(0,10)+'T00:00:00'):null,ageOf=o=>{const c=pd(o.ct);if(!c)return null;return Math.max(0,Math.round(((pd(o.et)||T0)-c)/864e5));};
@@ -3379,14 +3405,16 @@ function renderBuy(){const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
  const st=x=>x.st==='ACTIVE'?'<span class="bst on">เปิด</span>':'<span class="bst">ปิด</span>';
  const GN={F:['หญิง','#d0708a'],M:['ชาย','#4a74d9'],U:['ไม่ระบุ','#94a3b8']};
  ec.innerHTML=ads.length?'<div class="bcr2">'+ads.map(a=>{const c=a.cr||{},u=url(c),isV=c.t==='VIDEO'&&!!c.v,ag=ageOf(a),emb=embOf(c,300),cat=ACAT.find(x=>x[0]===acat(asN(a.aid)))||ACAT[5];
-  const pv=emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':'<div class="bth2">'+I(isV?'play':'image')+(c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<small>ไม่มีตัวอย่าง</small></div>';
+  const pv=pvHtml(a.id,isV,emb,c.img);
   const days=(a.pd||[]).filter(x=>x[1]>0),gs=(a.pg||[]).filter(x=>x[2]>0);
-  return'<article class="bc2"><div class="bc2-pv'+(isV?' v':'')+'">'+pv+'</div><div class="bc2-i">'+
+  const why=k=>a.perr?'ดึงข้อมูลไม่สำเร็จ ('+esc(a.perr).slice(0,90)+')':!a.pd?'ข้อมูลชุดนี้ยังไม่มีรายละเอียด กดโหลดข้อมูลใหม่อีกครั้ง':k==='d'?'Meta ไม่ได้แยกการซื้อนี้เป็นรายวันในช่วงที่เลือก (การซื้ออาจถูกนับย้อนหลังตามช่วงอ้างอิง)':'Meta ไม่แยกเพศ/อายุให้การซื้อนี้ (มักเป็นการซื้อที่บันทึกผ่านแชทหรือเก็บข้อมูลไม่พอ ระบบจึงซ่อนไว้เพื่อความเป็นส่วนตัว)';
+  return'<article class="bc2">'+pv+'<div class="bc2-i">'+
   '<div class="bnm" title="'+esc(a.n)+'">'+st(a)+esc(a.n)+'</div><small class="mut bsub" title="'+esc(asN(a.aid))+'"><i class="bct" style="--cc:'+cat[2]+'">'+cat[1]+'</i>'+esc(asN(a.aid))+'</small>'+
   '<div class="bc2-k"><div class="hl"><span>ซื้อ</span><b class="num">'+fm(a.pur)+'</b></div><div class="hl"><span>ทุน/ซื้อ</span><b class="num">'+cp(a.sp,a.pur)+'</b></div><div><span>แชท</span><b class="num">'+fm(a.chat||0)+'</b></div><div><span>ทุน/แชท</span><b class="num">'+cp(a.sp,a.chat)+'</b></div><div><span>ใช้ไป</span><b class="num">'+fm(Math.round(a.sp))+' ฿</b></div><div><span>อายุแอด</span><b class="num">'+(ag==null?'-':ag+' วัน')+'</b></div></div>'+
-  '<div class="bc2-r"><span class="bc2-l">'+I('clock','s')+'วันที่ซื้อ</span><div class="chips">'+(days.length?days.map(x=>'<span class="chip">'+dShort(x[0])+(x[1]>1?' · '+x[1]+' ครั้ง':'')+'</span>').join(''):'<span class="xs mut">ไม่มีข้อมูลรายวัน</span>')+'</div></div>'+
-  '<div class="bc2-r"><span class="bc2-l">'+I('users','s')+'ใครซื้อ</span><div class="chips">'+(gs.length?gs.map(x=>'<span class="chip g" style="--gc:'+(GN[x[0]]||GN.U)[1]+'"><i></i>'+(GN[x[0]]||GN.U)[0]+' '+esc(x[1])+(x[2]>1?' · '+x[2]:'')+'</span>').join(''):'<span class="xs mut">ไม่มีข้อมูลเพศ</span>')+'</div></div>'+
+  '<div class="bc2-r"><span class="bc2-l">'+I('clock','s')+'วันที่ซื้อ</span><div class="chips">'+(days.length?days.map(x=>'<span class="chip">'+dShort(x[0])+(x[1]>1?' · '+x[1]+' ครั้ง':'')+'</span>').join(''):'<span class="xs mut bwhy">'+why('d')+'</span>')+'</div></div>'+
+  '<div class="bc2-r"><span class="bc2-l">'+I('users','s')+'ใครซื้อ</span><div class="chips">'+(gs.length?gs.map(x=>'<span class="chip g" style="--gc:'+(GN[x[0]]||GN.U)[1]+'"><i></i>'+(GN[x[0]]||GN.U)[0]+' '+esc(x[1])+(x[2]>1?' · '+x[2]:'')+'</span>').join(''):'<span class="xs mut bwhy">'+why('g')+'</span>')+'</div></div>'+
   (u?'<a class="tr-lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+I('ext','s')+'เปิดโพสต์บน Facebook</a>':'')+'</div></article>';}).join('')+'</div>':'<p class="bem">'+I('cart','s')+'ช่วงนี้ยังไม่มี Creative ที่ได้การซื้อ</p>';
+ pvLoad(ec);
  const G={};sets.forEach(a=>{const k=acat(a.n);const g=G[k]||(G[k]={n:0,sp:0,chat:0,pur:0,buy:0});g.n++;g.sp+=a.sp||0;g.chat+=a.chat||0;g.pur+=a.pur||0;if(a.pur>0)g.buy++;});
  const cats=ACAT.filter(c=>G[c[0]]).sort((x,y)=>G[y[0]].pur-G[x[0]].pur||G[y[0]].sp-G[x[0]].sp);
  const sum='<div class="bcat">'+cats.map(c=>{const g=G[c[0]];return'<div class="bcat-i'+(g.pur?' on':'')+'" style="--cc:'+c[2]+'"><div class="bcat-h"><i></i><b>'+c[1]+'</b><small>'+g.n+' ชุด</small></div><div class="bcat-v"><span>ซื้อ <b class="num">'+fm(g.pur)+'</b></span><span>ทุน/ซื้อ <b class="num">'+cp(g.sp,g.pur)+'</b></span><span>แชท <b class="num">'+fm(g.chat)+'</b></span><span>ซื้อ/แชท <b class="num">'+cvr(g.pur,g.chat)+'</b></span><span>ใช้ไป <b class="num">'+fm(Math.round(g.sp))+' ฿</b></span></div></div>';}).join('')+'</div>';
@@ -3432,10 +3460,12 @@ function crPrev(r){const o=crOf(r);if(!o)return'';const c=o.c,ad=o.ad;const pg=(
  const L=[];if(c.pv)L.push([c.pv,'eye','ดูตัวอย่างโฆษณา']);if(c.s)L.push(['https://www.facebook.com/'+c.s,'ext',isV?'เปิดวิดีโอบน Facebook':'เปิดโพสต์บน Facebook']);if(c.ig)L.push([c.ig,'image','เปิดบน Instagram']);
  L.push(['https://adsmanager.facebook.com/adsmanager/manage/ads/edit?act='+act+'&selected_ad_ids='+ad.id,'chart','เปิดใน Ads Manager']);
  const media=c.img?'<img src="'+esc(c.img)+'" alt="ตัวอย่าง Creative" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';
- return'<section class="crp"><div class="crp-m'+(isV?' v':'')+(emb?' on':'')+'"'+(emb?' data-emb="'+esc(emb)+'"':'')+'>'+(emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" loading="eager" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':media+'<button type="button" class="crp-pl">'+I(isV?'play':'image')+'<span>ไม่มีตัวอย่าง</span></button>')+'</div>'+
-  '<div class="crp-i"><span class="pill">'+I(isV?'play':'image','s')+TY+'</span><b>'+esc(ad.n)+'</b><small class="mut">Ad ID '+esc(ad.id)+(po?' · Post ID '+esc(po):'')+'</small>'+
+ const crpInfo=()=>'<div class="crp-i"><span class="pill">'+I(isV?'play':'image','s')+TY+'</span><b>'+esc(ad.n)+'</b><small class="mut">Ad ID '+esc(ad.id)+(po?' · Post ID '+esc(po):'')+'</small>'+
   '<div class="crp-l">'+L.map(x=>'<a class="btn sec sm" href="'+esc(x[0])+'" target="_blank" rel="noopener noreferrer">'+I(x[1],'s')+x[2]+'</a>').join('')+'</div>'+
-  '<p class="xs mut">ตัวอย่างโหลดจาก Facebook ต้องล็อกอิน Facebook ในเบราว์เซอร์นี้และมีสิทธิ์ดูเพจ ถ้าไม่ขึ้นให้กดเปิดบน Facebook แทน</p></div></section>';}
+  '<p class="xs mut">ตัวอย่างโหลดจาก Facebook ต้องล็อกอิน Facebook ในเบราว์เซอร์นี้และมีสิทธิ์ดูเพจ ถ้าไม่ขึ้นให้กดเปิดบน Facebook แทน</p></div></section>';
+ if(typeof window.__apPrev==='function'){setTimeout(()=>pvLoad(document),0);return'<section class="crp"><div class="crp-m on'+(isV?' v':'')+'" data-pv="'+esc(ad.id)+'" data-v="'+(isV?1:0)+'" data-emb="'+esc(emb)+'"><div class="pv-ld"><span class="sp"></span><small>กำลังโหลดตัวอย่างจาก Meta...</small></div></div>'+crpInfo();}
+ return'<section class="crp"><div class="crp-m'+(isV?' v':'')+(emb?' on':'')+'"'+(emb?' data-emb="'+esc(emb)+'"':'')+'>'+(emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" loading="eager" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':media+'<button type="button" class="crp-pl">'+I(isV?'play':'image')+'<span>ไม่มีตัวอย่าง</span></button>')+'</div>'+
+  crpInfo();}
 document.addEventListener('click',e=>{const b=e.target.closest('.crp-pl');if(!b)return;const m=b.closest('.crp-m');const u=m&&m.dataset.emb;if(!u)return;
  m.innerHTML='<iframe src="'+u+'" title="ตัวอย่าง Creative" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';m.classList.add('on');});
 function closePf(){if($('pfM').hidden)return;$('pfM').hidden=true;document.body.classList.remove('mopen');}
