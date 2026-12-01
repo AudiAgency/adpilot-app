@@ -2147,6 +2147,9 @@ html{scroll-behavior:auto}
 #fbg .fbb:disabled{opacity:.6;cursor:default}
 #fbg .fbb.fbac{background:#f3f6fb;color:#0f2142;justify-content:space-between;margin-top:8px;text-align:left}
 #fbg .fbb.fbac small{color:#5b6b85;font-size:11px}
+#fbg .fbb.fbsec{background:#f3f6fb;color:#0f2142;margin-top:8px}
+#fbg p.er{color:#b42318;font-size:13px}
+#fbg #fbgBody p{font-size:13px;color:#3b4a63;line-height:1.6}
 #fbg .st{font-size:12px;color:#5b6b85;margin-top:14px;min-height:18px}
 #fbg .er{color:#b42318}
 #fbg .ft{font-size:11px;color:#8a97ab;margin-top:18px;display:flex;gap:6px;align-items:center;justify-content:center}
@@ -2183,6 +2186,133 @@ const num=v=>v==null?0:+v||0;
 const act=(a,t)=>{const x=(a||[]).find(y=>y.action_type===t);return x?num(x.value):0;};
 const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+/* ---- AdPilot permissions (Supabase). Inserted into fb_gate.html by build_public.py ---- */
+const SBU='',SBK='',PERM_ON=/^https:\/\//.test(SBU);
+let sb=null,PTOK=null;
+const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('โหลด '+src.split('/')[2]+' ไม่สำเร็จ'));document.head.appendChild(s);});
+const chk=r=>{if(r&&r.error)throw new Error(r.error.message);return r?r.data:null;};
+const RN={owner:'เจ้าของบริษัท',member:'ทีมงาน'};
+function gateMsg(html){$g('fbgBody').innerHTML=html;st('');}
+async function sbLogout(){try{if(sb)await sb.auth.signOut();}catch(e){}try{sessionStorage.clear();}catch(e){}if(window.FB&&FB.logout)try{FB.logout(()=>location.reload());setTimeout(()=>location.reload(),1500);return;}catch(e){}location.reload();}
+window.__sbLogout=sbLogout;
+async function loadPerm(uid){
+ const [a,n,p,m,c]=await Promise.all([sb.from('app_admins').select('user_id').eq('user_id',uid),sb.from('app_admins').select('user_id'),
+  sb.from('profiles').select('*').eq('id',uid),sb.from('company_members').select('*').eq('user_id',uid),sb.from('companies').select('*')]);
+ const M=chk(m),today=ymd(new Date());
+ const companies=chk(c).filter(x=>M.some(y=>y.company_id===x.id)&&x.active&&(!x.expires||x.expires>=today)).map(x=>({...x,role:M.find(y=>y.company_id===x.id).role}));
+ const accs=companies.length?chk(await sb.from('company_accounts').select('*').in('company_id',companies.map(x=>x.id))):[];
+ const me=chk(p)[0]||{status:'pending'};
+ return{uid,admin:chk(a).length>0,noAdmin:chk(n).length===0,status:me.status,me,companies,accs};}
+async function permBoot(){
+ st('กำลังตรวจสิทธิ์ผู้ใช้...');
+ if(!window.supabase)await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
+ sb=window.supabase.createClient(SBU,SBK,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+ const q=new URLSearchParams(location.search);if(q.get('invite'))try{sessionStorage.setItem('ap-invite',q.get('invite'));}catch(e){}
+ const ses=chk(await sb.auth.getSession()).session;
+ if(q.get('invite')||q.get('code')||/access_token|error/.test(location.hash))history.replaceState(null,'',location.pathname);
+ if(!ses){gateMsg('<button class="fbb" id="sbIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z"/></svg><span>เข้าสู่ระบบด้วย Facebook</span></button>'+(q.get('invite')||sessionStorage.getItem('ap-invite')?'<p style="margin:12px 0 0">คุณได้รับลิงก์เชิญ เข้าสู่ระบบเพื่อเข้าร่วมทีม</p>':''));
+  $g('sbIn').onclick=async()=>{$g('sbIn').disabled=true;st('กำลังไปที่ Facebook...');const r=await sb.auth.signInWithOAuth({provider:'facebook',options:{scopes:'ads_read',redirectTo:location.origin+location.pathname}});if(r.error){st(r.error.message,1);$g('sbIn').disabled=false;}};return false;}
+ PTOK=ses.provider_token||null;
+ const u=ses.user,md=u.user_metadata||{};ME=md.full_name||md.name||ME;
+ try{await sb.rpc('touch_me',{p_name:ME,p_avatar:md.avatar_url||null});}catch(e){}
+ let inv=null;try{inv=sessionStorage.getItem('ap-invite');sessionStorage.removeItem('ap-invite');}catch(e){}
+ let note='';if(inv){const r=await sb.rpc('accept_invite',{p_token:inv});note=r.error?'ใช้ลิงก์เชิญไม่ได้: '+r.error.message:'เข้าร่วม '+r.data+' แล้ว';}
+ const P=await loadPerm(u.id);
+ const out='<button class="fbb fbsec" id="sbOut">ออกจากระบบ</button>';
+ if(P.noAdmin){gateMsg('<p style="margin:0 0 12px">ยังไม่มีเจ้าของสูงสุดในระบบ คนแรกที่กดปุ่มนี้จะเป็นเจ้าของสูงสุด</p><button class="fbb" id="sbClaim">ตั้ง '+esc(ME)+' เป็นเจ้าของสูงสุด</button>'+out);
+  $g('sbClaim').onclick=async()=>{const r=await sb.rpc('claim_top_owner');if(r.error||!r.data){st(r.error?r.error.message:'มีเจ้าของสูงสุดแล้ว',1);return;}location.reload();};$g('sbOut').onclick=sbLogout;return false;}
+ if(!P.admin&&P.status==='blocked'){gateMsg('<p style="margin:0 0 12px">บัญชี '+esc(ME)+' ถูกระงับการใช้งาน ติดต่อผู้ดูแลระบบ</p>'+out);$g('sbOut').onclick=sbLogout;return false;}
+ if(!P.admin&&(P.status!=='active'||!P.companies.length)){gateMsg((note?'<p class="er" style="margin:0 0 10px">'+esc(note)+'</p>':'')+'<p style="margin:0 0 12px"><b>'+esc(ME)+'</b> เข้าสู่ระบบแล้ว รอผู้ดูแลอนุมัติและกำหนดบริษัทให้ก่อนจึงจะใช้งานได้</p><button class="fbb" id="sbRe">ตรวจสอบอีกครั้ง</button>'+out);
+  $g('sbRe').onclick=()=>location.reload();$g('sbOut').onclick=sbLogout;return false;}
+ window.__PERM=P;window.__SB=sb;if(note)window.__PERMNOTE=note;return true;}
+function permRole(){const P=window.__PERM;if(!P)return'';if(P.admin)return'เจ้าของสูงสุด';const c=P.companies[0];return c?RN[c.role]+' · '+c.name+(P.companies.length>1?' +'+(P.companies.length-1):''):'';}
+
+/* ---- access page ---- */
+const fmtT=t=>{try{return new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return'';}};
+const ini=n=>esc(((n||'?').trim()[0]||'?').toUpperCase());
+async function logA(company_id,text){try{await sb.from('audit_log').insert({actor:window.__PERM.uid,company_id:company_id||null,text});}catch(e){}}
+let ACC_OPEN=null;
+async function renderPerm(B,h){const P=window.__PERM;if(!P||!sb){B.innerHTML='';return;}
+ if(!B.innerHTML.trim())B.innerHTML='<div class="card"><p class="mut">กำลังโหลดสิทธิ์...</p></div>';
+ let D;try{const r=await Promise.all([sb.from('profiles').select('*').order('created_at'),sb.from('companies').select('*').order('created_at'),sb.from('company_members').select('*'),
+  sb.from('company_accounts').select('*').order('created_at'),sb.from('invites').select('*').is('used_at',null).order('created_at',{ascending:false}),sb.from('audit_log').select('*').order('created_at',{ascending:false}).limit(30),sb.from('app_admins').select('user_id')]);
+  const [pr,co,me,ac,iv,lg,ad]=r.map(chk);D={pr,co,me,ac,iv,lg,ad};}catch(e){B.innerHTML='<div class="card"><p class="er">โหลดสิทธิ์ไม่สำเร็จ: '+esc(e.message)+'</p></div>';return;}
+ const {I}=h,pn=id=>(D.pr.find(p=>p.id===id)||{}).name||'ผู้ใช้',isAd=id=>D.ad.some(a=>a.user_id===id);
+ const myRole=cid=>P.admin?'admin':((D.me.find(m=>m.company_id===cid&&m.user_id===P.uid)||{}).role||'');
+ const canEdit=cid=>P.admin||myRole(cid)==='owner';
+ const pend=D.pr.filter(p=>p.status==='pending'&&!isAd(p.id)&&!D.me.some(m=>m.user_id===p.id));
+ const roleSel=(name,allowOwner)=>'<select class="inp" name="'+name+'">'+(allowOwner?'<option value="owner">เจ้าของบริษัท</option>':'')+'<option value="member">ทีมงาน</option></select>';
+ const link=t=>location.origin+location.pathname+'?invite='+t.token;
+ const FBA=(window.__FBACCTS||[]);
+ const coCard=c=>{const ms=D.me.filter(m=>m.company_id===c.id),as=D.ac.filter(a=>a.company_id===c.id),ivs=D.iv.filter(i=>i.company_id===c.id),ed=canEdit(c.id),open=ACC_OPEN===c.id||D.co.length===1;
+  const exp=c.expires&&c.expires<ymd(new Date());
+  const avail=FBA.filter(a=>!as.some(x=>x.act_id==='act_'+a.account_id));
+  return'<section class="card pm-co'+(open?' open':'')+'" data-c="'+c.id+'"><div class="pm-h"><button type="button" class="pm-tg" data-x="open">'+I('building')+'<span><b>'+esc(c.name)+'</b><small class="mut">'+ms.length+' คน · '+as.length+' บัญชีแอด'+(c.expires?' · หมดอายุ '+esc(c.expires):'')+'</small></span></button>'+
+  '<span class="pill '+(c.active&&!exp?'ok':'warn')+'"><span class="dot"></span>'+(!c.active?'พักใช้งาน':exp?'หมดอายุ':'ใช้งานได้')+'</span>'+
+  (P.admin?'<button class="btn sec sm" data-x="co-on">'+(c.active?'พักใช้งาน':'เปิดใช้งาน')+'</button>':'')+'</div>'+
+  '<div class="pm-b"><div class="pm-col"><h3>'+I('users')+'สมาชิก</h3><div class="pm-list">'+(ms.length?ms.map(m=>'<div class="pm-r"><b class="pm-av">'+ini(pn(m.user_id))+'</b><span class="pm-n">'+esc(pn(m.user_id))+(m.user_id===P.uid?' <small class="mut">(คุณ)</small>':'')+'</span>'+
+   (P.admin?'<select class="inp sm" data-x="m-role" data-u="'+m.user_id+'"><option value="owner"'+(m.role==='owner'?' selected':'')+'>เจ้าของบริษัท</option><option value="member"'+(m.role==='member'?' selected':'')+'>ทีมงาน</option></select>':'<em class="pill">'+RN[m.role]+'</em>')+
+   ((P.admin||(ed&&m.role==='member'))&&m.user_id!==P.uid?'<button class="ibtn" data-x="m-rm" data-u="'+m.user_id+'" title="เอาออกจากบริษัท">'+I('x','s')+'</button>':'<span></span>')+'</div>').join(''):'<p class="xs mut">ยังไม่มีสมาชิก</p>')+'</div>'+
+   (ed?'<div class="pm-inv"><div class="pm-row">'+(P.admin?roleSel('ir',true):'<input type="hidden" name="ir" value="member">')+'<button class="btn pri sm" data-x="inv">'+I('plus','s')+'สร้างลิงก์เชิญ'+(P.admin?'':'ทีมงาน')+'</button></div>'+
+    ivs.map(i=>'<div class="pm-r pm-l"><span class="pm-n"><small class="mut">ลิงก์เชิญ'+RN[i.role]+' · หมดอายุ '+fmtT(i.expires_at)+'</small><code>'+esc(link(i))+'</code></span><button class="btn sec sm" data-x="i-cp" data-t="'+i.token+'">คัดลอก</button><button class="ibtn" data-x="i-rm" data-t="'+i.token+'" title="ยกเลิกลิงก์">'+I('x','s')+'</button></div>').join('')+
+    '<p class="xs mut">ส่งลิงก์ให้คนที่จะเข้าใช้ เมื่อเขาเปิดลิงก์แล้วล็อกอิน Facebook จะเข้าบริษัทนี้ทันที ลิงก์ใช้ได้ครั้งเดียว ภายใน 7 วัน</p></div>':'')+
+  '</div><div class="pm-col"><h3>'+I('layers')+'บัญชีโฆษณาของบริษัท</h3><div class="pm-list">'+(as.length?as.map(a=>'<div class="pm-r"><b class="pm-av">'+I('layers','s')+'</b><span class="pm-n">'+esc(a.name||a.act_id)+'<small class="mut">'+esc(a.act_id)+'</small></span><span></span>'+(ed?'<button class="ibtn" data-x="a-rm" data-a="'+esc(a.act_id)+'" title="เอาบัญชีออก">'+I('x','s')+'</button>':'<span></span>')+'</div>').join(''):'<p class="xs mut">ยังไม่มีบัญชีโฆษณา</p>')+'</div>'+
+   (ed?'<div class="pm-row">'+(avail.length?'<select class="inp" name="aa"><option value="">เลือกจากบัญชีที่ Facebook คุณเข้าถึงได้</option>'+avail.map(a=>'<option value="act_'+esc(a.account_id)+'" data-n="'+esc(a.name)+'">'+esc(a.name)+' · act_'+esc(a.account_id)+'</option>').join('')+'</select>':'<input class="inp" name="aid" placeholder="เลขบัญชี เช่น act_1234567890">')+'<button class="btn pri sm" data-x="a-add">'+I('plus','s')+'เพิ่ม</button></div>':'')+
+   (P.admin?'<div class="pm-row pm-danger"><button class="btn sec sm" data-x="co-rm">'+I('trash','s')+'ลบบริษัท</button></div>':'')+'</div></div></section>';};
+ const myCos=P.admin?D.co:D.co.filter(c=>D.me.some(m=>m.company_id===c.id&&m.user_id===P.uid));
+ const users=D.pr.filter(p=>!pend.includes(p));
+ const metaRoles='https://developers.facebook.com/apps/'+APP_ID+'/roles/roles/';
+ B.innerHTML='<div class="hd"><div><h1>'+(P.admin?'สิทธิ์ผู้ใช้งาน':'บริษัทของฉัน')+'</h1><p class="mut">'+(P.admin?'คุณเป็นเจ้าของสูงสุด อนุมัติผู้ใช้ สร้างบริษัท และกำหนดว่าใครเป็นเจ้าของบริษัทไหน':'เจ้าของบริษัทเชิญทีมงานและเพิ่มบัญชีโฆษณาของบริษัทได้')+'</p></div>'+(P.admin?'<button class="btn pri" data-x="co-new">'+I('plus','s')+'เพิ่มบริษัท</button>':'')+'</div>'+
+  (P.admin?'<div class="kpis pm-k"><div class="kpi"><div class="xs mut">บริษัท</div><div class="v">'+D.co.length+'</div></div><div class="kpi"><div class="xs mut">ผู้ใช้</div><div class="v">'+D.pr.length+'</div></div><div class="kpi"><div class="xs mut">รออนุมัติ</div><div class="v">'+pend.length+'</div></div><div class="kpi"><div class="xs mut">บัญชีแอดที่ผูกไว้</div><div class="v">'+D.ac.length+'</div></div></div>':'')+
+  '<form class="card pm-new" id="pmNew" hidden><h2>'+I('building')+'เพิ่มบริษัทใหม่</h2><div class="pm-row"><input class="inp" name="cn" placeholder="ชื่อบริษัท" required><input class="inp" type="date" name="ce" title="วันหมดอายุ (ไม่ใส่ก็ได้)"><button class="btn pri sm">บันทึก</button><button type="button" class="btn sec sm" data-x="co-x">ยกเลิก</button></div></form>'+
+  '<div class="pm-lay"><div class="pm-main">'+
+  (P.admin?'<section class="card"><h2>'+I('clock')+'ผู้ใช้รออนุมัติ <span class="pill">'+pend.length+'</span></h2>'+(pend.length?'<div class="pm-list">'+pend.map(p=>'<form class="pm-r pm-ap" data-u="'+p.id+'"><b class="pm-av">'+ini(p.name)+'</b><span class="pm-n">'+esc(p.name||'ผู้ใช้')+'<small class="mut">ล็อกอินครั้งแรก '+fmtT(p.created_at)+'</small></span><div class="pm-row">'+(D.co.length?'<select class="inp" name="co">'+D.co.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select>'+roleSel('ro',true)+'<button class="btn pri sm">อนุมัติ</button>':'<span class="xs mut">สร้างบริษัทก่อนจึงอนุมัติได้</span>')+'<button type="button" class="btn sec sm" data-x="u-block" data-u="'+p.id+'">ระงับ</button></div></form>').join('')+'</div>':'<p class="xs mut">ยังไม่มีผู้ใช้รออนุมัติ</p>')+
+   '<p class="xs mut pm-note">'+I('alert','s')+'ตอนนี้แอป Meta ยังอยู่โหมดทดสอบ คนที่จะล็อกอินได้ต้องถูกเพิ่มเป็น "ผู้ทดสอบ" ก่อน <a href="'+metaRoles+'" target="_blank" rel="noopener">เปิดหน้าบทบาทของแอป Meta</a></p></section>':'')+
+  (myCos.length?myCos.map(coCard).join(''):'<section class="card"><p class="mut">ยังไม่มีบริษัท'+(P.admin?' กด "เพิ่มบริษัท" เพื่อเริ่ม':'')+'</p></section>')+
+  (P.admin?'<section class="card"><h2>'+I('users')+'ผู้ใช้ทั้งหมด</h2><div class="pm-list">'+users.map(p=>{const cs=D.me.filter(m=>m.user_id===p.id).map(m=>(D.co.find(c=>c.id===m.company_id)||{}).name+' ('+RN[m.role]+')');
+   return'<div class="pm-r pm-u"><b class="pm-av">'+ini(p.name)+'</b><span class="pm-n">'+esc(p.name||'ผู้ใช้')+(isAd(p.id)?' <em class="pill ok">เจ้าของสูงสุด</em>':'')+'<small class="mut">'+(cs.length?esc(cs.join(', ')):'ยังไม่อยู่บริษัทใด')+' · ใช้ล่าสุด '+fmtT(p.last_seen)+'</small></span>'+
+   (p.status==='blocked'?'<em class="pill warn">ถูกระงับ</em>':'<span></span>')+(isAd(p.id)?'<span></span>':'<button class="btn sec sm" data-x="'+(p.status==='blocked'?'u-unblock':'u-block')+'" data-u="'+p.id+'">'+(p.status==='blocked'?'เปิดใช้':'ระงับ')+'</button>')+'</div>';}).join('')+'</div></section>':'')+
+  '</div><aside class="pm-side"><div class="card"><h2>'+I('history')+'ประวัติล่าสุด</h2><div class="hist">'+(D.lg.length?D.lg.map(l=>'<div><time>'+fmtT(l.created_at)+'</time><span>'+esc(pn(l.actor))+': '+esc(l.text)+'</span></div>').join(''):'<p class="xs mut">ยังไม่มีประวัติ</p>')+'</div></div>'+
+  '<div class="card"><h2>'+I('shield')+'สิทธิ์แต่ละระดับ</h2><ul class="pm-ul"><li><b>เจ้าของสูงสุด</b> อนุมัติหรือระงับผู้ใช้ สร้างบริษัท กำหนดเจ้าของบริษัท เห็นทุกบัญชีที่ Facebook ตัวเองเข้าถึงได้</li><li><b>เจ้าของบริษัท</b> เชิญหรือเอาทีมงานออก เพิ่มหรือเอาบัญชีโฆษณาของบริษัทออก</li><li><b>ทีมงาน</b> ดูได้เฉพาะบัญชีโฆษณาของบริษัทตัวเอง</li></ul><p class="xs mut">ทุกคนยังต้องมีสิทธิ์ในบัญชีโฆษณานั้นบน Meta ด้วย ถึงจะดึงข้อมูลได้</p></div></aside></div>';
+ if(window.__PERMNOTE){h.toast(window.__PERMNOTE,1);window.__PERMNOTE='';}
+ const re=()=>renderPerm(B,h),cid=el=>{const s=el.closest('[data-c]');return s&&s.dataset.c;},coN=id=>(D.co.find(c=>c.id===id)||{}).name||'';
+ const run=async(fn,msg)=>{try{await fn();if(msg)h.toast(msg,1);}catch(e){h.toast('ทำไม่สำเร็จ: '+e.message);}re();};
+ B.onclick=async e=>{const b=e.target.closest('[data-x]');if(!b||b.tagName==='SELECT')return;const x=b.dataset.x,c=cid(b);
+  if(x==='open'){ACC_OPEN=ACC_OPEN===c?'':c;b.closest('.pm-co').classList.toggle('open');return;}
+  if(x==='co-new'){$g('pmNew').hidden=false;$g('pmNew').elements.cn.focus();return;}
+  if(x==='co-x'){$g('pmNew').hidden=true;return;}
+  e.preventDefault();
+  if(x==='co-on'){const co=D.co.find(y=>y.id===c);return run(async()=>{chk(await sb.from('companies').update({active:!co.active}).eq('id',c));await logA(c,(co.active?'พักใช้งาน ':'เปิดใช้งาน ')+co.name);},'บันทึกแล้ว');}
+  if(x==='co-rm'){if(!confirmBox(b,'กดอีกครั้งเพื่อยืนยันลบบริษัท'))return;return run(async()=>{const n=coN(c);chk(await sb.from('companies').delete().eq('id',c));await logA(null,'ลบบริษัท '+n);},'ลบบริษัทแล้ว');}
+  if(x==='m-rm'){const u=b.dataset.u;return run(async()=>{chk(await sb.from('company_members').delete().eq('company_id',c).eq('user_id',u));await logA(c,'เอา '+pn(u)+' ออกจาก '+coN(c));},'เอาออกแล้ว');}
+  if(x==='inv'){const r=b.closest('.pm-inv').querySelector('[name=ir]').value;return run(async()=>{const d=chk(await sb.from('invites').insert({company_id:c,role:r,created_by:P.uid}).select());await logA(c,'สร้างลิงก์เชิญ'+RN[r]+' ของ '+coN(c));if(d&&d[0])copy(link(d[0]));},'สร้างและคัดลอกลิงก์เชิญแล้ว');}
+  if(x==='i-cp'){copy(location.origin+location.pathname+'?invite='+b.dataset.t);h.toast('คัดลอกลิงก์แล้ว',1);return;}
+  if(x==='i-rm')return run(async()=>{chk(await sb.from('invites').delete().eq('token',b.dataset.t));},'ยกเลิกลิงก์แล้ว');
+  if(x==='a-rm'){const a=b.dataset.a;return run(async()=>{chk(await sb.from('company_accounts').delete().eq('company_id',c).eq('act_id',a));await logA(c,'เอาบัญชี '+a+' ออกจาก '+coN(c));},'เอาบัญชีออกแล้ว');}
+  if(x==='a-add'){const box=b.closest('.pm-row'),s=box.querySelector('[name=aa]'),t=box.querySelector('[name=aid]');let id='',n='';
+   if(s){id=s.value;n=s.value?s.selectedOptions[0].dataset.n:'';}else{id=(t.value||'').trim();if(/^\d+$/.test(id))id='act_'+id;}
+   if(!/^act_\d{5,25}$/.test(id)){h.toast('เลือกหรือกรอกเลขบัญชีให้ถูกต้อง');return;}
+   return run(async()=>{chk(await sb.from('company_accounts').insert({company_id:c,act_id:id,name:n,added_by:P.uid}));await logA(c,'เพิ่มบัญชี '+(n||id)+' ให้ '+coN(c));},'เพิ่มบัญชีแล้ว');}
+  if(x==='u-block'||x==='u-unblock'){const u=b.dataset.u,bl=x==='u-block';return run(async()=>{chk(await sb.from('profiles').update({status:bl?'blocked':'active'}).eq('id',u));await logA(null,(bl?'ระงับ ':'เปิดใช้ ')+pn(u));},'บันทึกแล้ว');}
+ };
+ B.onchange=e=>{const s=e.target;if(s.dataset.x!=='m-role')return;const c=cid(s),u=s.dataset.u;run(async()=>{chk(await sb.from('company_members').update({role:s.value}).eq('company_id',c).eq('user_id',u));await logA(c,'ตั้ง '+pn(u)+' เป็น'+RN[s.value]+' ของ '+coN(c));},'บันทึกแล้ว');};
+ B.onsubmit=e=>{e.preventDefault();const f=e.target;
+  if(f.id==='pmNew'){const n=f.elements.cn.value.trim(),ex=f.elements.ce.value||null;if(!n)return;return run(async()=>{chk(await sb.from('companies').insert({name:n,expires:ex}));await logA(null,'เพิ่มบริษัท '+n);},'เพิ่มบริษัทแล้ว');}
+  if(f.classList.contains('pm-ap')){const u=f.dataset.u,c=f.elements.co.value,r=f.elements.ro.value;return run(async()=>{chk(await sb.from('company_members').insert({company_id:c,user_id:u,role:r,added_by:P.uid}));chk(await sb.from('profiles').update({status:'active'}).eq('id',u));await logA(c,'อนุมัติ '+pn(u)+' เป็น'+RN[r]+' ของ '+coN(c));},'อนุมัติแล้ว');}};
+}
+function copy(t){try{navigator.clipboard.writeText(t).catch(()=>{});}catch(e){}}
+function confirmBox(b,msg){if(b.dataset.ok==='1')return true;b.dataset.ok='1';const o=b.innerHTML;b.textContent=msg;setTimeout(()=>{b.dataset.ok='';b.innerHTML=o;},3000);return false;}
+const PCSS='.pm-k{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:14px 0}.pm-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:14px;align-items:start}.pm-main,.pm-side{display:flex;flex-direction:column;gap:14px;min-width:0}'+
+ '.pm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.pm-row .inp{flex:1 1 180px;min-width:0;width:auto}.pm-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}'+
+ '.pm-r{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 8px 6px 6px;border-radius:12px;background:var(--sf)}.pm-r.pm-ap{grid-template-columns:30px minmax(0,1fr)}.pm-r.pm-ap .pm-row{grid-column:1/-1;margin-top:0}'+
+ '.pm-r.pm-l{grid-template-columns:minmax(0,1fr) auto auto}.pm-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--t1,#e8eefb);color:var(--nv,#0f2142);font-size:12px}'+
+ '.pm-n{display:flex;flex-direction:column;min-width:0;font-size:13px;overflow-wrap:anywhere}.pm-n small{font-size:11px}.pm-n .pill{align-self:flex-start;margin-top:2px}.pm-n code{font-size:11px;white-space:normal;overflow-wrap:anywhere;color:var(--mut)}'+
+ '.pm-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pm-tg{flex:1 1 220px;display:flex;gap:10px;align-items:center;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;min-width:0}.pm-tg span{display:flex;flex-direction:column;min-width:0}'+
+ '.pm-b{display:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:12px}.pm-co.open .pm-b{display:grid}.pm-col{min-width:0}.pm-col h3{display:flex;gap:6px;align-items:center;margin:0}'+
+ '.pm-inv{margin-top:6px}.pm-note{display:flex;gap:6px;align-items:flex-start;margin-top:12px}.pm-ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.6}.pm-ul li{margin-bottom:6px}.inp.sm{padding:4px 8px;font-size:12px;width:auto}'+
+ '@media(max-width:1100px){.pm-lay{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.pm-r{grid-template-columns:30px minmax(0,1fr) auto}.pm-r>:nth-child(3){grid-column:2}}';
+window.__renderAccess=(B,h)=>{renderPerm(B,h);};
+
 const NODEC=['JPY','KRW','VND','IDR','CLP','COP','CRC','HUF','ISK','PYG','TWD'];
 async function pull(acc){
  const id='act_'+acc.account_id,now=new Date(),u=new Date(now),s0=new Date(now);u.setDate(u.getDate()-1);s0.setDate(s0.getDate()-30);
@@ -2218,9 +2348,10 @@ function start(d){window.__REAL=d;try{sessionStorage.setItem('ap-user','owner.ad
  const sc=document.createElement('script');sc.textContent=$g('appMain').textContent;document.body.appendChild(sc);
  $g('fbg').hidden=true;
  const sw=document.querySelector('.actsw');if(sw&&!$g('swAcct')){sw.insertAdjacentHTML('afterend','<button class="ibtn sw-acct" id="swAcct" title="เปลี่ยนหรือเพิ่มบัญชีโฆษณา"><svg class="vi"><use href="#i-repeat"/></svg><span>เปลี่ยนบัญชี</span></button>');$g('swAcct').onclick=()=>window.__onAcct&&window.__onAcct('__manage');}
- const cs=document.createElement('style');cs.textContent='.sw-acct{width:auto!important;padding:0 14px!important;gap:6px;display:inline-flex;align-items:center;font:500 12.5px Prompt,system-ui,sans-serif;white-space:nowrap}@media(max-width:760px){.sw-acct span{display:none}.sw-acct{padding:0!important;width:38px!important;justify-content:center}}';document.head.appendChild(cs);
- if(ME){const n=$g('uName'),r=$g('uRole'),a=$g('uAv');if(n)n.textContent=ME;if(r)r.textContent='Facebook · เจ้าของระบบ';if(a)a.textContent=ME.slice(0,2).toUpperCase();}
- const lo=$g('logout');if(lo)lo.onclick=()=>{try{sessionStorage.clear();}catch(e){}window.FB?FB.logout(()=>location.reload()):location.reload();};}
+ const cs=document.createElement('style');cs.textContent=(PERM_ON?PCSS:'')+'.sw-acct{width:auto!important;padding:0 14px!important;gap:6px;display:inline-flex;align-items:center;font:500 12.5px Prompt,system-ui,sans-serif;white-space:nowrap}@media(max-width:760px){.sw-acct span{display:none}.sw-acct{padding:0!important;width:38px!important;justify-content:center}}';document.head.appendChild(cs);
+ if(ME){const n=$g('uName'),r=$g('uRole'),a=$g('uAv');if(n)n.textContent=ME;if(r)r.textContent=(PERM_ON&&window.__PERM?permRole():'Facebook · เจ้าของระบบ');if(a)a.textContent=ME.slice(0,2).toUpperCase();}
+ const lo=$g('logout');if(lo)lo.onclick=()=>{if(PERM_ON)return sbLogout();try{sessionStorage.clear();}catch(e){}window.FB?FB.logout(()=>location.reload()):location.reload();};
+ if(PERM_ON&&window.__PERM&&!window.__PERM.admin){const na=$g('navAcc');if(na)na.textContent='บริษัทของฉัน';}}
 async function go(acc,C){LS.set('ap-live-acc',acc.account_id);$g('fbgBody').innerHTML='';st('กำลังดึงข้อมูล '+acc.name+'...');
  window.__ACCTS=(C||[acc]).map(a=>({n:a.name,id:'act_'+a.account_id}));
  window.__onAcct=id=>{if(id==='__manage'){try{sessionStorage.setItem('ap-pick','1');}catch(e){}location.reload();return true;}
@@ -2237,18 +2368,30 @@ function picker(L,pre){const sel=new Set(pre);st('');
  $g('fbgGo').onclick=()=>{const C=L.filter(a=>sel.has(a.account_id));LS.set('ap-live-accs',C.map(a=>a.account_id));const cur=LS.get('ap-live-acc','');go(C.find(a=>a.account_id===cur)||C[0],C);};
  draw();setTimeout(()=>$g('fbgQ').focus(),50);}
 async function afterLogin(){st('กำลังตรวจสิทธิ์บัญชีโฆษณา...');
- try{try{ME=(await G('me',{fields:'name'})).name||'';}catch(e){}const L=(await G('me/adaccounts',{fields:'account_id,name,currency,account_status',limit:200})).filter(a=>a.account_status!==2&&a.account_status!==101).sort((a,b)=>a.name.localeCompare(b.name,'th'));
+ try{try{ME=(await G('me',{fields:'name'})).name||'';}catch(e){}let L=(await G('me/adaccounts',{fields:'account_id,name,currency,account_status',limit:200})).filter(a=>a.account_status!==2&&a.account_status!==101).sort((a,b)=>a.name.localeCompare(b.name,'th'));
   if(!L.length){st('บัญชี Facebook นี้ยังไม่มีสิทธิ์ในบัญชีโฆษณาใดเลย',1);return;}
+  window.__FBACCTS=L.slice();
+  if(PERM_ON&&window.__PERM&&!window.__PERM.admin){const ok=new Set(window.__PERM.accs.map(a=>a.act_id.slice(4)));L=L.filter(a=>ok.has(a.account_id));
+   if(!L.length){gateMsg('<p style="margin:0 0 12px">บริษัทของคุณยังไม่มีบัญชีโฆษณาที่ Facebook นี้เข้าถึงได้ ให้เจ้าของบริษัทเพิ่มบัญชีโฆษณา หรือขอสิทธิ์บัญชีนั้นใน Meta ก่อน</p><button class="fbb fbsec" id="sbOut">ออกจากระบบ</button>');$g('sbOut').onclick=sbLogout;return;}}
   if(L.length===1)return go(L[0],L);
   const C=L.filter(a=>LS.get('ap-live-accs',[]).includes(a.account_id));let again=false;try{again=sessionStorage.getItem('ap-pick')==='1';sessionStorage.removeItem('ap-pick');}catch(e){}
   if(!C.length||again)return picker(L,C.map(a=>a.account_id));
   const cur=LS.get('ap-live-acc','');go(C.find(a=>a.account_id===cur)||C[0],C);
  }catch(e){st('ตรวจสิทธิ์ไม่สำเร็จ: '+e.message,1);}}
-function onStatus(r){if(r&&r.status==='connected'){TOK=r.authResponse.accessToken;afterLogin();}else{st('');$g('fbgLogin').disabled=false;}}
-window.fbAsyncInit=()=>{FB.init({appId:APP_ID,cookie:true,xfbml:false,version:V});FB.getLoginStatus(onStatus);};
-$g('fbgLogin').onclick=()=>{$g('fbgLogin').disabled=true;st('กำลังเปิดหน้าต่าง Facebook...');FB.login(r=>{if(r.authResponse)onStatus(r);else{st('ยังไม่ได้เข้าสู่ระบบ',1);$g('fbgLogin').disabled=false;}},CFG?{config_id:CFG}:{scope:'ads_read'});};
+const FBI='<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z"/></svg>';
+function fbBtn(label){st('');$g('fbgBody').innerHTML='<button class="fbb" id="fbgLogin">'+FBI+'<span>'+esc(label)+'</span></button>';
+ $g('fbgLogin').onclick=()=>{if(!window.FB){st('โหลด Facebook ไม่สำเร็จ ลองปิดตัวบล็อกโฆษณาแล้วรีเฟรช',1);return;}$g('fbgLogin').disabled=true;st('กำลังเปิดหน้าต่าง Facebook...');
+  FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;afterLogin();}else{st('ยังไม่ได้อนุญาต',1);$g('fbgLogin').disabled=false;}},CFG?{config_id:CFG}:{scope:'ads_read'});};}
+let FBR;const FBREADY=new Promise(r=>FBR=r);
+window.fbAsyncInit=()=>{FB.init({appId:APP_ID,cookie:true,xfbml:false,version:V});FBR(true);};
+async function boot(){
+ try{if(PERM_ON&&!(await permBoot()))return;}catch(e){st('ตรวจสิทธิ์ไม่สำเร็จ: '+e.message,1);return;}
+ st('กำลังเชื่อมต่อ Facebook...');const ok=await Promise.race([FBREADY,new Promise(r=>setTimeout(()=>r(false),8000))]);
+ if(!ok||!window.FB){if(PTOK){TOK=PTOK;return afterLogin();}st('โหลด Facebook ไม่สำเร็จ ลองปิดตัวบล็อกโฆษณาแล้วรีเฟรช',1);return;}
+ FB.getLoginStatus(r=>{if(r&&r.status==='connected'){TOK=r.authResponse.accessToken;afterLogin();}else if(PTOK){TOK=PTOK;afterLogin();}else fbBtn(PERM_ON?'อนุญาตให้อ่านข้อมูลโฆษณา':'เข้าสู่ระบบด้วย Facebook');});}
 if(location.protocol==='file:'&&!window.__FBMOCK){st('เปิดผ่านลิงก์ https เท่านั้น',1);return;}
-const s=document.createElement('script');s.async=true;s.defer=true;s.crossOrigin='anonymous';s.src='https://connect.facebook.net/en_US/sdk.js';s.onerror=()=>st('โหลด Facebook ไม่สำเร็จ ลองปิดตัวบล็อกโฆษณาแล้วรีเฟรช',1);document.head.appendChild(s);
+const s=document.createElement('script');s.async=true;s.defer=true;s.crossOrigin='anonymous';s.src='https://connect.facebook.net/en_US/sdk.js';s.onerror=()=>FBR(false);document.head.appendChild(s);
+boot();
 })();
 </script>
 <script type="text/plain" id="appMain">
@@ -3055,7 +3198,7 @@ function acctRows(c,owner){return c.accts.length?'<div class="scroll"><table cla
  (owner?(a.st==='pending'?'<button class="btn pri sm" data-a="ok" data-c="'+c.id+'" data-i="'+i+'">อนุมัติ</button>':'')+(a.st!=='pending'?'<button class="btn sec sm" data-a="tg" data-c="'+c.id+'" data-i="'+i+'">'+(a.st==='active'?'ปิดใช้งาน':'เปิดใช้งาน')+'</button>':'')+'<button class="ibtn" data-a="rm" data-c="'+c.id+'" data-i="'+i+'" aria-label="ลบ">'+I('trash','s')+'</button>':(a.by==='company'?'<button class="btn sec sm" data-a="rm" data-c="'+c.id+'" data-i="'+i+'">ยกเลิกการเชื่อม</button>':''))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="sm mut" style="padding:6px 0">ยังไม่มีบัญชีโฆษณา</p>';}
 function addForm(c){const used=c.accts.filter(a=>a.st!=='off').length,full=used>=c.quota;return'<form class="acc-add" data-c="'+c.id+'"><input class="inp" name="n" placeholder="ชื่อบัญชีโฆษณา" aria-label="ชื่อบัญชีโฆษณา"'+(full?' disabled':'')+'><input class="inp num" name="id" placeholder="เลขบัญชี เช่น act_1234567890" aria-label="เลขบัญชีโฆษณา"'+(full?' disabled':'')+'><button class="btn pri sm"'+(full?' disabled':'')+'>'+I('plus','s')+'เพิ่มบัญชี</button></form>'+(full?'<p class="xs" style="color:var(--warn);margin-top:6px">ใช้ครบโควตา '+c.quota+' บัญชีแล้ว'+(USER.role==='owner'?' เพิ่มโควตาด้านบนเพื่อเพิ่มบัญชี':' ติดต่อผู้ดูแลระบบเพื่อขอเพิ่มโควตา')+'</p>':'');}
 function quotaBar(c){const used=c.accts.filter(a=>a.st!=='off').length;return'<div class="qb"><div class="bar"><i class="in" style="width:'+Math.min(100,used/c.quota*100)+'%"></i></div><span class="xs mut nw">ใช้ '+used+' / '+c.quota+' บัญชี</span></div>';}
-function renderAccess(){if(!USER)return;const B=$('accBody');
+function renderAccess(){if(!USER)return;const B=$('accBody');if(window.__renderAccess){window.__renderAccess(B,{I,esc,toast});return;}
  if(USER.role==='company'){const c=COS.find(x=>x.id===USER.co);
   B.innerHTML='<div class="hd"><div><h1>บัญชีแอดของฉัน</h1><p class="mut">'+esc(c.n)+' · เห็นและจัดการได้เฉพาะบัญชีของบริษัทนี้</p></div><span class="pill ok"><span class="dot"></span>ใช้งานได้</span></div>'+
   '<div class="g3" style="margin-top:14px"><div class="kpi"><div class="xs mut">โควตาบัญชีแอด</div><div class="v">'+c.quota+' บัญชี</div>'+quotaBar(c)+'</div><div class="kpi"><div class="xs mut">เวลาที่ใช้งานได้</div><div class="v">'+(c.hours?c.hours.join('-')+' น.':'ตลอดเวลา')+'</div></div><div class="kpi"><div class="xs mut">สิทธิ์หมดอายุ</div><div class="v">'+new Date(c.exp).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+'</div></div></div>'+
