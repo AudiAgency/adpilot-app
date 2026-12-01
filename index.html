@@ -2150,6 +2150,18 @@ html{scroll-behavior:auto}
 #fbg .st{font-size:12px;color:#5b6b85;margin-top:14px;min-height:18px}
 #fbg .er{color:#b42318}
 #fbg .ft{font-size:11px;color:#8a97ab;margin-top:18px;display:flex;gap:6px;align-items:center;justify-content:center}
+#fbg{overflow:auto}
+#fbg .bx{max-height:calc(100vh - 32px);display:flex;flex-direction:column}
+#fbgBody{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+#fbg .fbq{display:flex;align-items:center;gap:8px;background:#f3f6fb;border-radius:999px;padding:0 14px;color:#5b6b85}
+#fbg .fbq input{flex:1;border:0;background:none;font:13px Prompt,system-ui,sans-serif;padding:10px 0;outline:0;color:#0f2142;min-width:0}
+#fbg .fbl{overflow-y:auto;min-height:80px;max-height:min(46vh,420px);display:flex;flex-direction:column;gap:6px;text-align:left;padding-right:2px;overscroll-behavior:contain}
+#fbg .fbi{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#f7f9fc;cursor:pointer;border:1px solid transparent}
+#fbg .fbi.on{background:#eaf0fb;border-color:#c9d6ee}
+#fbg .fbi input{width:16px;height:16px;accent-color:#0f2142;flex:none}
+#fbg .fbi span{display:flex;flex-direction:column;font-size:13px;font-weight:500;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+#fbg .fbi small{font-size:11px;color:#5b6b85;font-weight:400}
+#fbg .fbn{font-size:12px;color:#8a97ab;text-align:center;padding:16px}
 </style>
 <div id="fbg"><div class="bx">
  <img class="lo" src="icons/icon-192.png" alt="AdPilot">
@@ -2161,7 +2173,7 @@ html{scroll-behavior:auto}
 </div></div>
 <script>
 (()=>{
-const APP_ID='1160094993550454',V='v23.0',GR='https://graph.facebook.com/'+V+'/';
+const APP_ID='1160094993550454',CFG='',V='v23.0',GR='https://graph.facebook.com/'+V+'/';
 const $g=id=>document.getElementById(id);let TOK=null,ME='';
 const st=(t,err)=>{const e=$g('fbgSt');e.textContent=t;e.className='st'+(err?' er':'');};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2206,20 +2218,33 @@ function start(d){window.__REAL=d;try{sessionStorage.setItem('ap-user','owner.ad
  const sc=document.createElement('script');sc.textContent=$g('appMain').textContent;document.body.appendChild(sc);
  $g('fbg').hidden=true;
  if(ME){const n=$g('uName'),r=$g('uRole'),a=$g('uAv');if(n)n.textContent=ME;if(r)r.textContent='Facebook · เจ้าของระบบ';if(a)a.textContent=ME.slice(0,2).toUpperCase();}
- const lo=$g('logout');if(lo)lo.onclick=()=>{try{sessionStorage.clear();localStorage.removeItem('ap-live-acc');}catch(e){}window.FB?FB.logout(()=>location.reload()):location.reload();};}
-async function go(acc){$g('fbgBody').innerHTML='';try{const d=await pull(acc);st('');start(d);}catch(e){st('ดึงข้อมูลไม่สำเร็จ: '+e.message,1);}}
+ const lo=$g('logout');if(lo)lo.onclick=()=>{try{sessionStorage.clear();}catch(e){}window.FB?FB.logout(()=>location.reload()):location.reload();};}
+async function go(acc,C){LS.set('ap-live-acc',acc.account_id);$g('fbgBody').innerHTML='';st('กำลังดึงข้อมูล '+acc.name+'...');
+ window.__ACCTS=(C||[acc]).map(a=>({n:a.name,id:'act_'+a.account_id}));
+ window.__onAcct=id=>{if(id==='__manage'){try{sessionStorage.setItem('ap-pick','1');}catch(e){}location.reload();return true;}
+  if(id!=='act_'+acc.account_id){LS.set('ap-live-acc',id.slice(4));location.reload();return true;}return false;};
+ try{const d=await pull(acc);st('');start(d);}catch(e){st('ดึงข้อมูลไม่สำเร็จ: '+e.message,1);}}
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function picker(L,pre){const sel=new Set(pre);st('');
+ $g('fbgBody').innerHTML='<div class="fbq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fbgQ" placeholder="ค้นหาชื่อหรือเลขบัญชี ('+L.length+' บัญชี)"></div><div class="fbl" id="fbgL"></div><button class="fbb" id="fbgGo"></button>';
+ const draw=()=>{const q=($g('fbgQ').value||'').trim().toLowerCase();
+  $g('fbgL').innerHTML=L.map((a,i)=>[a,i]).filter(([a])=>!q||(a.name+' '+a.account_id).toLowerCase().includes(q)).map(([a,i])=>'<label class="fbi'+(sel.has(a.account_id)?' on':'')+'"><input type="checkbox" data-i="'+i+'"'+(sel.has(a.account_id)?' checked':'')+'><span>'+esc(a.name)+'<small>act_'+esc(a.account_id)+' · '+esc(a.currency)+'</small></span></label>').join('')||'<div class="fbn">ไม่พบบัญชี</div>';
+  const n=sel.size;$g('fbgGo').disabled=!n;$g('fbgGo').textContent=n?'เชื่อมต่อ '+n+' บัญชี':'เลือกอย่างน้อย 1 บัญชี';};
+ $g('fbgQ').oninput=draw;
+ $g('fbgL').onchange=e=>{const c=e.target.closest('[data-i]');if(!c)return;const id=L[+c.dataset.i].account_id;c.checked?sel.add(id):sel.delete(id);c.closest('.fbi').classList.toggle('on',c.checked);const n=sel.size;$g('fbgGo').disabled=!n;$g('fbgGo').textContent=n?'เชื่อมต่อ '+n+' บัญชี':'เลือกอย่างน้อย 1 บัญชี';};
+ $g('fbgGo').onclick=()=>{const C=L.filter(a=>sel.has(a.account_id));LS.set('ap-live-accs',C.map(a=>a.account_id));const cur=LS.get('ap-live-acc','');go(C.find(a=>a.account_id===cur)||C[0],C);};
+ draw();setTimeout(()=>$g('fbgQ').focus(),50);}
 async function afterLogin(){st('กำลังตรวจสิทธิ์บัญชีโฆษณา...');
- try{try{ME=(await G('me',{fields:'name'})).name||'';}catch(e){}const L=(await G('me/adaccounts',{fields:'account_id,name,currency,account_status',limit:200})).filter(a=>a.account_status!==2&&a.account_status!==101);
+ try{try{ME=(await G('me',{fields:'name'})).name||'';}catch(e){}const L=(await G('me/adaccounts',{fields:'account_id,name,currency,account_status',limit:200})).filter(a=>a.account_status!==2&&a.account_status!==101).sort((a,b)=>a.name.localeCompare(b.name,'th'));
   if(!L.length){st('บัญชี Facebook นี้ยังไม่มีสิทธิ์ในบัญชีโฆษณาใดเลย',1);return;}
-  let saved=null;try{saved=localStorage.getItem('ap-live-acc');}catch(e){}
-  const pick=L.find(a=>a.account_id===saved);if(pick||L.length===1)return go(pick||L[0]);
-  st('เลือกบัญชีโฆษณาที่ต้องการดู');
-  $g('fbgBody').innerHTML=L.map((a,i)=>'<button class="fbb fbac" data-i="'+i+'"><span>'+esc(a.name)+'<br><small>act_'+esc(a.account_id)+' · '+esc(a.currency)+'</small></span><span>›</span></button>').join('');
-  $g('fbgBody').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const a=L[+b.dataset.i];try{localStorage.setItem('ap-live-acc',a.account_id);}catch(x){}go(a);};
+  if(L.length===1)return go(L[0],L);
+  const C=L.filter(a=>LS.get('ap-live-accs',[]).includes(a.account_id));let again=false;try{again=sessionStorage.getItem('ap-pick')==='1';sessionStorage.removeItem('ap-pick');}catch(e){}
+  if(!C.length||again)return picker(L,C.map(a=>a.account_id));
+  const cur=LS.get('ap-live-acc','');go(C.find(a=>a.account_id===cur)||C[0],C);
  }catch(e){st('ตรวจสิทธิ์ไม่สำเร็จ: '+e.message,1);}}
 function onStatus(r){if(r&&r.status==='connected'){TOK=r.authResponse.accessToken;afterLogin();}else{st('');$g('fbgLogin').disabled=false;}}
 window.fbAsyncInit=()=>{FB.init({appId:APP_ID,cookie:true,xfbml:false,version:V});FB.getLoginStatus(onStatus);};
-$g('fbgLogin').onclick=()=>{$g('fbgLogin').disabled=true;st('กำลังเปิดหน้าต่าง Facebook...');FB.login(r=>{if(r.authResponse)onStatus(r);else{st('ยังไม่ได้เข้าสู่ระบบ',1);$g('fbgLogin').disabled=false;}},{scope:'ads_read'});};
+$g('fbgLogin').onclick=()=>{$g('fbgLogin').disabled=true;st('กำลังเปิดหน้าต่าง Facebook...');FB.login(r=>{if(r.authResponse)onStatus(r);else{st('ยังไม่ได้เข้าสู่ระบบ',1);$g('fbgLogin').disabled=false;}},CFG?{config_id:CFG}:{scope:'ads_read'});};
 if(location.protocol==='file:'&&!window.__FBMOCK){st('เปิดผ่านลิงก์ https เท่านั้น',1);return;}
 const s=document.createElement('script');s.async=true;s.defer=true;s.crossOrigin='anonymous';s.src='https://connect.facebook.net/en_US/sdk.js';s.onerror=()=>st('โหลด Facebook ไม่สำเร็จ ลองปิดตัวบล็อกโฆษณาแล้วรีเฟรช',1);document.head.appendChild(s);
 })();
@@ -2993,7 +3018,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
 /* ---- auth + permissions (prototype) ---- */
 const OWNER={emails:/*OWNERS*/['owner.adpilot@gmail.com']/*/OWNERS*/,name:'เจ้าของระบบ'};
 const COS=[
- {id:'real',n:REAL.account.name+' (บัญชีจริง)',emails:[],quota:1,on:true,approve:false,hours:null,exp:'2027-12-31',accts:[{n:REAL.account.name,id:RID,st:'active',by:'owner'}]}];
+ {id:'real',n:window.__ACCTS?'บัญชีที่เชื่อมต่อ':REAL.account.name+' (บัญชีจริง)',emails:[],quota:1,on:true,approve:false,hours:null,exp:'2027-12-31',accts:(window.__ACCTS||[{n:REAL.account.name,id:RID}]).map(a=>({n:a.n,id:a.id,st:'active',by:'owner'}))}];
 const ALOG=[];
 let USER=null,ACT=null;
 const coOf=e=>COS.find(c=>c.emails.includes(e));
@@ -3019,8 +3044,8 @@ function applyUser(){$('uAv').textContent=USER.role==='owner'?'OW':USER.name.sli
  $('grpAdm').textContent=USER.role==='owner'?'ผู้ดูแลระบบ':'บัญชีของฉัน';$('navAcc').textContent=USER.role==='owner'?'สิทธิ์และบัญชีแอด':'บัญชีแอดของฉัน';VIEWS.access=$('navAcc').textContent;
  renderActSel();renderAccess();route();}
 function renderActSel(){const L=myAccts();if(!L.find(a=>a.id===ACT))ACT=L[0]?(L.find(a=>(a.id===RID)===REALON)||L[0]).id:null;
- $('actSel').innerHTML=L.length?(USER.role==='owner'?COS.filter(c=>c.accts.some(a=>a.st==='active')).map(c=>'<optgroup label="'+esc(c.n)+'">'+c.accts.filter(a=>a.st==='active').map(a=>'<option value="'+a.id+'"'+(a.id===ACT?' selected':'')+'>'+esc(a.n)+' · '+a.id+'</option>').join('')+'</optgroup>').join(''):L.map(a=>'<option value="'+a.id+'"'+(a.id===ACT?' selected':'')+'>'+esc(a.n)+' · '+a.id+'</option>').join('')):'<option>ยังไม่มีบัญชีโฆษณา</option>';}
-$('actSel').onchange=e=>{ACT=e.target.value;const a=myAccts().find(x=>x.id===ACT);if(a)toast('ใช้บัญชี '+a.n,1);};
+ $('actSel').innerHTML=L.length?(USER.role==='owner'?COS.filter(c=>c.accts.some(a=>a.st==='active')).map(c=>'<optgroup label="'+esc(c.n)+'">'+c.accts.filter(a=>a.st==='active').map(a=>'<option value="'+a.id+'"'+(a.id===ACT?' selected':'')+'>'+esc(a.n)+' · '+a.id+'</option>').join('')+'</optgroup>').join(''):L.map(a=>'<option value="'+a.id+'"'+(a.id===ACT?' selected':'')+'>'+esc(a.n)+' · '+a.id+'</option>').join('')):'<option>ยังไม่มีบัญชีโฆษณา</option>';if(window.__onAcct)$('actSel').insertAdjacentHTML('beforeend','<option value="__manage">+ เลือกบัญชีที่เชื่อมต่อ</option>');}
+$('actSel').onchange=e=>{if(window.__onAcct&&window.__onAcct(e.target.value)){e.target.value=ACT;return;}ACT=e.target.value;const a=myAccts().find(x=>x.id===ACT);if(a)toast('ใช้บัญชี '+a.n,1);};
 $('logout').onclick=()=>{USER=null;document.body.classList.remove('sb-open');try{sessionStorage.removeItem('ap-user');}catch(e){}renderLogin();$('login').hidden=false;};
 const okId=v=>{v=v.trim();if(/^\d{6,20}$/.test(v))v='act_'+v;return /^act_\d{6,20}$/.test(v)?v:null;};
 function dupId(id){return COS.find(c=>c.accts.some(a=>a.id===id));}
