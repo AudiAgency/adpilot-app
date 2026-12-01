@@ -2194,7 +2194,8 @@ header.top h1,header.top .ttl{font-weight:700}
 .hk-chip .vi{width:13px;height:13px}.hk-chip b{font-weight:700}
 .hk-chip.on{border-color:currentColor;box-shadow:0 2px 8px rgba(30,27,75,.12)}
 .hk-clr{background:#fff;color:var(--navy,#1e1b4b);border-color:#e4e0f5}
-#ctl.hf-on .crow.hf-x{opacity:.3}
+#ctl.hf-on .crow.hf-x{display:none!important}
+#ctl.hf-on .cgrp.hf-empty{display:none!important}
 
 /* R42 solid frosted top bar (content was showing through) */
 header.top{background:light-dark(rgba(244,242,251,.94),rgba(13,11,26,.94))!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;box-shadow:0 8px 18px -14px rgba(30,27,75,.35)!important;border-radius:0 0 18px 18px}
@@ -3982,7 +3983,7 @@ function renderCtl(){$('ctl').innerHTML='<details class="ct-help"'+(CTH?' open':
  '<div class="n c-res" data-l="ผลลัพธ์"><b class="num">'+c.res+'</b></div><div class="n c-cpa" data-l="'+(REALON?'ทุน/แชท':'CPA')+'"><b class="num">'+(c.cpa?c.cpa+' ฿':'-')+'</b></div><div class="n c-roas" data-l="ROAS"><b class="num '+(c.roas>=4?'up':c.roas&&c.roas<2?'dn':'')+'">'+(c.roas||'-')+'</b></div>'+
  '<div class="hint hk-'+h.k+'"><span class="hk">'+I(HK[h.k][1],'s')+HK[h.k][0]+'</span><div class="hb"><b>'+h.t+'</b><small>'+h.w+'</small></div>'+(h.bud&&c.bud?'<button data-a="ai" data-b="'+h.bud+'">ทำตาม</button>':'')+'</div></div>'+close;}).join('');
  {const cnt={};CTL.forEach(c=>{const k=hint({...c,on:cur(c).on}).k;cnt[k]=(cnt[k]||0)+1;});const hd=$('ctl').querySelector('.ct-hd');if(hd)hd.insertAdjacentHTML('beforebegin','<div class="hk-bar"><span class="mut">AI แนะนำ แยกตามหมวด</span>'+['up','dn','keep','info','wait','off'].filter(k=>cnt[k]).map(k=>'<button class="hk-chip hk-'+k+(HF===k?' on':'')+'" data-hf="'+k+'">'+I(HK[k][1],'s')+HK[k][0]+' <b>'+cnt[k]+'</b></button>').join('')+(HF?'<button class="hk-clr" data-hf="">ดูทั้งหมด</button>':'')+'</div>');
-  $('ctl').classList.toggle('hf-on',!!HF);$('ctl').querySelectorAll('.crow').forEach(r=>{const h=r.querySelector('.hint');r.classList.toggle('hf-x',!!HF&&!(h&&h.classList.contains('hk-'+HF)));});}
+  $('ctl').classList.toggle('hf-on',!!HF);$('ctl').querySelectorAll('.crow').forEach(r=>{const h=r.querySelector('.hint');r.classList.toggle('hf-x',!!HF&&!(h&&h.classList.contains('hk-'+HF)));});$('ctl').querySelectorAll('.cgrp').forEach(g=>g.classList.toggle('hf-empty',!!HF&&!g.querySelector('.crow:not(.hf-x)')));}
  const n=Object.keys(PEND).length;$('pbar').hidden=!n;$('ptx').textContent='มีการเปลี่ยนแปลง '+n+' รายการ ยังไม่ได้ส่งไป Meta';
  $('hist').innerHTML=HIST.slice(0,8).map(h=>'<div><time>'+h[0]+'</time><span>'+esc(h[1])+'</span></div>').join('');}
 function setP(id,k,val){const c=CTL.find(x=>x.id===id);const p={...(PEND[id]||{}),[k]:val};if(p.on===c.on)delete p.on;if(p.bud===c.bud)delete p.bud;if(Object.keys(p).length)PEND[id]=p;else delete PEND[id];renderCtl();}
