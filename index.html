@@ -2255,6 +2255,55 @@ header.top{background:light-dark(rgba(244,242,251,.94),rgba(13,11,26,.94))!impor
 .rid{display:inline-block;margin:2px 0 1px;font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:#7a6bc4;background:light-dark(#f1edff,#231d4d);border-radius:6px;padding:1px 7px;cursor:copy;letter-spacing:.2px}
 .rid:hover{background:light-dark(#e4dcff,#2f2766);color:#5b3fd6}
 .pfn .rid{display:table;margin-top:3px}
+
+/* R44 setup page in naming/template style */
+#setHead{background:linear-gradient(135deg,#1e1b4b,#2c2470 60%,#3b2a9e)!important;color:#e9e5ff;box-shadow:0 18px 36px -22px rgba(30,27,75,.8)!important}
+#setHead #briefCard{background:transparent!important;box-shadow:none!important;color:inherit}
+#setHead .br-h h1{color:#fff!important}#setHead .br-h p,#setHead .br-h .mut{color:#b7afe6!important}
+#setHead .br-av{background:rgba(255,255,255,.14)!important;color:#ffd9c2!important}
+#setHead .br-h button:not(.on),#setHead .br-h .seg button:not(.on){color:#d9d3ff!important;background:rgba(255,255,255,.07)!important}
+#setHead .br-h button.on{background:#fff!important;color:#1e1b4b!important}
+#setHead textarea{background:rgba(255,255,255,.96)!important;color:#1e1b4b!important;border-color:transparent!important}
+#setHead #run{background:linear-gradient(135deg,#8b6cff,#6c4df6)!important;color:#fff!important;box-shadow:0 10px 24px -12px rgba(139,108,255,.9)!important}
+#setHead .br-meta,#setHead .br-meta *{color:#c9c2f0}
+#setHead .br-meta b,#setHead .br-meta strong{color:#fff!important}
+#setHead .br-meta span,#setHead .br-meta .chip,#setHead .br-meta button{background:rgba(255,255,255,.09)!important;border-color:transparent!important;color:#e9e5ff!important}
+#setHead #stepnav{background:transparent!important;box-shadow:none!important;border-top:1px solid rgba(255,255,255,.12)}
+#setHead #stepnav button{color:#d9d3ff!important;background:transparent!important}
+#setHead #stepnav button b,#setHead #stepnav button strong{color:#fff!important}
+#setHead #stepnav button small,#setHead #stepnav button .mut{color:#b7afe6!important}
+#setHead #stepnav button.on{background:rgba(255,255,255,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important}
+#setHead #stepnav button.on::after{background:#ffd9c2!important}
+#setupMain>.card.step{padding:0!important;overflow:hidden;border-radius:24px!important;outline:2px solid #6c4df6;box-shadow:0 20px 40px -22px rgba(108,77,246,.45)!important}
+#setupMain>.card.step>*:not(.sec-h){margin-left:18px!important;margin-right:18px!important}
+#setupMain>.card.step>.wz-f{margin-bottom:16px!important}
+#setupMain>.card.step>.sec-h{margin:0 0 14px!important;padding:14px 18px!important;background:linear-gradient(135deg,#1e1b4b,#3b2a9e)!important;color:#fff;border:0!important}
+#setupMain>.card.step>.sec-h h2{color:#fff!important}
+#setupMain>.card.step>.sec-h .n{background:rgba(255,255,255,.14)!important;color:#ffd9c2!important}
+#setupMain>.card.step>.sec-h .pill{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:transparent!important}
+#setupMain #tok{background:linear-gradient(135deg,#1e1b4b,#2c2470 60%,#3b2a9e);border-radius:16px;padding:10px;gap:6px}
+#setupMain #tok button{border:0!important;border-radius:999px!important;background:rgba(255,255,255,.09)!important;color:#ffd9c2!important;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace!important;padding:5px 11px!important}
+#setupMain #tok button:hover{background:rgba(255,255,255,.2)!important}
+#setHead #mode{background:rgba(255,255,255,.08)!important;box-shadow:none!important}
+#setHead #mode .opt{background:transparent!important;color:#d9d3ff!important}#setHead #mode .opt *{color:inherit!important}
+#setHead #mode .opt.on{background:#fff!important;color:#1e1b4b!important}
+#setHead #mode .opt:not(.on):hover{background:rgba(255,255,255,.12)!important}
+
+/* R44 compact AI alerts balanced with chart */
+.dgrid>.dal{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.dgrid>.dal>#alerts{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding-right:4px;margin-right:-4px}
+.aln{gap:8px!important}
+.aln-top{padding:10px 12px!important;border-radius:14px!important}
+.aln-top .aln-who{font-size:13px!important;margin:6px 0 1px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aln-top p{margin:0;font-size:12px}.aln-do{margin-top:5px!important;font-size:12px!important}
+.aln-tag{font-size:10.5px!important;padding:2px 8px!important}
+.aln-g{gap:4px!important}.aln-gh{font-size:11.5px!important;margin-top:2px}
+.aln-i{grid-template-columns:24px minmax(0,1fr) 22px!important;gap:8px!important;padding:6px 8px!important;border-radius:10px!important;align-items:center}
+.aln-i .aln-ic{width:24px;height:24px;border-radius:8px}.aln-i .aln-ic .vi{width:13px;height:13px}
+.aln-i>div{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.aln-i>div b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aln-i>div span{font-size:11.5px}.aln-i>div em{font-size:11px;font-style:normal;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aln-i .aln-go{width:22px!important;height:22px!important;margin:0!important}.aln-i .aln-go .vi{width:12px;height:12px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4231,4 +4280,8 @@ const ct=$('ctl');const cd=ct&&(ct.closest('.card')||ct);if(cd)cd.before(n);}
 
 /* R43 copy entity id */
 document.addEventListener('click',e=>{const t=e.target.closest('.rid[data-cp]');if(!t)return;e.stopPropagation();try{navigator.clipboard.writeText(t.dataset.cp);}catch(x){}if(typeof toast==='function')toast('คัดลอก ID แล้ว',1);},true);
+
+/* R44 match alert card height to chart card */
+{const fit=()=>{const c=document.querySelector('#v-dashboard .dgrid>.dch'),a=document.querySelector('#v-dashboard .dgrid>.dal');if(!c||!a)return;if(innerWidth<1100||c.hidden||!c.offsetHeight){a.style.maxHeight='';return;}a.style.maxHeight=c.offsetHeight+'px';};
+ window.addEventListener('resize',fit);if(window.ResizeObserver){const c=document.querySelector('#v-dashboard .dgrid>.dch');if(c)new ResizeObserver(fit).observe(c);}setTimeout(fit,300);document.addEventListener('click',()=>setTimeout(fit,50));}
 </script>
