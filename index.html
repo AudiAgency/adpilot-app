@@ -2312,6 +2312,12 @@ header.top{background:light-dark(rgba(244,242,251,.94),rgba(13,11,26,.94))!impor
 #v-control [data-ctp="rule"] .rb>div{grid-column:auto!important}
 #v-control{height:auto!important;max-height:none!important;overflow:visible!important}#v-control .ct-lay{height:auto!important;max-height:none!important;flex:none!important}
 #v-control .ct-lay .card{contain:none!important;min-height:0!important}#v-control .ct-lay #rules{max-height:none!important;overflow:visible!important}#v-control .ct-lay .hist{max-height:none!important;overflow:visible!important}
+
+.fx-is[style*="#1e1b4b"]{grid-column:1/-1}
+.fx-sib{display:flex;flex-direction:column;gap:4px;margin:4px 0 6px}
+.fx-sib>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:light-dark(#fff,#1b1733);border-radius:10px;padding:5px 10px;font-size:12px}
+.fx-sib span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.fx-sib span .vi{width:13px;height:13px;color:#6c4df6;flex:none}
+.fx-sib b{font-weight:600;color:#1e1b4b;white-space:nowrap}.fx-sib small{color:var(--mut);white-space:nowrap}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3806,7 +3812,9 @@ function fixData(){if(!REALON||!REAL.ads)return null;const S={},C={};(REAL.adset
  const B={cpc:(bench('d').cpchat)||(sum(G,'chat')?sum(G,'sp')/sum(G,'chat'):null),ctr:sum(G,'imp')?sum(G,'clk')/sum(G,'imp')*100:0,c2c:sum(G,'clk')?sum(G,'chat')/sum(G,'clk')*100:0,hook:sum(Vh,'imp')?sum(Vh,'v3')/sum(Vh,'imp')*100:null,
   ret:V.length?[0,1,2,3,4].map(i=>{const n=V.reduce((t,x)=>t+x.ret[i]*x.vp,0),dn=sum(V,'vp');return dn?n/dn:0;}):null};
  const fc=f=>{const A=L.filter(x=>x.isV===f);const c=sum(A,'chat');return c?sum(A,'sp')/c:null;};B.fv=fc(true);B.fi=fc(false);
+ const ck=x=>{const c=x.cr;if(c.s)return's:'+c.s;const m=String(x.d.n||'').match(/id\.?\s*(\d{10,})/i);if(m)return'p:'+m[1];if(c.v)return'v:'+c.v;return'';};const KM={};L.forEach(x=>{x.k=ck(x);if(x.k)(KM[x.k]=KM[x.k]||[]).push(x);});
  const bad=L.filter(x=>x.d.st!=='ACTIVE'&&(x.chat===0||(B.cpc&&x.cpc>=B.cpc*1.3))).sort((a,b)=>b.sp-a.sp);
+ bad.forEach(x=>{x.sib=(x.k&&KM[x.k]||[]).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');});
  return{L,B,bad:bad.map(x=>Object.assign(x,{iss:fixIssues(x,B)}))};}
 function fxPts(x){const F=[null,.25,.5,.75,1],r1=v=>Math.round(v*10)/10;const O=F.map((f,i)=>{const t=i===0?3:x.vl?f*x.vl:null;return{i,t,lab:i===0?'3 วิ':Math.round(f*100)+'%',sec:t!=null?r1(t):null};});
  if(x.vl)O.sort((a,b)=>a.t-b.t);return O;}
@@ -3829,10 +3837,13 @@ function fixIssues(x,B){const R=[],P=v=>v==null?'-':(v<1?v.toFixed(2):v<10?v.toF
   x:[x.isV?'ลองทำเป็นรูปภาพก่อน-หลัง หรือ Carousel รีวิว จากเนื้อหาเดิม':'ลองทำวิดีโอสั้น 6–15 วิ จากภาพเดิม เปิดด้วยผลลัพธ์']});
  if(!x.isV&&!R.some(r=>r.z==='fmt'))R.push({z:'fmt',l:'รูปแบบ Creative',s:1,f:'เป็นรูปภาพ จึงไม่มีข้อมูลว่าคนดูถึงตรงไหน',x:['ถ้ามีวิดีโอเรื่องเดียวกัน ลองทดสอบคู่กัน จะเห็นว่าคนหลุดตรงไหน']});
  if(B.cpc&&x.chat===0&&x.sp<B.cpc*1.5)R.unshift({z:'data',l:'ข้อมูลยังน้อย',s:1,f:'ใช้ไป '+fm(x.sp)+' ฿ ยังไม่ถึง 1.5 เท่าของทุน/แชทเฉลี่ย ('+fm(B.cpc)+' ฿) อาจปิดเร็วเกินไป',x:['ถ้าภาพและข้อความดีอยู่แล้ว ลองเปิดใหม่ให้ใช้เงินอย่างน้อย 2 เท่าของทุน/แชทเฉลี่ยก่อนตัดสิน']});
+ if(x.sib&&x.sib.length){const S=x.sib,ch=S.reduce((t,y)=>t+y.chat,0),sp=S.reduce((t,y)=>t+y.sp,0),cp=ch?sp/ch:null,good=cp&&B.cpc&&cp<=B.cpc*1.1;
+  R.unshift({z:'sib',l:'ตัวเดียวกันยังเปิดอยู่ใน '+S.length+' Ad set',s:4,f:good?'ใน Ad set อื่นได้แชทดี ทุน/แชท '+fm(cp)+' ฿ (เฉลี่ย '+fm(B.cpc)+' ฿) แปลว่าตัวงานใช้ได้ ปัญหาน่าจะอยู่ที่กลุ่มเป้าหมายของ Ad set ที่ปิดไป':ch?'ใน Ad set อื่นทุน/แชท '+fm(cp)+' ฿ ยังแพงกว่าค่าเฉลี่ย ('+fm(B.cpc)+' ฿) ตัวงานน่าจะเป็นปัญหาจริง':'ใน Ad set อื่นใช้ไป '+fm(sp)+' ฿ ยังไม่ได้แชทเลย ตัวงานน่าจะเป็นปัญหาจริง',
+   sib:S.map(y=>({n:y.as.n||'',sp:y.sp,ch:y.chat,cp:y.cpc})),x:good?['คงตัวที่เปิดอยู่ไว้ ไม่ต้องแก้ Creative','ถ้าจะใช้ซ้ำ ใส่ใน Ad set ที่กลุ่มเป้าหมายคล้าย Ad set ที่ได้ผล']:['แก้ตามจุดด้านล่าง แล้วลองปิดตัวที่ยังเปิดอยู่ใน Ad set อื่นด้วย เพื่อไม่ให้เสียเงินซ้ำ']});}
  if(!R.length)R.push({z:'gen',l:'ภาพรวม',s:1,f:'ตัวชี้วัดของ Creative ใกล้ค่าเฉลี่ย ปัญหาน่าจะอยู่ที่ข้อเสนอหรือกลุ่มเป้าหมายมากกว่าตัวชิ้นงาน',x:['ลองเปลี่ยนข้อเสนอ เช่น ราคาพิเศษ ของแถม หรือประเมินฟรี','ลองใช้ Creative นี้กับกลุ่มเป้าหมายที่ได้แชทถูกกว่า']});
  return R.sort((a,b)=>b.s-a.s);}
-const FZ={v0:['#c23b4e','#fde8ea'],vm:['#a8651a','#fff2df'],cap:['#5b3fd6','#efebff'],ib:['#2a6fa8','#e5f1fb'],fmt:['#1f8a5b','#e3f6ec'],data:['#6b6890','#eeedf3'],gen:['#6b6890','#eeedf3']};
-const FZN={v0:'วิดีโอ 3 วิแรก',vm:'วิดีโอช่วงกลาง/ท้าย',cap:'แคปชั่น',ib:'หลังกดไม่ทัก',fmt:'รูปแบบ',data:'ข้อมูลน้อย',gen:'ข้อเสนอ/กลุ่มเป้าหมาย'};let FXF='';
+const FZ={sib:['#1e1b4b','#e7e3ff'],v0:['#c23b4e','#fde8ea'],vm:['#a8651a','#fff2df'],cap:['#5b3fd6','#efebff'],ib:['#2a6fa8','#e5f1fb'],fmt:['#1f8a5b','#e3f6ec'],data:['#6b6890','#eeedf3'],gen:['#6b6890','#eeedf3']};
+const FZN={sib:'ยังเปิดอยู่ใน Ad set อื่น',v0:'วิดีโอ 3 วิแรก',vm:'วิดีโอช่วงกลาง/ท้าย',cap:'แคปชั่น',ib:'หลังกดไม่ทัก',fmt:'รูปแบบ',data:'ข้อมูลน้อย',gen:'ข้อเสนอ/กลุ่มเป้าหมาย'};let FXF='';
 function renderFix(){const box=$('fixBox');if(!box)return;const F=fixData();if(!F){box.innerHTML='<p class="xs mut">ยังไม่มีข้อมูลจริง</p>';return;}
  $('fixRg').textContent='ข้อมูลช่วง '+rgTxt(REAL.range);$('fixN').textContent=F.bad.length?F.bad.length+' ชิ้น · ใช้ไปรวม '+fm(F.bad.reduce((t,x)=>t+x.sp,0))+' ฿':'';
  if(!F.bad.length){box.innerHTML='<p class="xs mut">ไม่มี Creative MSG ที่ปิดแล้วและได้แชทน้อยหรือทุนแพงในช่วงนี้</p>';return;}
@@ -3843,7 +3854,7 @@ function renderFix(){const box=$('fixBox');if(!box)return;const F=fixData();if(!
   const ret=x.ret?(()=>{const O=fxPts(x),mx=Math.max(...x.ret,...(B.ret||[0]))||1;return'<div class="fx-ret" title="สัดส่วนคนดูที่เหลือ เทียบจำนวนคนกดเล่น · ขีดเข้ม = ค่าเฉลี่ยบัญชี">'+O.map(o=>{const v=x.ret[o.i],b=B.ret?B.ret[o.i]:null,h=Math.max(4,v/mx*100);return'<div class="fr"><div class="fb2"><i style="height:'+h+'%"'+(b!=null&&v<b*0.8?' class="lo"':'')+'></i>'+(b!=null?'<em style="bottom:'+Math.min(98,b/mx*100)+'%"></em>':'')+'</div><b>'+Math.round(v*100)+'%</b><small>'+(x.vl?(o.i===0?'3 วิ':o.sec+' วิ'):o.lab)+'</small></div>';}).join('')+'</div>';})():'';
   return'<article class="fx-c"><div class="fx-t">'+pvImg(c.img,x.isV,u)+'</div><div class="fx-i"><h4>'+esc(x.d.n)+'</h4><p class="xs mut fx-sub">'+esc(x.as.n||'')+'</p>'+
    '<div class="fx-m"><span>ใช้ไป <b>'+fm(x.sp)+' ฿</b></span><span>แชท <b>'+x.chat+'</b></span><span class="'+(x.cpc?'dn':'')+'">ทุน/แชท <b>'+(x.cpc?fm(x.cpc)+' ฿':'ไม่มีแชท')+'</b></span><span>CTR <b>'+x.ctr.toFixed(2)+'%</b></span>'+(x.hook!=null?'<span>ดูเกิน 3 วิ <b>'+x.hook.toFixed(1)+'%</b></span>':'')+(dt?'<span>ปิด <b>'+dt+'</b></span>':'')+'<span>'+(x.isV?'วิดีโอ'+(x.vl?' '+Math.round(x.vl)+' วิ':''):'รูปภาพ')+'</span></div>'+ret+'</div>'+
-   '<div class="fx-iss">'+x.iss.map(i=>'<div class="fx-is" style="--c:'+FZ[i.z][0]+';--b:'+FZ[i.z][1]+'"><div class="fx-h"><span class="fx-z">'+i.l+'</span></div><p class="fx-f">'+i.f+'</p>'+(i.q?'<p class="fx-q">“'+esc(i.q)+'”</p>':'')+'<ul>'+i.x.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>').join('')+'</div></article>';}).join('');
+   '<div class="fx-iss">'+x.iss.map(i=>'<div class="fx-is" style="--c:'+FZ[i.z][0]+';--b:'+FZ[i.z][1]+'"><div class="fx-h"><span class="fx-z">'+i.l+'</span></div><p class="fx-f">'+i.f+'</p>'+(i.q?'<p class="fx-q">“'+esc(i.q)+'”</p>':'')+(i.sib?'<div class="fx-sib">'+i.sib.map(y=>'<div><span>'+I('users','s')+esc(y.n)+'</span><b>'+(y.ch?y.ch+' แชท · '+fm(y.cp)+' ฿':'ยังไม่มีแชท')+'</b><small>ใช้ไป '+fm(y.sp)+' ฿</small></div>').join('')+'</div>':'')+'<ul>'+i.x.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>').join('')+'</div></article>';}).join('');
  box.innerHTML=head+'<div class="fx-g">'+cards+'</div>';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fz]');if(!b||!b.closest('#fixBox'))return;FXF=FXF===b.dataset.fz?'':b.dataset.fz;renderFix();});
 (()=>{try{const F=fixData();const el=$('dtFixN');if(el)el.textContent=F&&F.bad.length?F.bad.length:'';}catch(e){}})();
