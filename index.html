@@ -2015,6 +2015,8 @@ header.top{z-index:40!important}
 .ct-help ul{margin:4px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px;color:var(--mut);margin-top:8px!important}@media(max-width:1100px){.ct-help ul{grid-template-columns:1fr}}.ct-help li b{color:var(--ink)}
 .cc.cg-h [data-l]:not(.hint)::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.2;margin-bottom:1px}
 .cc.cg-h .steps{flex-wrap:wrap}.cc.cg-h .steps::before{width:100%}
+.bc2-pv,.bc2-pv.v{aspect-ratio:9/16;min-height:0!important;height:auto;align-self:start}.bc2-pv iframe,.bc2-pv .bth2{width:100%;height:100%;min-height:0!important}
+.bc2-pv{background:var(--sf)!important;display:grid;place-items:center}.bc2-pv iframe{background:transparent!important}.bc2-pv .bth2{background:var(--sf)!important;color:var(--mut)}.bc2-pv .bth2 img{object-fit:contain!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2619,7 +2621,7 @@ async function pull(acc,quiet){
  const id='act_'+acc.account_id,RGx=liveRange(),since=RGx.since,until=RGx.until,tr=JSON.stringify({since,until});
  const nd=Math.round((new Date(until+'T00:00:00')-new Date(since+'T00:00:00'))/864e5)+1,s0=new Date(since+'T00:00:00');s0.setDate(s0.getDate()-nd);
  const trD=JSON.stringify({since:ymd(s0),until});
- const ck='ap-live-'+id+'-'+since+'-'+until;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<10*60e3)return c.d;}catch(e){}
+ const ck='ap-live-v2-'+id+'-'+since+'-'+until;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<10*60e3)return c.d;}catch(e){}
  const div=NODEC.includes(acc.currency)?1:100;const bud=v=>v?num(v)/div:0;
  const IF0='spend,impressions,reach,ctr,inline_link_clicks,actions,video_thruplay_watched_actions,video_play_actions,video_continuous_2_sec_watched_actions',IF=IF0+',video_p25_watched_actions,video_p50_watched_actions,video_p75_watched_actions,video_p95_watched_actions,video_p100_watched_actions,video_avg_time_watched_actions';
  const ins=(level,extra,more)=>G(id+'/insights',{level,time_range:tr,fields:extra+','+IF,limit:500,...(more||{})}).catch(e=>{console.warn('insights retry without video depth',level,e);return G(id+'/insights',{level,time_range:tr,fields:extra+','+IF0,limit:500,...(more||{})});});
@@ -2681,7 +2683,7 @@ async function go(acc,C){C=C||[acc];const all=C.length>1&&LS.get('ap-live-acc','
  const curId=all?'act___all':'act_'+acc.account_id;
  window.__onAcct=id=>{if(id==='__manage'){try{sessionStorage.setItem('ap-pick','1');}catch(e){}location.reload();return true;}
   if(id!==curId){LS.set('ap-live-acc',id.slice(4));location.reload();return true;}return false;};
- const RGg=liveRange(),LK='ap-live-cache-'+curId+'-'+RGg.since+'-'+RGg.until;let cached=null;try{const c=JSON.parse(localStorage.getItem(LK)||'null');if(c&&c.d&&Date.now()-c.t<12*3600e3)cached=c;}catch(e){}
+ const RGg=liveRange(),LK='ap-live-cache-v2-'+curId+'-'+RGg.since+'-'+RGg.until;let cached=null;try{const c=JSON.parse(localStorage.getItem(LK)||'null');if(c&&c.d&&Date.now()-c.t<12*3600e3)cached=c;}catch(e){}
  const putC=d=>{try{Object.keys(localStorage).filter(k=>k.startsWith('ap-live-cache-')&&k!==LK).forEach(k=>localStorage.removeItem(k));localStorage.setItem(LK,JSON.stringify({t:Date.now(),d}));}catch(e){}};
  if(cached&&Date.now()-cached.t<10*60e3){st('');start(cached.d);return;}
  let bg=false;if(cached){bg=true;st('');start(cached.d);const hm=new Date(cached.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});const b=document.createElement('div');b.id='apUpd';b.className='ap-upd';b.innerHTML='<span class="sp"></span><span>แสดงข้อมูลเมื่อ '+hm+' น. · กำลังอัปเดตข้อมูลล่าสุด...</span>';document.body.appendChild(b);}
