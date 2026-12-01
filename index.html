@@ -2276,7 +2276,7 @@ const act=(a,t)=>{const x=(a||[]).find(y=>y.action_type===t);return x?num(x.valu
 const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 /* ---- AdPilot permissions (Supabase). Inserted into fb_gate.html by build_public.py ---- */
-const SBU='',SBK='',PERM_ON=/^https:\/\//.test(SBU);
+const SBU='https://lnydoaeubctdyyopsckd.supabase.co',SBK='sb_publishable_IUwztcJA9CLyifJVbftakA_ttdKhrI1',PERM_ON=/^https:\/\//.test(SBU);
 let sb=null,PTOK=null;
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('โหลด '+src.split('/')[2]+' ไม่สำเร็จ'));document.head.appendChild(s);});
 const chk=r=>{if(r&&r.error)throw new Error(r.error.message);return r?r.data:null;};
