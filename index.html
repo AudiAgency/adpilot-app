@@ -1749,6 +1749,89 @@ html{scroll-behavior:auto}
 @media(max-width:760px){.live-b{display:none}}
 @media(min-width:1101px) and (max-width:1500px){#v-control .crow{grid-template-columns:40px minmax(0,1.6fr) 76px 160px minmax(96px,1fr) 56px 64px;grid-template-areas:"sw nm bd st sp rs cp" ". ht ht ht ht ht ro";row-gap:4px;column-gap:10px;padding:6px 8px!important}
 #v-control .crow>.steps{align-self:center}#v-control .crow>.hint{padding:4px 10px}#v-control .crow>.c-roas{flex-direction:row;align-items:center;gap:4px}}
+
+/* R19: KPI groups + date range */
+.kgs{display:grid;grid-template-columns:5fr 5fr 3fr;gap:10px;margin:12px 0 10px}
+.kg{min-width:0;display:flex;flex-direction:column;gap:6px}
+.kgh{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mut);padding-left:4px}
+.kgh small{font-weight:400}
+.kgh .vi{width:14px;height:14px}
+.kgc{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.kg3 .kgc{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kgs .kpi{border:0;cursor:pointer;font:inherit;transition:box-shadow .2s,background-color .2s;min-width:0;padding:11px 12px}
+.kgs .kpi:hover{box-shadow:var(--sh2)}
+.kgs .kpi.on{background:color-mix(in srgb,var(--kc) 9%,var(--bg))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--kc) 55%,transparent),var(--sh)}
+.kgs .kpi .kl{padding-right:30px;font-size:12px;line-height:1.35;overflow-wrap:break-word}
+.kgs .kpi .v{white-space:normal;overflow-wrap:anywhere}
+.kgs .kpi .c{line-height:1.35}
+.kgs .kpi .ki{width:22px;height:22px;right:8px;top:9px}.kgs .kpi .ki .vi{width:12px;height:12px}
+.kgs .kpi .kl{padding-right:24px;font-size:11.5px}
+@media(min-width:1600px){.kgs .kpi{padding:10px 10px}.kgs .kpi .v{font-size:17px!important}.kgs .kpi .c{font-size:11px}}
+.kgs .kav{background:linear-gradient(160deg,color-mix(in srgb,var(--kc) 7%,var(--bg)),var(--bg))!important}
+@media(max-width:1599px){.kgs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.kgc{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kgs .kpi .c small{display:none}}
+.d-r{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:flex-end}
+.rg{position:relative}
+.rg-b{display:flex;align-items:center;gap:8px;border:0;background:var(--bg);box-shadow:var(--sh);border-radius:999px;padding:7px 12px 7px 14px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.rg-b .rg-t{display:flex;flex-direction:column;line-height:1.2}
+.rg-b b{font-size:12.5px;font-weight:600}.rg-b small{font-size:11px;color:var(--mut)}
+.rg-b>.vi:last-child{transform:rotate(90deg);width:14px;height:14px;color:var(--mut)}
+.rg-m{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:var(--bg);border-radius:18px;box-shadow:0 12px 36px rgba(15,33,66,.16);padding:12px;width:300px;max-width:calc(100vw - 32px)}
+.rg-p{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rg-p button{border:0;border-radius:12px;background:var(--sf);padding:8px 10px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;text-align:left}
+.rg-p button.on{background:var(--nv,#0f2142);color:#fff}
+.rg-c{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.rg-cr{display:flex;gap:6px;align-items:center}.rg-cr .inp{flex:1;min-width:0;padding:6px 8px;font-size:12px}
+.rg-fix{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);background:var(--bg);border-radius:999px;padding:7px 12px;box-shadow:var(--sh)}
+@media(max-width:760px){.d-r{justify-content:flex-start;width:100%}.rg-m{left:0;right:auto}}
+
+/* R19: status switch */
+.stw{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin-right:6px;font-style:normal}
+.stw i{position:relative;width:24px;height:14px;border-radius:999px;background:#cbd3df;flex:none}
+.stw i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.stw em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--mut)}
+.stw.on i{background:#3f9a72;animation:stwOn .6s cubic-bezier(.3,1.4,.5,1) both}
+.stw.on i::after{transform:translateX(10px);animation:stwKnob .6s cubic-bezier(.3,1.4,.5,1) both}
+.stw.on em{color:#2f7d5b}
+.stw.iss i{background:#d9825f}
+.stw.off i{animation:stwOff .45s ease both}
+@keyframes stwKnob{from{transform:translateX(0)}to{transform:translateX(10px)}}
+@keyframes stwOn{from{background:#cbd3df}to{background:#3f9a72}}
+@keyframes stwOff{from{background:#7fbf9f}to{background:#cbd3df}}
+.sdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}.sdot.on{background:#3f9a72}.sdot.off{background:#a4aebd}
+.tr-n .stw{margin-right:4px}.pfn .stw{margin:0 6px}
+@media(prefers-reduced-motion:reduce){.stw i,.stw i::after{animation:none!important}}
+/* R19: control cards balanced + full user label */
+@media(min-width:1021px){
+ #v-control>.lay{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important;grid-template-areas:"r s" "h s";grid-template-rows:1fr 176px;align-items:stretch;gap:12px}
+ #v-control>.lay>div:first-child>.card:nth-child(1){contain:size;min-height:320px;display:flex;flex-direction:column;margin:0!important}
+ #v-control>.lay>div:first-child>.card:nth-child(1) #rules{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
+ #v-control>.lay>div:first-child,#v-control>.lay>aside.side{display:contents}
+ #v-control>.lay>div:first-child>.card:nth-child(1){grid-area:r}
+ #v-control>.lay>div:first-child>.card:nth-child(2){grid-area:s}
+ #v-control>.lay>aside.side>.card{grid-area:h;margin:0!important;min-height:0;display:flex;flex-direction:column}
+ #v-control>.lay>aside.side>.card .hist{flex:1;min-height:0;max-height:none;overflow:auto}
+}
+.sb .acct2{white-space:normal;align-items:flex-start}
+.sb .acct2 b{margin-top:2px}
+.sb .acct2 #uName,.sb .acct2 #uRole{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.35}
+.sb .acct2 #uName{font-weight:600}
+.sb .acct2 #uRole{font-size:11.5px;overflow-wrap:break-word!important}
+.hd:has(.rg),.pf-bar:has(.rg){position:relative;z-index:40}
+/* R19: creative preview */
+.crp{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--sf2)}
+.crp-m{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--sf);display:grid;place-items:center}
+.crp-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.crp-m.on{aspect-ratio:auto;min-height:420px;place-items:stretch}
+.crp-m iframe{width:100%;height:100%;min-height:420px;border:0;display:block;background:#fff}
+.crp-pl{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 18px;border:0;border-radius:12px;background:rgba(15,23,42,.62);color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.crp-pl .vi{width:28px;height:28px}
+.crp-pl:hover{background:rgba(15,23,42,.78)}
+.crp-i{display:flex;flex-direction:column;gap:6px;min-width:0}
+.crp-i b{overflow-wrap:anywhere;line-height:1.4}
+.crp-i .pill{align-self:flex-start}
+.crp-l{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+@media(max-width:640px){.crp{grid-template-columns:minmax(0,1fr)}.crp-m{max-width:360px;width:100%;margin:0 auto;aspect-ratio:16/10}.crp-m.on{aspect-ratio:auto}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1765,7 +1848,7 @@ html{scroll-behavior:auto}
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h3"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
 <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M16 15h2"/><path d="M6 6l9-3 1 3"/></symbol>
@@ -1809,6 +1892,7 @@ html{scroll-behavior:auto}
     <div class="grp lbl">สร้าง</div>
     <a href="#setup" data-v="setup" title="ตั้งค่าแคมเปญด้วย AI"><svg class="vi"><use href="#i-wand"/></svg><span class="lbl">ตั้งค่าแคมเปญด้วย AI</span></a>
     <a href="#templates" data-v="templates" title="เทมเพลตข้อความ"><svg class="vi"><use href="#i-doc"/></svg><span class="lbl">เทมเพลตข้อความ</span></a>
+    <a href="#naming" data-v="naming" title="ตั้งชื่อแคมเปญ"><svg class="vi"><use href="#i-tag"/></svg><span class="lbl">ตั้งชื่อแคมเปญ</span></a>
     <div class="grp lbl">ติดตามและจัดการ</div>
     <a href="#dashboard" data-v="dashboard" title="แดชบอร์ด"><svg class="vi"><use href="#i-home"/></svg><span class="lbl">แดชบอร์ด</span></a>
     <a href="#performance" data-v="performance" title="Performance"><svg class="vi"><use href="#i-chart"/></svg><span class="lbl">Performance</span></a>
@@ -2013,8 +2097,8 @@ html{scroll-behavior:auto}
 
 <!-- ============ DASHBOARD ============ -->
 <main id="v-dashboard" class="view pad" hidden>
-  <div class="hd"><div><h1 id="dTitle">ภาพรวม 7 วันล่าสุด</h1><p class="mut" id="dSub">ยอดซื้อเพิ่ม 15% ทุนต่อการซื้อลดลง ส่วนทุนต่อข้อความสูงขึ้น ควรดูแคมเปญ MSG</p></div><div class="d-obj"><span class="xs mut">วัตถุประสงค์แคมเปญ</span><div class="seg" id="dObj"></div></div></div>
-  <div class="kpis dk" id="kpis"></div>
+  <div class="hd"><div><h1 id="dTitle">ภาพรวม 7 วันล่าสุด</h1><p class="mut" id="dSub">ยอดซื้อเพิ่ม 15% ทุนต่อการซื้อลดลง ส่วนทุนต่อข้อความสูงขึ้น ควรดูแคมเปญ MSG</p></div><div class="d-r"><div class="rg" data-rg="all"></div><div class="d-obj"><span class="xs mut">วัตถุประสงค์แคมเปญ</span><div class="seg" id="dObj"></div></div></div></div>
+  <div class="kgs" id="kpis"></div>
   <div class="dgrid">
     <section class="card dch"><div class="ch-h"><h2><svg class="vi"><use href="#i-chart"/></svg>แนวโน้มรายวัน</h2>
       <label class="ch-cmp"><span class="xs mut">เทียบกับ</span><select class="inp" id="chL" aria-label="ค่าที่ใช้เทียบเป็นเส้น"></select></label></div>
@@ -2035,9 +2119,10 @@ html{scroll-behavior:auto}
 <!-- ============ PERFORMANCE ============ -->
 <main id="v-performance" class="view pad" hidden>
   <div class="hd"><div><h1>Performance และคำแนะนำ</h1><p class="mut">กรองตามประเภทแคมเปญ แตะแถวเพื่อดู Funnel และสิ่งที่ควรทำต่อ</p></div>
-    <div class="pf-ctl"><select class="inp" id="pfDate" aria-label="ช่วงเวลา"><option>7 วันล่าสุด</option><option>14 วันล่าสุด</option><option>30 วันล่าสุด</option></select></div></div>
+    <div class="pf-ctl"><div class="rg" data-rg="live"></div></div></div>
   <div class="pf-bar">
     <div class="seg typ" id="ptype"></div>
+    <div class="seg pst" id="pst"></div>
     <div class="seg" id="lvl"><button data-l="c" class="on">Campaign</button><button data-l="a">Ad set</button><button data-l="d">Creative</button></div>
     <div class="seg" id="pfView"><button data-pv="tree"><svg class="vi s"><use href="#i-layers"/></svg>โครงสร้าง</button><button data-pv="card"><svg class="vi s"><use href="#i-layout"/></svg>การ์ด</button><button data-pv="table"><svg class="vi s"><use href="#i-rule"/></svg>ตาราง</button></div>
     <label class="pf-all"><input type="checkbox" class="cb" id="pfAll">ทุกคอลัมน์</label><select class="inp pf-sort" id="pfSort" aria-label="เรียงตาม"></select>
@@ -2053,7 +2138,7 @@ html{scroll-behavior:auto}
 
 <!-- ============ CONTROL ============ -->
 <main id="v-control" class="view pad" hidden>
-  <div class="hd"><div><h1>ควบคุมแอดและกฎอัตโนมัติ</h1><p class="mut">เปิด-ปิดแอด ปรับงบ และตั้งกฎให้ระบบทำงานแทน ทุกการเปลี่ยนแปลงส่งไป Meta ผ่าน MCP หลังกดยืนยัน</p></div><span class="pill ok"><span class="dot"></span>MCP พร้อมใช้งาน</span></div>
+  <div class="hd"><div><h1>ควบคุมแอดและกฎอัตโนมัติ</h1><p class="mut">เปิด-ปิดแอด ปรับงบ และตั้งกฎให้ระบบทำงานแทน ทุกการเปลี่ยนแปลงส่งไป Meta ผ่าน MCP หลังกดยืนยัน</p></div><div class="d-r"><div class="rg" data-rg="live"></div><span class="pill ok"><span class="dot"></span>MCP พร้อมใช้งาน</span></div></div>
   <div class="ctl" id="ctl"></div>
   <div class="pbar" id="pbar" hidden><svg class="vi"><use href="#i-alert"/></svg><span id="ptx"></span><span class="sp"><button class="btn sec" id="pCancel">ยกเลิก</button><button class="btn pri" id="pOk"><svg class="vi"><use href="#i-send"/></svg>ยืนยันส่งไป Meta</button></span></div>
   <div class="lay" style="margin-top:16px">
@@ -2094,8 +2179,7 @@ html{scroll-behavior:auto}
 
 <!-- ============ TEMPLATES ============ -->
 <main id="v-templates" class="view pad" hidden>
-  <div class="hd"><div><h1>เทมเพลตข้อความ</h1><p class="mut">ข้อความโฆษณาและรูปแบบการตั้งชื่อที่ใช้ซ้ำได้ ใส่ตัวแปรในวงเล็บปีกกา ระบบจะแทนค่าให้ตอนสร้างแอด</p></div>
-  <div class="seg" id="tTab"><button data-t="copy" class="on">ข้อความโฆษณา</button><button data-t="name">การตั้งชื่อ</button></div></div>
+  <div class="hd"><div><h1>เทมเพลตข้อความ</h1><p class="mut">ข้อความโฆษณาที่ใช้ซ้ำได้ ใส่ตัวแปรในวงเล็บปีกกา ระบบจะแทนค่าให้ตอนสร้างแอด</p></div></div>
   <div id="tCopy" class="tg">
     <div><div class="tl" id="tList"></div><button class="btn sec" id="tNew" style="width:100%;margin-top:8px"><svg class="vi"><use href="#i-plus"/></svg>เทมเพลตใหม่</button></div>
     <section class="card">
@@ -2111,7 +2195,12 @@ html{scroll-behavior:auto}
     <div class="pv"><h3><svg class="vi"><use href="#i-image"/></svg>ตัวอย่างบนฟีด</h3><div class="fb" id="fb"></div>
       <h3 style="margin-top:14px"><svg class="vi"><use href="#i-tag"/></svg>ค่าตัวแปรตัวอย่าง</h3><div class="vars" id="vars"></div></div>
   </div>
-  <div id="tName" hidden style="margin-top:14px">
+</main>
+
+<!-- ============ NAMING ============ -->
+<main id="v-naming" class="view pad" hidden>
+  <div class="hd"><div><h1>ตั้งชื่อแคมเปญ</h1><p class="mut">รูปแบบการตั้งชื่อ Campaign, Ad set และ Ad ที่ใช้ซ้ำได้ กดตั้งเป็นค่าเริ่มต้นเพื่อใช้ตอนสร้างแคมเปญ</p></div></div>
+  <div id="tName" style="margin-top:14px">
     <div id="nList"></div>
     <p class="xs mut" style="margin-top:10px">ตัวแปรที่ใช้ได้: {brand} {obj} {date} {aud} {age} {gender} {geo} {place} {cr} {format} {hook} {ver}</p>
   </div>
@@ -2314,10 +2403,19 @@ const PCSS='.pm-k{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margi
 window.__renderAccess=(B,h)=>{renderPerm(B,h);};
 
 const NODEC=['JPY','KRW','VND','IDR','CLP','COP','CRC','HUF','ISK','PYG','TWD'];
+function liveRange(){const t=ymd(new Date()),ad=(x,n)=>{const d=new Date(x+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d);},y=ad(t,-1);
+ let r=null;try{r=JSON.parse(localStorage.getItem('ap-range')||'null');}catch(e){}const k=r&&r.k||'14d';
+ if(k==='custom'&&r.since&&r.until&&r.since<=r.until&&r.until<=t)return{k,since:r.since,until:r.until};
+ if(k==='today')return{k,since:t,until:t};if(k==='yday')return{k,since:y,until:y};
+ if(k==='7d'||k==='14d'||k==='30d')return{k,since:ad(t,-parseInt(k)),until:y};
+ if(k==='tm')return{k,since:t.slice(0,8)+'01',until:t};
+ if(k==='lm'){const d=new Date(t.slice(0,8)+'01T00:00:00');d.setDate(0);const u=ymd(d);return{k,since:u.slice(0,8)+'01',until:u};}
+ return{k:'14d',since:ad(t,-14),until:y};}
 async function pull(acc){
- const id='act_'+acc.account_id,now=new Date(),u=new Date(now),s0=new Date(now);u.setDate(u.getDate()-1);s0.setDate(s0.getDate()-30);
- const since=ymd(s0),until=ymd(u),tr=JSON.stringify({since,until});
- const ck='ap-live-'+id;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<10*60e3)return c.d;}catch(e){}
+ const id='act_'+acc.account_id,RGx=liveRange(),since=RGx.since,until=RGx.until,tr=JSON.stringify({since,until});
+ const nd=Math.round((new Date(until+'T00:00:00')-new Date(since+'T00:00:00'))/864e5)+1,s0=new Date(since+'T00:00:00');s0.setDate(s0.getDate()-nd);
+ const trD=JSON.stringify({since:ymd(s0),until});
+ const ck='ap-live-'+id+'-'+since+'-'+until;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<10*60e3)return c.d;}catch(e){}
  const div=NODEC.includes(acc.currency)?1:100;const bud=v=>v?num(v)/div:0;
  const IF='spend,impressions,reach,ctr,inline_link_clicks,actions,video_thruplay_watched_actions,video_play_actions,video_continuous_2_sec_watched_actions';
  const ins=(level,extra,more)=>G(id+'/insights',{level,time_range:tr,fields:extra+','+IF,limit:500,...(more||{})});
@@ -2325,9 +2423,9 @@ async function pull(acc){
  const [C,A,D,IC,IA,ID,DY,AG]=await Promise.all([
   G(id+'/campaigns',{fields:'id,name,effective_status,daily_budget,objective',limit:500}),
   G(id+'/adsets',{fields:'id,name,campaign_id,effective_status,daily_budget,optimization_goal',limit:500}),
-  G(id+'/ads',{fields:'id,name,adset_id,effective_status',limit:500}),
+  G(id+'/ads',{fields:'id,name,adset_id,effective_status,preview_shareable_link,creative{object_type,thumbnail_url,image_url,video_id,effective_object_story_id,effective_instagram_media_id,instagram_permalink_url}',thumbnail_width:600,thumbnail_height:600,limit:200}),
   ins('campaign','campaign_id'),ins('adset','adset_id'),ins('ad','ad_id'),
-  ins('account','date_start',{time_increment:1}),ins('account','date_start',{breakdowns:'age,gender'})]);
+  G(id+'/insights',{level:'account',time_range:trD,fields:'date_start,'+IF,time_increment:1,limit:500}),ins('account','date_start',{breakdowns:'age,gender'})]);
  const m=(rows,k)=>Object.fromEntries(rows.map(r=>[r[k],r]));const mc=m(IC,'campaign_id'),ma=m(IA,'adset_id'),md=m(ID,'ad_id');
  const base=r=>({sp:num(r&&r.spend),imp:num(r&&r.impressions),reach:num(r&&r.reach),ctr:+num(r&&r.ctr).toFixed(2),chat:act(r&&r.actions,'onsite_conversion.messaging_conversation_started_7d')});
  const v3=r=>act(r&&r.actions,'video_view'),tp=r=>sumA(r&&r.video_thruplay_watched_actions);
@@ -2337,14 +2435,15 @@ async function pull(acc){
   const o={id:c.id,n:c.name,st:c.effective_status,bud:bud(c.daily_budget),...base(r),rt:isTp?'tp':'msg',clk:num(r&&r.inline_link_clicks),v3:v3(r),tp:tp(r),pur:pur(r)};o.res=isTp?o.tp:o.chat;return o;}).filter(keep);
  const adsets=A.map(a=>{const r=ma[a.id];return{id:a.id,n:a.name,cid:a.campaign_id,st:a.effective_status,bud:bud(a.daily_budget),...base(r),v3:v3(r),tp:tp(r)};}).filter(keep);
  const ads=D.map(d=>{const r=md[d.id];const v2=r&&r.video_continuous_2_sec_watched_actions?sumA(r.video_continuous_2_sec_watched_actions):null;
-  return{id:d.id,n:d.name,aid:d.adset_id,st:d.effective_status,...base(r),v2,tp:tp(r),plays:sumA(r&&r.video_play_actions)};}).filter(x=>x.sp>0);
+  const c=d.creative||{};const cr={t:c.object_type||'',s:c.effective_object_story_id||'',v:c.video_id||'',ig:c.instagram_permalink_url||'',img:c.image_url||c.thumbnail_url||'',pv:d.preview_shareable_link||''};
+  return{id:d.id,n:d.name,aid:d.adset_id,st:d.effective_status,...base(r),v2,tp:tp(r),plays:sumA(r&&r.video_play_actions),cr};}).filter(x=>x.sp>0);
  const dm=m(DY,'date_start'),daily=[];for(let d=new Date(s0);ymd(d)<=until;d.setDate(d.getDate()+1)){const k=ymd(d),r=dm[k];const b=base(r);delete b.reach;daily.push({sp:b.sp,imp:b.imp,reach:num(r&&r.reach),ctr:b.ctr,chat:b.chat,pur:pur(r),d:k});}
  const GM={female:'F',male:'M',unknown:'U'},agegender={};
  AG.forEach(r=>{const g=GM[r.gender]||'U';(agegender[r.age]=agegender[r.age]||{})[g]=[num(r.spend),num(r.impressions),act(r.actions,'onsite_conversion.messaging_conversation_started_7d')];});
  const d={account:{id:acc.account_id,name:acc.name,currency:acc.currency},pulled_at:new Date().toISOString(),range:{since,until},campaigns,adsets,ads,daily,agegender};
  try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d}));}catch(e){}
  return d;}
-function start(d){window.__REAL=d;try{sessionStorage.setItem('ap-user','owner.adpilot@gmail.com');}catch(e){}
+function start(d){window.__REAL=d;const lr=liveRange();window.__RANGE={k:lr.k,since:d.range.since,until:d.range.until};window.__onRange=r=>{try{localStorage.setItem('ap-range',JSON.stringify(r));}catch(e){}location.reload();return true;};try{sessionStorage.setItem('ap-user','owner.adpilot@gmail.com');}catch(e){}
  const sc=document.createElement('script');sc.textContent=$g('appMain').textContent;document.body.appendChild(sc);
  $g('fbg').hidden=true;
  const sw=document.querySelector('.actsw');if(sw&&!$g('swAcct')){sw.insertAdjacentHTML('afterend','<button class="ibtn sw-acct" id="swAcct" title="เปลี่ยนหรือเพิ่มบัญชีโฆษณา"><svg class="vi"><use href="#i-repeat"/></svg><span>เปลี่ยนบัญชี</span></button>');$g('swAcct').onclick=()=>window.__onAcct&&window.__onAcct('__manage');}
@@ -2783,6 +2882,29 @@ $('crs').onclick=e=>{const b=e.target.closest('.cr');if(!b)return;const id=b.dat
 $('pub').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.pub=b.dataset.p;renderPub();};
 let tt;function toast(m,ok){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);}t.innerHTML=(ok?I('check'):'')+'<span></span>';t.lastChild.textContent=m;t.hidden=false;t.style.animation='none';t.offsetHeight;t.style.animation='';clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true;},2200);}
 
+/* ---- date range ---- */
+const RGL={today:'วันนี้',yday:'เมื่อวาน','7d':'7 วันล่าสุด','14d':'14 วันล่าสุด','30d':'30 วันล่าสุด',tm:'เดือนนี้',lm:'เดือนที่แล้ว',custom:'กำหนดเอง'};
+const ymdL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(x,n)=>{const d=new Date(x+'T00:00:00');d.setDate(d.getDate()+n);return ymdL(d);};
+function rangeOf(k){const t=ymdL(new Date()),y=addD(t,-1);
+ if(k==='today')return{k,since:t,until:t};if(k==='yday')return{k,since:y,until:y};
+ if(k==='7d'||k==='14d'||k==='30d')return{k,since:addD(t,-parseInt(k)),until:y};
+ if(k==='tm')return{k,since:t.slice(0,8)+'01',until:t};
+ const d=new Date(t.slice(0,8)+'01T00:00:00');d.setDate(0);const u=ymdL(d);return{k:'lm',since:u.slice(0,8)+'01',until:u};}
+const THM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const thD=x=>{const d=new Date(x+'T00:00:00');return d.getDate()+' '+THM[d.getMonth()];};
+const rgTxt=r=>r.since===r.until?thD(r.since):thD(r.since)+' - '+thD(r.until);
+const rgDays=r=>Math.round((new Date(r.until+'T00:00:00')-new Date(r.since+'T00:00:00'))/864e5)+1;
+let RG=(()=>{let r=window.__RANGE;if(!r)try{r=JSON.parse(localStorage.getItem('ap-range')||'null');}catch(e){}return r&&r.k?(r.k==='custom'&&r.since&&r.until?r:rangeOf(r.k)):rangeOf('14d');})();
+function renderRG(){document.querySelectorAll('[data-rg]').forEach(el=>{if(el.dataset.rg==='live'&&!window.__onRange){el.innerHTML=REALON?'<span class="rg-fix">'+I('clock','s')+'ข้อมูลช่วง '+rgTxt(REAL.range)+'</span>':'';return;}
+ el.innerHTML='<button type="button" class="rg-b" aria-haspopup="true">'+I('clock','s')+'<span class="rg-t"><b>'+RGL[RG.k]+'</b><small>'+rgTxt(RG)+'</small></span>'+I('arrow','s')+'</button><div class="rg-m" hidden><div class="rg-p">'+Object.keys(RGL).filter(k=>k!=='custom').map(k=>'<button type="button" data-rk="'+k+'" class="'+(RG.k===k?'on':'')+'">'+RGL[k]+'</button>').join('')+'</div><div class="rg-c"><span class="xs mut">กำหนดเอง</span><div class="rg-cr"><input type="date" class="inp" data-f="s" value="'+RG.since+'" max="'+ymdL(new Date())+'"><span>ถึง</span><input type="date" class="inp" data-f="u" value="'+RG.until+'" max="'+ymdL(new Date())+'"></div><button type="button" class="btn pri sm" data-rk="custom">ใช้ช่วงนี้</button></div></div>';});}
+document.addEventListener('click',e=>{const box=e.target.closest('[data-rg]');document.querySelectorAll('[data-rg] .rg-m').forEach(m=>{if(!box||!box.contains(m))m.hidden=true;});if(!box)return;
+ if(e.target.closest('.rg-b')){const m=box.querySelector('.rg-m');m.hidden=!m.hidden;return;}
+ const b=e.target.closest('[data-rk]');if(!b)return;let r;
+ if(b.dataset.rk==='custom'){const a=box.querySelector('[data-f=s]').value,u=box.querySelector('[data-f=u]').value;if(!a||!u||a>u){toast('เลือกวันเริ่มและวันสิ้นสุดให้ถูกต้อง');return;}r={k:'custom',since:a,until:u};if(rgDays(r)>400){toast('เลือกได้ไม่เกิน 400 วัน');return;}}else r=rangeOf(b.dataset.rk);
+ setRG(r);});
+function setRG(r){RG=r;try{localStorage.setItem('ap-range',JSON.stringify(r));}catch(e){}if(window.__onRange&&window.__onRange(r))return;renderRG();computeDash();renderDObj();renderKpis();renderChCtl();draw();countUp($('kpis'));toast('แสดง '+RGL[r.k]+' ('+rgTxt(r)+')',1);}
+
 /* ---- dashboard ---- */
 const MC={sp:['ค่าใช้จ่าย','wallet','#4a74d9','฿',0],pur:['จำนวนการซื้อ','cart','#3f9a72','',0],cpp:['ทุนต่อการซื้อ','coin','#3a9aa3','฿',1],msg:['จำนวนข้อความ','msg','#7c6fd0','',0],cpmsg:['ทุนต่อข้อความ','coin','#d0708a','฿',1],
  reach:['Reach','users','#4a9bd6','',0],imp:['Impressions','eye','#5562c9','',0],f:['Frequency','repeat','#c8933a','x',0],ctr:['CTR','click','#d9825f','%',0],cpm:['CPM','tag','#64748b','฿',1]};
@@ -2791,18 +2913,31 @@ DV.cpp=DV.sp.map((v,i)=>v/DV.pur[i]);DV.cpmsg=DV.sp.map((v,i)=>v/DV.msg[i]);DV.f
 const DTOT={sp:42380,pur:236,cpp:42380/236,msg:1284,cpmsg:42380/1284,reach:1020000,imp:2460000,f:2460000/1020000,ctr:1.9,cpm:42380/2460000*1000};
 const DDL={sp:['+8%',0],pur:['+15%',1],cpp:['-6%',1],msg:['-3%',-1],cpmsg:['+11%',-1],reach:['+9%',1],imp:['+7%',0],f:['+0.2',0],ctr:['+0.2',1],cpm:['-4%',1]};
 const DLBL=['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'];let DCMP='จากสัปดาห์ก่อน';
-if(REALON){const Y=REAL.daily,L=Y.slice(-14),Pv=Y.slice(-28,-14);const sm=(a,k)=>a.reduce((t,x)=>t+x[k],0),dv=(a,b)=>b?a/b:0;
+const DAVG={sp:0,pur:0,msg:0},DAVD={sp:['-',0],pur:['-',0],msg:['-',0]};let DNOTE='',DREADY=false;
+function computeDash(){if(!REALON)return;const Y=REAL.daily,n=rgDays(RG),byD={};Y.forEach(x=>{byD[x.d]=x;});
+ const z=d=>byD[d]||{d,sp:0,pur:0,chat:0,imp:0,reach:0,ctr:0};const L=[],Pv=[];for(let d=RG.since;d<=RG.until;d=addD(d,1))L.push(z(d));for(let d=addD(RG.since,-n);d<RG.since;d=addD(d,1))if(byD[d])Pv.push(byD[d]);
+ const cov=Y.length?{since:Y[0].d,until:Y[Y.length-1].d}:null;DNOTE=cov&&(RG.since<cov.since||RG.until>cov.until)?'ข้อมูลชุดนี้มีเฉพาะ '+rgTxt(cov):'';const sm=(a,k)=>a.reduce((t,x)=>t+x[k],0),dv=(a,b)=>b?a/b:0;
  DV.sp=L.map(x=>x.sp);DV.pur=L.map(x=>x.pur);DV.msg=L.map(x=>x.chat);DV.imp=L.map(x=>x.imp);DV.reach=L.map(x=>x.reach);DV.ctr=L.map(x=>x.ctr);
  DV.cpp=DV.sp.map((v,i)=>dv(v,DV.pur[i]));DV.cpmsg=DV.sp.map((v,i)=>dv(v,DV.msg[i]));DV.f=DV.imp.map((v,i)=>dv(v,DV.reach[i]));DV.cpm=DV.sp.map((v,i)=>dv(v,DV.imp[i])*1000);
  const tot=a=>{const o={sp:sm(a,'sp'),pur:sm(a,'pur'),msg:sm(a,'chat'),imp:sm(a,'imp'),reach:sm(a,'reach')};o.ctr=a.reduce((t,x)=>t+x.ctr*x.imp,0)/(o.imp||1);o.cpp=dv(o.sp,o.pur);o.cpmsg=dv(o.sp,o.msg);o.f=dv(o.imp,o.reach);o.cpm=dv(o.sp,o.imp)*1000;return o;};
  const T=tot(L),Q=tot(Pv);Object.assign(DTOT,T);const gd={sp:0,pur:1,cpp:-1,msg:1,cpmsg:-1,reach:1,imp:0,f:-1,ctr:1,cpm:-1};
  Object.keys(gd).forEach(k=>{if(k==='f'||k==='ctr'){const d=T[k]-Q[k];DDL[k]=[(d>=0?'+':'')+d.toFixed(2),Math.sign(d)*gd[k]];return;}if(!Q[k]||!T[k]){DDL[k]=['-',0];return;}const p=(T[k]-Q[k])/Q[k]*100;DDL[k]=[(p>=0?'+':'')+p.toFixed(0)+'%',Math.sign(Math.round(p))*gd[k]];});
- DLBL.length=0;L.forEach(x=>DLBL.push(+x.d.slice(8)+'/'+(+x.d.slice(5,7))));DCMP='จาก 14 วันก่อน';}
+ DLBL.length=0;L.forEach(x=>DLBL.push(+x.d.slice(8)+'/'+(+x.d.slice(5,7))));DCMP=Pv.length?'จากช่วงก่อน':'';
+ const pn=Pv.length?n:0;[['sp','sp'],['pur','pur'],['msg','msg']].forEach(([k])=>{DAVG[k]=T[k]/n;if(!pn||!Q[k]){DAVD[k]=['-',0];return;}const p=(T[k]/n-Q[k]/pn)/(Q[k]/pn)*100;DAVD[k]=[(p>=0?'+':'')+p.toFixed(0)+'%',Math.sign(Math.round(p))*(k==='sp'?0:1)];});
+ if(!Pv.length)Object.keys(DDL).forEach(k=>{DDL[k]=['-',0];});
+ if(DREADY){Object.assign(DV0,JSON.parse(JSON.stringify(DV)));Object.assign(DT0,DTOT);DOBJ.all[3]=dSubTxt();}
+ const dt=$('dTitle');if(dt)dt.textContent='ภาพรวม '+RGL[RG.k];}
+computeDash();
 function mfmt(k,v,short){const u=MC[k][3];if(k==='f')return v.toFixed(2);if(k==='ctr')return v.toFixed(2)+'%';
  if(short){if(v>=1e6)return(v/1e6).toFixed(1)+'M';if(v>=1e3)return(v/1e3).toFixed(v>=1e4?0:1)+'k';return v<10?v.toFixed(1):Math.round(v)+'';}
  return(v<100&&u==='฿'?v.toFixed(1):fm(Math.round(v)))+(u==='฿'?' ฿':'');}
 let CM='sp',CL=REALON?'msg':'pur';
-function renderKpis(){$('kpis').innerHTML=Object.keys(MC).map(k=>{const m=MC[k],d=DDL[k];return'<button class="kpi'+(k===CM?' on':'')+'" data-m="'+k+'" style="--kc:'+m[2]+'" title="ดูในกราฟ"><span class="ki">'+I(m[1],'s')+'</span><span class="kl">'+m[0]+'</span><b class="v num">'+mfmt(k,DTOT[k])+'</b><span class="c '+(d[1]>0?'up':d[1]<0?'dn':'neu')+'">'+d[0]+' <small>'+DCMP+'</small></span></button>';}).join('');}
+const KG=[['ผลลัพธ์หลัก','spark',['sp','pur','cpp','msg','cpmsg']],['การเข้าถึง','users',['reach','imp','f','ctr','cpm']]];
+const KAV=[['sp','ค่าใช้จ่ายเฉลี่ย/วัน','wallet'],['pur','การซื้อเฉลี่ย/วัน','cart'],['msg','ข้อความเฉลี่ย/วัน','msg']];
+function kcard(k){const m=MC[k],d=DDL[k];return'<button class="kpi'+(k===CM?' on':'')+'" data-m="'+k+'" style="--kc:'+m[2]+'" title="ดูในกราฟ"><span class="ki">'+I(m[1],'s')+'</span><span class="kl">'+m[0]+'</span><b class="v num">'+mfmt(k,DTOT[k])+'</b><span class="c '+(d[1]>0?'up':d[1]<0?'dn':'neu')+'">'+d[0]+' <small>'+DCMP+'</small></span></button>';}
+function renderKpis(){const av=k=>REALON?DAVG[k]:DTOT[k]/7,ad=k=>REALON?DAVD[k]:DDL[k];
+ $('kpis').innerHTML=KG.map(g=>'<div class="kg kg'+g[2].length+'"><div class="kgh">'+I(g[1],'s')+g[0]+'</div><div class="kgc">'+g[2].map(kcard).join('')+'</div></div>').join('')+
+ '<div class="kg kg3"><div class="kgh">'+I('clock','s')+'ค่าเฉลี่ยต่อวัน <small>'+(REALON?rgDays(RG):7)+' วัน</small></div><div class="kgc">'+KAV.map(([k,n,ic])=>{const d=ad(k);return'<button class="kpi kav'+(k===CM?' on':'')+'" data-m="'+k+'" style="--kc:'+MC[k][2]+'" title="ดู'+MC[k][0]+'ในกราฟ"><span class="ki">'+I(ic,'s')+'</span><span class="kl">'+n+'</span><b class="v num">'+(k==='sp'?mfmt('sp',av(k)):av(k).toFixed(av(k)<10?1:0))+'</b><span class="c '+(d[1]>0?'up':d[1]<0?'dn':'neu')+'">'+d[0]+' <small>'+(DCMP||'')+'</small></span></button>';}).join('')+'</div></div>';}
 function renderChCtl(){$('chM').innerHTML=Object.keys(MC).map(k=>'<button role="tab" aria-selected="'+(k===CM)+'" class="'+(k===CM?'on':'')+'" data-m="'+k+'" style="--kc:'+MC[k][2]+'"><i></i>'+MC[k][0]+'</button>').join('');
  $('chL').innerHTML='<option value="">ไม่เทียบ</option>'+Object.keys(MC).filter(k=>k!==CM).map(k=>'<option value="'+k+'"'+(k===CL?' selected':'')+'>'+MC[k][0]+'</option>').join('');
  const a=MC[CM],b=CL&&MC[CL];$('chLg').innerHTML='<span><i class="sq" style="background:'+a[2]+'"></i>'+a[0]+' (แท่ง)</span>'+(b?'<span><i class="ln" style="background:'+b[2]+'"></i>'+b[0]+' (เส้น)</span>':'');}
@@ -2843,9 +2978,10 @@ function renderGA(){$('gaM').innerHTML=Object.keys(GAM).map(k=>'<button class="'
  $('gaWhy').innerHTML=!best?(bm?I('spark','s')+'<span>ทุนต่อข้อความถูกสุดคือ <b>'+GA[bm[0]].n+' '+bm[1]+'</b> ('+bm[2].toFixed(1)+' ฿/ข้อความ) ควรเน้นงบไปที่กลุ่มนี้</span>':''):I('spark','s')+'<span><b>'+GA[best[0]].n+' '+best[1]+'</b> ทุนต่อการซื้อต่ำสุด '+fm(Math.round(best[2]))+' ฿ ควรเพิ่มงบกลุ่มนี้ ส่วนข้อความถูกสุดคือ <b>'+GA[bm[0]].n+' '+bm[1]+'</b> ('+bm[2].toFixed(1)+' ฿/ข้อความ)</span>';}
 $('gaM').onclick=e=>{const b=e.target.closest('[data-k]');if(b){GK=b.dataset.k;renderGA();}};
 renderGA();
+function dSubTxt(){return'ข้อมูลจริง '+rgTxt(RG)+(DNOTE?' · '+DNOTE:'')+' · อายุและเพศเป็นช่วง '+rgTxt(REAL.range);}
 const DOBJ={all:['ทั้งหมด','layers',null,'ยอดซื้อเพิ่ม 15% ทุนต่อการซื้อลดลง ส่วนทุนต่อข้อความสูงขึ้น ควรดูแคมเปญ MSG'],msg:['ข้อความ','msg',{sp:.47,pur:.22,msg:.9,imp:.42,reach:.47,ctr:1.08},'3 แคมเปญ · แชทเข้าวันละ ~165 ข้อความ ทุนต่อข้อความสูงขึ้นเล็กน้อย ควรเพิ่ม Creative ใหม่'],sales:['ยอดขาย','cart',{sp:.38,pur:.72,msg:.07,imp:.35,reach:.39,ctr:.96},'2 แคมเปญ · ROAS เฉลี่ย 3.9 ยอดซื้อเพิ่มต่อเนื่อง เพิ่มงบได้ 20%'],leads:['Leads','doc',{sp:.09,pur:.04,msg:.02,imp:.11,reach:.13,ctr:1.02},'1 แคมเปญ · ได้ Lead จากฟอร์ม 96 รายการ ต้นทุน 41 ฿ ต่อ Lead'],aware:['การรับรู้','eye',{sp:.06,pur:.02,msg:.01,imp:.12,reach:.24,ctr:.62},'1 แคมเปญ · เข้าถึง 245,000 คน CPM ต่ำ ความถี่ 1.2 ยังขยายได้']};
-if(REALON){Object.keys(DOBJ).forEach(k=>{if(k!=='all')delete DOBJ[k];});DOBJ.all[3]='ข้อมูลจริง 14 วันล่าสุด ('+DLBL[0]+' - '+DLBL[DLBL.length-1]+') · ทุกแคมเปญเป็น Engagement (ทักแชท / ThruPlay)';}
-let DOK='all';const DV0=JSON.parse(JSON.stringify(DV)),DT0={...DTOT},GA0=JSON.parse(JSON.stringify(GA));
+if(REALON){Object.keys(DOBJ).forEach(k=>{if(k!=='all')delete DOBJ[k];});DOBJ.all[3]=dSubTxt();}
+let DOK='all';const DV0=JSON.parse(JSON.stringify(DV)),DT0={...DTOT},GA0=JSON.parse(JSON.stringify(GA));DREADY=true;
 function renderDObj(){$('dObj').innerHTML=Object.entries(DOBJ).map(([k,o])=>'<button type="button" data-k="'+k+'" class="'+(k===DOK?'on':'')+'">'+I(o[1],'s')+o[0]+'</button>').join('');$('dSub').textContent=DOBJ[DOK][3];}
 function setDObj(k){DOK=k;const f=DOBJ[k][2]||{sp:1,pur:1,msg:1,imp:1,reach:1,ctr:1};
  ['sp','pur','msg','imp','reach'].forEach(m=>{DV[m]=DV0[m].map(v=>Math.round(v*f[m]));DTOT[m]=Math.round(DT0[m]*f[m]);});DV.ctr=DV0.ctr.map(v=>+(v*f.ctr).toFixed(2));DTOT.ctr=+(DT0.ctr*f.ctr).toFixed(2);
@@ -2855,7 +2991,7 @@ function setDObj(k){DOK=k;const f=DOBJ[k][2]||{sp:1,pur:1,msg:1,imp:1,reach:1,ct
  if(k==='msg'&&!['msg','cpmsg'].includes(GK))GK='msg';if(k==='sales'&&!['pur','cpp','sp'].includes(GK))GK='pur';if(k==='msg'&&CM==='sp')CM='msg';if(k==='sales'&&CM==='sp')CM='pur';if((k==='aware'||k==='leads')&&!['sp','reach','imp','f','ctr','cpm'].includes(CM))CM='reach';if(k==='aware'||k==='leads')GK='sp';
  renderDObj();renderKpis();renderChCtl();draw();renderGA();countUp($('kpis'));}
 $('dObj').onclick=e=>{const b=e.target.closest('[data-k]');if(b)setDObj(b.dataset.k);};
-renderDObj();
+renderDObj();renderRG();
 $('alerts').innerHTML=[[I('alert','s'),'Creative "ตารางราคาคอร์ส" ความถี่ 3.8 CTR ลดลง 40% ควรเปลี่ยนชิ้นใหม่'],[I('up','s'),'Ad set Lookalike ROAS 5.1 ต่อเนื่อง 4 วัน เพิ่มงบได้ 20%'],[I('wallet','s'),'งบแคมเปญ MSG ใช้หมดก่อน 18:00 ทุกวัน พลาดช่วงคนทักเยอะ'],[I('clock','s'),'คนทักจองคิวมากสุดช่วง 19:00-22:00 ควรตั้งเวลาให้แอดมินตอบไวในช่วงนี้'],[I('users','s'),'ผู้หญิง 25-34 ทุนต่อการซื้อต่ำสุด 144 ฿ ลองแยก Ad set เฉพาะกลุ่มนี้'],[I('image','s'),'Creative รีวิวก่อน-หลัง Hook rate 35% สูงกว่าค่าเฉลี่ย ทำเวอร์ชันใหม่ต่อยอดได้']].map(a=>'<div><i>'+a[0]+'</i><span class="sm">'+a[1]+'</span></div>').join('');
 if(REALON){const ac=REAL.ads.filter(d=>d.st==='ACTIVE'&&d.chat>0).map(d=>({...d,cp:d.sp/d.chat})).sort((a,b)=>a.cp-b.cp);const ad=REAL.adsets.filter(a=>a.st==='ACTIVE'&&a.chat>0).map(a=>({...a,cp:a.sp/a.chat,f:a.imp/a.reach})).sort((a,b)=>a.cp-b.cp);const hi=ad[ad.length-1],lo=ad[0];const fq=REAL.adsets.filter(a=>a.st==='ACTIVE'&&a.reach&&a.imp/a.reach>2.7);const iss=REAL.ads.filter(d=>d.st==='WITH_ISSUES').length;
  const A=[];if(ac[0])A.push([I('up','s'),'Creative "'+ac[0].n.slice(0,42)+'" ทุนต่อแชทต่ำสุด '+ac[0].cp.toFixed(0)+' ฿ ('+ac[0].chat+' แชท) ควรเพิ่มน้ำหนักงบ']);
@@ -2886,7 +3022,13 @@ const COL={sp:['ใช้ไป',v=>fm(v)+' ฿'],chat:['แชท',v=>fm(v)],cp
  hook:['Hook rate',v=>v==null?'-':v.toFixed(1)+'%'],hold:['Hold rate',v=>v==null?'-':v.toFixed(1)+'%'],ctr:['CTR',v=>v.toFixed(2)+'%'],reach:['Reach',v=>fm(v)],imp:['Imp.',v=>fm(v)],f:['Freq.',v=>v.toFixed(2)],cpm:['CPM',v=>fm(v)+' ฿']};
 const CSET={all:['sp','chat','pur','roas','hook','hold','reach','imp','f','cpm','ctr'],sales:['sp','pur','cpa','roas','chat','hook','hold','ctr','cpm','f','reach','imp'],msg:['sp','chat','cpchat','pur','hook','hold','ctr','cpm','f','reach','imp'],aware:['sp','reach','imp','f','cpm','hook','hold','ctr'],leads:['sp','lead','cpl','hook','hold','ctr','cpm','f','reach']};
 function tone(k,v,ty){if(v==null)return'';if(k==='roas'&&ty&&ty!=='sales')return'';const T={hook:[30,20],hold:[15,8],ctr:[1.5,1],roas:[3,2]};if(T[k])return v>=T[k][0]?'up':v<T[k][1]?'dn':'';if(k==='f')return v>3.2?'dn':v<2?'up':'';if(k==='cpm')return v>(REALON?250:45)?'dn':v<(REALON?100:25)?'up':'';if(k==='cpchat')return v>(REALON?90:30)?'dn':v<(REALON?45:18)?'up':'';if(k==='cpa')return v>220?'dn':v<140?'up':'';return'';}
-let LV='c',SEL=0,PTY='all',SORT=null,PV='tree';
+let LV='c',SEL=0,PTY='all',SORT=null,PV='tree',PST='all';
+const isOnRaw=r=>r.st!=='paused';
+function effOn(r,lv){if(!isOnRaw(r))return false;if(lv==='d'){const a=ROWS.a.find(x=>x.n===r.par);return a?effOn(a,'a'):true;}if(lv==='a'){const c=ROWS.c.find(x=>x.n===r.par);return c?isOnRaw(c):true;}return true;}
+function lvOf(r){return ROWS.c.includes(r)?'c':ROWS.a.includes(r)?'a':'d';}
+function stOk(r,lv){lv=lv||lvOf(r);if(PST==='all')return true;const on=effOn(r,lv);if(PST==='on')return on;if(!on)return true;
+ if(lv==='c')return ROWS.a.filter(a=>a.par===r.n).some(a=>stOk(a,'a'));if(lv==='a')return ROWS.d.filter(d=>d.par===r.n).some(d=>!effOn(d,'d'));return false;}
+function stw(r,lv){const on=effOn(r,lv||lvOf(r)),why=!isOnRaw(r)?'ปิดอยู่':!on?'ปิดตามระดับบน':r.st==='issue'?'เปิด · มีปัญหา':'เปิดอยู่';return'<span class="stw '+(on?'on':'off')+(r.st==='issue'?' iss':'')+'" title="'+why+'"><i></i><em>'+(on?'เปิด':'ปิด')+'</em></span>';}
 function verdict(r){const rec=[];let v=['คงไว้','','ผลอยู่ในเกณฑ์ เฝ้าดูต่อ'];
  if(r.st==='paused')v=['ปิดอยู่','','ตัวนี้ปิดอยู่ ตัวเลขเป็นผลช่วงที่เคยเปิดใน 30 วันล่าสุด'];else if(r.st==='issue')v=['มีปัญหา','bad','Meta แจ้งว่ามีปัญหา (WITH_ISSUES) ตรวจใน Ads Manager'];
  else if(r.st==='learning')v=['รอ Learning','warn','ยังอยู่ช่วง Learning (ต้องการ ~50 ผลลัพธ์/สัปดาห์) อย่าแก้งบหรือกลุ่มเป้าหมายช่วงนี้'];
@@ -2907,10 +3049,12 @@ function verdict(r){const rec=[];let v=['คงไว้','','ผลอยู่
  if(!REALON&&r.ty==='msg'&&r.chat&&r.pur/r.chat<0.06)rec.push('แชทเยอะแต่ปิดการขายได้ '+(r.pur/r.chat*100).toFixed(0)+'% ตรวจความเร็วตอบของแอดมิน หรือใช้ข้อความต้อนรับอัตโนมัติ');
  if(!rec.length)rec.push('คงค่าเดิม และเตรียม Creative สำรอง 1 ชิ้น');
  return[...v,rec];}
-function pfRows(){let rs=ROWS[LV].filter(r=>PTY==='all'||r.ty===PTY);if(SORT){const[k,d]=SORT;rs=rs.slice().sort((a,b)=>((a[k]??-1)-(b[k]??-1))*d);}return rs;}
+function pfRows(){let rs=ROWS[LV].filter(r=>(PTY==='all'||r.ty===PTY)&&stOk(r,LV));if(SORT){const[k,d]=SORT;rs=rs.slice().sort((a,b)=>((a[k]??-1)-(b[k]??-1))*d);}return rs;}
 function renderPerf(){[...$('lvl').children].forEach(b=>b.classList.toggle('on',b.dataset.l===LV));
  const cnt=t=>ROWS.c.filter(r=>t==='all'||r.ty===t).length;
  $('ptype').innerHTML=[['all','ทั้งหมด']].concat(Object.entries(PT).map(([k,x])=>[k,x.c])).map(([k,t])=>'<button data-t="'+k+'" class="'+(PTY===k?'on':'')+'"'+(k!=='all'?' style="--tc:'+PT[k].col+'"':'')+'>'+(k!=='all'?'<i class="tdot"></i>':'')+t+' <span class="xs mut">'+cnt(k)+'</span></button>').join('');
+ const pc=k=>ROWS[LV].filter(r=>(PTY==='all'||r.ty===PTY)&&(k==='all'||(k==='on')===effOn(r,LV))).length;
+ $('pst').innerHTML=[['all','ทุกสถานะ'],['on','เปิดอยู่'],['off','ปิดแล้ว']].map(([k,t])=>'<button data-s="'+k+'" class="'+(PST===k?'on':'')+'">'+(k!=='all'?'<i class="sdot '+k+'"></i>':'')+t+' <span class="xs mut">'+pc(k)+'</span></button>').join('');
  const cols=$('pfAll').checked?CSET.all.concat(['cpa','cpchat','lead','cpl']).filter((x,i,a)=>a.indexOf(x)===i):CSET[PTY];
  const camps=ROWS.c.filter(r=>PTY==='all'||r.ty===PTY);const T=agg(camps);
  const kk=PTY==='msg'?['sp','chat','cpchat','hook','hold','f']:PTY==='aware'?['sp','reach','imp','cpm','f','hook']:PTY==='leads'?['sp','lead','cpl','ctr','cpm','f']:PTY==='sales'?['sp','pur','roas','cpa','hook','hold']:['sp','chat','pur','reach','imp','cpm'];
@@ -2918,7 +3062,7 @@ function renderPerf(){[...$('lvl').children].forEach(b=>b.classList.toggle('on',
  $('pfk').innerHTML=kk.map(k=>'<div class="kpi" style="--kc:'+(PKI[k]||['chart','#4a74d9'])[1]+'"><span class="ki">'+I((PKI[k]||['chart'])[0],'s')+'</span><span class="kl">'+COL[k][0]+'</span><div class="v num '+tone(k,T[k],PTY==='all'?'mix':PTY)+'">'+COL[k][1](T[k])+'</div></div>').join('');
  const rows=pfRows();if(SEL>=rows.length)SEL=0;
  $('perf').innerHTML='<thead><tr><th>ชื่อ</th>'+cols.map(k=>'<th class="n sortable" data-k="'+k+'">'+COL[k][0]+(SORT&&SORT[0]===k?'<i class="sarr'+(SORT[1]<0?'':' u')+'"></i>':'')+'</th>').join('')+'<th>AI แนะนำ</th></tr></thead><tbody>'+
-  rows.map((r,i)=>{const v=verdict(r);return'<tr data-i="'+i+'" class="'+(i===SEL?'sel':'')+'"><td data-l="ชื่อ" class="pfn"><span class="tchip" style="--tc:'+PT[r.ty].col+'">'+PT[r.ty].c+'</span><b>'+esc(r.n)+'</b>'+(r.par?'<small>'+esc(r.par)+'</small>':'')+'</td>'+cols.map(k=>'<td class="n '+tone(k,r[k],r.ty)+'" data-l="'+COL[k][0]+'">'+COL[k][1](r[k])+'</td>').join('')+'<td data-l="AI"><span class="pill '+v[1]+'">'+v[0]+'</span></td></tr>';}).join('')+'</tbody>';
+  rows.map((r,i)=>{const v=verdict(r);return'<tr data-i="'+i+'" class="'+(i===SEL?'sel':'')+'"><td data-l="ชื่อ" class="pfn"><span class="tchip" style="--tc:'+PT[r.ty].col+'">'+PT[r.ty].c+'</span>'+stw(r,LV)+'<b>'+esc(r.n)+'</b>'+(r.par?'<small>'+esc(r.par)+'</small>':'')+'</td>'+cols.map(k=>'<td class="n '+tone(k,r[k],r.ty)+'" data-l="'+COL[k][0]+'">'+COL[k][1](r[k])+'</td>').join('')+'<td data-l="AI"><span class="pill '+v[1]+'">'+v[0]+'</span></td></tr>';}).join('')+'</tbody>';
  $('pfSort').innerHTML='<option value="">เรียงตาม: ค่าเริ่มต้น</option>'+cols.map(k=>'<option value="'+k+'"'+(SORT&&SORT[0]===k?' selected':'')+'>เรียงตาม: '+COL[k][0]+' มากไปน้อย</option>').join('');
  $('pfNote').textContent=rows.length+' รายการ · สีเขียว = ดี สีแดง = ควรแก้'+(PV==='table'?' · แตะหัวคอลัมน์เพื่อเรียง แตะแถวเพื่อดูรายละเอียด':'');
  [...$('pfView').children].forEach(b=>b.classList.toggle('on',b.dataset.pv===PV));$('pfCards').hidden=PV!=='card';$('pfTable').hidden=PV!=='table';$('pfTree').hidden=PV!=='tree';document.querySelector('#v-performance .pf-bar').classList.toggle('is-tree',PV==='tree');if(PV==='tree'){renderTree();$('pfNote').textContent='แตะแคมเปญเพื่อย่อหรือขยาย · แตะ Ad set หรือ Creative เพื่อเปิดรายละเอียดและคำแนะนำ';}
@@ -2927,7 +3071,7 @@ function fnHtml(r){const res=r.ty==='msg'?['แชท',r.chat]:r.ty==='leads'?['
  const fn=[['Impressions',r.imp],...(r.v3?[['ดู 3 วินาที',r.v3],['ThruPlay',r.tp]]:[]),['คลิก',r.clk],...(r.ty!=='aware'?[res]:[])];const mx=fn[0][1]||1;
  return'<div class="fnl">'+fn.map((f,i)=>{const pc=f[1]/mx*100;const st=i&&fn[i-1][1]?f[1]/fn[i-1][1]*100:0;return'<div class="fr"><span>'+f[0]+'</span><div class="bar"><i class="in" style="width:'+Math.max(pc,1.5)+'%"></i></div><b class="num">'+fm(f[1])+'</b><small class="num">'+(i?st.toFixed(st<1?2:1)+'%':'')+'</small></div>';}).join('')+'</div>';}
 function cardHtml(r,cols,i){const v=verdict(r);
- return'<article class="pfc" data-i="'+i+'" style="--tc:'+PT[r.ty].col+'"><header class="pfc-h"><span class="tchip">'+PT[r.ty].c+'</span><div class="pfc-t"><b>'+esc(r.n)+'</b>'+(r.par?'<small>ใน '+esc(r.par)+'</small>':r.kids?'<small>'+r.kids+(LV==='c'?' Ad set':' Ad')+'</small>':'')+'</div><span class="pill '+v[1]+'">'+v[0]+'</span></header>'+
+ return'<article class="pfc" data-i="'+i+'" style="--tc:'+PT[r.ty].col+'"><header class="pfc-h"><span class="tchip">'+PT[r.ty].c+'</span>'+stw(r)+'<div class="pfc-t"><b>'+esc(r.n)+'</b>'+(r.par?'<small>ใน '+esc(r.par)+'</small>':r.kids?'<small>'+r.kids+(LV==='c'?' Ad set':' Ad')+'</small>':'')+'</div><span class="pill '+v[1]+'">'+v[0]+'</span></header>'+
  '<div class="pfc-b"><div class="pfc-m">'+cols.map(k=>'<div><span>'+COL[k][0]+'</span><b class="num '+tone(k,r[k],r.ty)+'">'+COL[k][1](r[k])+'</b></div>').join('')+'</div>'+
  '<div class="pfc-f"><h4>'+I('chart','s')+' Funnel</h4>'+fnHtml(r)+'</div>'+
  '<div class="pfc-r"><h4>'+I('bulb','s')+' AI แนะนำ</h4><p>'+esc(v[2])+'</p><div class="plan">'+v[3].map((x,k)=>'<div><i>'+(k+1)+'</i><span class="sm">'+esc(x)+'</span></div>').join('')+'</div><a class="btn sec sm" href="#control" style="text-decoration:none;margin-top:10px">'+I('wand','s')+'ไปปรับที่หน้าควบคุมแอด</a></div></div></article>';}
@@ -2938,13 +3082,13 @@ const KEYM={sales:['sp','pur','cpa','roas'],msg:['sp','chat','cpchat','ctr'],awa
 const FMTC={REELS:'#7c6fd0',VIDEO:'#d9825f',IMAGE:'#3f9a72',CAROUSEL:'#4a9bd6'};
 const TCLOSED={};
 function trM(r){return'<div class="tr-m">'+KEYM[r.ty].concat(['hook','hold']).map(k=>'<div><span>'+COL[k][0]+'</span><b class="num '+tone(k,r[k],r.ty)+'">'+COL[k][1](r[k])+'</b></div>').join('')+'</div>';}
-function renderTree(){const cs=ROWS.c.filter(r=>PTY==='all'||r.ty===PTY);
- $('pfTree').innerHTML=cs.length?cs.map((c,ci)=>{const v=verdict(c);const sets=ROWS.a.filter(a=>a.par===c.n);const nd=ROWS.d.filter(d=>sets.some(a=>a.n===d.par)).length;if(TCLOSED[c.n]===undefined)TCLOSED[c.n]=ci>0;const open=!TCLOSED[c.n];
+function renderTree(){const cs=ROWS.c.filter(r=>(PTY==='all'||r.ty===PTY)&&stOk(r,'c'));
+ $('pfTree').innerHTML=cs.length?cs.map((c,ci)=>{const v=verdict(c);const sets=ROWS.a.filter(a=>a.par===c.n&&stOk(a,'a'));const nd=ROWS.d.filter(d=>sets.some(a=>a.n===d.par)).length;if(TCLOSED[c.n]===undefined)TCLOSED[c.n]=ci>0;const open=!TCLOSED[c.n];
   return'<section class="trc'+(open?' open':'')+'" style="--tc:'+PT[c.ty].col+';--d:'+ci+'">'+
-  '<button class="tr-r l0" data-c="'+esc(c.n)+'" aria-expanded="'+open+'"><i class="tr-cv">'+I('arrow','s')+'</i><span class="tr-ic">'+I('target','s')+'</span><div class="tr-n"><span class="tchip">'+PT[c.ty].c+'</span><b>'+esc(c.n)+'</b><small>'+I('layers','s')+sets.length+' Ad set · '+I('image','s')+nd+' Creative</small></div>'+trM(c)+'<span class="pill '+v[1]+'">'+v[0]+'</span></button>'+
-  '<div class="tr-k"><div class="tr-in"><button type="button" class="tr-cd" data-go="c" data-n="'+esc(c.n)+'" data-p="">'+I('chart','s')+'ดูรายละเอียดและคำแนะนำของแคมเปญนี้</button>'+sets.map(a=>{const va=verdict(a);const ds=ROWS.d.filter(d=>d.par===a.n);
-   return'<div class="tra"><div class="tr-r l1" role="button" tabindex="0" data-go="a" data-n="'+esc(a.n)+'" data-p="'+esc(c.n)+'"><span class="tr-ic">'+I('users','s')+'</span><div class="tr-n"><b>'+esc(a.n)+'</b><small>'+ds.length+' Creative'+(a.st==='learning'?' · Learning':'')+'</small></div>'+trM(a)+'<span class="pill '+va[1]+'">'+va[0]+'</span></div>'+
-   '<div class="trd">'+ds.map(d=>{const vd=verdict(d);const fc=FMTC[d.fmt]||'#64748b';return'<div class="tr-r l2" role="button" tabindex="0" data-go="d" data-n="'+esc(d.n)+'" data-p="'+esc(a.n)+'"><span class="tr-th" style="--fc:'+fc+'">'+I(d.fmt==='REELS'||d.fmt==='VIDEO'?'eye':'image','s')+'</span><div class="tr-n"><b>'+esc(d.n)+'</b><small><i class="fdot" style="background:'+fc+'"></i>'+d.fmt+((CR.find(x=>x.id===d.n.slice(0,4))||{}).n?' · '+esc(CR.find(x=>x.id===d.n.slice(0,4)).n):'')+(d.st==='learning'?' · Learning':'')+'</small></div>'+trM(d)+'<span class="pill '+vd[1]+'">'+vd[0]+'</span></div>';}).join('')+'</div></div>';}).join('')+'</div></div></section>';}).join(''):'<p class="sm mut">ไม่มีข้อมูลในประเภทนี้</p>';}
+  '<button class="tr-r l0" data-c="'+esc(c.n)+'" aria-expanded="'+open+'"><i class="tr-cv">'+I('arrow','s')+'</i><span class="tr-ic">'+I('target','s')+'</span><div class="tr-n"><span class="tchip">'+PT[c.ty].c+'</span>'+stw(c,'c')+'<b>'+esc(c.n)+'</b><small>'+I('layers','s')+sets.length+' Ad set · '+I('image','s')+nd+' Creative</small></div>'+trM(c)+'<span class="pill '+v[1]+'">'+v[0]+'</span></button>'+
+  '<div class="tr-k"><div class="tr-in"><button type="button" class="tr-cd" data-go="c" data-n="'+esc(c.n)+'" data-p="">'+I('chart','s')+'ดูรายละเอียดและคำแนะนำของแคมเปญนี้</button>'+sets.map(a=>{const va=verdict(a);const ds=ROWS.d.filter(d=>d.par===a.n&&stOk(d,'d'));
+   return'<div class="tra"><div class="tr-r l1" role="button" tabindex="0" data-go="a" data-n="'+esc(a.n)+'" data-p="'+esc(c.n)+'"><span class="tr-ic">'+I('users','s')+'</span><div class="tr-n">'+stw(a,'a')+'<b>'+esc(a.n)+'</b><small>'+ds.length+' Creative'+(a.st==='learning'?' · Learning':'')+'</small></div>'+trM(a)+'<span class="pill '+va[1]+'">'+va[0]+'</span></div>'+
+   '<div class="trd">'+ds.map(d=>{const vd=verdict(d);const fc=FMTC[d.fmt]||'#64748b';return'<div class="tr-r l2" role="button" tabindex="0" data-go="d" data-n="'+esc(d.n)+'" data-p="'+esc(a.n)+'"><span class="tr-th" style="--fc:'+fc+'">'+I(d.fmt==='REELS'||d.fmt==='VIDEO'?'eye':'image','s')+'</span><div class="tr-n">'+stw(d,'d')+'<b>'+esc(d.n)+'</b><small><i class="fdot" style="background:'+fc+'"></i>'+d.fmt+((CR.find(x=>x.id===d.n.slice(0,4))||{}).n?' · '+esc(CR.find(x=>x.id===d.n.slice(0,4)).n):'')+(d.st==='learning'?' · Learning':'')+'</small></div>'+trM(d)+'<span class="pill '+vd[1]+'">'+vd[0]+'</span></div>';}).join('')+'</div></div>';}).join('')+'</div></div></section>';}).join(''):'<p class="sm mut">ไม่มีรายการที่ตรงกับตัวกรองนี้</p>';}
 $('pfTree').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();openPf(g.dataset.go,g.dataset.n,g.dataset.p||'');return;}const t=e.target.closest('[data-c]');if(t){TCLOSED[t.dataset.c]=!TCLOSED[t.dataset.c];const sec=t.closest('.trc');sec.classList.toggle('open');t.setAttribute('aria-expanded',sec.classList.contains('open'));}});
 function pfFind(lv,n,p){return ROWS[lv].find(r=>r.n===n&&(r.par||'')===(p||''));}
 function openPf(lv,n,p){const r=pfFind(lv,n,p);if(!r)return;const cols=$('pfAll').checked?CSET.all.concat(['cpa','cpchat','lead','cpl']).filter((x,i,a)=>a.indexOf(x)===i):(CSET[r.ty]||CSET.all);
@@ -2952,8 +3096,23 @@ function openPf(lv,n,p){const r=pfFind(lv,n,p);if(!r)return;const cols=$('pfAll'
  $('pfMbc').innerHTML=bc.map(b=>'<button type="button" data-go="'+b[0]+'" data-n="'+esc(b[1])+'" data-p="'+esc(b[2])+'">'+LVN[b[0]]+': '+esc(b[1])+'</button>').join(I('arrow','s'))+(bc.length?I('arrow','s'):'')+'<span>'+LVN[lv]+'</span>';
  $('pfMt').textContent=r.n;$('pfMi').innerHTML=I(lv==='c'?'target':lv==='a'?'users':'image');
  const kids=lv==='c'?ROWS.a.filter(a=>a.par===r.n).map(a=>['a',a]):lv==='a'?ROWS.d.filter(d=>d.par===r.n).map(d=>['d',d]):[];
- $('pfMB').innerHTML=cardHtml(r,cols,0).replace('<article class="pfc"','<article class="pfc inm"')+(kids.length?'<h4 class="pfm-kh">'+I(lv==='c'?'layers':'image','s')+(lv==='c'?'Ad set ในแคมเปญนี้':'Creative ใน Ad set นี้')+' <span class="pill">'+kids.length+'</span></h4><div class="pfm-k">'+kids.map(([l,k])=>{const v=verdict(k);return'<button type="button" data-go="'+l+'" data-n="'+esc(k.n)+'" data-p="'+esc(k.par)+'"><span class="tr-ic">'+I(l==='a'?'users':'image','s')+'</span><span class="pk-n"><b>'+esc(k.n)+'</b><small>'+KEYM[k.ty].slice(1,3).concat(['hook','hold']).map(m=>COL[m][0]+' '+COL[m][1](k[m])).join(' · ')+'</small></span><span class="pill '+v[1]+'">'+v[0]+'</span>'+I('arrow','s')+'</button>';}).join('')+'</div>':'');
+ $('pfMB').innerHTML=(lv==='d'?crPrev(r):'')+cardHtml(r,cols,0).replace('<article class="pfc"','<article class="pfc inm"')+(kids.length?'<h4 class="pfm-kh">'+I(lv==='c'?'layers':'image','s')+(lv==='c'?'Ad set ในแคมเปญนี้':'Creative ใน Ad set นี้')+' <span class="pill">'+kids.length+'</span></h4><div class="pfm-k">'+kids.map(([l,k])=>{const v=verdict(k);return'<button type="button" data-go="'+l+'" data-n="'+esc(k.n)+'" data-p="'+esc(k.par)+'"><span class="tr-ic">'+I(l==='a'?'users':'image','s')+'</span><span class="pk-n"><b>'+esc(k.n)+'</b><small>'+KEYM[k.ty].slice(1,3).concat(['hook','hold']).map(m=>COL[m][0]+' '+COL[m][1](k[m])).join(' · ')+'</small></span><span class="pill '+v[1]+'">'+v[0]+'</span>'+I('arrow','s')+'</button>';}).join('')+'</div>':'');
  const m=$('pfM');m.hidden=false;document.body.classList.add('mopen');m.querySelector('.mbox').scrollTop=0;m.querySelector('.mbody').scrollTop=0;setTimeout(()=>$('pfMx').focus({preventScroll:true}),40);}
+/* ---- R19: creative preview in detail ---- */
+function crOf(r){if(!REALON||!REAL.ads)return null;const sets=REAL.adsets||[];const d=REAL.ads.find(x=>x.n===r.n&&(sets.find(a=>a.id===x.aid)||{}).n===r.par)||REAL.ads.find(x=>x.n===r.n);return d?{ad:d,c:d.cr||{}}:null;}
+function crPrev(r){const o=crOf(r);if(!o)return'';const c=o.c,ad=o.ad;const pg=(c.s||'').split('_')[0],po=(c.s||'').split('_')[1]||'';const isV=c.t==='VIDEO'&&c.v;
+ const TY={VIDEO:'วิดีโอ',PHOTO:'รูปภาพ',SHARE:'รูปภาพ + ลิงก์',STATUS:'โพสต์จากเพจ'}[c.t]||'Creative';
+ const emb=isV&&pg?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/'+pg+'/videos/'+c.v+'/')+'&show_text=false&width=380':pg&&po?'https://www.facebook.com/plugins/post.php?href='+encodeURIComponent('https://www.facebook.com/'+pg+'/posts/'+po)+'&show_text=true&width=380':'';
+ const act=String(ACT||RID||'').replace('act_','');
+ const L=[];if(c.pv)L.push([c.pv,'eye','ดูตัวอย่างโฆษณา']);if(c.s)L.push(['https://www.facebook.com/'+c.s,'ext',isV?'เปิดวิดีโอบน Facebook':'เปิดโพสต์บน Facebook']);if(c.ig)L.push([c.ig,'image','เปิดบน Instagram']);
+ L.push(['https://adsmanager.facebook.com/adsmanager/manage/ads/edit?act='+act+'&selected_ad_ids='+ad.id,'chart','เปิดใน Ads Manager']);
+ const media=c.img?'<img src="'+esc(c.img)+'" alt="ตัวอย่าง Creative" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';
+ return'<section class="crp"><div class="crp-m'+(isV?' v':'')+'"'+(emb?' data-emb="'+esc(emb)+'"':'')+'>'+media+'<button type="button" class="crp-pl">'+I(isV?'play':'image')+'<span>'+(emb?(isV?'เล่นวิดีโอตัวอย่าง':'โหลดตัวอย่างโพสต์'):'ไม่มีตัวอย่าง')+'</span></button></div>'+
+  '<div class="crp-i"><span class="pill">'+I(isV?'play':'image','s')+TY+'</span><b>'+esc(ad.n)+'</b><small class="mut">Ad ID '+esc(ad.id)+(po?' · Post ID '+esc(po):'')+'</small>'+
+  '<div class="crp-l">'+L.map(x=>'<a class="btn sec sm" href="'+esc(x[0])+'" target="_blank" rel="noopener noreferrer">'+I(x[1],'s')+x[2]+'</a>').join('')+'</div>'+
+  '<p class="xs mut">ตัวอย่างโหลดจาก Facebook ต้องล็อกอิน Facebook ในเบราว์เซอร์นี้และมีสิทธิ์ดูเพจ ถ้าไม่ขึ้นให้กดเปิดบน Facebook แทน</p></div></section>';}
+document.addEventListener('click',e=>{const b=e.target.closest('.crp-pl');if(!b)return;const m=b.closest('.crp-m');const u=m&&m.dataset.emb;if(!u)return;
+ m.innerHTML='<iframe src="'+u+'" title="ตัวอย่าง Creative" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';m.classList.add('on');});
 function closePf(){if($('pfM').hidden)return;$('pfM').hidden=true;document.body.classList.remove('mopen');}
 $('pfMx').onclick=closePf;$('pfM').addEventListener('click',e=>{if(e.target.id==='pfM'){closePf();return;}const g=e.target.closest('[data-go]');if(g)openPf(g.dataset.go,g.dataset.n,g.dataset.p||'');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePf();});
@@ -2963,11 +3122,12 @@ $('pfView').onclick=e=>{const b=e.target.closest('button');if(!b)return;PV=b.dat
 $('lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;LV=b.dataset.l;SEL=0;renderPerf();};
 $('ptype').onclick=e=>{const b=e.target.closest('button');if(!b)return;PTY=b.dataset.t;SEL=0;SORT=null;renderPerf();};
 $('pfAll').onchange=renderPerf;
+$('pst').onclick=e=>{const b=e.target.closest('button');if(!b)return;PST=b.dataset.s;SEL=0;renderPerf();};
 $('pfSort').onchange=e=>{SORT=e.target.value?[e.target.value,-1]:null;SEL=0;renderPerf();};
 $('perf').onclick=e=>{const th=e.target.closest('th.sortable');if(th){const k=th.dataset.k;SORT=SORT&&SORT[0]===k?[k,-SORT[1]]:[k,-1];SEL=0;renderPerf();return;}const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=pfRows()[+tr.dataset.i];if(r)openPf(LV,r.n,r.par||'');};
 
 /* ---- shell: theme + sidebar ---- */
-const VIEWS={setup:'ตั้งค่าแคมเปญด้วย AI',templates:'เทมเพลตข้อความ',dashboard:'แดชบอร์ด',performance:'Performance',control:'ควบคุมแอดและกฎ',access:'สิทธิ์และบัญชีแอด'};
+const VIEWS={setup:'ตั้งค่าแคมเปญด้วย AI',templates:'เทมเพลตข้อความ',naming:'ตั้งชื่อแคมเปญ',dashboard:'แดชบอร์ด',performance:'Performance',control:'ควบคุมแอดและกฎ',access:'สิทธิ์และบัญชีแอด'};
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('ap-theme',t);}catch(e){}
  [...$('thm').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('thBtn').innerHTML=I(t==='dark'?'sun':'moon');if(!$('v-dashboard').hidden)draw();}
 $('thm').onclick=e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.t);};
@@ -3072,7 +3232,7 @@ $('tVar').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tP').va
 
 /* ---- template popup ---- */
 function openTpl(i){if(i!=null&&COPY[i]){TI=i;}loadT();const tc=$('tCopy');tc.hidden=false;$('tplMB').appendChild(tc);$('tplM').hidden=false;document.body.classList.add('mopen');setTimeout(()=>$('tN').focus({preventScroll:true}),60);}
-function closeTpl(){if($('tplM').hidden)return;const tc=$('tCopy');$('tName').before(tc);tc.hidden=!$('tTab').querySelector('[data-t="copy"]').classList.contains('on');$('tplM').hidden=true;document.body.classList.remove('mopen');renderCopySel();renderCrSel();renderPub();}
+function closeTpl(){if($('tplM').hidden)return;const tc=$('tCopy');$('v-templates').appendChild(tc);tc.hidden=false;$('tplM').hidden=true;document.body.classList.remove('mopen');renderCopySel();renderCrSel();renderPub();}
 $('tplOpen').onclick=()=>{const st=cs();const id=S.crs[0];openTpl(id!=null?tplOf(st,id):+$('copySel').value);};
 $('tplX').onclick=closeTpl;
 $('tplM').addEventListener('click',e=>{if(e.target===$('tplM'))closeTpl();});
@@ -3123,7 +3283,7 @@ function mkSub(id,groups){const sec=$(id);const bar=document.createElement('div'
 {const h=[...document.querySelectorAll('#v-control h3')].find(x=>/สร้างกฎใหม่/.test(x.textContent));if(h){const d=document.createElement('details');d.className='rnew';const sm=document.createElement('summary');sm.innerHTML=I('plus','s')+'สร้างกฎใหม่';d.appendChild(sm);let n=h.nextElementSibling;while(n){const nx=n.nextElementSibling;d.appendChild(n);n=nx;}h.replaceWith(d);}}
 /* fit panels */
 function fitAll(){const big=innerWidth>=1100;document.querySelectorAll('[data-fit]').forEach(el=>{if(!big||!el.offsetParent){el.style.maxHeight='';return;}const top=el.getBoundingClientRect().top+scrollY;const pad=+(el.dataset.fit||16);el.style.maxHeight=Math.max(260,innerHeight-top-pad)+'px';});}
-['pfTree','pfCards'].forEach(id=>{$(id).dataset.fit='18';});document.querySelector('#pfTable .scroll').dataset.fit='18';$('caList').dataset.fit='100';$('rules').dataset.fit='70';$('pfTree').dataset.fit='60';$('pfCards').dataset.fit='60';$('crs').dataset.fit='100';
+['pfTree','pfCards'].forEach(id=>{$(id).dataset.fit='18';});document.querySelector('#pfTable .scroll').dataset.fit='18';$('caList').dataset.fit='100';$('pfTree').dataset.fit='60';$('pfCards').dataset.fit='60';$('crs').dataset.fit='100';
 addEventListener('resize',fitAll);addEventListener('hashchange',()=>setTimeout(fitAll,80));setTimeout(fitAll,300);
 /* map zoom & pan */
 const MV={x:0,y:0,w:300,h:THMAP_H,key:'',anim:0,drag:null,moved:false};
@@ -3151,7 +3311,6 @@ document.addEventListener('click',e=>{const w=e.target.closest('.step .why');if(
 function countUp(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('.kpi .v').forEach(el=>{const t=el.textContent;const m=t.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;const end=parseFloat(m[2].replace(/,/g,''));const dec=(m[2].split('.')[1]||'').length;const st=performance.now(),D=900;
  const f=n=>(dec?n.toFixed(dec):Math.round(n).toLocaleString('th-TH'));const step=now=>{const k=Math.min(1,(now-st)/D);const e=1-Math.pow(1-k,3);el.textContent=m[1]+f(end*e)+m[3];if(k<1)requestAnimationFrame(step);else el.textContent=t;};requestAnimationFrame(step);});}
 addEventListener('hashchange',()=>setTimeout(()=>{const v=document.querySelector('.view:not([hidden])');if(v)countUp(v);},30));
-$('tTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('tTab').children].forEach(x=>x.classList.toggle('on',x===b));$('tCopy').hidden=b.dataset.t!=='copy';$('tName').hidden=b.dataset.t!=='name';};
 function renderNList(){$('nList').innerHTML=TPL.map((t,i)=>'<div class="nt"><div class="h"><svg class="vi" style="color:var(--blue)"><use href="#i-layers"/></svg><b>'+TNM[i]+'</b>'+(S.tpl===String(i)?'<span class="pill ai">ใช้เป็นค่าเริ่มต้น</span>':'<button class="btn sec" data-def="'+i+'" style="min-height:28px;padding:2px 10px;font-size:13px">ตั้งเป็นค่าเริ่มต้น</button>')+'</div><div class="g3">'+['Campaign','Ad set','Ad'].map((l,j)=>'<div><label class="f">'+l+'</label><input class="inp" data-i="'+i+'" data-j="'+j+'" value="'+esc(t[j])+'"><div class="prev">'+esc(fill(t[j],{...baseCtx(),aud:'BRD',cr:'CR01',format:'REELS',hook:'รีวิว',ver:1}))+'</div></div>').join('')+'</div></div>').join('');}
 $('nList').oninput=e=>{const el=e.target;if(el.dataset.i===undefined)return;TPL[+el.dataset.i][+el.dataset.j]=el.value;el.nextElementSibling.textContent=fill(el.value,{...baseCtx(),aud:'BRD',cr:'CR01',format:'REELS',hook:'รีวิว',ver:1});if(S.tpl===el.dataset.i){setTpl();renderNames();renderSum();}};
 $('nList').onclick=e=>{const b=e.target.closest('[data-def]');if(!b)return;S.tpl=b.dataset.def;$('tpl').value=S.tpl;setTpl();renderNames();renderSum();renderPub();renderNList();toast('ตั้งค่าเริ่มต้นแล้ว',1);};
@@ -3185,7 +3344,7 @@ function login(email){if(!/^[^@\s]+@(gmail\.com|googlemail\.com)$/.test(email)){
   USER={email,role:'company',name:c.n,co:c.id};}
  try{sessionStorage.setItem('ap-user',email);}catch(e){}
  $('login').hidden=true;ACT=null;applyUser();toast('เข้าสู่ระบบแล้ว: '+(USER.role==='owner'?'เจ้าของระบบ':USER.name),1);}
-function applyUser(){$('uAv').textContent=USER.role==='owner'?'OW':USER.name.slice(0,2).toUpperCase();$('uName').textContent=USER.role==='owner'?'เจ้าของระบบ':USER.name;$('uRole').textContent=USER.email;
+function applyUser(){$('uAv').textContent=USER.role==='owner'?'OW':USER.name.slice(0,2).toUpperCase();$('uName').textContent=USER.role==='owner'?'เจ้าของระบบ':USER.name;$('uRole').textContent=String(USER.email||'').replace('@','@\u200b');$('uName').title=$('uName').textContent;$('uRole').title=USER.email||'';
  $('grpAdm').textContent=USER.role==='owner'?'ผู้ดูแลระบบ':'บัญชีของฉัน';$('navAcc').textContent=USER.role==='owner'?'สิทธิ์และบัญชีแอด':'บัญชีแอดของฉัน';VIEWS.access=$('navAcc').textContent;
  renderActSel();renderAccess();route();}
 function renderActSel(){const L=myAccts();if(!L.find(a=>a.id===ACT))ACT=L[0]?(L.find(a=>(a.id===RID)===REALON)||L[0]).id:null;
@@ -3241,7 +3400,7 @@ $('accBody').addEventListener('submit',e=>{const f=e.target;if(f.id==='coNew')re
 
 /* ---- routing ---- */
 function route(){const v=(location.hash||'#setup').slice(1);const ok=VIEWS[v]?v:'setup';
- Object.keys(VIEWS).forEach(n=>{$('v-'+n).hidden=n!==ok;});$('ttl').textContent=VIEWS[ok];if(ok==='templates')renderNList();if(ok==='access')renderAccess();document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));$('mbar').hidden=ok!=='setup';scrollTo(0,0);if(ok==='dashboard')draw();}
+ Object.keys(VIEWS).forEach(n=>{$('v-'+n).hidden=n!==ok;});$('ttl').textContent=VIEWS[ok];if(ok==='naming')renderNList();if(ok==='access')renderAccess();document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));$('mbar').hidden=ok!=='setup';scrollTo(0,0);if(ok==='dashboard')draw();}
 addEventListener('hashchange',route);
 
 /* ---- init: state after a first AI run on the sample brief ---- */
@@ -3251,7 +3410,7 @@ $('parsed').innerHTML=[['เป้าหมาย','ข้อความ / ท�
 renderMode();renderAll();renderPerf();renderCtl();renderRules();rPrev();preset('ai');renderVars();loadT();renderCopySel();route();
 {let u=null;try{u=sessionStorage.getItem('ap-user');}catch(e){}if(u)login(u);if(!USER){renderLogin();$('login').hidden=false;}}
 if(REALON){const t=new Date(REAL.pulled_at);const b=document.createElement('span');b.className='live-b';b.title='ข้อมูลจริงจาก Meta Ads (อ่านอย่างเดียว) ช่วง '+REAL.range.since+' ถึง '+REAL.range.until;b.innerHTML=I('check','s')+'ข้อมูลจริง · อัปเดต '+t.toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});const r=document.querySelector('.top .r');if(r)r.prepend(b);
- const n=document.createElement('div');n.className='ro-note';n.innerHTML=I('lock','s')+'<span>โหมดข้อมูลจริง: หน้านี้อ่านอย่างเดียว การเปิด/ปิดแอดหรือปรับงบจริง ให้สั่งผ่าน Claude ในแชท ปุ่มในหน้านี้ยังเป็นการจำลอง</span>';$('dTitle').textContent='ภาพรวม 14 วันล่าสุด';document.querySelectorAll('.dsrc').forEach(e=>e.textContent='ข้อมูลจริง 30 วัน ('+REAL.range.since.slice(8)+'-'+REAL.range.until.slice(8)+' พ.ย.) · Hook ราย Creative มีเฉพาะตัวที่ Meta ให้ข้อมูลวิดีโอ 2 วินาที');const pd=$('pfDate');if(pd)pd.innerHTML='<option>30 วันล่าสุด (1-30 พ.ย.)</option>';
+ const n=document.createElement('div');n.className='ro-note';n.innerHTML=I('lock','s')+'<span>โหมดข้อมูลจริง: หน้านี้อ่านอย่างเดียว การเปิด/ปิดแอดหรือปรับงบจริง ให้สั่งผ่าน Claude ในแชท ปุ่มในหน้านี้ยังเป็นการจำลอง</span>';$('dTitle').textContent='ภาพรวม '+RGL[RG.k];document.querySelectorAll('.dsrc').forEach(e=>e.textContent='ข้อมูลจริง '+rgTxt(REAL.range)+' · Hook ราย Creative มีเฉพาะตัวที่ Meta ให้ข้อมูลวิดีโอ 2 วินาที');const pd=$('pfDate');if(pd)pd.innerHTML='<option>30 วันล่าสุด (1-30 พ.ย.)</option>';
  const rs=$('rS');if(rs)rs.innerHTML='<option>ทุก Ad set ที่เปิดอยู่</option>'+REAL.campaigns.filter(c=>c.st==='ACTIVE').map(c=>'<option>Campaign '+esc(c.n)+'</option>').join('')+'<option>ทุก Ad (Creative)</option>';
  const sc=$('schC');if(sc)sc.innerHTML=REAL.campaigns.filter(c=>c.st==='ACTIVE').map(c=>'<option>'+esc(c.n)+'</option>').join('');
  HIST.length=0;HIST.push([t.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),'ดึงข้อมูลจริงจากบัญชี '+REAL.account.name+' (อ่านอย่างเดียว) '+REAL.campaigns.length+' แคมเปญ']);$('hist').innerHTML=HIST.map(h=>'<div><time>'+h[0]+'</time><span>'+esc(h[1])+'</span></div>').join('');
