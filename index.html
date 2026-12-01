@@ -2217,6 +2217,8 @@ async function pull(acc){
 function start(d){window.__REAL=d;try{sessionStorage.setItem('ap-user','owner.adpilot@gmail.com');}catch(e){}
  const sc=document.createElement('script');sc.textContent=$g('appMain').textContent;document.body.appendChild(sc);
  $g('fbg').hidden=true;
+ const sw=document.querySelector('.actsw');if(sw&&!$g('swAcct')){sw.insertAdjacentHTML('afterend','<button class="ibtn sw-acct" id="swAcct" title="เปลี่ยนหรือเพิ่มบัญชีโฆษณา"><svg class="vi"><use href="#i-repeat"/></svg><span>เปลี่ยนบัญชี</span></button>');$g('swAcct').onclick=()=>window.__onAcct&&window.__onAcct('__manage');}
+ const cs=document.createElement('style');cs.textContent='.sw-acct{width:auto!important;padding:0 14px!important;gap:6px;display:inline-flex;align-items:center;font:500 12.5px Prompt,system-ui,sans-serif;white-space:nowrap}@media(max-width:760px){.sw-acct span{display:none}.sw-acct{padding:0!important;width:38px!important;justify-content:center}}';document.head.appendChild(cs);
  if(ME){const n=$g('uName'),r=$g('uRole'),a=$g('uAv');if(n)n.textContent=ME;if(r)r.textContent='Facebook · เจ้าของระบบ';if(a)a.textContent=ME.slice(0,2).toUpperCase();}
  const lo=$g('logout');if(lo)lo.onclick=()=>{try{sessionStorage.clear();}catch(e){}window.FB?FB.logout(()=>location.reload()):location.reload();};}
 async function go(acc,C){LS.set('ap-live-acc',acc.account_id);$g('fbgBody').innerHTML='';st('กำลังดึงข้อมูล '+acc.name+'...');
