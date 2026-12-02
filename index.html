@@ -2676,6 +2676,25 @@ mark.hl.r{background:linear-gradient(transparent 42%,#ffc9cf 42%)}mark.hl.g{back
 .aig-gs ul{margin:0;padding-left:16px;font-size:11.5px;line-height:1.55;color:var(--ink)}.aig-gs ul li+li{margin-top:2px}.aig-gs em{font-style:normal;font-weight:600;color:#c23b4e}
 .aig-ga{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0 12px}.aig-ga small{font-size:11.5px}
 @media (max-width:900px){.aig-gs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.aig-gs{grid-template-columns:1fr}}
+/* R90 compact performance detail popup */
+.mbox.pfm{width:min(820px,100%)!important}
+.why-h{padding:12px 14px!important;margin-bottom:12px!important}.why-m{font-size:14.5px!important;margin-bottom:8px!important}.why-l li{font-size:12.5px!important}.why-l{padding:8px 12px!important}
+.why-sub{display:none}
+.pfd{display:flex;flex-direction:column;gap:10px}
+.pfd-cr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.pfd-th{position:relative;display:block;width:72px;height:90px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#6c4df6,#a08cff);color:#fff}
+.pfd-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pfd-th i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:26px;height:26px;border-radius:50%;background:rgba(20,16,50,.6);display:grid;place-items:center;font-style:normal}.pfd-th i .vi{width:12px;height:12px}
+.pfd-ci{display:flex;flex-direction:column;gap:6px;min-width:0}.pfd-ci>small{font-size:11px}
+.pfd-tg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.pfd-tg .pill{display:inline-flex;align-items:center;gap:4px}.pfd-tg small{font-size:11.5px}
+.pfd-lk{display:flex;flex-wrap:wrap;gap:6px}.pfd-lk a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:#5b3fd6;text-decoration:none;background:color-mix(in srgb,#6c4df6 8%,transparent);border-radius:999px;padding:3px 10px}.pfd-lk a:hover{background:color-mix(in srgb,#6c4df6 15%,transparent)}
+.pfd-gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pfd-g{border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);padding:10px 12px;border-top:3px solid var(--gc)}
+.pfd-g h5{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--gc) 70%,var(--ink))}
+.pfd-m{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.pfd-m>div{display:flex;flex-direction:column;gap:1px;padding:5px 8px;border-radius:9px;background:color-mix(in srgb,var(--gc) 5%,transparent)}
+.pfd-m span{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfd-m b{font-size:13.5px;font-weight:600;white-space:nowrap}
+.pfd-fn .fnl{font-size:12px}
+@media (max-width:640px){.pfd-gs{grid-template-columns:1fr}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4527,6 +4546,19 @@ $('pfTree').addEventListener('click',e=>{if(e.target.closest('a'))return;const g
 function pfFind(lv,n,p){return ROWS[lv].find(r=>r.n===n&&(r.par||'')===(p||''));}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;const a=(window.__AL||[])[+b.dataset.al];if(!a||!a.ref)return;if(!pfFind(...a.ref)){toast('ไม่พบรายการนี้ในช่วงข้อมูลที่เลือก');return;}openPf(...a.ref);setTimeout(()=>{const m=$('pfM');if(m&&!m.hidden&&!m.querySelector('.al-why')){const box=document.createElement('div');box.className='al-why';box.style.setProperty('--lc',['#c0392b','#c8933a','#2f8f6a'][a.lv]);box.innerHTML='<span class="al-why-t">'+I(a.ic,'s')+'AI แจ้งเตือน · '+['ด่วน','ควรดู','โอกาส'][a.lv]+'</span><b>'+esc(a.txt)+'</b><span>'+I('arrow','s')+'ควรทำ: '+esc(a.todo)+'</span>';$('pfMB').prepend(box);}},30);});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-al]')){e.preventDefault();e.target.click();}});
+/* R90 compact detail popup: small ad preview like the table + metrics grouped by topic */
+function crPrevS(r){const o=crOf(r);if(!o)return'';const c=o.c,ad=o.ad,po=(c.s||'').split('_')[1]||'',isV=adIsV(ad||{cr:c,n:r.n}),act=String(ACT||RID||'').replace('act_','');
+ const lk=c.pv||(c.s?'https://www.facebook.com/'+c.s:'');const L=[];if(c.pv)L.push([c.pv,'eye','ดูตัวอย่างโฆษณา']);if(c.s)L.push(['https://www.facebook.com/'+c.s,'ext',isV?'วิดีโอบน Facebook':'โพสต์บน Facebook']);if(c.ig)L.push([c.ig,'image','Instagram']);
+ L.push(['https://adsmanager.facebook.com/adsmanager/manage/ads/edit?act='+act+'&selected_ad_ids='+ad.id,'chart','Ads Manager']);
+ const th='<i>'+I(isV?'play':'image','s')+'</i>'+(c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'');
+ return'<div class="pfd-cr">'+(lk?'<a class="pfd-th" href="'+esc(lk)+'" target="_blank" rel="noopener" title="เปิดดูบน Facebook">'+th+'</a>':'<span class="pfd-th">'+th+'</span>')+
+  '<div class="pfd-ci"><div class="pfd-tg"><span class="pill">'+I(isV?'play':'image','s')+(isV?'วิดีโอ':'รูปภาพ')+'</span><small class="mut">Ad ID '+esc(ad.id)+(po?' · Post ID '+esc(po):'')+'</small></div>'+
+  '<div class="pfd-lk">'+L.map(x=>'<a href="'+esc(x[0])+'" target="_blank" rel="noopener noreferrer">'+I(x[1],'s')+x[2]+'</a>').join('')+'</div><small class="mut">กดที่ภาพเพื่อดูโฆษณาบน Facebook</small></div></div>';}
+const PFG=[['res','ผลลัพธ์และต้นทุน','coin','#6c4df6',/^(sp|chat|cpchat|pur|cpa|rev|roas|lead|cpl|tp|cptp)$/],['win','ทุน/แชทตามช่วงเวลา','clock','#d0708a',/^cp(7|14|30)$/],['vid','วิดีโอ','play','#d9825f',/^(hook|hold|med|avgt|v3|vp|p\d+|thru|plays)/],['reach','การเข้าถึงและการคลิก','users','#2a6fa8',/^(reach|imp|f|cpm|ctr|clk|cpc)$/],['time','วันที่และอายุแอด','history','#6b6890',/^(cdate|edate|age)$/]];
+function pfDet(r,lv,cols){const K=[...new Set(['sp'].concat(KEYM[r.ty]||[]).concat(cols).concat(['ctr','cpm','f','reach','imp']))].filter(k=>COL[k]);const used={};
+ const grp=PFG.map(g=>{const ks=K.filter(k=>!used[k]&&g[4].test(k));ks.forEach(k=>used[k]=1);return[g,ks];}).concat([[['oth','อื่น ๆ','chart','#6b6890'],K.filter(k=>!used[k])]]).filter(x=>x[1].length);
+ return'<section class="pfd">'+(lv==='d'?crPrevS(r):'')+'<div class="pfd-gs">'+grp.map(([g,ks])=>'<div class="pfd-g" style="--gc:'+g[3]+'"><h5>'+I(g[2],'s')+g[1]+'</h5><div class="pfd-m">'+ks.map(k=>'<div><span>'+COL[k][0]+'</span><b class="num '+tone(k,r[k],r.ty)+'">'+COL[k][1](r[k])+'</b></div>').join('')+'</div></div>').join('')+
+  '<div class="pfd-g pfd-fn" style="--gc:#7c6fd0"><h5>'+I('chart','s')+'Funnel</h5>'+fnHtml(r)+'</div></div></section>';}
 function openPf(lv,n,p){const r=pfFind(lv,n,p);if(!r)return;const cols=colsFor(r.ty);
  const LVN={c:'Campaign',a:'Ad set',d:'Creative'};const bc=[];if(lv==='a'){bc.push(['c',r.par,'']);}if(lv==='d'){const a=ROWS.a.find(x=>x.n===r.par);if(a){bc.push(['c',a.par,'']);bc.push(['a',a.n,a.par]);}}
  $('pfMbc').innerHTML=bc.map(b=>'<button type="button" data-go="'+b[0]+'" data-n="'+esc(b[1])+'" data-p="'+esc(b[2])+'">'+LVN[b[0]]+': '+esc(b[1])+'</button>').join(I('arrow','s'))+(bc.length?I('arrow','s'):'')+'<span>'+LVN[lv]+'</span>';
@@ -4534,7 +4566,7 @@ function openPf(lv,n,p){const r=pfFind(lv,n,p);if(!r)return;const cols=colsFor(r
  const kids=lv==='c'?ROWS.a.filter(a=>a.par===r.n).map(a=>['a',a]):lv==='a'?ROWS.d.filter(d=>d.par===r.n).map(d=>['d',d]):[];
  const vv=verdict(r),vc={ok:'#2f8f6a',warn:'#c8933a',bad:'#c0392b'}[vv[1]]||'#6c4df6';
  const why='<section class="why-h" style="--wc:'+vc+'"><div class="why-t"><span class="why-ic">'+I('bulb','s')+'</span><span>เหตุผลที่ AI แนะนำ</span><span class="pill '+vv[1]+'">'+vv[0]+'</span></div><p class="why-m">'+esc(vv[2])+'</p>'+(vv[3].length?'<div class="why-l"><b>ควรทำอะไร</b><ol>'+vv[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+'<a class="btn sec sm" href="#control" style="text-decoration:none">'+I('wand','s')+'ไปปรับที่หน้าควบคุมแอด</a></section><h4 class="why-sub">'+I('chart','s')+'ตัวเลขประกอบ</h4>';
- $('pfMB').innerHTML=why+(lv==='d'?crPrev(r):'')+cardHtml(r,cols,0).replace('<article class="pfc"','<article class="pfc inm"')+(kids.length?'<h4 class="pfm-kh">'+I(lv==='c'?'layers':'image','s')+(lv==='c'?'Ad set ในแคมเปญนี้':'Creative ใน Ad set นี้')+' <span class="pill">'+kids.length+'</span></h4><div class="pfm-k">'+kids.map(([l,k])=>{const v=verdict(k);return'<button type="button" data-go="'+l+'" data-n="'+esc(k.n)+'" data-p="'+esc(k.par)+'"><span class="tr-ic">'+I(l==='a'?'users':'image','s')+'</span><span class="pk-n"><b>'+esc(k.n)+'</b><small>'+KEYM[k.ty].slice(1,3).concat(['hook','hold']).map(m=>COL[m][0]+' '+COL[m][1](k[m])).join(' · ')+'</small></span><span class="pill '+v[1]+'">'+v[0]+'</span>'+I('arrow','s')+'</button>';}).join('')+'</div>':'');
+ $('pfMB').innerHTML=why+pfDet(r,lv,cols)+(kids.length?'<h4 class="pfm-kh">'+I(lv==='c'?'layers':'image','s')+(lv==='c'?'Ad set ในแคมเปญนี้':'Creative ใน Ad set นี้')+' <span class="pill">'+kids.length+'</span></h4><div class="pfm-k">'+kids.map(([l,k])=>{const v=verdict(k);return'<button type="button" data-go="'+l+'" data-n="'+esc(k.n)+'" data-p="'+esc(k.par)+'"><span class="tr-ic">'+I(l==='a'?'users':'image','s')+'</span><span class="pk-n"><b>'+esc(k.n)+'</b><small>'+KEYM[k.ty].slice(1,3).concat(['hook','hold']).map(m=>COL[m][0]+' '+COL[m][1](k[m])).join(' · ')+'</small></span><span class="pill '+v[1]+'">'+v[0]+'</span>'+I('arrow','s')+'</button>';}).join('')+'</div>':'');
  const m=$('pfM');m.hidden=false;document.body.classList.add('mopen');m.querySelector('.mbox').scrollTop=0;m.querySelector('.mbody').scrollTop=0;setTimeout(()=>$('pfMx').focus({preventScroll:true}),40);}
 /* ---- R19: creative preview in detail ---- */
 function crOf(r){if(!REALON||!REAL.ads)return null;const sets=REAL.adsets||[];const d=REAL.ads.find(x=>x.n===r.n&&(sets.find(a=>a.id===x.aid)||{}).n===r.par)||REAL.ads.find(x=>x.n===r.n);return d?{ad:d,c:d.cr||{}}:null;}
