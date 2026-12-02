@@ -2824,6 +2824,7 @@ button.ap-it{cursor:pointer}button.ap-it:hover{background:var(--sf)}
 #gmMsg{flex:1 1 100%;margin:0}#gmMsg:empty{display:none}
 .gm-nt{margin:6px 0 12px;font-size:11px;color:var(--mut);line-height:1.55}
 @media(max-width:640px){.gm-st{grid-template-columns:1fr}}
+.fx-gseg{margin:0 0 10px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4517,7 +4518,7 @@ const PUR=x=>Math.round(+(x&&x.pur!=null?x.pur:x&&x.d&&x.d.pur)||0);
 const HLR=/(ชิ้นงานเป็นปัญหาจริง|ตัวงานน่าจะเป็นปัญหาจริง|ยังไม่ได้แชทเลย|ยังแพงกว่าค่าเฉลี่ย|คนเลื่อนผ่านตั้งแต่ต้น|คนส่วนใหญ่จะไม่เห็น|ยังไม่ทำให้อยากรู้ต่อ|คนจะไม่หยุดดู|ไม่ทักเลย|คนหลุดช่วงนี้มากกว่าปกติ|ไม่มีการซื้อ)|(ตัวงานใช้ได้|ชิ้นงานไม่ใช่ปัญหา|ได้ผลดีในกลุ่มอื่น|ได้แชทดี|ได้แชทถูกกว่า|ได้ผลมากที่สุด|มีการซื้อ \d+ ครั้ง)|(กลุ่มเป้าหมายของ Ad set ที่ปิดไป|ปัญหาอยู่หลังการกด|ข้อเสนอหรือกลุ่มเป้าหมาย|อาจปิดเร็วเกินไป)|((?:ทุน\/แชท|CTR|แค่|ใช้ไป|ทุน\/ซื้อ) [\d,\.]+ ?(?:฿|%))/g;
 const hlT=t=>String(t).replace(HLR,(m,a,b,c,d)=>'<mark class="hl '+(a?'r':b?'g':c?'a':'n')+'">'+m+'</mark>');
 const FZ={img:['#c2569b','#fdebf5'],sib:['#1e1b4b','#e7e3ff'],v0:['#c23b4e','#fde8ea'],vm:['#a8651a','#fff2df'],cap:['#5b3fd6','#efebff'],ib:['#2a6fa8','#e5f1fb'],fmt:['#1f8a5b','#e3f6ec'],data:['#6b6890','#eeedf3'],gen:['#6b6890','#eeedf3']};
-const FZN={img:'ภาพนิ่ง',sib:'ยังเปิดอยู่ใน Ad set อื่น',v0:'วิดีโอ 3 วิแรก',vm:'วิดีโอช่วงกลาง/ท้าย',cap:'แคปชั่น',ib:'หลังกดไม่ทัก',fmt:'รูปแบบ',data:'ข้อมูลน้อย',gen:'ข้อเสนอ/กลุ่มเป้าหมาย'};let FXF='';
+const FZN={img:'ภาพนิ่ง',sib:'ยังเปิดอยู่ใน Ad set อื่น',v0:'วิดีโอ 3 วิแรก',vm:'วิดีโอช่วงกลาง/ท้าย',cap:'แคปชั่น',ib:'หลังกดไม่ทัก',fmt:'รูปแบบ',data:'ข้อมูลน้อย',gen:'ข้อเสนอ/กลุ่มเป้าหมาย'};let FXF='',FXG='all';
 function fxCurve(x,B,pd){if(!x.ret)return'';/* R84 pro retention chart: smooth line, gradient area, value pills, worst-drop band */
  const O=fxPts(x),nar=!pd&&innerWidth<640,W=nar?360:600,H=nar?214:232,L=nar?32:40,R=nar?16:20,T=34,Bt=40,pw=W-L-R,ph=H-T-Bt,uid='fg'+(fxCurve.n=(fxCurve.n||0)+1);
  const pts=[{lab:'เริ่ม',v:1,b:1,n:x.vp}].concat(O.map(o=>({lab:x.vl?(o.i===0?'3 วิ':o.sec+' วิ'):o.lab,v:x.ret[o.i],b:B.ret?B.ret[o.i]:null,n:Math.round(x.ret[o.i]*x.vp)})));
@@ -4576,12 +4577,14 @@ function fxMini(x,B){const c=x.cr,u=c.s?'https://www.facebook.com/'+c.s:c.pv||c.
 function renderFix(){const box=$('fixBox');if(!box)return;const F=fixData();if(!F){box.innerHTML='<p class="xs mut">ยังไม่มีข้อมูลจริง</p>';return;}
  $('fixRg').textContent='ข้อมูลช่วง '+rgTxt(REAL.range);$('fixN').textContent=F.bad.length?F.bad.length+' ชิ้น · ใช้ไปรวม '+fm(F.bad.reduce((t,x)=>t+x.sp,0))+' ฿':'';
  if(!F.bad.length){box.innerHTML='<p class="xs mut">ไม่มี Creative MSG ที่ปิดแล้วและได้แชทน้อยหรือทุนแพงในช่วงนี้</p>';return;}
- const cnt={};F.bad.forEach(x=>[...new Set(x.iss.map(i=>i.z))].forEach(z=>cnt[z]=(cnt[z]||0)+1));
+ /* R104 group filter like the PDF dialog */const GA=F.bad,G1=GA.filter(x=>!(x.sib&&x.sib.length)),G2=GA.filter(x=>x.sib&&x.sib.length);if(FXG==='g1'&&!G1.length||FXG==='g2'&&!G2.length)FXG='all';const GL=FXG==='g1'?G1:FXG==='g2'?G2:GA;
+ const gb=(k,n,d,t)=>'<button type="button" data-fg="'+k+'" class="'+(FXG===k?'on':'')+'"'+(n?'':' disabled')+'>'+(d?'<em class="'+d+'"></em>':'')+t+' <i>'+n+'</i></button>',seg='<div class="pd-seg fx-gseg">'+gb('all',GA.length,'','ทั้งหมด')+gb('g1',G1.length,'pd-d1','ไม่มีที่อื่นเปิด')+gb('g2',G2.length,'pd-d2','ยังเปิดใน Ad set อื่น')+'</div>';
+ const cnt={};GL.forEach(x=>[...new Set(x.iss.map(i=>i.z))].forEach(z=>cnt[z]=(cnt[z]||0)+1));
  const B=F.B,url=c=>c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||'',PL=['3 วิ','25%','50%','75%','100%'];
- const head='<div class="fx-sum"><div class="fx-bm"><b>เทียบกับค่าเฉลี่ยแอด MSG ที่ได้แชท</b><span>ทุน/แชท <b>'+(B.cpc?fm(B.cpc)+' ฿':'-')+'</b></span><span>CTR <b>'+B.ctr.toFixed(2)+'%</b></span><span>กดแล้วทัก <b>'+B.c2c.toFixed(1)+'%</b></span>'+(B.hook?'<span>ดูเกิน 3 วิ <b>'+B.hook.toFixed(1)+'%</b></span>':'')+'</div><div class="fx-chips"><span class="mut xs">จุดที่ต้องแก้บ่อยสุด</span>'+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(z=>'<button class="fx-chip'+(FXF===z?' on':'')+'" data-fz="'+z+'" style="--c:'+FZ[z][0]+';--b:'+FZ[z][1]+'">'+FZN[z]+' <b>'+cnt[z]+'</b></button>').join('')+(FXF?'<button class="fx-chip clr" data-fz="">ดูทั้งหมด</button>':'')+'</div></div>';
- const cards=F.bad.filter(x=>(!FXF||x.iss.some(i=>i.z===FXF))&&fxQ(x)).map(x=>fxMini(x,B)).join('');
+ const head=seg+'<div class="fx-sum"><div class="fx-bm"><b>เทียบกับค่าเฉลี่ยแอด MSG ที่ได้แชท</b><span>ทุน/แชท <b>'+(B.cpc?fm(B.cpc)+' ฿':'-')+'</b></span><span>CTR <b>'+B.ctr.toFixed(2)+'%</b></span><span>กดแล้วทัก <b>'+B.c2c.toFixed(1)+'%</b></span>'+(B.hook?'<span>ดูเกิน 3 วิ <b>'+B.hook.toFixed(1)+'%</b></span>':'')+'</div><div class="fx-chips"><span class="mut xs">จุดที่ต้องแก้บ่อยสุด</span>'+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(z=>'<button class="fx-chip'+(FXF===z?' on':'')+'" data-fz="'+z+'" style="--c:'+FZ[z][0]+';--b:'+FZ[z][1]+'">'+FZN[z]+' <b>'+cnt[z]+'</b></button>').join('')+(FXF?'<button class="fx-chip clr" data-fz="">ดูทั้งหมด</button>':'')+'</div></div>';
+ const cards=GL.filter(x=>(!FXF||x.iss.some(i=>i.z===FXF))&&fxQ(x)).map(x=>fxMini(x,B)).join('');
  box.innerHTML=head+'<div class="fx-g fx-g2">'+(cards||'<p class="xs mut">ไม่พบรายการที่ตรงกับ "'+esc(PQ)+'"</p>')+'</div>';try{pdfCount();}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fz]');if(!b||!b.closest('#fixBox'))return;FXF=FXF===b.dataset.fz?'':b.dataset.fz;renderFix();});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-fg]');if(g&&g.closest('#fixBox')){FXG=g.dataset.fg;try{PDO.g=FXG;}catch(x){}renderFix();return;}const b=e.target.closest('[data-fz]');if(!b||!b.closest('#fixBox'))return;FXF=FXF===b.dataset.fz?'':b.dataset.fz;renderFix();});
 (()=>{try{const F=fixData();const el=$('dtFixN');if(el)el.textContent=F&&F.bad.length?F.bad.length:'';}catch(e){}})();
 
 
@@ -4642,7 +4645,7 @@ const PDLAY={full:{img:1,m:1,ret:1,cap:1,fix:1,fixd:1,link:1},short:{img:1,m:1,r
 const pdLayOf=()=>Object.keys(PDLAY).find(k=>PDSEC.every(([q])=>!!PDLAY[k][q]===!!PDO.sec[q]))||'custom';
 let PDP=null;
 function openPdfPreview(ids){const P=pdfPick(ids);if(!P){toast('ยังไม่มีข้อมูลจริง');return;}if(!P.L.length){toast('ไม่มีรายการให้ส่งออก');return;}
- PDP=P;PDO.g='all';
+ PDP=P;PDO.g=FXG||'all';
  let m=document.getElementById('pdM');if(!m){m=document.createElement('div');m.id='pdM';m.className='pd-ov';m.innerHTML='<div class="pd-bx" role="dialog" aria-modal="true" aria-label="พรีวิว PDF"><header><div><b>พรีวิว PDF แนวทางปรับ</b><small class="pd-mn"></small></div><button type="button" class="pdf-btn pd-go" data-pdfgo>'+I('dl','s')+'ดาวน์โหลด PDF</button><button type="button" class="pd-pr" data-pdfpr>พิมพ์</button><button type="button" class="fx-m-x" data-pdx aria-label="ปิด">'+I('x')+'</button></header><div class="pd-opt"></div><iframe class="pd-fr" title="พรีวิว PDF"></iframe></div>';document.body.appendChild(m);
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-pdx]')){m.hidden=true;document.body.classList.remove('mopen');return;}
    const g=e.target.closest('[data-pg]');if(g){PDO.g=g.dataset.pg;pdfRender();return;}
