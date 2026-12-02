@@ -2928,6 +2928,36 @@ html[data-theme=dark] .pill.ai{background:#5a3fe0!important;color:#fff!important
 html[data-theme=dark] .fx-rb i.up{background:rgba(76,195,138,.16)!important;color:#7ee0ad!important}
 html[data-theme=dark] .fx-rb i.dn{background:rgba(255,122,102,.16)!important;color:#ff9a8a!important}
 html[data-theme=dark] .fx-rb i.eq{background:rgba(255,255,255,.08)!important;color:#c9c7d4!important}
+/* R112 Performance table fits 20+ columns without sideways scroll */
+#perf:has(thead th:nth-child(14)){width:100%;font-size:11.5px}
+#perf:has(thead th:nth-child(14)) th,#perf:has(thead th:nth-child(14)) td{padding:7px 5px!important}
+#perf:has(thead th:nth-child(14)) th.n,#perf:has(thead th:nth-child(14)) td.n{padding-left:6px!important;padding-right:6px!important}
+#perf:has(thead th:nth-child(14)) thead th{white-space:normal!important;line-height:1.25;vertical-align:bottom;font-size:11px}
+#perf:has(thead th:nth-child(14)) th .thd{white-space:normal;font-size:9.5px}
+#perf:has(thead th:nth-child(14)) td.pfn{min-width:170px!important;max-width:230px}
+#perf:has(thead th:nth-child(14)) td.pfn b{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#perf:has(thead th:nth-child(14)) td.pfn small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+#perf:has(thead th:nth-child(14)) td.aic{font-size:11px}
+#perf:has(thead th:nth-child(14)) td.aic .btn,#perf:has(thead th:nth-child(14)) td.aic button{font-size:11px;padding:3px 8px}
+#perf:has(thead th:nth-child(14)) th.ck,#perf:has(thead th:nth-child(14)) td.ck{width:28px;padding-left:8px!important}
+#perf:has(thead th:nth-child(14)) .crc-w,#perf:has(thead th:nth-child(14)) td.pcr img{max-width:44px}
+@media(max-width:1500px){#perf:has(thead th:nth-child(14)){font-size:11px}#perf:has(thead th:nth-child(14)) th,#perf:has(thead th:nth-child(14)) td{padding:6px 4px!important}#perf:has(thead th:nth-child(14)) td.pfn{min-width:150px!important;max-width:200px}}
+#perf:has(thead th:nth-child(14)) td.n small,#perf:has(thead th:nth-child(14)) td.n .sub,#perf:has(thead th:nth-child(14)) td.n div{white-space:normal!important;max-width:96px;margin-left:auto;line-height:1.3}
+#perf:has(thead th:nth-child(14)) td.pfn code,#perf:has(thead th:nth-child(14)) td.pfn .cid{font-size:9.5px;word-break:break-all}
+@media(max-width:1500px){#perf:has(thead th:nth-child(14)) td.pfn{min-width:135px!important;max-width:170px}#perf:has(thead th:nth-child(14)) td.aic{padding-right:4px!important}}
+/* R113 summary row always visible: table scrolls inside its card, header pinned on top, total pinned at the bottom */
+#pfTable .scroll{max-height:calc(100vh - 150px);overflow:auto;overscroll-behavior:contain}
+#perf thead th{position:sticky;top:0;z-index:3}
+#perf tfoot.pf-foot td{position:sticky;bottom:0;z-index:2;box-shadow:0 -6px 14px -8px rgba(30,27,75,.25)}
+@media(max-width:760px){#pfTable .scroll{max-height:none}#perf tfoot.pf-foot td{position:static}}
+/* R112b fit mode: hide secondary lines that force width (still in the row popup) */
+#perf:has(thead th:nth-child(14)) td.n small.vpp{display:none!important}
+#perf:has(thead th:nth-child(14)) th .thd{display:none}
+#perf:has(thead th:nth-child(14)) thead th{word-break:keep-all;overflow-wrap:normal;min-width:44px}
+#perf:has(thead th:nth-child(14)) td.pfn .rid{display:none}
+#perf:has(thead th:nth-child(14)) td.pfn small{max-width:190px}
+#perf:has(thead th:nth-child(14)) td.crc .crc-w{transform:scale(.85);transform-origin:left center}
+@media(max-width:1500px){#perf:has(thead th:nth-child(14)) thead th{min-width:34px}#perf:has(thead th:nth-child(14)) td.pfn{min-width:118px!important;max-width:150px}#perf:has(thead th:nth-child(14)) td.aic .btn,#perf:has(thead th:nth-child(14)) td.aic button{font-size:10.5px;padding:2px 6px}#perf:has(thead th:nth-child(14)) td.aic svg{display:none}#perf:has(thead th:nth-child(14)) td.n{font-size:10.5px}#perf:has(thead th:nth-child(14)) th,#perf:has(thead th:nth-child(14)) td{padding:6px 3px!important}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
