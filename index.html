@@ -2473,6 +2473,18 @@ header.top{background:light-dark(rgba(244,242,251,.94),rgba(13,11,26,.94))!impor
 /* R64 AI cell: verdict on top, "see why" below */
 .aib-s{flex-direction:column!important;align-items:center!important;gap:3px!important;padding:6px 12px!important;border-radius:14px!important}
 .aib-s .aim{white-space:nowrap;font-size:11px}
+
+/* R65 retention stat strip */
+.fx-rt2{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:8px;border:1px solid var(--line,#e6e3f3);border-radius:14px;overflow:hidden;background:var(--card,#fff)}
+.fx-rc{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 6px 10px;text-align:center;border-left:1px solid var(--line,#e6e3f3);position:relative}
+.fx-rc:first-child{border-left:0}
+.fx-rc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#6c4df6}
+.fx-rc.lo::before{background:#c23b4e}.fx-rc.hi::before{background:#1f8a5b}
+.fx-rl{font-size:11px;color:var(--mut,#6b6a86);font-weight:500}
+.fx-rc b{font-size:18px;line-height:1.25;font-weight:700;color:var(--ink,#1e1b4b)}
+.fx-rc.lo b{color:#c23b4e}.fx-rc.hi b{color:#1f8a5b}
+.fx-rn2{font-size:11px;color:var(--mut,#6b6a86)}
+.fx-rb{margin-top:3px;font-size:10.5px;color:var(--mut,#6b6a86);background:color-mix(in srgb,#6c4df6 8%,transparent);border-radius:999px;padding:1px 8px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4046,7 +4058,8 @@ function issHtml(i,pd,isV){const p=pd?'pd':'fx',k=i.k,ST=i.x.map(t=>stepTeams(t,
   (i.sib?(pd?'<ul class="pd-sib">'+i.sib.map(y=>'<li>'+esc(y.n)+' · '+(y.ch?y.ch+' แชท · ทุน/แชท '+fm(y.cp)+' ฿':'ยังไม่มีแชท')+' · ใช้ไป '+fm(y.sp)+' ฿</li>').join('')+'</ul>':'<div class="fx-sib">'+i.sib.map(y=>'<div><span>'+I('users','s')+esc(y.n)+'</span><b>'+(y.ch?y.ch+' แชท · '+fm(y.cp)+' ฿':'ยังไม่มีแชท')+'</b><small>ใช้ไป '+fm(y.sp)+' ฿</small></div>').join('')+'</div>'):'')+
   '<div class="'+p+'-msg"><span class="'+p+'-ml">ทำไมต้องทำ</span><p>'+i.f+'</p>'+(i.w?'<p>'+i.w+'</p>':'')+(i.q?'<p class="'+p+'-q">ตอนนี้เขียนว่า “'+esc(i.q)+'”</p>':'')+'</div></div>';}
 function fxCard(x,B){const url=c=>c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||'',PL=['3 วิ','25%','50%','75%','100%'];const c=x.cr,u=url(c),dt=x.d.et?fdt(Date.parse(String(x.d.et).slice(0,10)+'T00:00:00')):'';
-  const ret=x.ret?(()=>{const O=fxPts(x),mx=Math.max(...x.ret,...(B.ret||[0]))||1;return fxCurve(x,B)+'<div class="fx-ret">'+O.map(o=>{const v=x.ret[o.i],b=B.ret?B.ret[o.i]:null,h=Math.max(4,v/mx*100);return'<div class="fr"><div class="fb2"><i style="height:'+h+'%"'+(b!=null&&v<b*0.8?' class="lo"':'')+'></i>'+(b!=null?'<em style="bottom:'+Math.min(98,b/mx*100)+'%"></em>':'')+'</div><b>'+Math.round(v*100)+'%</b><span class="fx-cnt">'+fm(Math.round(v*x.vp))+' ครั้ง</span><small>'+(x.vl?(o.i===0?'3 วิ':o.sec+' วิ'):o.lab)+'</small></div>';}).join('')+'</div><p class="fx-rn">กดเล่นทั้งหมด <b>'+fm(x.vp)+'</b> ครั้ง · % = สัดส่วนที่ยังดูอยู่ · ขีดเข้ม = ค่าเฉลี่ยบัญชี</p>';})():'';
+  const ret=x.ret?(()=>{const O=fxPts(x);/* R65 balanced stat strip under the chart: one equal column per point */
+   return fxCurve(x,B)+'<div class="fx-rt2" style="--n:'+O.length+'">'+O.map(o=>{const v=x.ret[o.i],b=B.ret?B.ret[o.i]:null,lo=b!=null&&v<b*0.8,hi=b!=null&&v>b*1.1;return'<div class="fx-rc'+(lo?' lo':hi?' hi':'')+'"><span class="fx-rl">'+(x.vl?(o.i===0?'3 วิ':o.sec+' วิ'):o.lab)+'</span><b>'+Math.round(v*100)+'%</b><span class="fx-rn2">'+fm(Math.round(v*x.vp))+' ครั้ง</span>'+(b!=null?'<span class="fx-rb">เฉลี่ย '+Math.round(b*100)+'%</span>':'')+'</div>';}).join('')+'</div><p class="fx-rn">กดเล่นทั้งหมด <b>'+fm(x.vp)+'</b> ครั้ง · % = สัดส่วนที่ยังดูอยู่ · แดง = ต่ำกว่าค่าเฉลี่ยบัญชี · เขียว = สูงกว่าค่าเฉลี่ยบัญชี</p>';})():'';
   return'<article class="fx-c" data-ad="'+esc(x.d.id||'')+'"><div class="fx-t">'+pvImg(c.img,x.isV,u)+'</div><div class="fx-i"><h4>'+esc(x.d.n)+'</h4><p class="xs mut fx-sub">'+esc(x.as.n||'')+'</p>'+
    '<div class="fx-m"><span>ใช้ไป <b>'+fm(x.sp)+' ฿</b></span><span>แชท <b>'+x.chat+'</b></span><span class="'+(x.cpc?'dn':'')+'">ทุน/แชท <b>'+(x.cpc?fm(x.cpc)+' ฿':'ไม่มีแชท')+'</b></span><span>CTR <b>'+x.ctr.toFixed(2)+'%</b></span>'+(x.hook!=null?'<span>ดูเกิน 3 วิ <b>'+x.hook.toFixed(1)+'%</b></span>':'')+(x.isV&&x.vw.vp?(()=>{const m=medWatch(x.v3,x.vw,x.vl);return m!=null?'<span>คนส่วนใหญ่ดูถึง <b>'+(typeof m==='string'?m:m.toFixed(1)+' วิ')+'</b></span>':'';})():'')+(dt?'<span>ปิด <b>'+dt+'</b></span>':'')+'<span>'+(x.isV?'วิดีโอ'+(x.vl?' '+Math.round(x.vl)+' วิ':''):'รูปภาพ')+'</span></div>'+ret+'</div>'+
    '<div class="fx-iss">'+x.iss.map(i=>issHtml(i,0,x.isV)).join('')+'</div></article>';}
