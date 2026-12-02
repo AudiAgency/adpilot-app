@@ -2379,6 +2379,10 @@ header.top{background:light-dark(rgba(244,242,251,.94),rgba(13,11,26,.94))!impor
 .pv-img img,.fx-t .pv-img img,.bc2-pv .pv-img img,.bc2-pv .bth2 img{object-fit:contain!important;background:transparent}
 .fx-t,.bc2-pv{background:#16142b!important}.fx-t .pv-img,.bc2-pv .pv-img{background:radial-gradient(circle at 50% 40%,#2a2550,#16142b 75%)}
 .pdr .pd-ch img{object-fit:contain!important;background:#16142b}
+/* R53 search chips */
+.pf-q{height:auto!important;min-height:40px;flex-wrap:wrap;padding:4px 6px 4px 12px!important;row-gap:4px;max-width:520px}.pf-q.sm{min-height:34px}.pf-q>svg{flex:none}.pf-q input{min-width:120px;height:30px}
+.qchip{display:inline-flex;align-items:center;gap:2px;max-width:220px;height:26px;padding:0 4px 0 10px;border-radius:999px;background:#efebff;color:#4b33c9;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qchip button{flex:none;border:0;background:transparent;color:inherit;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}.qchip button:hover{background:#d9d0ff}.qchip .vi{width:11px;height:11px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2679,7 +2683,7 @@ header.top{background:light-dark(rgba(244,242,251,.94),rgba(13,11,26,.94))!impor
     <div class="fg"><span class="fl">สถานะ</span><div class="seg pst" id="pst"></div></div>
     <div class="fg"><span class="fl" title="สีเขียว/แดงของตัวเลข เทียบกับค่าเฉลี่ยของกลุ่มนี้ (แคมเปญประเภทเดียวกัน)">เทียบค่าเฉลี่ยกับ</span><div class="seg pcmp" id="pcmp"></div></div>
     <div class="fg" hidden><span class="fl">มุมมอง</span><div class="seg" id="pfView"><button data-pv="tree"><svg class="vi s"><use href="#i-layers"/></svg>โครงสร้าง</button><button data-pv="card"><svg class="vi s"><use href="#i-layout"/></svg>การ์ด</button><button data-pv="table"><svg class="vi s"><use href="#i-rule"/></svg>ตาราง</button></div></div>
-    <div class="fg pf-qf"><span class="fl">ค้นหา</span><label class="pf-q"><svg class="vi s"><use href="#i-search"/></svg><input id="pfQ" type="search" autocomplete="off" placeholder="ชื่อ หรือ ID · หลายตัวคั่นด้วย ," aria-label="ค้นหาชื่อหรือ ID"><button type="button" class="pf-qx" data-qx hidden aria-label="ล้างคำค้น"><svg class="vi s"><use href="#i-x"/></svg></button></label></div><button type="button" class="pdf-btn" data-pdf hidden><svg class="vi s"><use href="#i-dl"/></svg>PDF แนวทางปรับ ตัวที่ปิด <b class="pdf-n"></b></button>
+    <div class="fg pf-qf"><span class="fl">ค้นหา</span><label class="pf-q"><svg class="vi s"><use href="#i-search"/></svg><input id="pfQ" type="search" autocomplete="off" placeholder="ชื่อ หรือ ID · กด Enter เพื่อค้นหลายคำ" aria-label="ค้นหาชื่อหรือ ID"><button type="button" class="pf-qx" data-qx hidden aria-label="ล้างคำค้น"><svg class="vi s"><use href="#i-x"/></svg></button></label></div><button type="button" class="pdf-btn" data-pdf hidden><svg class="vi s"><use href="#i-dl"/></svg>PDF แนวทางปรับ ตัวที่ปิด <b class="pdf-n"></b></button>
     <div class="fg fg-r"><input type="checkbox" id="pfAll" hidden><select class="inp pf-sort" id="pfSort" aria-label="เรียงตาม"></select></div>
   </div>
   <div class="pf-tabs" id="lvl" role="tablist"></div>
@@ -3965,9 +3969,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fz]');if(!
 function fxQ(x){const T=qTerms();if(!T.length)return true;const t=[x.d.n,x.d.id,x.as.n,x.as.id,x.c.n,x.c.id,x.cr.s,x.cr.v].join(' ').toLowerCase();return T.some(q=>t.includes(q));}
 function pdfList(){const F=fixData();return F?{F,L:F.bad.filter(fxQ)}:{F:null,L:[]};}
 function pdfCount(){const {L}=pdfList();document.querySelectorAll('.pdf-n').forEach(e=>e.textContent=L.length||'');const b=document.querySelector('.pf-bar [data-pdf]');if(b)b.hidden=!L.length;document.querySelectorAll('#fixBox,.dfx').forEach(()=>{});const fb=document.querySelector('.dfx [data-pdf]');if(fb)fb.disabled=!L.length;}
-function setQ(v,src){PQ=String(v||'').trim()?String(v):'';try{if(PQ)sessionStorage.setItem('ap-q',PQ);else sessionStorage.removeItem('ap-q');}catch(e){}
- document.querySelectorAll('#pfQ,#fxQ').forEach(i=>{if(i!==src)i.value=PQ;const x=i.parentElement.querySelector('[data-qx]');if(x)x.hidden=!PQ;});SEL=0;try{renderPerf();}catch(e){}try{renderFix();}catch(e){}}
-(()=>{let tm;document.querySelectorAll('#pfQ,#fxQ').forEach(i=>{i.value=PQ;const x=i.parentElement.querySelector('[data-qx]');if(x)x.hidden=!PQ;i.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>setQ(i.value,i),140);});i.addEventListener('keydown',e=>{if(e.key==='Escape'){i.value='';setQ('',i);}});});})();
+/* R53 multi-term search: each term becomes a chip (Enter or comma), rows matching ANY chip are shown */
+let QCH=[],QDR='';try{QCH=JSON.parse(sessionStorage.getItem('ap-qch')||'[]');}catch(e){}if(!QCH.length&&PQ)QCH=qTerms(PQ);
+function qSync(){PQ=QCH.concat(QDR.trim()?[QDR.trim()]:[]).join(',');try{sessionStorage.setItem('ap-qch',JSON.stringify(QCH));if(PQ)sessionStorage.setItem('ap-q',PQ);else sessionStorage.removeItem('ap-q');}catch(e){}}
+function qChips(){document.querySelectorAll('.pf-q').forEach(l=>{l.querySelectorAll('.qchip').forEach(c=>c.remove());const i=l.querySelector('input');QCH.forEach((t,k)=>{const c=document.createElement('span');c.className='qchip';c.innerHTML=esc(t)+'<button type="button" data-qrm="'+k+'" aria-label="ลบคำค้น '+esc(t)+'">'+I('x','s')+'</button>';l.insertBefore(c,i);});i.placeholder=QCH.length?'เพิ่มคำค้น แล้วกด Enter':'ชื่อ หรือ ID · กด Enter เพื่อค้นหลายคำ';l.classList.toggle('has',QCH.length>0);const x=l.querySelector('[data-qx]');if(x)x.hidden=!QCH.length&&!QDR;});}
+function qRun(){qSync();SEL=0;try{renderPerf();}catch(e){}try{renderFix();}catch(e){}}
+function setQ(v){QCH=[];QDR='';if(v)QCH=qTerms(v);document.querySelectorAll('#pfQ,#fxQ').forEach(i=>i.value='');qChips();qRun();}
+function qAdd(i){const parts=i.value.split(',').map(t=>t.trim()).filter(Boolean);parts.forEach(t=>{if(!QCH.some(q=>q.toLowerCase()===t.toLowerCase()))QCH.push(t);});i.value='';QDR='';document.querySelectorAll('#pfQ,#fxQ').forEach(x=>{if(x!==i)x.value='';});qChips();qRun();}
+(()=>{let tm;document.querySelectorAll('#pfQ,#fxQ').forEach(i=>{i.value='';
+ i.addEventListener('input',()=>{if(i.value.includes(',')){qAdd(i);return;}QDR=i.value;document.querySelectorAll('#pfQ,#fxQ').forEach(x=>{if(x!==i)x.value=i.value;});const x=i.parentElement.querySelector('[data-qx]');if(x)x.hidden=!QCH.length&&!QDR;clearTimeout(tm);tm=setTimeout(qRun,160);});
+ i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();if(i.value.trim())qAdd(i);}else if(e.key==='Backspace'&&!i.value&&QCH.length){QCH.pop();qChips();qRun();}else if(e.key==='Escape'){setQ('');}});});qChips();})();
+document.addEventListener('click',e=>{const r=e.target.closest('[data-qrm]');if(r){e.preventDefault();e.stopPropagation();QCH.splice(+r.dataset.qrm,1);qChips();qRun();return;}const l=e.target.closest('.pf-q');if(l&&!e.target.closest('button'))l.querySelector('input').focus();},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qx]');if(!b)return;e.preventDefault();setQ('');const i=document.querySelector(b.closest('.dfx')?'#fxQ':'#pfQ');if(i)i.focus();});
 document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;const v=document.querySelector('#v-performance:not([hidden]) #pfQ')||document.querySelector('.dfx:not([hidden]) #fxQ');if(v&&v.offsetParent){e.preventDefault();v.focus();v.select();}});
 /* last viewed: rows in Performance, cards on dashboard */
