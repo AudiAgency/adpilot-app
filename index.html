@@ -3240,6 +3240,22 @@ html[data-theme=dark] .fx-tr.good b{color:#7fd8a8}html[data-theme=dark] .fx-tr.b
 .rid.cpd::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E");opacity:1;animation:cpPop .5s cubic-bezier(.3,1.6,.5,1) 1}
 @keyframes cpPop{0%{transform:scale(.3) rotate(-30deg)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.rid[data-cp]::before{transition:none}.rid.cpd::before{animation:none}}
+
+/* R139 creative thumbnails: blurred fill, play badge, separate "ดูโพสต์" link */
+.pv-img{overflow:hidden;isolation:isolate}
+.pid-m.cv-m{z-index:400}
+.cg-pv{display:contents}
+.pv-bg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(20px) saturate(1.15);opacity:.6;z-index:-1;transform:scale(1.1)}
+.pv-img::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(108,77,246,.18),rgba(22,20,43,.35))}
+.pv-pc{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 10px 26px -10px rgba(0,0,0,.6);transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s;pointer-events:none}
+.pv-pc .vi{width:22px;height:22px;margin-left:3px}
+.pv-img:hover .pv-pc{transform:scale(1.12);background:#6c4df6}
+.pv-play.pv-lk{position:absolute!important;left:auto!important;top:auto!important;right:10px;bottom:10px;transform:none!important;text-decoration:none;padding:6px 12px 6px 10px!important;font-size:12px;z-index:2;cursor:pointer}
+.pv-play.pv-lk .vi{width:14px;height:14px}
+.pv-play.pv-lk:hover{background:#6c4df6!important;transform:translateY(-1px)!important}
+.pv-img:hover .pv-play.pv-lk{transform:none!important;background:rgba(30,27,75,.78)!important}
+.pv-img:hover .pv-play.pv-lk:hover{background:#6c4df6!important}
+.pv-img:focus-visible{outline:2px solid #6c4df6;outline-offset:2px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4955,11 +4971,11 @@ const PVC={};
 const crIsV=(c,n)=>adIsV({cr:c,n});
 const crVid=(c,n)=>c.v||(c.s&&crIsV(c,n)?String(c.s).split('_')[1]||'':'');
 function pvHtml(id,isV,emb,img,vid,lk){const live=typeof window.__apVid==='function';
- const body=live?'<div class="pv-ld"><span class="sp"></span><small>กำลังโหลดตัวอย่าง...</small></div>':img?pvImg(img,isV,lk):emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':pvImg(img,isV,lk);
- const note=live||!emb||img?'':'<p class="pv-note">ถ้าขึ้นว่า "วิดีโอไม่พร้อมใช้งาน" แปลว่าวิดีโอนี้ใช้ในโฆษณาเท่านั้น Facebook ไม่อนุญาตให้ฝังนอก Facebook เปิดผ่านลิงก์ AdPilot บน GitHub จะเล่นได้ หรือกดเปิดบน Facebook</p>';
- return'<div class="bc2-pw"><div class="bc2-pv'+(isV?' v':'')+'" data-pvad="'+esc(id)+'" data-v="'+(isV?1:0)+'" data-vid="'+esc(vid||'')+'" data-img="'+esc(img||'')+'" data-lk="'+esc(lk||'')+'">'+body+'</div>'+note+'</div>';}
-function pvImg(img,isV,lk){const inner=(img?'<img src="'+esc(img)+'" alt="ตัวอย่าง Creative" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+(isV||lk?'<span class="pv-play'+(isV?'':' im')+'">'+I(isV?'play':'ext')+'<em>'+(isV?'เล่นวิดีโอ':'ดูโพสต์')+'</em></span>':'')+(img?'':'<small>ไม่มีภาพตัวอย่าง</small>');
- return lk?'<a class="pv-img" href="'+esc(lk)+'" target="_blank" rel="noopener" title="เปิดบน Facebook">'+inner+'</a>':'<div class="pv-img">'+inner+'</div>';}
+ const body=img||live||true?pvImg(img,isV,lk):emb?'<iframe src="'+esc(emb)+'" title="ตัวอย่าง Creative" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':pvImg(img,isV,lk);
+ const note=true?'':'<p class="pv-note">ถ้าขึ้นว่า "วิดีโอไม่พร้อมใช้งาน" แปลว่าวิดีโอนี้ใช้ในโฆษณาเท่านั้น Facebook ไม่อนุญาตให้ฝังนอก Facebook เปิดผ่านลิงก์ AdPilot บน GitHub จะเล่นได้ หรือกดเปิดบน Facebook</p>';
+ return'<div class="bc2-pw"><div class="bc2-pv'+(isV?' v':'')+'" data-cvad="'+esc(id)+'" data-v="'+(isV?1:0)+'" data-vid="'+esc(vid||'')+'" data-img="'+esc(img||'')+'" data-lk="'+esc(lk||'')+'">'+body+'</div>'+note+'</div>';}
+function pvImg(img,isV,lk){/* R139 picture opens the in-app viewer; the pill links to the post */const inner=(img?'<span class="pv-bg" style="background-image:url(&quot;'+esc(img)+'&quot;)"></span><img src="'+esc(img)+'" alt="ตัวอย่าง Creative" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'<small>ไม่มีภาพตัวอย่าง</small>')+(isV?'<span class="pv-pc" aria-hidden="true">'+I('play')+'</span>':'')+(lk?'<a class="pv-play pv-lk'+(isV?'':' im')+'" href="'+esc(lk)+'" target="_blank" rel="noopener" title="เปิดโพสต์บน Facebook">'+I('ext')+'<em>ดูโพสต์</em></a>':'');
+ return'<div class="pv-img" role="button" tabindex="0" title="กดดู'+(isV?'วิดีโอ':'ภาพ')+'ในแอป">'+inner+'</div>';}
 function pvNote(el,h){if(el.closest('.bc2')){el.title=h.replace(/<[^>]+>/g,'');return;}const c=el.closest('.crp');const t=c&&c.querySelector('.crp-i');if(t)t.insertAdjacentHTML('beforeend',h);else el.insertAdjacentHTML('afterend',h);}
 async function pvLoad(root){if(typeof window.__apVid!=='function')return;const Q=[...root.querySelectorAll('[data-pvad]:not([data-done])')];Q.forEach(el=>el.dataset.done=1);const one=async el=>{const isV=el.dataset.v==='1',vid=el.dataset.vid,img=el.dataset.img,lk=el.dataset.lk;
  if(!isV||!vid){el.innerHTML=pvImg(img,false,lk);return;}
@@ -5265,7 +5281,7 @@ function openCg(i){const g=(window.__CG||[])[+i];if(!g)return;const sets=REAL.ad
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-cgx]')){m.hidden=true;document.body.classList.remove('mopen');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('mopen');}});}
  const c=g.cr||{},u=c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||'';m.querySelector('.cg-t').textContent=g.n;m.querySelector('.cg-s').textContent='Creative เดียวกันใน '+g.grp.length+' กลุ่มเป้าหมาย · รวม '+fm(g.chat)+' แชท · ทุน/แชท '+cp(g.sp,g.chat)+' · ใช้ไป '+fm(Math.round(g.sp))+' ฿';
  const mx=Math.max(...g.grp.map(a=>a.chat))||1;
- m.querySelector('.cg-b').innerHTML='<div class="cg-top">'+pvImg(c.img,crIsV(c,g.n),u)+'<div class="cg-sum"><div><span>แชทรวม</span><b>'+fm(g.chat)+'</b></div><div><span>ทุน/แชท</span><b class="'+tc(g.sp,g.chat).trim()+'">'+cp(g.sp,g.chat)+'</b></div><div><span>ใช้ไปรวม</span><b>'+fm(Math.round(g.sp))+' ฿</b></div><div><span>ซื้อ</span><b>'+fm(g.pur||0)+'</b></div>'+(u?'<a class="tr-lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+I('ext','s')+'เปิดโพสต์บน Facebook</a>':'')+'</div></div>'+
+ m.querySelector('.cg-b').innerHTML='<div class="cg-top"><div class="cg-pv" data-cvad="'+esc(g.id||((g.grp||[]).slice().sort((x,y)=>(y.chat||0)-(x.chat||0))[0]||{}).id||'')+'">'+pvImg(c.img,crIsV(c,g.n),u)+'</div>'+'<div class="cg-sum"><div><span>แชทรวม</span><b>'+fm(g.chat)+'</b></div><div><span>ทุน/แชท</span><b class="'+tc(g.sp,g.chat).trim()+'">'+cp(g.sp,g.chat)+'</b></div><div><span>ใช้ไปรวม</span><b>'+fm(Math.round(g.sp))+' ฿</b></div><div><span>ซื้อ</span><b>'+fm(g.pur||0)+'</b></div>'+(u?'<a class="tr-lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+I('ext','s')+'เปิดโพสต์บน Facebook</a>':'')+'</div></div>'+
  '<table class="cg-tb"><thead><tr><th>กลุ่มเป้าหมาย (Ad set)</th><th>สถานะ</th><th class="n">แชท</th><th class="n">ทุน/แชท</th><th class="n">ใช้ไป</th><th class="n">ซื้อ</th><th class="n">Hook</th><th class="n">Hold</th><th class="n">CTR</th></tr></thead><tbody>'+g.grp.map(a=>{const as=sets.find(x=>x.id===a.aid)||{},cn=(camps.find(x=>x.id===as.cid)||{}).n||'',cat=ACAT.find(x=>x[0]===acat(as.n))||ACAT[5],hk=a.imp&&a.v3?a.v3/a.imp*100:null,hd=a.v3?(a.tp||0)/a.v3*100:null,ctr=a.ctr!=null?a.ctr:(a.imp&&a.clk?a.clk/a.imp*100:null);
   return'<tr><td><div class="cg-as"><i class="bct" style="--cc:'+cat[2]+'">'+cat[1]+'</i><b>'+esc(as.n||'-')+'</b></div><small class="mut">'+esc(cn)+' · Ad ID '+esc(a.id)+'</small><div class="cg-bar"><i style="width:'+Math.max(3,a.chat/mx*100)+'%"></i></div></td><td>'+(a.st==='ACTIVE'?'<span class="bst on">เปิด</span>':'<span class="bst">ปิด</span>')+'</td><td class="n"><b>'+fm(a.chat)+'</b></td><td class="n'+tc(a.sp,a.chat)+'">'+cp(a.sp,a.chat)+'</td><td class="n">'+fm(Math.round(a.sp))+' ฿</td><td class="n">'+fm(a.pur||0)+'</td><td class="n">'+(hk==null?'-':hk.toFixed(1)+'%')+'</td><td class="n">'+(hd==null?'-':hd.toFixed(1)+'%')+'</td><td class="n">'+(ctr==null?'-':(+ctr).toFixed(2)+'%')+'</td></tr>';}).join('')+'</tbody></table>';
  m.hidden=false;document.body.classList.add('mopen');}
@@ -5903,8 +5919,8 @@ async function openCv(d){let m=$('cvM');if(!m){m=document.createElement('div');m
  cvEmb(md,c,img);}
 function cvEmb(md,c,img){const e=embOf(c,500);if(e){md.innerHTML='<iframe src="'+esc(e)+'" title="วิดีโอ Creative" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';return;}md.innerHTML=(img?'<img src="'+esc(img)+'" alt="ภาพ Creative" referrerpolicy="no-referrer">':'')+'<p class="pv-note">เล่นวิดีโอในแอปไม่ได้ กด "เปิดโพสต์บน Facebook"</p>';}
 function closeCv(){const m=$('cvM');if(!m||m.hidden)return;m.hidden=true;m.innerHTML='';document.body.style.overflow='';}
-document.addEventListener('click',e=>{const t=e.target.closest('.crt[data-cvad],a.pv-img,div.pv-img');if(!t||e.target.closest('.crl,.cv-m'))return;const d=cvAd(t);if(!d)return;e.preventDefault();e.stopPropagation();openCv(d);},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCv();});
+document.addEventListener('click',e=>{const t=e.target.closest('.crt[data-cvad],a.pv-img,div.pv-img');if(!t||e.target.closest('.crl,.cv-m,.pv-lk'))return;const d=cvAd(t);if(!d)return;e.preventDefault();e.stopPropagation();openCv(d);},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCv();else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('div.pv-img')){e.preventDefault();e.target.click();}});
 
 /* R132 pick creatives from the Page's own posts (live build: Graph page posts; snapshot: explains how) */
 function ppUsed(id){return((REALON&&REAL.ads)||[]).filter(d=>d.cr&&d.cr.s===id).length;}
