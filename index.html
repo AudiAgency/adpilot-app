@@ -2980,6 +2980,12 @@ html[data-theme=dark] .fx-rb i.eq{background:rgba(255,255,255,.08)!important;col
 .cmp-am b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container (max-width:600px){.cmp-am{grid-template-columns:repeat(6,minmax(0,1fr))!important}.cmp-am span:nth-child(-n+2){grid-column:span 3}.cmp-am span:nth-child(n+3){grid-column:span 2}}
 @container (max-width:300px){.cmp-am{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cmp-am span:nth-child(n){grid-column:span 1}.cmp-am span:last-child{grid-column:1/-1}}
+/* R117 footer name cell stays pinned with the rest of the total row */
+@media(min-width:761px){#perf tfoot.pf-foot td.pfn{position:sticky!important;bottom:0;z-index:2;box-shadow:0 -6px 14px -8px rgba(30,27,75,.25)!important}#perf thead th.pfn-h{position:sticky!important;top:0;z-index:3}}
+#perf:has(thead th:nth-child(14)) td.pfn small{display:block;width:0;min-width:100%;max-width:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#perf:has(thead th:nth-child(14)) td.pfn b{width:0;min-width:100%}
+@media(max-width:1600px){#perf:has(thead th:nth-child(14)):has(th.pcr-h) th.n,#perf:has(thead th:nth-child(14)):has(th.pcr-h) td.n{padding-left:3px!important;padding-right:3px!important}#perf:has(thead th:nth-child(14)):has(th.pcr-h) thead th.n{min-width:46px}}
+@media(max-width:1600px){#perf:has(thead th:nth-child(14)):has(th.pcr-h) td.pfn,#perf:has(thead th:nth-child(14)):has(th.pcr-h) th.pfn-h{width:clamp(140px,10vw,180px)!important;min-width:clamp(140px,10vw,180px)!important}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
