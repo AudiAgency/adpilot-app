@@ -3397,6 +3397,18 @@ a.logo:hover{transform:scale(1.03)}
 .dgrid[data-t="aud"] .lm-n b{font-size:12.5px}.dgrid[data-t="aud"] .lm-n small{font-size:10.5px}
 .dgrid[data-t="aud"] .lm-b{height:6px}.dgrid[data-t="aud"] .lm-v{font-size:12.5px;min-width:44px}
 @media(max-width:1100px){.dgrid[data-t="aud"]{grid-template-columns:minmax(0,1fr)!important}}
+
+/* R154 setup steps read as buttons on the dark header */
+#setHead #stepnav{gap:8px!important}
+#setHead #stepnav>button{flex:1 1 0;min-width:0;cursor:pointer;background:rgba(255,255,255,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfc8ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") right 9px center/14px no-repeat!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important;padding:8px 28px 8px 10px!important;border-radius:14px!important;transition:background-color .18s,box-shadow .18s,transform .18s!important}
+#setHead #stepnav>button:not(.on):hover{background:rgba(255,255,255,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfc8ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") right 7px center/14px no-repeat!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45),0 8px 18px -10px rgba(0,0,0,.5)!important;transform:translateY(-1px)!important;color:#fff!important}
+#setHead #stepnav>button:active{transform:scale(.97)!important}
+#setHead #stepnav>button.on{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c4df6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") right 9px center/14px no-repeat!important;box-shadow:0 8px 20px -10px rgba(0,0,0,.55)!important}
+#setHead #stepnav>button.on b{color:#1e1b4b!important}
+#setHead #stepnav>button.on small{color:#5b3fd6!important}
+#setHead #stepnav>button.on::after{display:none}
+#setHead #stepnav>button:focus-visible{outline:2px solid #ffd9c2;outline-offset:2px}
+@media(max-width:760px){#setHead #stepnav>button{background-image:none!important;padding:7px 9px!important}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
