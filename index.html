@@ -3476,6 +3476,32 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
 /* R157 no replayed status-switch animation on every table re-render (filter flicker) */
 .stw i,.stw i::after{animation:none!important}
 .crt{background:color-mix(in srgb,#6c4df6 8%,var(--bg))}
+
+/* R158 buy cards: ad sets of the same creative */
+.bgrp{border:1px solid color-mix(in srgb,#6c4df6 20%,var(--line));background:color-mix(in srgb,#6c4df6 5%,var(--bg));border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.bgrp-h{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5b3fd6}.bgrp-h .vi{width:13px;height:13px}
+.bgrp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.bgrp li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:12px}
+.bgrp li span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.bgrp li b{font-weight:600;white-space:nowrap}
+.bgrp li em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--mut);background:var(--sf);border-radius:999px;padding:1px 7px}
+.bgrp li em.on{color:#1f7a4d;background:color-mix(in srgb,#1f9d5b 12%,var(--bg))}
+
+/* R158b ad set rows in buy card: full name line */
+.bgrp li{display:flex!important;flex-wrap:wrap;gap:3px 8px}
+.bgrp li span{flex:1 1 150px;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere;line-height:1.35;color:var(--ink)!important}
+.bgrp li b{margin-left:auto}
+/* R159 audience highlight */
+#buyAs .bcat-i[data-bk]{cursor:pointer;transition:transform .18s,box-shadow .18s,opacity .18s,filter .18s}
+#buyAs .bcat-i[data-bk]:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px var(--cc)}
+#buyAs .bcat-i[data-bk]:focus-visible{outline:2px solid var(--cc);outline-offset:2px}
+#buyAs .bcat-i.sel{box-shadow:0 0 0 2.5px var(--cc),0 12px 26px -14px var(--cc);transform:translateY(-2px)}
+#buyAs .bcat-i.dim{opacity:.5;filter:saturate(.6)}
+#buyAs .bas>li{transition:opacity .2s,box-shadow .2s,transform .2s}
+#buyAs .bas.flt>li.dim{opacity:.35;filter:saturate(.4)}
+#buyAs .bas.flt>li.hl{box-shadow:0 0 0 2px var(--cc),0 12px 24px -16px var(--cc);background:color-mix(in srgb,var(--cc) 8%,var(--bg))!important}
+.bas-f{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12px;font-weight:600;color:#5b3fd6;background:color-mix(in srgb,#6c4df6 10%,var(--bg));border-radius:999px;padding:2px 4px 2px 10px;vertical-align:middle}
+.bas-f button{display:grid;place-items:center;width:20px;height:20px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}.bas-f button:hover{background:color-mix(in srgb,#6c4df6 18%,var(--bg))}.bas-f .vi{width:12px;height:12px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3858,7 +3884,7 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
   <div id="tCopy" class="tg">
     <div><div class="tl" id="tList"></div><button class="btn sec" id="tNew" style="width:100%;margin-top:8px"><svg class="vi"><use href="#i-plus"/></svg>เทมเพลตใหม่</button></div>
     <section class="card t-ed"><header class="t-edh"><div><b id="tEdN"></b><small>แก้ข้อความแล้วดูตัวอย่างบนฟีดด้านขวาได้ทันที</small></div><span class="nt-def" id="tEdO"></span></header>
-      <div class="g2"><div><label class="f" for="tN">ชื่อเทมเพลต</label><input class="inp" id="tN"></div><div><label class="f" for="tO">เหมาะกับเป้าหมาย</label><select class="inp" id="tO"><option value="sales">ยอดขาย</option><option value="msg">ข้อความ / ทัก IB</option><option value="leads">Leads</option><option value="aware">การรับรู้</option></select></div></div>
+      <div class="g2"><div><label class="f" for="tN">ชื่อเทมเพลต</label><input class="inp" id="tN"></div><div><label class="f" for="tO">เหมาะกับเป้าหมาย</label><select class="inp" id="tO"><option value="sales">ยอดขาย</option><option value="msg">ข้อความ / ทัก IB</option><option value="leads">แลนดิ้งเพจ</option><option value="aware">การรับรู้</option></select></div></div>
       <div style="margin-top:10px"><label class="f" for="tP">ข้อความหลัก (Primary text)</label><textarea class="inp" id="tP" rows="5"></textarea></div>
       <div class="g2" style="margin-top:10px"><div><label class="f" for="tH">พาดหัว (Headline)</label><input class="inp" id="tH"></div><div><label class="f" for="tC">ปุ่ม CTA</label><select class="inp" id="tC"><option>ซื้อเลย</option><option>ส่งข้อความ</option><option>ดูเพิ่มเติม</option><option>สมัครเลย</option><option>รับข้อเสนอ</option></select></div></div>
       <div style="margin-top:10px"><label class="f" for="tD">คำอธิบาย (Description)</label><input class="inp" id="tD"></div>
@@ -4388,7 +4414,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I=(n,c)=>'<svg class="vi'+(c?' '+c:'')+'"><use href="#i-'+n+'"/></svg>';
 const fm=n=>Math.round(n).toLocaleString('th-TH');
-const OBJ=[{k:'msg',t:'ข้อความ / ทัก IB',c:'MSG'},{k:'tp',t:'ThruPlay',c:'TP'},{k:'aware',t:'การรับรู้',c:'AWN'},{k:'leads',t:'Leads',c:'LD'}];
+const OBJ=[{k:'msg',t:'ข้อความ / ทัก IB',c:'MSG'},{k:'tp',t:'ThruPlay',c:'TP'},{k:'aware',t:'การรับรู้',c:'AWN'},{k:'leads',t:'แลนดิ้งเพจ',c:'LD'}];
 const CAT={
  clinic:{n:'คลินิกความงาม',p:'ผู้หญิงวัยทำงาน 25-44 ในเมือง รายได้ปานกลางถึงสูง ดูรีวิวก่อน-หลัง และทักถามราคาก่อนจองคิว',age:[8,36,32,16,6,2],g:[86,14],ints:["Plastic surgery", "Skin care", "Beauty salons", "Anti-aging", "Dermatology", "Spas", "Facial"]},
  beauty:{n:'ความงาม / สกินแคร์',p:'ผู้หญิงวัยทำงานในเมือง ใส่ใจผิว ซื้อของออนไลน์ผ่านมือถือ ตัดสินใจจากรีวิวและก่อน-หลัง',age:[14,31,27,16,8,4],g:[82,18],ints:["Skin care", "Sunscreen", "Cosmetics", "Engaged Shoppers", "Watsons", "Physical fitness", "Online shopping"]},
@@ -5054,7 +5080,7 @@ if(REALON){const ACT=x=>x.st==='ACTIVE',W=(x,k)=>(x.w&&x.w[k])||[0,0],cut=(t,n)=
   [0,1,2].map(l=>{const L=rest.filter(a=>a.lv===l);return L.length?'<div class="aln-g"><div class="aln-gh" style="--lc:'+LV[l][1]+'"><i></i>'+LV[l][0]+' <small>'+L.length+'</small></div>'+L.map(a=>'<div class="aln-i" style="--lc:'+LV[l][1]+'"'+da(a)+'><span class="aln-ic">'+I(a.ic,'s')+'</span><div><b>'+esc(a.who)+'</b><span>'+esc(a.txt)+'</span><em>'+esc(a.todo)+'</em></div>'+(a.ref?'<span class="aln-go">'+I('arrow','s')+'</span>':'')+'</div>').join('')+'</div>':'';}).join('');}
 
 /* ---- performance ---- */
-const PT={msg:{t:'ข้อความ',c:'MSG',col:'#8a7cc4'},tp:{t:'ThruPlay',c:'TP',col:'#4f9a92'},aware:{t:'การรับรู้',c:'AWN',col:'#6c4df6'},leads:{t:'Leads',c:'LD',col:'#c9a05a'}};
+const PT={msg:{t:'ข้อความ',c:'MSG',col:'#8a7cc4'},tp:{t:'ThruPlay',c:'TP',col:'#4f9a92'},aware:{t:'การรับรู้',c:'AWN',col:'#6c4df6'},leads:{t:'แลนดิ้งเพจ',c:'LD',col:'#c9a05a'}};
 const PC=[];
 function medWatch(v3,vw,vl){if(!vw||!vw.vp)return null;const vp=vw.vp,P=[[0,1],[3,(v3||0)/vp]];if(vl)[.25,.5,.75,.95,1].forEach((f,i)=>P.push([f*vl,(vw[['p25','p50','p75','p95','p100'][i]]||0)/vp]));P.sort((a,b)=>a[0]-b[0]);
  for(let i=1;i<P.length;i++){const[a,ra]=P[i-1],[b,rb]=P[i];if(rb<=0.5&&ra>0.5)return a+(ra-0.5)/(ra-rb)*(b-a);}const L=P[P.length-1];return L[1]>0.5?(vl?vl:'เกิน 3 วิ'):null;}
@@ -5233,7 +5259,14 @@ function renderBuy(){const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
  const cp=(a,b)=>b?fm(a/b)+' ฿':'-',cvr=(p,c)=>c?(p/c*100).toFixed(p/c<.1?1:0)+'%':'-';
  $('buyRg').textContent='ข้อมูลช่วง '+rgTxt(REAL.range);
  const sets=REAL.adsets||[],camps=REAL.campaigns||[],asN=id=>(sets.find(a=>a.id===id)||{}).n||'';
- const tyS=as_=>{if(CTY==='all')return true;const c=as_&&camps.find(x=>x.id===as_.cid);return!!c&&ctyOf(c)===CTY;},tyOk=a=>CTY==='all'||tyS(sets.find(x=>x.id===a.aid));const ads=REAL.ads.filter(a=>a.pur>0&&tyOk(a)).sort((a,b)=>b.pur-a.pur||a.sp/a.pur-b.sp/b.pur);$('buyN').textContent=ads.length?ads.length+' ชิ้น · ซื้อรวม '+fm(ads.reduce((t,a)=>t+a.pur,0))+' ครั้ง':'';
+ const tyS=as_=>{if(CTY==='all')return true;const c=as_&&camps.find(x=>x.id===as_.cid);return!!c&&ctyOf(c)===CTY;},tyOk=a=>CTY==='all'||tyS(sets.find(x=>x.id===a.aid));const ads0=REAL.ads.filter(a=>a.pur>0&&tyOk(a));
+ /* R158 same creative in several ad sets = one card, ad sets listed inside */
+ const GB={};ads0.forEach(a=>{const k=crKey(a);(GB[k]=GB[k]||[]).push(a);});
+ const mg=(L,key,kf,vi)=>{const M={};L.forEach(x=>(x[key]||[]).forEach(e=>{const kk=kf(e);if(M[kk])M[kk][vi]+=e[vi];else M[kk]=e.slice();}));return Object.values(M);};
+ const ads=Object.values(GB).map(L=>{if(L.length<2)return Object.assign({},L[0],{grp:L});L.sort((x,y)=>y.pur-x.pur||x.sp/x.pur-y.sp/y.pur);const r=L[0],S=k=>L.reduce((t,x)=>t+(+x[k]||0),0),on=L.some(x=>x.st==='ACTIVE');
+  return Object.assign({},r,{grp:L,sp:S('sp'),chat:S('chat'),pur:S('pur'),st:on?'ACTIVE':r.st,ct:L.map(x=>x.ct).filter(Boolean).sort()[0]||r.ct,et:on?'':L.map(x=>x.et||'').sort().pop()||r.et,
+   pd:L.some(x=>x.pd)?mg(L,'pd',e=>e[0],1).sort((a,b)=>a[0]<b[0]?-1:1):r.pd,pg:mg(L,'pg',e=>e[0]+'|'+e[1],2).sort((a,b)=>b[2]-a[2]),pdg:mg(L,'pdg',e=>e[0]+'|'+e[1]+'|'+e[2],3).sort((a,b)=>a[0]<b[0]?-1:1),perr:L.map(x=>x.perr).find(Boolean)||''});}).sort((a,b)=>b.pur-a.pur||a.sp/a.pur-b.sp/b.pur);
+ $('buyN').textContent=ads.length?ads.length+' ชิ้น'+(ads0.length>ads.length?' (จาก '+ads0.length+' แอด)':'')+' · ซื้อรวม '+fm(ads.reduce((t,a)=>t+a.pur,0))+' ครั้ง':'';
  const url=c=>c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||'';
  const st=x=>x.st==='ACTIVE'?'<span class="bst on">เปิด</span>':'<span class="bst">ปิด</span>';
  const GN={F:['หญิง','#d0708a'],M:['ชาย','#6c5ce7'],U:['ไม่ระบุ','#94a3b8']};
@@ -5242,7 +5275,7 @@ function renderBuy(){const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
   const days=(a.pd||[]).filter(x=>x[1]>0),gs=(a.pg||[]).filter(x=>x[2]>0),pdg=(a.pdg&&a.pdg.length?a.pdg:(gs.length===1&&days.length?days.map(x=>[x[0],gs[0][0],gs[0][1],x[1]]):[])).filter(x=>x[3]>0),miss=Math.round((a.pur||0)-pdg.reduce((t,x)=>t+x[3],0));
   const why=k=>a.perr?'ดึงข้อมูลไม่สำเร็จ ('+esc(a.perr).slice(0,90)+')':!a.pd?'ข้อมูลชุดนี้ยังไม่มีรายละเอียด กดโหลดข้อมูลใหม่อีกครั้ง':k==='d'?'Meta ไม่ได้แยกการซื้อนี้เป็นรายวันในช่วงที่เลือก (การซื้ออาจถูกนับย้อนหลังตามช่วงอ้างอิง)':'Meta ไม่แยกเพศ/อายุให้การซื้อนี้ (มักเป็นการซื้อที่บันทึกผ่านแชทหรือเก็บข้อมูลไม่พอ ระบบจึงซ่อนไว้เพื่อความเป็นส่วนตัว)';
   return'<article class="bc2">'+pv+'<div class="bc2-i">'+
-  '<div class="bnm" title="'+esc(a.n)+'">'+st(a)+esc(a.n)+'</div><small class="mut bsub" title="'+esc(asN(a.aid))+'"><i class="bct" style="--cc:'+cat[2]+'">'+cat[1]+'</i>'+esc(asN(a.aid))+'</small>'+
+  '<div class="bnm" title="'+esc(a.n)+'">'+st(a)+esc(a.n)+'</div>'+(a.grp&&a.grp.length>1?'<div class="bgrp"><span class="bgrp-h">'+I('layers','s')+'ตัวเดียวกัน ใช้ใน '+a.grp.length+' Ad set</span><ul>'+a.grp.map(y=>{const ct=ACAT.find(x=>x[0]===acat(asN(y.aid)))||ACAT[5];return'<li><i class="bct" style="--cc:'+ct[2]+'">'+ct[1]+'</i><span title="'+esc(asN(y.aid))+'">'+esc(asN(y.aid))+'</span><b>ซื้อ '+fm(y.pur)+' · '+cp(y.sp,y.pur)+'</b>'+(y.st==='ACTIVE'?'<em class="on">เปิด</em>':'<em>ปิด</em>')+'</li>';}).join('')+'</ul></div>':'<small class="mut bsub" title="'+esc(asN(a.aid))+'"><i class="bct" style="--cc:'+cat[2]+'">'+cat[1]+'</i>'+esc(asN(a.aid))+'</small>')+
   '<div class="bc2-k"><div class="hl"><span>ซื้อ</span><b class="num">'+fm(a.pur)+'</b></div><div class="hl"><span>ทุน/ซื้อ</span><b class="num">'+cp(a.sp,a.pur)+'</b></div><div><span>แชท</span><b class="num">'+fm(a.chat||0)+'</b></div><div><span>ทุน/แชท</span><b class="num">'+cp(a.sp,a.chat)+'</b></div><div><span>ใช้ไป</span><b class="num">'+fm(Math.round(a.sp))+' ฿</b></div><div><span>อายุแอด</span><b class="num">'+(ag==null?'-':ag+' วัน')+'</b></div></div>'+
   (pdg.length?'<div class="bc2-r"><span class="bc2-l">'+I('clock','s')+'วันที่ซื้อ · ใครซื้อ</span><div class="bdg">'+pdg.map(x=>{const g=GN[x[1]]||GN.U;return'<div class="bdg-i"><b>'+dShort(x[0])+'</b><span class="chip g" style="--gc:'+g[1]+'">'+gI(x[1])+g[0]+' '+esc(x[2])+'</span>'+(x[3]>1?'<small>'+x[3]+' ครั้ง</small>':'')+'</div>';}).join('')+(miss>0?'<div class="bdg-i u"><small>อีก '+fm(miss)+' ครั้ง Meta ไม่ระบุเพศ/อายุ</small></div>':'')+'</div></div>':  '<div class="bc2-r"><span class="bc2-l">'+I('clock','s')+'วันที่ซื้อ</span><div class="chips">'+(days.length?days.map(x=>'<span class="chip">'+dShort(x[0])+(x[1]>1?' · '+x[1]+' ครั้ง':'')+'</span>').join(''):'<span class="xs mut bwhy">'+why('d')+'</span>')+'</div></div>'+
   '<div class="bc2-r"><span class="bc2-l">'+I('users','s')+'ใครซื้อ</span><div class="chips">'+(gs.length?gs.map(x=>'<span class="chip g" style="--gc:'+(GN[x[0]]||GN.U)[1]+'"><i></i>'+(GN[x[0]]||GN.U)[0]+' '+esc(x[1])+(x[2]>1?' · '+x[2]:'')+'</span>').join(''):'<span class="xs mut bwhy">'+why('g')+'</span>')+'</div></div>')+
@@ -5250,12 +5283,20 @@ function renderBuy(){const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
  pvLoad(ec);
  const G={};sets.filter(tyS).forEach(a=>{const k=acat(a.n);const g=G[k]||(G[k]={n:0,sp:0,chat:0,pur:0,buy:0});g.n++;g.sp+=a.sp||0;g.chat+=a.chat||0;g.pur+=a.pur||0;if(a.pur>0)g.buy++;});
  const cats=ACAT.filter(c=>G[c[0]]).sort((x,y)=>G[y[0]].pur-G[x[0]].pur||G[y[0]].sp-G[x[0]].sp);
- const sum='<div class="bcat">'+cats.map(c=>{const g=G[c[0]];return'<div class="bcat-i'+(g.pur?' on':'')+'" style="--cc:'+c[2]+'"><div class="bcat-h"><i></i><b>'+c[1]+'</b><small>'+g.n+' ชุด</small></div><div class="bcat-v"><span>ซื้อ <b class="num">'+fm(g.pur)+'</b></span><span>ทุน/ซื้อ <b class="num">'+cp(g.sp,g.pur)+'</b></span><span>ใช้ไป <b class="num">'+fm(Math.round(g.sp))+' ฿</b></span><span>แชท <b class="num">'+fm(g.chat)+'</b></span><span>ทุน/แชท <b class="num">'+cp(g.sp,g.chat)+'</b></span><span>ซื้อ/แชท <b class="num">'+cvr(g.pur,g.chat)+'</b></span></div></div>';}).join('')+'</div>';
+ const sum='<div class="bcat">'+cats.map(c=>{const g=G[c[0]];return'<div class="bcat-i'+(g.pur?' on':'')+'" style="--cc:'+c[2]+'" data-bk="'+c[0]+'" role="button" tabindex="0" title="กดเพื่อไฮไลต์ชุดโฆษณา '+c[1]+' ด้านล่าง"><div class="bcat-h"><i></i><b>'+c[1]+'</b><small>'+g.n+' ชุด</small></div><div class="bcat-v"><span>ซื้อ <b class="num">'+fm(g.pur)+'</b></span><span>ทุน/ซื้อ <b class="num">'+cp(g.sp,g.pur)+'</b></span><span>ใช้ไป <b class="num">'+fm(Math.round(g.sp))+' ฿</b></span><span>แชท <b class="num">'+fm(g.chat)+'</b></span><span>ทุน/แชท <b class="num">'+cp(g.sp,g.chat)+'</b></span><span>ซื้อ/แชท <b class="num">'+cvr(g.pur,g.chat)+'</b></span></div></div>';}).join('')+'</div>';
  const as=sets.filter(a=>a.pur>0&&tyS(a)).sort((a,b)=>b.pur-a.pur);
- ea.innerHTML=sum+(as.length?'<div class="bas-h">ชุดโฆษณาที่ได้การซื้อ '+as.length+' ชุด</div><ol class="bas">'+as.map(a=>{const ag=ageOf(a),cn=(camps.find(c=>c.id===a.cid)||{}).n||'',nc=REAL.ads.filter(d=>d.aid===a.id&&d.pur>0).length,cat=ACAT.find(x=>x[0]===acat(a.n));
-  return'<li><div class="bnm" title="'+esc(a.n)+'"><i class="bct" style="--cc:'+cat[2]+'">'+cat[1]+'</i>'+st(a)+esc(a.n)+'</div><small class="mut" title="'+esc(cn)+'">'+esc(cn)+'</small><dl class="bmx">'+
+ ea.innerHTML=sum+(as.length?'<div class="bas-h">ชุดโฆษณาที่ได้การซื้อ '+as.length+' ชุด</div><ol class="bas">'+as.map(a=>{const ag=ageOf(a),cn=(camps.find(c=>c.id===a.cid)||{}).n||'',nc=REAL.ads.filter(d=>d.aid===a.id&&d.pur>0).length,cat=ACAT.find(x=>x[0]===acat(a.n))||ACAT[5];
+  return'<li data-bk="'+cat[0]+'" style="--cc:'+cat[2]+'"><div class="bnm" title="'+esc(a.n)+'"><i class="bct" style="--cc:'+cat[2]+'">'+cat[1]+'</i>'+st(a)+esc(a.n)+'</div><small class="mut" title="'+esc(cn)+'">'+esc(cn)+'</small><dl class="bmx">'+
   '<div><dt>ซื้อ</dt><dd class="num up">'+fm(a.pur)+'</dd></div><div><dt>ทุน/ซื้อ</dt><dd class="num">'+cp(a.sp,a.pur)+'</dd></div><div><dt>แชท</dt><dd class="num">'+fm(a.chat||0)+'</dd></div><div><dt>ซื้อ/แชท</dt><dd class="num">'+cvr(a.pur,a.chat)+'</dd></div><div><dt>ใช้ไป</dt><dd class="num">'+fm(Math.round(a.sp))+' ฿</dd></div><div><dt>อายุ</dt><dd class="num">'+(ag==null?'-':ag+' วัน')+'</dd></div></dl>'+
-  '<small class="xs mut">'+nc+' Creative ที่ได้การซื้อ</small></li>';}).join('')+'</ol>':'<p class="bem">'+I('cart','s')+'ช่วงนี้ยังไม่มีชุดโฆษณาที่ได้การซื้อ</p>');}
+  '<small class="xs mut">'+nc+' Creative ที่ได้การซื้อ</small></li>';}).join('')+'</ol>':'<p class="bem">'+I('cart','s')+'ช่วงนี้ยังไม่มีชุดโฆษณาที่ได้การซื้อ</p>');bkApply();}
+/* R159 click an audience card to highlight its ad sets below */
+let BKS='';
+function bkApply(){const ea=$('buyAs');if(!ea)return;const L=[...ea.querySelectorAll('.bas>li')],ol=ea.querySelector('.bas'),h=ea.querySelector('.bas-h');if(BKS&&!ea.querySelector('.bcat-i[data-bk="'+BKS+'"]'))BKS='';
+ ea.querySelectorAll('.bcat-i[data-bk]').forEach(c=>{c.classList.toggle('sel',c.dataset.bk===BKS);c.classList.toggle('dim',!!BKS&&c.dataset.bk!==BKS);c.setAttribute('aria-pressed',c.dataset.bk===BKS);});
+ L.forEach(li=>{li.classList.toggle('hl',!!BKS&&li.dataset.bk===BKS);li.classList.toggle('dim',!!BKS&&li.dataset.bk!==BKS);});if(ol)ol.classList.toggle('flt',!!BKS);
+ if(h){if(!h.dataset.t)h.dataset.t=h.textContent;const n=L.filter(li=>li.dataset.bk===BKS).length,lab=BKS?(ACAT.find(x=>x[0]===BKS)||ACAT[5])[1]:'';h.innerHTML=esc(h.dataset.t)+(BKS?' <span class="bas-f">'+lab+' '+n+' ชุด <button type="button" data-bkx aria-label="ล้างไฮไลต์">'+I('x','s')+'</button></span>':'');}}
+document.addEventListener('click',e=>{const x=e.target.closest('#buyAs [data-bkx]');if(x){BKS='';bkApply();return;}const c=e.target.closest('#buyAs .bcat-i[data-bk]');if(!c)return;BKS=BKS===c.dataset.bk?'':c.dataset.bk;bkApply();if(BKS){const f=$('buyAs').querySelector('.bas>li.hl');f&&f.scrollIntoView({behavior:'smooth',block:'nearest'});}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#buyAs .bcat-i[data-bk]')){e.preventDefault();e.target.click();}});
 renderBuy();
 let DT='ov';try{const v=localStorage.getItem('ap-dtab');if(['ov','buy','chat','fix','aud'].includes(v))DT=v;}catch(e){}
 
@@ -5837,8 +5878,8 @@ const COPY=[{n:'โปรโมชันคอร์ส',o:'sales',p:'{product}\
 const TNM=['มาตรฐาน','ละเอียด','สั้น'];
 let TI=0,tLast='tP';
 const fillV=t=>String(t).replace(/\{(\w+)\}/g,(m,k)=>VARS[k]!==undefined?VARS[k]:m);
-function renderTList(){$('tList').innerHTML=COPY.map((c,i)=>'<button class="'+(i===TI?'on':'')+'" data-i="'+i+'"><b>'+esc(c.n)+'</b><span>'+{sales:'ยอดขาย',msg:'ทัก IB',leads:'Leads',aware:'การรับรู้'}[c.o]+' · '+c.c+'</span></button>').join('');}
-function loadT(){const c=COPY[TI];{const n=$('tEdN'),o=$('tEdO');if(n)n.textContent=c.n;if(o)o.textContent={sales:'ยอดขาย',msg:'ทัก IB',leads:'Leads',aware:'การรับรู้'}[c.o]||'';}$('tN').value=c.n;$('tO').value=c.o;$('tP').value=c.p;$('tH').value=c.h;$('tD').value=c.d;$('tC').value=c.c;$('tVar').innerHTML='';renderFb();renderTList();}
+function renderTList(){$('tList').innerHTML=COPY.map((c,i)=>'<button class="'+(i===TI?'on':'')+'" data-i="'+i+'"><b>'+esc(c.n)+'</b><span>'+{sales:'ยอดขาย',msg:'ทัก IB',leads:'แลนดิ้งเพจ',aware:'การรับรู้'}[c.o]+' · '+c.c+'</span></button>').join('');}
+function loadT(){const c=COPY[TI];{const n=$('tEdN'),o=$('tEdO');if(n)n.textContent=c.n;if(o)o.textContent={sales:'ยอดขาย',msg:'ทัก IB',leads:'แลนดิ้งเพจ',aware:'การรับรู้'}[c.o]||'';}$('tN').value=c.n;$('tO').value=c.o;$('tP').value=c.p;$('tH').value=c.h;$('tD').value=c.d;$('tC').value=c.c;$('tVar').innerHTML='';renderFb();renderTList();}
 function renderFb(){const t=fillV($('tP').value),h=fillV($('tH').value),d=fillV($('tD').value);
  $('fb').innerHTML='<div class="ph"><i>LM</i><div><b style="font-weight:600">'+esc(VARS.page)+'</b><small>ได้รับการสนับสนุน</small></div></div><div class="pt"></div><div class="im"><svg width="44" height="44" viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/><path d="M15 12l11 7-11 7z" fill="#fff"/></svg></div><div class="ft"><div><small>SUNGLOWSKIN.CO</small><b></b><small class="dd"></small></div><span>'+esc($('tC').value)+'</span></div>';
  $('fb').querySelector('.pt').textContent=t;$('fb').querySelector('.ft b').textContent=h;$('fb').querySelector('.dd').textContent=d;}
@@ -6234,8 +6275,8 @@ async function ppLoad(force){if(typeof window.__fetchPagePosts!=='function')retu
 function fmtD(t){const d=new Date(t);return isNaN(d)?'':d.getDate()+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][d.getMonth()]+' '+String(d.getFullYear()+543).slice(2);}
 $('crs').addEventListener('click',e=>{if(e.target.closest('.pp-lk'))e.stopPropagation();},true);document.addEventListener('click',e=>{if(!e.target.closest('#ppHd'))return;const a=e.target.closest('[data-ppask]');if(a){e.stopPropagation();window.__askPagePerm&&window.__askPagePerm().then(ok=>{if(ok)ppLoad(1);else toast('ยังไม่ได้อนุญาตอ่านโพสต์หน้าเพจ',1);});return;}if(e.target.closest('[data-ppre]')){e.stopPropagation();ppLoad(1);}},true);
 /* R155 every dropdown opens as an in-app popup; objective and CTA show what each fits */
-const SPD={tO:{sales:['cart','ขายสินค้า/บริการ วัดผลที่ยอดซื้อ','Sales'],msg:['msg','ให้คนทักแชท Messenger / IG / LINE','MSG'],leads:['doc','เก็บเบอร์และข้อมูลผ่านฟอร์ม','LD'],aware:['eye','ให้คนเห็นแบรนด์มากที่สุด','AWN']},
- tC:{'ซื้อเลย':['cart','พาไปหน้าซื้อ เหมาะกับแคมเปญยอดขาย','Sales'],'ส่งข้อความ':['msg','เปิดแชททันที เหมาะกับแคมเปญข้อความ / ทัก IB','MSG'],'ดูเพิ่มเติม':['ext','พาไปดูรายละเอียด ใช้ได้ทุกแคมเปญ','ทุกแบบ'],'สมัครเลย':['doc','เปิดฟอร์มกรอกข้อมูล เหมาะกับแคมเปญ Leads','LD'],'รับข้อเสนอ':['tag','เน้นโปรโมชัน เหมาะกับยอดขายหรือ Leads','Sales']}};
+const SPD={tO:{sales:['cart','ขายสินค้า/บริการ วัดผลที่ยอดซื้อ','Sales'],msg:['msg','ให้คนทักแชท Messenger / IG / LINE','MSG'],leads:['ext','พาคนไปหน้าเว็บ / แลนดิ้งเพจ','LD'],aware:['eye','ให้คนเห็นแบรนด์มากที่สุด','AWN']},
+ tC:{'ซื้อเลย':['cart','พาไปหน้าซื้อ เหมาะกับแคมเปญยอดขาย','Sales'],'ส่งข้อความ':['msg','เปิดแชททันที เหมาะกับแคมเปญข้อความ / ทัก IB','MSG'],'ดูเพิ่มเติม':['ext','พาไปหน้าเว็บ / แลนดิ้งเพจ เหมาะกับแคมเปญ LD','LD'],'สมัครเลย':['doc','พาไปหน้าสมัคร/ลงทะเบียน ใช้กับแลนดิ้งเพจได้','LD'],'รับข้อเสนอ':['tag','เน้นโปรโมชัน เหมาะกับยอดขายหรือแลนดิ้งเพจ','Sales']}};
 const SPV=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
 function spTxt(o){return String(o.text).replace(/\s*·\s*AI แนะนำ$/,'');}
 function spDesc(sel,o){const M=SPD[sel.id];if(M)return M[o.value]||null;if(sel.closest('.ctpl')&&typeof COPY!=='undefined'){const c=COPY[+o.value];if(!c)return null;const ai=/AI แนะนำ$/.test(o.text);return[c.c==='ส่งข้อความ'?'msg':c.o==='sales'?'cart':'doc','<b class="sp-hl">'+esc(fillV(c.h)||'')+'</b> '+esc(fillV(c.p).split('\n')[0]).slice(0,70),ai?'AI แนะนำ':'',ai];}return null;}
