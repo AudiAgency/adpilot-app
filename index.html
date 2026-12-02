@@ -1465,7 +1465,7 @@ label.f{font-size:12px;margin-bottom:4px}
 @media(max-width:480px){.acol{gap:4px;height:170px}.ag2b{gap:2px}.ag2c span{font-size:8.5px}}
 /* control table */
 .ctl{display:block!important;background:var(--bg);border-radius:20px;box-shadow:var(--sh);padding:6px 8px;overflow:hidden}
-.ct-hd,.crow{display:grid;grid-template-columns:44px minmax(180px,1.4fr) 104px 168px minmax(120px,.9fr) 64px 64px 56px minmax(200px,1.5fr);gap:12px;align-items:center}
+.ct-hd,.crow{display:grid;grid-template-columns:44px minmax(180px,1.4fr) 104px 168px minmax(120px,.9fr) 64px 64px minmax(200px,1.5fr);gap:12px;align-items:center}
 .ct-hd{font-size:11px;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line)}
 .ct-hd .n,.crow>.n{text-align:right}
 .crow.cc{border:0!important;border-radius:14px!important;box-shadow:none!important;padding:10px!important;flex-direction:row;background:transparent;animation:rise .4s both}
@@ -1500,12 +1500,12 @@ label.f{font-size:12px;margin-bottom:4px}
 .rr-c{display:flex;flex-direction:column;gap:2px;align-items:flex-start}.rr-c small{font-size:11px;color:var(--mut)}
 .rr-s,.rr-f{color:var(--ink)}.rr-l{color:var(--mut);font-size:11.5px}
 @media(max-width:1500px){.ct-hd{display:none}
- .crow{grid-template-columns:44px repeat(4,minmax(0,1fr));grid-template-areas:"sw nm nm nm nm" ". bd st st sp" ". rs cp ro ." ". ht ht ht ht";row-gap:8px}
+ .crow{grid-template-columns:44px repeat(4,minmax(0,1fr));grid-template-areas:"sw nm nm nm nm" ". bd st st sp" ". rs cp . ." ". ht ht ht ht";row-gap:8px}
  .crow>.sw{grid-area:sw}.crow>.cr-n{grid-area:nm}.crow>.cr-b{grid-area:bd}.crow>.steps{grid-area:st;align-self:end}.crow>.cr-sp{grid-area:sp}.crow>.c-res{grid-area:rs}.crow>.c-cpa{grid-area:cp}.crow>.c-roas{grid-area:ro}.crow>.hint{grid-area:ht}
  .crow>.n{text-align:left}.crow>.cr-b,.crow>.cr-sp,.crow>.n{display:flex;flex-direction:column;gap:2px}
  .crow>.cr-b::before,.crow>.cr-sp::before,.crow>.n::before{content:attr(data-l);font-size:10.5px;color:var(--mut)}
  .crow.sub .cr-n{padding-left:0}}
-@media(max-width:600px){.crow{grid-template-columns:40px repeat(3,minmax(0,1fr));grid-template-areas:"sw nm nm nm" ". bd st st" ". sp sp sp" ". rs cp ro" "ht ht ht ht"}.crow>.steps{flex-wrap:wrap}}
+@media(max-width:600px){.crow{grid-template-columns:40px repeat(3,minmax(0,1fr));grid-template-areas:"sw nm nm nm" ". bd st st" ". sp sp sp" ". rs cp ." "ht ht ht ht"}.crow>.steps{flex-wrap:wrap}}
 @media(max-width:1300px){.rt-hd{display:none}
  .rrow{grid-template-columns:44px repeat(3,minmax(0,1fr)) 34px;grid-template-areas:"sw nm nm nm dl" ". cd ac sc ." ". fq ls ls .";row-gap:8px}
  .rrow>.sw{grid-area:sw}.rrow>.rr-n{grid-area:nm}.rrow>.ibtn{grid-area:dl}.rrow>.rr-c{grid-area:cd}.rrow>.rr-a{grid-area:ac}.rrow>.rr-s{grid-area:sc}.rrow>.rr-f{grid-area:fq}.rrow>.rr-l{grid-area:ls}
@@ -1749,7 +1749,7 @@ html{scroll-behavior:auto}
 .ro-note{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:9px 14px;border-radius:14px;background:color-mix(in srgb,#c8933a 12%,var(--bg));color:var(--ink);font-size:12.5px}
 .ro-note .vi{width:14px;height:14px;color:#c8933a;flex:none}
 @media(max-width:760px){.live-b{display:none}}
-@media(min-width:1101px) and (max-width:1500px){#v-control .crow{grid-template-columns:40px minmax(0,1.6fr) 76px 160px minmax(96px,1fr) 56px 64px;grid-template-areas:"sw nm bd st sp rs cp" ". ht ht ht ht ht ro";row-gap:4px;column-gap:10px;padding:6px 8px!important}
+@media(min-width:1101px) and (max-width:1500px){#v-control .crow{grid-template-columns:40px minmax(0,1.6fr) 76px 160px minmax(96px,1fr) 56px 64px;grid-template-areas:"sw nm bd st sp rs cp" ". ht ht ht ht ht ht";row-gap:4px;column-gap:10px;padding:6px 8px!important}
 #v-control .crow>.steps{align-self:center}#v-control .crow>.hint{padding:4px 10px}#v-control .crow>.c-roas{flex-direction:row;align-items:center;gap:4px}}
 
 /* R19: KPI groups + date range */
@@ -3502,6 +3502,15 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
 #buyAs .bas.flt>li.hl{box-shadow:0 0 0 2px var(--cc),0 12px 24px -16px var(--cc);background:color-mix(in srgb,var(--cc) 8%,var(--bg))!important}
 .bas-f{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12px;font-weight:600;color:#5b3fd6;background:color-mix(in srgb,#6c4df6 10%,var(--bg));border-radius:999px;padding:2px 4px 2px 10px;vertical-align:middle}
 .bas-f button{display:grid;place-items:center;width:20px;height:20px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}.bas-f button:hover{background:color-mix(in srgb,#6c4df6 18%,var(--bg))}.bas-f .vi{width:12px;height:12px}
+
+/* R165 view button on creative thumbnails */
+.th-zm{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;background:rgba(20,16,40,.72);color:#fff;font-size:11.5px;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);transition:background .15s,transform .15s;z-index:2}
+.th-zm .vi{width:13px;height:13px}.th-zm:hover{background:#6c4df6;transform:translateY(-1px)}.th-zm:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.th-zm.v{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:52px;height:52px;padding:0;justify-content:center;border-radius:50%;background:rgba(20,16,40,.6);box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.th-zm.v .vi{width:22px;height:22px;margin-left:3px}.th-zm.v:hover{transform:translate(-50%,-50%) scale(1.06);background:#6c4df6}
+.cv-cap{margin:4px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink);background:var(--sf);border-radius:12px;padding:10px 12px;max-height:240px;overflow:auto;white-space:normal}
+.cv-st:empty{display:none}
+.chp-own{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-style:normal;font-size:11px;font-weight:600;color:#1f7a4d;background:color-mix(in srgb,#1f9d5b 12%,var(--bg));border-radius:999px;padding:1px 8px}.chp-own .vi{width:11px;height:11px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3560,14 +3569,15 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
   <a class="logo" href="#setup"><i><svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 17c3-9 6-11 9-4s6 5 9-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20.5" cy="8.5" r="1.7" fill="#ffd9c2"/></svg></i><span class="lbl">AdPilot</span></a>
   <nav>
     <div class="grp lbl">สร้าง</div>
-    <a href="#setup" data-v="setup" title="ตั้งค่าแคมเปญด้วย AI"><svg class="vi"><use href="#i-wand"/></svg><span class="lbl">ตั้งค่าแคมเปญด้วย AI</span></a>
-    <a href="#templates" data-v="templates" title="เทมเพลต"><svg class="vi"><use href="#i-doc"/></svg><span class="lbl">เทมเพลต</span></a>
-    <a href="#naming" data-v="naming" title="ตั้งชื่อแคมเปญ"><svg class="vi"><use href="#i-tag"/></svg><span class="lbl">ตั้งชื่อแคมเปญ</span></a>
+    <a href="#setup" data-v="setup" title="สร้างแคมเปญ"><svg class="vi"><use href="#i-wand"/></svg><span class="lbl">สร้างแคมเปญ</span></a>
     <div class="grp lbl">ติดตามและจัดการ</div>
     <a href="#dashboard" data-v="dashboard" title="แดชบอร์ด"><svg class="vi"><use href="#i-home"/></svg><span class="lbl">แดชบอร์ด</span></a>
     <a href="#performance" data-v="performance" title="Performance"><svg class="vi"><use href="#i-chart"/></svg><span class="lbl">Performance</span></a>
     <a href="#compare" data-v="compare" title="เทียบบัญชี"><svg class="vi"><use href="#i-layers"/></svg><span class="lbl">เทียบบัญชี</span></a>
     <a href="#control" data-v="control" title="ควบคุมแอดและกฎ"><svg class="vi"><use href="#i-power"/></svg><span class="lbl">ควบคุมแอดและกฎ</span></a>
+    <div class="grp lbl">การตั้งค่า</div>
+    <a href="#naming" data-v="naming" title="โครงสร้างชื่อแคมเปญ"><svg class="vi"><use href="#i-tag"/></svg><span class="lbl">โครงสร้างชื่อแคมเปญ</span></a>
+    <a href="#templates" data-v="templates" title="เทมเพลตข้อความ"><svg class="vi"><use href="#i-doc"/></svg><span class="lbl">เทมเพลตข้อความ</span></a>
     <div class="grp lbl" id="grpAdm">ผู้ดูแลระบบ</div>
     <a href="#access" data-v="access" title="สิทธิ์และบัญชีแอด"><svg class="vi"><use href="#i-shield"/></svg><span class="lbl" id="navAcc">สิทธิ์และบัญชีแอด</span></a>
   </nav>
@@ -3580,7 +3590,7 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
 <div class="mainw">
 <header class="top pad">
   <button class="ibtn" id="sbBtn" aria-label="ซ่อน/แสดงเมนู"><svg class="vi"><use href="#i-menu"/></svg></button>
-  <div class="ttl" id="ttl">ตั้งค่าแคมเปญด้วย AI</div>
+  <div class="ttl" id="ttl">สร้างแคมเปญ</div>
   <div class="r"><button class="ibtn" id="thBtn" aria-label="สลับโหมดกลางวัน/กลางคืน"><svg class="vi"><use href="#i-moon"/></svg></button><label class="actsw"><span class="dot"></span><select id="actSel" aria-label="เลือกบัญชีโฆษณา"></select></label></div>
 </header>
 
@@ -3591,7 +3601,7 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
       <div class="br-sent" id="brSent"></div>
       <section class="card brief" id="briefCard">
         <div class="br-h"><span class="br-av"><svg class="vi"><use href="#i-spark"/></svg></span><div><h1>อยากยิงแอดแบบไหน เล่าให้ฟังได้เลย</h1>
-        <p>บอกบริการ เป้าหมาย งบ และพื้นที่ AI ตั้งค่าให้ครบทุกขั้น</p></div></div>
+        <p>บอกบริการ วัตถุประสงค์ งบ และพื้นที่ AI ตั้งค่าให้ครบทุกขั้น</p></div></div>
         <textarea id="brief" aria-label="รายละเอียดที่ต้องการ">คลินิกความงาม อยากให้ผู้หญิงอายุ 25-45 ทักแชทจองคิวโปรโบท็อกซ์และฟิลเลอร์ งบวันละ 1,500 บาท เน้นกรุงเทพและปริมณฑล</textarea>
         <div class="row">
           <button class="chip" data-ex="อยากให้คนทัก inbox จองคิว HIFU ยกกระชับ ผู้หญิง 30-50 งบ 800 บาทต่อวัน กรุงเทพ นนทบุรี"><svg class="vi s"><use href="#i-msg"/></svg> HIFU · ทักจองคิว</button>
@@ -3629,8 +3639,8 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
       </section>
 
       <section class="card step" id="s2" style="--ac:#e0963a">
-        <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-target"/></svg></span><h2>2. เป้าหมายและงบประมาณ</h2><span class="pill ai" id="objAi" style="margin-left:auto"><svg class="vi s"><use href="#i-spark"/></svg>AI แนะนำ</span></div>
-        <label class="f">เป้าหมายแคมเปญ</label>
+        <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-target"/></svg></span><h2>2. วัตถุประสงค์และงบประมาณ</h2><span class="pill ai" id="objAi" style="margin-left:auto"><svg class="vi s"><use href="#i-spark"/></svg>AI แนะนำ</span></div>
+        <label class="f">วัตถุประสงค์แคมเปญ</label>
         <div class="seg" id="obj"></div>
         <label class="f" style="margin-top:14px">รูปแบบงบประมาณ</label>
         <div class="seg btm" id="btm"><button data-b="daily" class="on"><svg class="vi s"><use href="#i-clock"/></svg>งบต่อวัน</button><button data-b="life"><svg class="vi s"><use href="#i-wallet"/></svg>งบตลอดอายุแคมเปญ</button></div>
@@ -3848,7 +3858,7 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
         <div id="rules"></div>
         <h3 style="margin-top:14px"><svg class="vi"><use href="#i-plus"/></svg>สร้างกฎใหม่</h3>
         <div class="rb">
-          <div><label class="f" for="rM">เมื่อ</label><select class="inp" id="rM"><option value="cpa">CPA (ต้นทุนต่อผลลัพธ์)</option><option value="roas">ROAS</option><option value="spend">ค่าใช้จ่าย</option><option value="freq">ความถี่</option><option value="ctr">CTR</option><option value="res0">ใช้เงินแล้วยังไม่มียอด</option></select><small class="fh" id="rMh">ค่าที่ใช้ตัดสิน เช่น ต้นทุน/แชท</small></div>
+          <div><label class="f" for="rM">เมื่อ</label><select class="inp" id="rM"><option value="cpa">CPA (ต้นทุนต่อผลลัพธ์)</option><option value="spend">ค่าใช้จ่าย</option><option value="freq">ความถี่</option><option value="ctr">CTR</option><option value="res0">ใช้เงินแล้วยังไม่มียอด</option></select><small class="fh" id="rMh">ค่าที่ใช้ตัดสิน เช่น ต้นทุน/แชท</small></div>
           <div><label class="f" for="rOp">เงื่อนไข</label><select class="inp" id="rOp"><option value=">">มากกว่า</option><option value="<">น้อยกว่า</option></select><small class="fh">เทียบค่าที่เลือกกับตัวเลขในช่อง "ค่า"</small></div>
           <div><label class="f" for="rV">ค่า</label><input class="inp num" id="rV" type="number" value="250"><small class="fh">ตัวเลขเกณฑ์ หน่วยตามค่าที่เลือก เช่น 120 = 120 ฿</small></div>
           <div><label class="f" for="rW">ช่วงข้อมูล</label><select class="inp" id="rW"><option value="today">วันนี้ (ตั้งแต่เที่ยงคืนถึงตอนนี้)</option><option value="3d" selected>3 วันล่าสุด (รวมวันนี้)</option><option value="7d">7 วันล่าสุด (รวมวันนี้)</option><option value="14d">14 วันล่าสุด</option><option value="30d">30 วันล่าสุด</option><option value="life">ตลอดอายุแอด (ตั้งแต่วันที่สร้าง)</option></select><small class="fh">ระบบจะรวมตัวเลขช่วงนี้มาคำนวณก่อนเทียบเกณฑ์ ช่วงสั้นตอบสนองไว เหมาะกับคุมงบรายวัน ช่วงยาวหรือตลอดอายุผลนิ่งกว่า เหมาะกับตัดสินว่าแอดตัวนี้คุ้มไหม</small></div>
@@ -3879,12 +3889,12 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
 
 <!-- ============ TEMPLATES ============ -->
 <main id="v-templates" class="view pad" hidden>
-  <div class="hd"><div><h1>เทมเพลต</h1><p class="mut">ข้อความโฆษณาที่ใช้ซ้ำได้ ใส่ตัวแปรในวงเล็บปีกกา ระบบจะแทนค่าให้ตอนสร้างแอด</p></div></div>
+  <div class="hd"><div><h1>เทมเพลตข้อความ</h1><p class="mut">ข้อความโฆษณาที่ใช้ซ้ำได้ ใส่ตัวแปรในวงเล็บปีกกา ระบบจะแทนค่าให้ตอนสร้างแอด</p></div></div>
   <div class="nv-bar" id="tVarBar"><div class="nv-t"><svg class="vi s"><use href="#i-tag"/></svg><b>ตัวแปร</b><span>คลิกช่องข้อความที่จะแก้ แล้วกดตัวแปรเพื่อแทรก</span></div><div class="nv-c" id="tTok"></div></div>
   <div id="tCopy" class="tg">
     <div><div class="tl" id="tList"></div><button class="btn sec" id="tNew" style="width:100%;margin-top:8px"><svg class="vi"><use href="#i-plus"/></svg>เทมเพลตใหม่</button></div>
     <section class="card t-ed"><header class="t-edh"><div><b id="tEdN"></b><small>แก้ข้อความแล้วดูตัวอย่างบนฟีดด้านขวาได้ทันที</small></div><span class="nt-def" id="tEdO"></span></header>
-      <div class="g2"><div><label class="f" for="tN">ชื่อเทมเพลต</label><input class="inp" id="tN"></div><div><label class="f" for="tO">เหมาะกับเป้าหมาย</label><select class="inp" id="tO"><option value="sales">ยอดขาย</option><option value="msg">ข้อความ / ทัก IB</option><option value="leads">แลนดิ้งเพจ</option><option value="aware">การรับรู้</option></select></div></div>
+      <div class="g2"><div><label class="f" for="tN">ชื่อเทมเพลต</label><input class="inp" id="tN"></div><div><label class="f" for="tO">เหมาะกับวัตถุประสงค์</label><select class="inp" id="tO"><option value="sales">ยอดขาย</option><option value="msg">ข้อความ / ทัก IB</option><option value="leads">แลนดิ้งเพจ</option><option value="aware">การรับรู้</option></select></div></div>
       <div style="margin-top:10px"><label class="f" for="tP">ข้อความหลัก (Primary text)</label><textarea class="inp" id="tP" rows="5"></textarea></div>
       <div class="g2" style="margin-top:10px"><div><label class="f" for="tH">พาดหัว (Headline)</label><input class="inp" id="tH"></div><div><label class="f" for="tC">ปุ่ม CTA</label><select class="inp" id="tC"><option>ซื้อเลย</option><option>ส่งข้อความ</option><option>ดูเพิ่มเติม</option><option>สมัครเลย</option><option>รับข้อเสนอ</option></select></div></div>
       <div style="margin-top:10px"><label class="f" for="tD">คำอธิบาย (Description)</label><input class="inp" id="tD"></div>
@@ -3898,7 +3908,7 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
 
 <!-- ============ NAMING ============ -->
 <main id="v-naming" class="view pad" hidden>
-  <div class="hd"><div><h1>ตั้งชื่อแคมเปญ</h1><p class="mut">รูปแบบการตั้งชื่อ Campaign, Ad set และ Ad ที่ใช้ซ้ำได้ กดตั้งเป็นค่าเริ่มต้นเพื่อใช้ตอนสร้างแคมเปญ</p></div></div>
+  <div class="hd"><div><h1>โครงสร้างชื่อแคมเปญ</h1><p class="mut">รูปแบบการตั้งชื่อ Campaign, Ad set และ Ad ที่ใช้ซ้ำได้ กดตั้งเป็นค่าเริ่มต้นเพื่อใช้ตอนสร้างแคมเปญ</p></div></div>
   <div id="tName" style="margin-top:14px">
     <div class="nv-bar" id="nVars"></div><div id="nList"></div>
     
@@ -4059,6 +4069,14 @@ window.__fetchPagePosts=async(acc,force,pids)=>{if(!TOK)throw new Error('ยั�
     const v=String(c.object_type||'').toUpperCase()==='VIDEO'||c.video_id;out.push({id:so,pg:pid,pgn:nm[pid]||'',msg:c.body||c.title||'',img:c.image_url||c.thumbnail_url||'',ct:x.created_time||'',lk:'https://www.facebook.com/'+so,t:v?'VIDEO':'IMAGE',v:v?String(c.video_id||''):'',ad:1});});}}
  if(!out.length){const e=new Error('ยังอ่านโพสต์ของเพจ '+want.slice(0,3).map(x=>nm[x]||x).join(', ')+' ไม่ได้ เพราะบัญชี Facebook ที่ล็อกอินไม่ได้เป็นผู้ดูแลเพจนี้โดยตรง (อาจดูแลผ่าน Business Manager) และบัญชีโฆษณานี้ยังไม่มีแอดที่ใช้โพสต์จากเพจ');e.code='nopage';throw e;}
  out.sort((a,b)=>String(b.ct).localeCompare(String(a.ct)));try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:out}));}catch(e){}return out;};
+/* R166 caption of a post: post message (user token, then page token), else the ad's own text */
+window.__postMsg=async(sid,adId)=>{if(!TOK||!sid)return'';sid=String(sid);const K='ap-pm-'+sid;try{const c=localStorage.getItem(K);if(c)return c;}catch(e){}
+ const rd=async tk=>{try{const j=await F(GR+sid+'?'+new URLSearchParams({fields:'message',access_token:tk}));return(j&&j.message)||'';}catch(e){return'';}};
+ let m=await rd(TOK);const pid=sid.split('_')[0];
+ if(!m&&pid){window.__ACP=window.__ACP||G('me/accounts',{fields:'id,access_token',limit:100}).catch(()=>[]);const AC=await window.__ACP;let pg=(Array.isArray(AC)?AC:[]).find(x=>x.id===pid);
+  if(!pg){const j=await G(pid,{fields:'access_token'}).catch(()=>null);if(j&&j.access_token)pg=j;}if(pg&&pg.access_token)m=await rd(pg.access_token);}
+ if(!m&&adId){try{const j=await F(GR+adId+'?'+new URLSearchParams({fields:'creative{body}',access_token:TOK}));m=(j&&j.creative&&j.creative.body)||'';}catch(e){}}
+ if(m){try{localStorage.setItem(K,m);}catch(e){}}return m;};
 /* R162 page name by id (for previews), cached */
 window.__pageName=async id=>{if(!TOK)return'';const K='ap-pgn-'+id;try{const c=localStorage.getItem(K);if(c)return c;}catch(e){}const j=await G(String(id),{fields:'name'}).catch(()=>null);const n=(j&&j.name)||'';if(n){try{localStorage.setItem(K,n);}catch(e){}}return n;};
 /* R109 real Custom & Lookalike audiences per ad account (cached 6 h per account) */
@@ -4514,7 +4532,7 @@ function runAI(){const t=$('brief').value.trim();if(!t){toast('พิมพ์�
   if(S.mode==='new'){const base=cs();const auds=/aware|tp/.test(S.obj)?['broad','int']:S.obj==='msg'?['int','rt']:['broad','int','lal'];S.sets=auds.map(a=>{const st=mk(a,base);st.crs=topCr(a,3);st.bud=Math.round(S.bud/auds.length/10)*10;return st;});S.cur=0;}
   else if(S.mode==='adset'){const base=cs();S.sets=[];const a=suggestAud();const st=mk(a,base);st.crs=topCr(a,3);S.sets=[st];S.cur=0;}
   else{const E=EXIST[S.ec];const used=CR.filter(c=>S.tg.every(i=>E.sets[i].crs.includes(c.id))).map(c=>c.id);S.crHold.crs=topCr('broad',3,used);}
-  const sum=[['เป้าหมาย',OBJ.find(o=>o.k===S.obj).t],[S.svc?'บริการ':'หมวด',CAT[S.cat].n],['งบ/วัน',fm(S.bud)+' บาท'],['อายุ',S.amin+'-'+S.amax],['เพศ',{f:'หญิง',m:'ชาย',all:'ทุกเพศ'}[S.gen]],['พื้นที่',S.locs.length>=PROV.length?'ทั่วประเทศ':S.locs.length+' จังหวัด']];
+  const sum=[['วัตถุประสงค์',OBJ.find(o=>o.k===S.obj).t],[S.svc?'บริการ':'หมวด',CAT[S.cat].n],['งบ/วัน',fm(S.bud)+' บาท'],['อายุ',S.amin+'-'+S.amax],['เพศ',{f:'หญิง',m:'ชาย',all:'ทุกเพศ'}[S.gen]],['พื้นที่',S.locs.length>=PROV.length?'ทั่วประเทศ':S.locs.length+' จังหวัด']];
   $('parsed').innerHTML=sum.map(s=>'<span>'+esc(s[0])+': <b>'+esc(s[1])+'</b></span>').join('');
   $('bud').value=S.bud;$('amin').value=S.amin;$('amax').value=S.amax;renderAll();toast('AI ตั้งค่าให้แล้ว ตรวจและแก้ได้ทุกขั้น',1);},900);}
 function pscore(p){const o=S.obj;return p.r*(o==='aware'||o==='tp'?1.4:0.6)+(1/p.cpa)*4+p.cv;}
@@ -4645,7 +4663,7 @@ function renderPl(){const mx=Math.max(...PLACE.map(p=>p.sh));const man=S.plMode=
 
 /* ---- render: creative ---- */
 const HUE={Reels:'#6c4df6,#8a7cc4',Video:'#ff6a3d,#ffb23d',Image:'#16865a,#5ad1a0',Carousel:'#1c2b33,#5b6b76'};
-function thumb(c){if(c.img)return'<div class="th th-img"><img src="'+esc(c.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="fm">'+c.f+'</span>'+(c.on?'<span class="onb">เปิดอยู่</span>':'')+(S.crs.includes(c.id)?'<span class="ck">'+I('check','s')+'</span>':'')+'</div>';if(c.ai)return'<div class="th" style="background:'+c.ai.bg+'">'+c.ai.svg+'<span class="fm">'+c.f+'</span>'+(S.crs.includes(c.id)?'<span class="ck">'+I('check','s')+'</span>':'')+'</div>';const ic=c.f==='Carousel'?'<svg width="46" height="34" viewBox="0 0 46 34"><rect x="12" y="2" width="22" height="30" rx="3" fill="#fff" opacity=".5"/><rect x="2" y="5" width="22" height="26" rx="3" fill="#fff" opacity=".9"/><rect x="22" y="5" width="22" height="26" rx="3" fill="#fff" opacity=".7"/></svg>':c.f==='Image'?'<svg width="40" height="32" viewBox="0 0 40 32"><rect x="1" y="1" width="38" height="30" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="12" cy="11" r="4" fill="#fff"/><path d="M3 28l11-10 7 6 6-5 10 9z" fill="#fff"/></svg>':'<svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/><path d="M15 12l11 7-11 7z" fill="#fff"/></svg>';
+function thumb(c){if(c.img)return'<div class="th th-img"><img src="'+esc(c.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="fm">'+c.f+'</span>'+(c.on?'<span class="onb">เปิดอยู่</span>':'')+(S.crs.includes(c.id)?'<span class="ck">'+I('check','s')+'</span>':'')+zmB(c)+'</div>';if(c.ai)return'<div class="th" style="background:'+c.ai.bg+'">'+c.ai.svg+'<span class="fm">'+c.f+'</span>'+(S.crs.includes(c.id)?'<span class="ck">'+I('check','s')+'</span>':'')+'</div>';const ic=c.f==='Carousel'?'<svg width="46" height="34" viewBox="0 0 46 34"><rect x="12" y="2" width="22" height="30" rx="3" fill="#fff" opacity=".5"/><rect x="2" y="5" width="22" height="26" rx="3" fill="#fff" opacity=".9"/><rect x="22" y="5" width="22" height="26" rx="3" fill="#fff" opacity=".7"/></svg>':c.f==='Image'?'<svg width="40" height="32" viewBox="0 0 40 32"><rect x="1" y="1" width="38" height="30" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="12" cy="11" r="4" fill="#fff"/><path d="M3 28l11-10 7 6 6-5 10 9z" fill="#fff"/></svg>':'<svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/><path d="M15 12l11 7-11 7z" fill="#fff"/></svg>';
  return'<div class="th" style="background:linear-gradient(135deg,'+HUE[c.f]+')">'+ic+'<span class="fm">'+c.f+'</span>'+(S.crs.includes(c.id)?'<span class="ck">'+I('check','s')+'</span>':'')+'</div>';}
 function aiTpl(id){const c=CR.find(x=>x.id===id);const by=f=>{const i=COPY.findIndex(f);return i<0?0:i;};
  if(S.obj==='msg')return by(x=>x.o==='msg');if(/รีวิว|UGC|ถามตอบ/.test(c.n))return by(x=>/รีวิว/.test(x.n));if(/โปร|แถม/.test(c.n))return by(x=>/โปร/.test(x.n));if(c.f==='Image')return by(x=>/เร่ง/.test(x.n));return by(x=>x.o===S.obj);}
@@ -4667,7 +4685,7 @@ function renderCr(){if(syncCR()){try{renderSets();renderNames();renderSum();}cat
  const k=S.crSort;const list=CR.slice().sort((x,y)=>k==='score'?score(y)-score(x):y[k]-x[k]);list.sort((x,y)=>(y.ai?1:0)-(x.ai?1:0));const base=list.filter(c=>!c.pp);const shown=S.crMode==='page'?PPL.slice():S.crMode==='all'?base:base.filter(c=>!c.real||c.sp>0).slice(0,24);
  const E=EXIST[S.ec];const used=id=>S.mode==='creative'?S.tg.filter(i=>E.sets[i].crs.includes(id)).length:0;
  {let h=$('ppHd');if(!h){h=document.createElement('div');h.id='ppHd';$('crs').before(h);}h.innerHTML=S.crMode==='page'?ppHead():'';}$('crs').innerHTML=shown.map(c=>{if(c.pp)return ppCard(c);const u=used(c.id),all=u&&u===S.tg.length;return'<button class="cr '+(S.crs.includes(c.id)?'on':'')+(all?' used':'')+'" data-id="'+c.id+'"'+(all?' disabled':'')+'>'+thumb(c)+'<div class="bd"><div class="nm">'+esc(c.n)+'</div>'+(all?'<span class="pill">ใช้อยู่แล้ว</span>':u?'<span class="pill warn">มีใน '+u+' Ad set</span>':'')+'<div class="ms">'+(()=>{const[hk,hd]=crHH(c);return'<span>Hook <b class="num '+tone('hook',hk)+'">'+(hk==null?'-':hk.toFixed(0)+'%')+'</b></span><span>Hold <b class="num '+tone('hold',hd)+'">'+(hd==null?'-':hd.toFixed(0)+'%')+'</b></span>';})()+'<span>ทัก IB <b class="num">'+fm(c.ib)+'</b></span><span>ซื้อ <b class="num">'+fm(c.pur)+'</b></span>'+(c.real?'<span>ทุน/แชท <b class="num">'+(c.cpc?fm(c.cpc)+' ฿':'-')+'</b></span>':'<span>ROAS <b class="num">'+c.roas.toFixed(1)+'</b></span>')+'<span>CTR <b class="num">'+c.ctr.toFixed(1)+'%</b></span></div>'+(S.crs.includes(c.id)?'<span class="cr-sel">'+I('check','s')+'เลือกแล้ว<em>'+I('x','s')+'เอาออก</em></span>':'')+'<div style="margin-top:8px">'+(c.ai?'<span class="pill aip">'+I('spark','s')+'สร้างด้วย AI</span>':'<span class="pill ai">'+I('spark','s')+'เหมาะสม '+score(c)+'</span>')+'</div></div></button>';}).join('');
- renderTray();const best=list.find(c=>!c.ai&&!c.pp)||list[0];if(S.crMode==='page'&&!PPST.st)ppLoad();$('whyCr').textContent=(S.mode==='creative'?'จะเพิ่ม '+S.crs.length+' ชิ้น เข้า '+S.tg.length+' Ad set · การเพิ่ม Ad ใหม่นับเป็นการแก้ไขสำคัญ Ad set จะกลับเข้าช่วง Learning ควรเพิ่มทีเดียวหลายชิ้นแทนการทยอยเพิ่ม · ':curLabel()+': เลือกแล้ว '+S.crs.length+' ชิ้น (แนะนำ 3-5 ชิ้นต่อ Ad set) · ')+(S.obj==='msg'?'เป้าหมายข้อความ ให้น้ำหนักกับยอดทัก IB':'เป้าหมาย'+OBJ.find(o=>o.k===S.obj).t+' ให้น้ำหนักกับยอดซื้อและ ROAS')+' · ตัวที่เด่นที่สุดคือ "'+best.n+'"'+(S.crMode==='page'?' · โพสต์หน้าเพจ '+PPL.length+' โพสต์ เลือกโพสต์ที่อยากเอาไปขึ้นแอดได้เลย':S.crMode==='all'?' · แสดง Ads ที่เคยขึ้นแล้วทั้งหมด '+base.length+' ชิ้นในบัญชี (รวมตัวที่ยังไม่มียอดใช้จ่าย) เลือกเองได้เลย':' · AI คัดตัวที่มีผลงานให้ '+shown.length+' ชิ้น');renderCrSel();}
+ renderTray();const best=list.find(c=>!c.ai&&!c.pp)||list[0];if(S.crMode==='page'&&!PPST.st)ppLoad();$('whyCr').textContent=(S.mode==='creative'?'จะเพิ่ม '+S.crs.length+' ชิ้น เข้า '+S.tg.length+' Ad set · การเพิ่ม Ad ใหม่นับเป็นการแก้ไขสำคัญ Ad set จะกลับเข้าช่วง Learning ควรเพิ่มทีเดียวหลายชิ้นแทนการทยอยเพิ่ม · ':curLabel()+': เลือกแล้ว '+S.crs.length+' ชิ้น (แนะนำ 3-5 ชิ้นต่อ Ad set) · ')+(S.obj==='msg'?'เป้าหมายข้อความ ให้น้ำหนักกับยอดทัก IB':'วัตถุประสงค์ '+OBJ.find(o=>o.k===S.obj).t+' ให้น้ำหนักกับยอดซื้อและ ROAS')+' · ตัวที่เด่นที่สุดคือ "'+best.n+'"'+(S.crMode==='page'?' · โพสต์หน้าเพจ '+PPL.length+' โพสต์ เลือกโพสต์ที่อยากเอาไปขึ้นแอดได้เลย':S.crMode==='all'?' · แสดง Ads ที่เคยขึ้นแล้วทั้งหมด '+base.length+' ชิ้นในบัญชี (รวมตัวที่ยังไม่มียอดใช้จ่าย) เลือกเองได้เลย':' · AI คัดตัวที่มีผลงานให้ '+shown.length+' ชิ้น');renderCrSel();}
 
 /* ---- render: summary + publish ---- */
 function adTh(d){/* R102 creative thumbnail in the summary tree */const m=String(d||'').match(/^(CR\d+)/i);const c=m&&CR.find(x=>x.id===m[1].toUpperCase());if(!c)return'';
@@ -4693,7 +4711,7 @@ function renderPub(){[...$('pub').children].forEach(b=>b.classList.toggle('on',b
  const setRow=x=>{const st=x.st;return[x.n,x.a.t+(st.ints.length?' · ความสนใจ: '+st.ints.join(', '):'')+' · อายุ '+st.amin+'-'+st.amax+' · '+GT[st.gen]+' · '+(st.locs.length>=PROV.length?'ทั่วประเทศ':st.locs.join(', '))+' · '+(st.plMode==='adv'?'Advantage+ placements':PLACE.filter(p=>st.pls.includes(p.k)).map(p=>p.n).join(', '))+(S.btype==='ABO'?' · '+fm(st.bud)+' บาท/วัน':'')+' · Ad: '+(x.ads.map((d,i)=>d+' ['+tpn(st,st.crs[i])+']').join(', ')||'-')];};
  const nC=E?0:1,nS=S.mode==='creative'?0:N.sets.length,nA=N.sets.reduce((a,x)=>a+x.ads.length,0);
  if(S.pub==='man'){const rows=[['Campaign',N.c+(E?' (เดิม)':'')]];
-  if(!E)rows.push(['เป้าหมาย',OBJ.find(o=>o.k===S.obj).t],['งบ',budTxt()+' ('+S.btype+')'],['การประมูล',$('bid').value]);
+  if(!E)rows.push(['วัตถุประสงค์',OBJ.find(o=>o.k===S.obj).t],['งบ',budTxt()+' ('+S.btype+')'],['การประมูล',$('bid').value]);
   if(S.mode==='creative')N.sets.forEach(x=>rows.push([x.n+' (เดิม)','เพิ่ม Ad: '+(x.ads.map((d,i)=>d+' ['+tpn(x.st,x.st.crs[i])+']').join(', ')||'-')]));else N.sets.forEach(x=>rows.push(setRow(x)));
   
   $('pubBody').innerHTML='<ul class="chk">'+rows.map(x=>'<li><b>'+esc(x[0])+'</b><span style="overflow-wrap:anywhere">'+esc(x[1])+'</span></li>').join('')+'</ul><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn pri" id="copy">'+I('copy')+'คัดลอกค่าทั้งหมด</button><a class="btn sec" href="https://adsmanager.facebook.com/" target="_blank" rel="noopener" style="text-decoration:none">'+I('ext')+'เปิด Ads Manager</a></div>';
@@ -5785,7 +5803,7 @@ $('pfSort').onchange=e=>{const v=e.target.value;SORT=v==='__on'?['__st',-1]:v===
 $('perf').onclick=e=>{if(e.target.closest('a'))return;const ab=e.target.closest('[data-ai]');if(ab){const r=pfRows()[+ab.dataset.ai];if(r)openPf(LV,r.n,r.par||'');return;}const ck=e.target.closest('[data-ck]');if(ck||e.target.closest('td.ck,th.ck')){if(!ck)return;const rows=pfRows();const SS=SELX[LV];if(ck.dataset.ck==='all'){const all=rows.every(r=>SS.has(rowKey(r)));rows.forEach(r=>all?SS.delete(rowKey(r)):SS.add(rowKey(r)));}else{const r=rows[+ck.dataset.ck];const k=rowKey(r);SS.has(k)?SS.delete(k):SS.add(k);}if(LV==='c')SELX.a.clear();if(LV!=='d')SELX.d.clear();renderPerf();return;}const hlb=e.target.closest('[data-hl]');if(hlb){const k=hlb.dataset.hl;HLC.has(k)?HLC.delete(k):HLC.add(k);try{localStorage.setItem('ap-hlc',JSON.stringify([...HLC]));}catch(_){}renderPerf();return;}const hlx=e.target.closest('[data-hlx]');if(hlx){HLC.clear();try{localStorage.removeItem('ap-hlc');}catch(_){}renderPerf();return;}const sts=e.target.closest('[data-stsort]');if(sts){SORT=!SORT||SORT[0]!=='__st'?['__st',-1]:SORT[1]<0?['__st',1]:null;SEL=0;renderPerf();return;}const th=e.target.closest('th.sortable');if(th){const k=th.dataset.k;SORT=SORT&&SORT[0]===k?[k,-SORT[1]]:[k,-1];SEL=0;renderPerf();return;}const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=pfRows()[+tr.dataset.i];if(r)openPf(LV,r.n,r.par||'');};
 
 /* ---- shell: theme + sidebar ---- */
-const VIEWS={setup:'ตั้งค่าแคมเปญด้วย AI',templates:'เทมเพลต',naming:'ตั้งชื่อแคมเปญ',dashboard:'แดชบอร์ด',performance:'Performance',compare:'เทียบบัญชี',control:'ควบคุมแอดและกฎ',access:'สิทธิ์และบัญชีแอด'};
+const VIEWS={setup:'สร้างแคมเปญ',templates:'เทมเพลตข้อความ',naming:'โครงสร้างชื่อแคมเปญ',dashboard:'แดชบอร์ด',performance:'Performance',compare:'เทียบบัญชี',control:'ควบคุมแอดและกฎ',access:'สิทธิ์และบัญชีแอด'};
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('ap-theme',t);}catch(e){}
  [...$('thm').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('thBtn').innerHTML=I(t==='dark'?'sun':'moon');if(!$('v-dashboard').hidden)draw();}
 $('thm').onclick=e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.t);};
@@ -5815,19 +5833,19 @@ function hint(c){const R=(o)=>Object.assign({bud:null},o);
   if(c.cpa>=bt*1.3){if(cpp&&B.cpp&&cpp<=B.cpp*1.1)return R({k:'keep',t:'คงงบเดิม เพราะปิดการขายได้ดี',w:'แชทแพงกว่า'+bl+' '+pc+'% แต่ทุนต่อการซื้อ '+Math.round(cpp)+' ฿ ยังดี'});
    return R({k:'dn',t:abo?'แชทแพง ลดงบที่ Ad set ด้านล่าง':'ลดงบ -20% แล้วเปลี่ยน Creative',w:'ทุน/แชท '+c.cpa+' ฿ แพงกว่า'+bl+' ('+btx+') '+pc+'%',bud:abo?null:Math.round(c.bud*0.8)});}
   return R({k:'keep',t:'คงงบเดิม',w:'ทุน/แชท '+c.cpa+' ฿ อยู่ในช่วงปกติ ('+bl+' '+btx+')'});}
- if(c.roas>=4)return R({k:'up',t:'เพิ่มงบ +20%',w:'ROAS '+c.roas+' ดีมาก เพิ่มไม่เกินนี้เพื่อไม่ให้กลับเข้า Learning',bud:Math.round(c.bud*1.2/10)*10});
- if(c.roas&&c.roas<2)return R({k:'dn',t:'ลดงบ -30%',w:'ROAS '+c.roas+' ต่ำกว่าจุดคุ้มทุน',bud:Math.round(c.bud*0.7/10)*10});
+ if(0&&c.roas>=4)return R({k:'up',t:'เพิ่มงบ +20%',w:'ROAS '+c.roas+' ดีมาก เพิ่มไม่เกินนี้เพื่อไม่ให้กลับเข้า Learning',bud:Math.round(c.bud*1.2/10)*10});
+ if(0&&c.roas&&c.roas<2)return R({k:'dn',t:'ลดงบ -30%',w:'ROAS '+c.roas+' ต่ำกว่าจุดคุ้มทุน',bud:Math.round(c.bud*0.7/10)*10});
  if(c.sp/(c.bud||1)>0.95)return R({k:'up',t:'เพิ่มงบ +10%',w:'งบใกล้หมดแล้ว แต่ผลยังดี',bud:Math.round(c.bud*1.1/10)*10});
  return R({k:'keep',t:'คงงบเดิม',w:'ผลอยู่ในเกณฑ์'});}
 const HK={up:['เพิ่มงบ','up'],dn:['ลดงบ','alert'],keep:['คงไว้','check'],info:['วัดผลแบบอื่น','eye'],wait:['รอข้อมูล','clock'],off:['ปิดอยู่','power']};let HF='';
 let CTH=true;try{CTH=localStorage.getItem('ap-cth')!=='0';}catch(e){}
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('ct-help')){CTH=e.target.open;try{localStorage.setItem('ap-cth',CTH?'1':'0');}catch(x){}const sp=e.target.querySelector('summary .mut');if(sp)sp.textContent=sp.textContent.replace(/กดเพื่อ.*/,'กดเพื่อ'+(CTH?'ซ่อน':'ดูคำอธิบาย'));}},true);
-function renderCtl(){$('ctl').innerHTML='<details class="ct-help"'+(CTH?' open':'')+'><summary>'+I('bulb','s')+'<b>ตัวเลขในหน้านี้มาจากไหน</b> <span class="mut">ข้อมูลจริงจาก Meta ช่วง '+(REALON?rgTxt(REAL.range):'ที่เลือก')+' · กดเพื่อ'+(CTH?'ซ่อน':'ดูคำอธิบาย')+'</span></summary><ul><li><b>งบ/วัน</b> งบรายวันที่ตั้งไว้ใน Meta ถ้าเป็น <b>ABO</b> งบอยู่ที่ Ad set (แถวย่อย) ส่วน CBO งบอยู่ที่แคมเปญ</li><li><b>ปรับงบ</b> กดเพื่อเพิ่มหรือลดงบ ยังไม่ส่งไป Meta จนกว่าจะกดยืนยัน</li><li><b>เฉลี่ย/วัน</b> ค่าใช้จ่ายเฉลี่ยต่อวัน (ใช้ไปทั้งช่วง ÷ จำนวนวัน) แถบสีและ % คือใช้ไปกี่ % ของงบ/วัน</li><li><b>ผลลัพธ์</b> จำนวนแชทที่เริ่มใหม่ (แคมเปญ TP นับเป็น ThruPlay)</li><li><b>ทุน/แชท</b> ใช้ไปทั้งช่วง ÷ จำนวนแชท</li><li><b>ROAS</b> ยอดขาย ÷ ค่าโฆษณา ขึ้น - เมื่อ Meta ไม่มีข้อมูลยอดขาย</li></ul></details><div class="ct-hd"><span></span><span>ชื่อ</span><span title="งบรายวันที่ตั้งไว้">งบ/วัน</span><span title="กดเพิ่ม/ลดงบ">ปรับงบ</span><span title="ค่าใช้จ่ายเฉลี่ยต่อวัน และ % ของงบ">'+(REALON?'เฉลี่ย/วัน':'ใช้วันนี้')+'</span><span class="n" title="จำนวนแชท (TP = ThruPlay)">ผลลัพธ์</span><span class="n" title="ใช้ไป ÷ แชท">'+(REALON?'ทุน/แชท':'CPA')+'</span><span class="n" title="ยอดขาย ÷ ค่าโฆษณา">ROAS</span><span>AI แนะนำ</span></div>'+CTL.map((c,ci)=>{const v=cur(c);const pd=!!PEND[c.id];const h=hint({...c,on:v.on});const pct=c.bud?Math.min(100,c.sp/c.bud*100):0;const isC=c.lv.startsWith('Campaign');
+function renderCtl(){$('ctl').innerHTML='<details class="ct-help"'+(CTH?' open':'')+'><summary>'+I('bulb','s')+'<b>ตัวเลขในหน้านี้มาจากไหน</b> <span class="mut">ข้อมูลจริงจาก Meta ช่วง '+(REALON?rgTxt(REAL.range):'ที่เลือก')+' · กดเพื่อ'+(CTH?'ซ่อน':'ดูคำอธิบาย')+'</span></summary><ul><li><b>งบ/วัน</b> งบรายวันที่ตั้งไว้ใน Meta ถ้าเป็น <b>ABO</b> งบอยู่ที่ Ad set (แถวย่อย) ส่วน CBO งบอยู่ที่แคมเปญ</li><li><b>ปรับงบ</b> กดเพื่อเพิ่มหรือลดงบ ยังไม่ส่งไป Meta จนกว่าจะกดยืนยัน</li><li><b>เฉลี่ย/วัน</b> ค่าใช้จ่ายเฉลี่ยต่อวัน (ใช้ไปทั้งช่วง ÷ จำนวนวัน) แถบสีและ % คือใช้ไปกี่ % ของงบ/วัน</li><li><b>ผลลัพธ์</b> จำนวนแชทที่เริ่มใหม่ (แคมเปญ TP นับเป็น ThruPlay)</li><li><b>ทุน/แชท</b> ใช้ไปทั้งช่วง ÷ จำนวนแชท</li></ul></details><div class="ct-hd"><span></span><span>ชื่อ</span><span title="งบรายวันที่ตั้งไว้">งบ/วัน</span><span title="กดเพิ่ม/ลดงบ">ปรับงบ</span><span title="ค่าใช้จ่ายเฉลี่ยต่อวัน และ % ของงบ">'+(REALON?'เฉลี่ย/วัน':'ใช้วันนี้')+'</span><span class="n" title="จำนวนแชท (TP = ThruPlay)">ผลลัพธ์</span><span class="n" title="ใช้ไป ÷ แชท">'+(REALON?'ทุน/แชท':'CPA')+'</span><span>AI แนะนำ</span></div>'+CTL.map((c,ci)=>{const v=cur(c);const pd=!!PEND[c.id];const h=hint({...c,on:v.on});const pct=c.bud?Math.min(100,c.sp/c.bud*100):0;const isC=c.lv.startsWith('Campaign');
  const GC=['#6c4df6','#7c6fd0','#3a9aa3','#c8933a','#d0708a','#3f9a72'],gc=c.g!=null?GC[c.g%GC.length]:'#6c4df6';const nx=CTL[ci+1];const open=isC?(ci?'</div>':'')+'<div class="cgrp" style="--gc:'+gc+'">':'';const close=!nx?'</div>':'';
  return open+'<div class="cc crow '+(pd?'pend ':'')+(v.on?'':'off ')+(isC?'cg-h':'sub')+'" data-id="'+c.id+'"><button class="sw '+(v.on?'on':'')+'" data-a="tg" aria-label="เปิด/ปิด '+esc(c.n)+'"></button>'+
  '<div class="cr-n"><span class="cr-ic">'+I(isC?'target':'users','s')+'</span><div><b>'+esc(c.n)+'</b><small>'+esc(c.lv)+(pd?' · <em>รอยืนยัน</em>':'')+'</small></div></div>'+
  (c.bud?'<div class="cr-b" data-l="งบ/วัน"><b class="num">'+fm(v.bud)+' ฿</b>'+(v.bud!==c.bud?'<small><s class="num">'+fm(c.bud)+'</s> <span class="'+(v.bud>c.bud?'up':'dn')+'">'+(v.bud>c.bud?'+':'')+Math.round((v.bud/c.bud-1)*100)+'%</span></small>':'')+'</div><div class="steps" data-l="ปรับงบ">'+[-20,-10,10,20].map(x=>'<button data-a="st" data-x="'+x+'">'+(x>0?'+':'')+x+'%</button>').join('')+'</div><div class="cr-sp" data-l="'+(REALON?'เฉลี่ย/วัน':'ใช้วันนี้')+'"><div class="bar"><i class="in" style="width:'+pct+'%"></i></div><small class="num">'+fm(c.sp)+' ฿ · '+Math.round(pct)+'%</small></div>':'<div class="cr-b" data-l="งบ/วัน"><small title="งบตั้งที่ Ad set แต่ละชุด">ABO</small></div><div class="steps" data-l="ปรับงบ"><small class="xs mut">ปรับที่ Ad set ด้านล่าง</small></div><div class="cr-sp" data-l="'+(REALON?'เฉลี่ย/วัน':'ใช้วันนี้')+'"><small class="num">'+fm(c.sp)+' ฿</small></div>')+
- '<div class="n c-res" data-l="ผลลัพธ์"><b class="num">'+c.res+'</b></div><div class="n c-cpa" data-l="'+(REALON?'ทุน/แชท':'CPA')+'"><b class="num">'+(c.cpa?c.cpa+' ฿':'-')+'</b></div><div class="n c-roas" data-l="ROAS"><b class="num '+(c.roas>=4?'up':c.roas&&c.roas<2?'dn':'')+'">'+(c.roas||'-')+'</b></div>'+
+ '<div class="n c-res" data-l="ผลลัพธ์"><b class="num">'+c.res+'</b></div><div class="n c-cpa" data-l="'+(REALON?'ทุน/แชท':'CPA')+'"><b class="num">'+(c.cpa?c.cpa+' ฿':'-')+'</b></div>'+
  '<div class="hint hk-'+h.k+'"><span class="hk">'+I(HK[h.k][1],'s')+HK[h.k][0]+'</span><div class="hb"><b>'+h.t+'</b><small>'+h.w+'</small></div>'+(h.bud&&c.bud?'<button data-a="ai" data-b="'+h.bud+'">ทำตาม</button>':'')+'</div></div>'+close;}).join('');
  {const cnt={};CTL.forEach(c=>{const k=hint({...c,on:cur(c).on}).k;cnt[k]=(cnt[k]||0)+1;});const hd=$('ctl').querySelector('.ct-hd');if(hd)hd.insertAdjacentHTML('beforebegin','<div class="hk-bar"><span class="mut">AI แนะนำ แยกตามหมวด</span>'+['up','dn','keep','info','wait','off'].filter(k=>cnt[k]).map(k=>'<button class="hk-chip hk-'+k+(HF===k?' on':'')+'" data-hf="'+k+'">'+I(HK[k][1],'s')+HK[k][0]+' <b>'+cnt[k]+'</b></button>').join('')+(HF?'<button class="hk-clr" data-hf="">ดูทั้งหมด</button>':'')+'</div>');
   $('ctl').classList.toggle('hf-on',!!HF);$('ctl').querySelectorAll('.crow').forEach(r=>{const h=r.querySelector('.hint');r.classList.toggle('hf-x',!!HF&&!(h&&h.classList.contains('hk-'+HF)));});$('ctl').querySelectorAll('.cgrp').forEach(g=>g.classList.toggle('hf-empty',!!HF&&!g.querySelector('.crow:not(.hf-x)')));}
@@ -5886,11 +5904,14 @@ $('hbc').addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)retu
 $('schP').onclick=e=>{const b=e.target.closest('button');if(b)preset(b.dataset.p);};
 
 /* ---- templates ---- */
-const VARS={product:'โบท็อกซ์ลดริ้วรอย',benefit:'หน้าเรียว เนียนขึ้นใน 7 วัน ดูแลโดยแพทย์ผู้เชี่ยวชาญ',promo:'ลด 40%',price:'3,900 บาท',deadline:'ถึงสิ้นเดือนนี้',cta:'ทักจองคิวได้เลย',page:'Lumière Clinic'};
-const COPY=[{n:'โปรโมชันคอร์ส',o:'sales',p:'{product}\n{benefit}\nโปร {promo} เหลือ {price} {deadline}\n{cta}',h:'{product} {promo}',d:'มีใบอนุญาตสถานพยาบาล แพทย์ทำทุกเคส',c:'ซื้อเลย'},
- {n:'รีวิวก่อน-หลัง',o:'sales',p:'"ทำครั้งเดียว หน้าดูสดใสขึ้นจริง" รีวิวจากลูกค้า\n{product} {benefit}\n{cta}',h:'รีวิวจริง 1,200+ เคส',d:'คะแนนเฉลี่ย 4.9 จาก 5',c:'ดูเพิ่มเติม'},
- {n:'ทักแชทปรึกษา (IB)',o:'msg',p:'ไม่แน่ใจว่า {product} เหมาะกับคุณไหม?\nทักมาปรึกษาแอดมินและคุณหมอได้ฟรี ตอบไว 10:00-20:00\nโปร {promo} {deadline}',h:'ปรึกษาฟรี ไม่มีค่าใช้จ่าย',d:'แอดมินตอบภายใน 5 นาที',c:'ส่งข้อความ'},
- {n:'เร่งจองคิว',o:'msg',p:'คิวเดือนนี้ใกล้เต็มแล้ว! {promo} {deadline}\n{product} เหลือ {price}\n{cta}',h:'คิวใกล้เต็ม',d:'',c:'ส่งข้อความ'}];
+const VARS={product:'เสริมจมูกโอเพ่น',benefit:'ทรงสวยเข้ากับหน้า ดูธรรมชาติ ไม่หลอก ดูแลโดยศัลยแพทย์เฉพาะทาง',promo:'ลด 40%',price:'29,900 บาท',deadline:'ถึงสิ้นเดือนนี้',cta:'ทักแชทประเมินทรงจมูกฟรี',page:'Lumière Clinic'};
+const COPY=[{n:'ทักแชทปรึกษา (IB)',o:'msg',p:'ไม่แน่ใจว่า {product} ทรงไหนเหมาะกับหน้าคุณ?\nส่งรูปหน้าตรง-ข้าง ให้คุณหมอประเมินฟรี รู้ผลในแชท\n✔ {benefit}\n✔ โปร {promo} {deadline}\nแอดมินตอบไว 10:00-20:00',h:'ประเมินฟรีในแชท ไม่มีค่าใช้จ่าย',d:'แอดมินตอบภายใน 5 นาที',c:'ส่งข้อความ'},
+ {n:'รีวิวเคสจริง ก่อน-หลัง',o:'msg',p:'"ตื่นมาส่องกระจกแล้วยิ้มเลย ไม่มีใครรู้ว่าทำ"\nรีวิวจริง {product} หลังทำ 3 เดือน\n{benefit}\nอยากได้ทรงแบบนี้ {cta}',h:'รีวิวจริง 1,200+ เคส',d:'ผลลัพธ์ขึ้นอยู่กับแต่ละบุคคล',c:'ส่งข้อความ'},
+ {n:'หมอตอบคำถามยอดฮิต',o:'msg',p:'Q: {product} เจ็บไหม พักฟื้นกี่วัน?\nA: คุณหมอตอบให้ครบในคลิปนี้\nใครยังลังเล อ่านจบแล้วตัดสินใจง่ายขึ้นแน่นอน\n{cta}',h:'หมอตอบเอง ทุกคำถาม',d:'ปรึกษาฟรี ไม่มีค่าใช้จ่าย',c:'ส่งข้อความ'},
+ {n:'สกิน: ผิวใสฉ่ำ ไม่ต้องพักฟื้น',o:'msg',p:'ผิวหมอง สิวเรื้อรัง รอยดำไม่หาย?\nโปรแกรมเลเซอร์ + ทรีตเมนต์ ออกแบบตามสภาพผิวคุณ\nทำเสร็จแต่งหน้าต่อได้เลย ไม่ต้องพักฟื้น\nโปร {promo} {deadline} ทักแชทให้คุณหมอวิเคราะห์ผิวฟรี',h:'วิเคราะห์ผิวฟรีกับคุณหมอ',d:'',c:'ส่งข้อความ'},
+ {n:'โบท็อกซ์ หน้าเรียวใน 7 วัน',o:'sales',p:'กรามใหญ่ หน้าบาน ถ่ายรูปทีไรหน้ากลม?\nโบท็อกซ์ลดกราม เห็นผลใน 7-14 วัน ทำ 15 นาทีกลับบ้านได้เลย\nตัวยาแท้ ตรวจสอบได้ทุกขวด\nเหลือ {price} {promo} {deadline}',h:'หน้าเรียวไม่ต้องผ่าตัด',d:'แพทย์ทำทุกเคส ตัวยาแท้ 100%',c:'รับข้อเสนอ'},
+ {n:'เร่งจองคิว',o:'msg',p:'คิวผ่าตัดเดือนนี้เหลือไม่ถึง 10 คิว!\n{product} {promo} {deadline}\nจองก่อน ได้วันที่ต้องการก่อน\n{cta}',h:'คิวใกล้เต็ม จองเลย',d:'',c:'ส่งข้อความ'},
+ {n:'แลนดิ้งเพจ: ดูราคาและเคส',o:'leads',p:'รวมราคา {product} ทุกเทคนิค พร้อมเคสจริงก่อน-หลัง\nเปรียบเทียบให้ชัดก่อนตัดสินใจ\n{benefit}',h:'ดูราคาและรีวิวทั้งหมด',d:'มีใบอนุญาตสถานพยาบาล',c:'ดูเพิ่มเติม'}];
 const TNM=['มาตรฐาน','ละเอียด','สั้น'];
 let TI=0,tLast='tP';
 const fillV=t=>String(t).replace(/\{(\w+)\}/g,(m,k)=>VARS[k]!==undefined?VARS[k]:m);
@@ -5922,7 +5943,7 @@ $('tplM').addEventListener('click',e=>{if(e.target===$('tplM'))closeTpl();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTpl();});
 
 /* ---- icon step nav ---- */
-const STN=[['s1','layers','โครงสร้าง','#7c6fd0'],['s2','target','เป้าหมาย','#e0963a'],['s3','users','กลุ่มเป้าหมาย','#d9657f'],['s4','layout','ตำแหน่ง','#2f9e9a'],['s5','image','Creative','#e07a4f'],['s6','send','ส่ง Meta','#3f9a72']];
+const STN=[['s1','layers','โครงสร้าง','#7c6fd0'],['s2','target','วัตถุประสงค์','#e0963a'],['s3','users','กลุ่มเป้าหมาย','#d9657f'],['s4','layout','ตำแหน่ง','#2f9e9a'],['s5','image','Creative','#e07a4f'],['s6','send','ส่ง Meta','#3f9a72']];
 function renderStepNav(){const el=$('stepnav');if(!el||!cs())return;const o=OBJ.find(x=>x.k===S.obj);
  const sub=[S.mode==='new'?S.sets.length+' Ad set':S.mode==='adset'?'+ Ad set':'+ Creative',o.c+' · '+budTxt(1),S.amin+'-'+S.amax+' '+GT[S.gen],S.plMode==='adv'?'Advantage+':S.pls.length+' จุด',S.crs.length+' ชิ้น',S.pub==='mcp'?'ผ่าน MCP':'ตั้งเอง'];
  const act=el.dataset.act||'s1';
@@ -5994,7 +6015,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('.step .why');if(
 function countUp(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('.kpi .v').forEach(el=>{const t=el.textContent;const m=t.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;const end=parseFloat(m[2].replace(/,/g,''));const dec=(m[2].split('.')[1]||'').length;const st=performance.now(),D=900;
  const f=n=>(dec?n.toFixed(dec):Math.round(n).toLocaleString('th-TH'));const step=now=>{const k=Math.min(1,(now-st)/D);const e=1-Math.pow(1-k,3);el.textContent=m[1]+f(end*e)+m[3];if(k<1)requestAnimationFrame(step);else el.textContent=t;};requestAnimationFrame(step);});}
 addEventListener('hashchange',()=>setTimeout(()=>{const v=document.querySelector('.view:not([hidden])');if(v)countUp(v);},30));
-const NVAR=[['brand','แบรนด์'],['obj','เป้าหมาย'],['date','วันที่'],['aud','กลุ่มเป้าหมาย'],['age','อายุ'],['gender','เพศ'],['geo','พื้นที่'],['place','ตำแหน่ง'],['cr','รหัส Creative'],['format','รูปแบบ'],['hook','Hook'],['ver','เวอร์ชัน']],NDSC=['สั้น อ่านง่าย ใช้ทั่วไป','ครบทุกรายละเอียด เหมาะกับทีมใหญ่','สั้นที่สุด สำหรับทดสอบเร็ว'];let NFOC=null;
+const NVAR=[['brand','แบรนด์'],['obj','วัตถุประสงค์'],['date','วันที่'],['aud','กลุ่มเป้าหมาย'],['age','อายุ'],['gender','เพศ'],['geo','พื้นที่'],['place','ตำแหน่ง'],['cr','รหัส Creative'],['format','รูปแบบ'],['hook','Hook'],['ver','เวอร์ชัน']],NDSC=['สั้น อ่านง่าย ใช้ทั่วไป','ครบทุกรายละเอียด เหมาะกับทีมใหญ่','สั้นที่สุด สำหรับทดสอบเร็ว'];let NFOC=null;
 function renderNList(){const ex=t=>fill(t,{...baseCtx(),aud:'BRD',cr:'CR01',format:'REELS',hook:'รีวิว',ver:1});
  $('nVars').innerHTML='<div class="nv-t">'+I('tag','s')+'<b>ตัวแปร</b><span>คลิกช่องที่จะแก้ แล้วกดตัวแปรเพื่อแทรก</span></div><div class="nv-c">'+NVAR.map(v=>'<button type="button" data-v="'+v[0]+'"><code>{'+v[0]+'}</code><small>'+v[1]+'</small></button>').join('')+'</div>';
  $('nList').innerHTML='<div class="nt-g">'+TPL.map((t,i)=>{const on=S.tpl===String(i);return'<section class="nt2'+(on?' on':'')+'"><header><div><b>'+TNM[i]+'</b><small>'+(NDSC[i]||'')+'</small></div>'+(on?'<span class="nt-def">'+I('check','s')+'ใช้อยู่</span>':'<button class="nt-set" data-def="'+i+'">ตั้งเป็นค่าเริ่มต้น</button>')+'</header>'+
@@ -6257,9 +6278,10 @@ const ct=$('ctl');const cd=ct&&(ct.closest('.card')||ct);if(cd)cd.before(n);}
 function cvAd(el){const R=(REALON&&REAL.ads)||[];const h=el.closest('[data-cvad]');if(h)return R.find(x=>x.id===h.dataset.cvad);const a=el.closest('[data-ad],[data-pvad]');const id=a&&(a.dataset.ad||a.dataset.pvad);if(id){const d=R.find(x=>x.id===id);if(d)return d;}const im=el.querySelector('img');const src=im&&im.getAttribute('src');return src?R.find(x=>x.cr&&x.cr.img===src):null;}
 async function openCv(d){let m=$('cvM');if(!m){m=document.createElement('div');m.id='cvM';m.className='pid-m cv-m';m.hidden=true;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-cvx]'))closeCv();});}
  const c=d.cr||{},isV=c.t==='VIDEO'||!!c.v||(typeof adIsV==='function'&&adIsV(d)),u=c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||'',as=(REAL.adsets||[]).find(a=>a.id===d.aid)||{};const pur=d.pur||d.purch||0;
- const st=[['ใช้ไป',fm(Math.round(d.sp||0))+' ฿'],['แชท',fm(d.chat||0)],['ทุน/แชท',d.chat?fm((d.sp||0)/d.chat)+' ฿':'-'],['ซื้อ',fm(pur)],['สถานะ',d.st==='ACTIVE'?'<span class="cv-on">เปิดอยู่</span>':'<span class="cv-off">ปิดแล้ว</span>']];
- m.innerHTML='<div class="cv-bx" role="dialog" aria-modal="true" aria-label="ดู Creative"><div class="cv-md" id="cvMd"><div class="pv-ld"><span class="sp"></span><small>กำลังโหลด'+(isV?'วิดีโอ':'ภาพ')+'...</small></div></div><div class="cv-in"><div class="cv-hd"><span class="cv-tg">'+I(isV?'play':'image','s')+(isV?'วิดีโอ':'ภาพ')+'</span><button class="cv-x" data-cvx="1" aria-label="ปิด">'+I('x','s')+'</button></div><h3 title="'+esc(d.n||'')+'">'+esc(d.n||'')+'</h3><small class="mut">'+esc(as.n||'')+'</small><div class="cv-st">'+st.map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'</div><small class="cv-id">'+'<span class="rid rid-in" data-cp="'+esc(d.id||'')+'" title="กดเพื่อคัดลอก">Ad ID '+esc(d.id||'')+'</span>'+'</small>'+(u?'<a class="btn sec sm cv-lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+I('ext','s')+'เปิดโพสต์บน Facebook</a>':'')+'</div></div>';
+ const st=d.pp?[]:[['ใช้ไป',fm(Math.round(d.sp||0))+' ฿'],['แชท',fm(d.chat||0)],['ทุน/แชท',d.chat?fm((d.sp||0)/d.chat)+' ฿':'-'],['ซื้อ',fm(pur)],['สถานะ',d.st==='ACTIVE'?'<span class="cv-on">เปิดอยู่</span>':'<span class="cv-off">ปิดแล้ว</span>']];
+ m.innerHTML='<div class="cv-bx" role="dialog" aria-modal="true" aria-label="ดู Creative"><div class="cv-md" id="cvMd"><div class="pv-ld"><span class="sp"></span><small>กำลังโหลด'+(isV?'วิดีโอ':'ภาพ')+'...</small></div></div><div class="cv-in"><div class="cv-hd"><span class="cv-tg">'+I(isV?'play':'image','s')+(isV?'วิดีโอ':'ภาพ')+'</span><button class="cv-x" data-cvx="1" aria-label="ปิด">'+I('x','s')+'</button></div><h3 title="'+esc(d.n||'')+'">'+esc(d.n||'')+'</h3><small class="mut">'+esc(d.pp?(d.ct?'โพสต์ '+d.ct:''):(as.n||''))+'</small>'+'<p class="cv-cap"'+(d.cap?'':' hidden')+'>'+esc(d.cap||'').replace(/\n/g,'<br>')+'</p><div class="cv-st">'+st.map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'</div><small class="cv-id">'+''+(d.pp?'<span class="rid rid-in" data-cp="'+esc(c.s||'')+'" title="กดเพื่อคัดลอก">Post ID '+esc(c.s||'')+'</span>':'<span class="rid rid-in" data-cp="'+esc(d.id||'')+'" title="กดเพื่อคัดลอก">Ad ID '+esc(d.id||'')+'</span>')+''+'</small>'+(u?'<a class="btn sec sm cv-lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+I('ext','s')+'เปิดโพสต์บน Facebook</a>':'')+'</div></div>';
  m.hidden=false;document.body.style.overflow='hidden';const md=$('cvMd');const img=c.img||'';
+ if(!d.cap&&c.s&&typeof window.__postMsg==='function')window.__postMsg(c.s,d.id).then(t=>{const q=m.querySelector('.cv-cap');if(t&&q&&!m.hidden){q.innerHTML=esc(t).replace(/\n/g,'<br>');q.hidden=false;}}).catch(()=>{});
  const pic=()=>{md.innerHTML=img?'<img src="'+esc(img)+'" alt="ภาพ Creative" referrerpolicy="no-referrer">':'<small class="mut">ไม่มีภาพตัวอย่าง</small>';};
  if(!isV){pic();return;}
  let v=null;if(c.v&&typeof window.__apVid==='function'){try{v=await window.__apVid(c.v);}catch(e){}}
@@ -6318,14 +6340,24 @@ function spScan(){document.querySelectorAll('select.inp').forEach(spEnh);}
 spScan();let SPT=0;new MutationObserver(()=>{if(SPT)return;SPT=requestAnimationFrame(()=>{SPT=0;spScan();});}).observe(document.body,{childList:true,subtree:true});
 
 /* R156 chat preview: what the customer sees in the feed and after tapping the button */
+/* R166 the caption of the post itself (page posts, or ads that use an existing post) */
+function postCap(c,id){if(c.pp)return c.full||'';const sid=c.sid||c.ps||'';if(!sid)return'';const PM=window.__PMSG=window.__PMSG||{};if(PM[sid])return PM[sid];
+ if(PM[sid]===undefined&&typeof window.__postMsg==='function'){PM[sid]='';const ad=((REAL&&REAL.ads)||[]).find(x=>x.cr&&x.cr.s===sid);window.__postMsg(sid,ad&&ad.id).then(t=>{if(t){PM[sid]=t;const m=$('chpM');if(m&&!m.hidden&&m.__id===id)chatPrev(id);}}).catch(()=>{});}return'';}
+/* R165 view button on creative thumbnails: play the video / see the full image in the app */
+function zmB(c){if(!(c.pp||c.real)||!(c.img||c.v))return'';const v=/Video|Reels/.test(c.f);return'<span class="th-zm'+(v?' v':'')+'" data-cvcr="'+esc(c.id)+'" role="button" tabindex="0" title="'+(v?'เล่นวิดีโอ':'ดูรูปเต็ม')+'">'+I(v?'play':'eye','s')+(v?'':'<small>ดูเต็ม</small>')+'</span>';}
+function zmOpen(id){const c=CR.find(x=>x.id===id);if(!c)return;
+ if(c.pp)return openCv({pp:1,n:c.pgn||'โพสต์หน้าเพจ',cap:c.full||'',ct:c.ct||'',cr:{t:c.f==='Video'?'VIDEO':'IMAGE',v:c.v||'',img:c.img||'',s:c.ps||''}});
+ const d=((REAL&&REAL.ads)||[]).filter(x=>x.cr&&(c.sid?x.cr.s===c.sid:x.cr.img===c.img)).sort((a,b)=>(b.sp||0)-(a.sp||0))[0];if(d)openCv(d);}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-cvcr]');if(!z)return;e.preventDefault();e.stopPropagation();zmOpen(z.dataset.cvcr);},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-cvcr]')){e.preventDefault();e.stopPropagation();zmOpen(e.target.dataset.cvcr);}},true);
 function chatPrev(id){const st=cs(),t=tplOf(st,id),cp=COPY[t]||COPY[0],c=(typeof CR!=='undefined'&&CR.find(x=>x.id===id))||{},img=c.img||'';
  const pid=String(c.ps||c.sid||'').split('_')[0],PN=window.__PGN=window.__PGN||{};
  if(pid&&!c.pgn&&!PN[pid]&&typeof window.__pageName==='function'){PN[pid]='';window.__pageName(pid).then(n=>{if(n){PN[pid]=n;const m=$('chpM');if(m&&!m.hidden&&m.__id===id)chatPrev(id);}}).catch(()=>{});}
  /* R162 the creative's own page name */
- const pg=c.pgn||(pid&&PN[pid])||(pid?'เพจ '+pid:'เพจของคุณ'),pt=fillV(cp.p),h=fillV(cp.h)||'',d=fillV(cp.d)||'',isM=cp.c==='ส่งข้อความ'||cp.o==='msg';
+ const pg=c.pgn||(pid&&PN[pid])||(pid?'เพจ '+pid:'เพจของคุณ'),own=postCap(c,id),pt=own||fillV(cp.p),h=fillV(cp.h)||'',d=fillV(cp.d)||'',isM=cp.c==='ส่งข้อความ'||cp.o==='msg';
  const QR=cp.o==='sales'?['ราคาเท่าไหร่','โปรนี้ถึงวันไหน','สั่งซื้ออย่างไร']:cp.o==='leads'?['ขอรายละเอียด','ให้ติดต่อกลับ','ราคาเท่าไหร่']:['ราคาเท่าไหร่','ขอดูรีวิว','จองคิว','โปรตอนนี้'];
  const av='<i class="chp-av">'+esc(String(pg).slice(0,1))+'</i>',pic=img?'<img src="'+esc(img)+'" alt="" referrerpolicy="no-referrer">':'<span class="chp-ph">'+I('image','s')+'</span>';
- const feed='<div class="chp-ph1"><div class="chp-cap">หน้าฟีด</div><div class="chp-scr"><div class="chp-fh">'+av+'<span><b>'+esc(pg)+'</b><small>ได้รับการสนับสนุน</small></span></div><p class="chp-pt">'+esc(pt).replace(/\n/g,'<br>')+'</p><div class="chp-img">'+pic+'</div><div class="chp-cta"><span><b>'+esc(h)+'</b><small>'+esc(d)+'</small></span><button type="button" tabindex="-1">'+(isM?I('msg','s'):'')+esc(cp.c)+'</button></div></div></div>';
+ const feed='<div class="chp-ph1"><div class="chp-cap">หน้าฟีด'+(own?' <em class="chp-own">'+I('check','s')+'แคปชันจากโพสต์จริง</em>':'')+'</div><div class="chp-scr"><div class="chp-fh">'+av+'<span><b>'+esc(pg)+'</b><small>ได้รับการสนับสนุน</small></span></div><p class="chp-pt">'+esc(pt).replace(/\n/g,'<br>')+'</p><div class="chp-img">'+pic+'</div><div class="chp-cta"><span><b>'+esc(h)+'</b><small>'+esc(d)+'</small></span><button type="button" tabindex="-1">'+(isM?I('msg','s'):'')+esc(cp.c)+'</button></div></div></div>';
  const chat='<div class="chp-ph1"><div class="chp-cap">'+(isM?'หลังกด "'+esc(cp.c)+'" (Messenger)':'หน้าแชท (ถ้าลูกค้าทักมา)')+'</div><div class="chp-scr chp-ms"><div class="chp-mh">'+av+'<span><b>'+esc(pg)+'</b><small>ปกติตอบกลับภายในไม่กี่นาที</small></span></div><div class="chp-body">'+
   '<div class="chp-ad"><div class="chp-adi">'+pic+'</div><span><b>'+esc(h||cp.n)+'</b><small>คุณตอบกลับโฆษณา</small></span></div>'+
   '<div class="chp-me">สวัสดีครับ สนใจรายละเอียดเพิ่มเติม</div>'+
@@ -6360,7 +6392,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('.rid[data-cp]');
 (function(){
 const D={
 /* navigation and page titles */
-'ตั้งค่าแคมเปญด้วย AI':'AI campaign setup','ตั้งชื่อแคมเปญ':'Naming','เทมเพลต':'Templates','แดชบอร์ด':'Dashboard','ควบคุมแอดและกฎ':'Ads & rules','ควบคุมแอดและกฎอัตโนมัติ':'Ad controls & automated rules','สิทธิ์และบัญชีแอด':'Permissions & ad accounts','บัญชีแอดของฉัน':'My ad accounts','Performance และคำแนะนำ':'Performance & recommendations','เข้าสู่ระบบ':'Log in','ออกจากระบบ':'Log out','สร้าง':'Create','ติดตามและจัดการ':'Monitor & manage','ผู้ดูแลระบบ':'Admins','เจ้าของระบบ':'System owner','กลางวัน':'Light','กลางคืน':'Dark','โหมดกลางวัน':'Light mode','โหมดกลางคืน':'Dark mode','สลับโหมดกลางวัน/กลางคืน':'Switch light/dark mode','ซ่อน/แสดงเมนู':'Show/hide menu','เลือกบัญชีโฆษณา':'Select ad account',
+'ตั้งค่าแคมเปญด้วย AI':'AI campaign setup','ตั้งชื่อแคมเปญ':'Naming','เทมเพลต':'Templates','สร้างแคมเปญ':'Create campaign','โครงสร้างชื่อแคมเปญ':'Campaign naming structure','เทมเพลตข้อความ':'Message templates','การตั้งค่า':'Settings','วัตถุประสงค์แคมเปญ':'Campaign objective','2. วัตถุประสงค์และงบประมาณ':'2. Objective & budget','วัตถุประสงค์':'Objective','แดชบอร์ด':'Dashboard','ควบคุมแอดและกฎ':'Ads & rules','ควบคุมแอดและกฎอัตโนมัติ':'Ad controls & automated rules','สิทธิ์และบัญชีแอด':'Permissions & ad accounts','บัญชีแอดของฉัน':'My ad accounts','Performance และคำแนะนำ':'Performance & recommendations','เข้าสู่ระบบ':'Log in','ออกจากระบบ':'Log out','สร้าง':'Create','ติดตามและจัดการ':'Monitor & manage','ผู้ดูแลระบบ':'Admins','เจ้าของระบบ':'System owner','กลางวัน':'Light','กลางคืน':'Dark','โหมดกลางวัน':'Light mode','โหมดกลางคืน':'Dark mode','สลับโหมดกลางวัน/กลางคืน':'Switch light/dark mode','ซ่อน/แสดงเมนู':'Show/hide menu','เลือกบัญชีโฆษณา':'Select ad account',
 'อยากยิงแอดแบบไหน เล่าให้ฟังได้เลย':'Describe the ads you want to run','ภาพรวม':'Overview','ล่าสุด':'last',
 /* levels and structure */
 'แคมเปญ':'Campaigns','ชุดโฆษณา':'Ad sets','โฆษณา':'Ads','กลุ่มเป้าหมาย':'Audience','ประเภทแคมเปญ':'Campaign type','วัตถุประสงค์แคมเปญ':'Campaign objective','วัตถุประสงค์':'Objective','ประเภท Audience ของ Ad set นี้':'Audience type of this ad set','ตำแหน่งการแสดงผล':'Placements','ตำแหน่ง':'Placements','พื้นที่':'Locations','จังหวัด':'Provinces','ทั่วประเทศ':'Entire country','อายุ':'Age','ช่วงอายุ':'Age range','เพศ':'Gender','ทุกเพศ':'All genders','ผู้หญิง':'Women','ผู้ชาย':'Men','หญิง':'Women','ชาย':'Men','ไม่ระบุ':'Unknown','เพศและอายุ':'Age and gender','กลุ่มคน เพศและอายุ':'Audience, age & gender','ใครเห็นโฆษณา':'Who saw the ads','ใครซื้อ ใครทัก':'Who bought, who messaged','ใครซื้อ':'Who bought',
