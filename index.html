@@ -3294,6 +3294,17 @@ a.logo:hover{transform:scale(1.03)}
 /* keyboard focus */
 :is(button,[role=button],a[href],select,summary,label:has(input:not([type=text]):not([type=search]):not([type=number])),[data-cp],[data-pid],[data-cg],[data-fx],[tabindex="0"]):focus-visible{outline:2px solid #6c4df6;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){:is(button,[role=button],a[href],select,summary,label:has(input:not([type=text]):not([type=search]):not([type=number])),[data-cp],[data-pid],[data-cg],[data-fx],[tabindex="0"]),.btn,.opt,.stab,.kpi{transition:none!important;transform:none!important}}
+
+/* R144 path 1 | path 2 layout in fix detail */
+.fx-iss.fx-two{display:grid!important;grid-template-columns:minmax(300px,1fr) minmax(0,3fr)!important;gap:14px!important;align-items:start}
+.fx-p1>.fx-is2{height:auto}
+.fx-p1 .fx-sib>div{display:flex!important;flex-wrap:wrap!important;gap:4px 8px!important;align-items:center}.fx-p1 .fx-sib>div>span{flex-basis:100%!important;max-width:100%!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.fx-p2{border-radius:22px;padding:14px;background:color-mix(in srgb,var(--c,#6c4df6) 6%,var(--bg));border:1.5px dashed color-mix(in srgb,var(--c,#6c4df6) 35%,var(--line))}
+.fx-p2h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:2px 4px 12px}
+.fx-p2h b{font-size:15px}.fx-p2h small{flex-basis:100%;color:var(--mut);font-size:12px}
+.fx-p2h .opt2-n{--c:#1e1b4b}
+.fx-p2g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;align-items:start}
+@media(max-width:1100px){.fx-iss.fx-two{grid-template-columns:1fr!important}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -5155,6 +5166,11 @@ const TEAMS=[['กราฟิก','#c2569b',/ข้อความตัวใ�
 const TCOL=Object.fromEntries(TEAMS.map(t=>[t[0],t[1]]));
 function stepTeams(t,isV){let r=TEAMS.filter(x=>x[2].test(t)).map(x=>x[0]);if(isV===false){/* image creative: visual work belongs to graphics, a new video is a Creative brief */r=/ทำวิดีโอ|วิดีโอเรื่องเดียวกัน/.test(t)?r.filter(x=>x!=='ตัดต่อ').concat(['Creative']):r.map(x=>x==='ตัดต่อ'?'กราฟิก':x);r=[...new Set(r)];}else if(isV){/* R133 video: the editor does all on-screen text, so no graphics team */r=[...new Set(r.map(x=>x==='กราฟิก'?'ตัดต่อ':x))];}return r.length?r:['Creative'];}
 const tmChip=n=>'<span class="tm" style="--t:'+(TCOL[n]||'#6c4df6')+'">'+n+'</span>';
+/* R144 two paths side by side: path 1 (keep creative, try other audiences) on the left, path 2 = the fix cards grouped on the right */
+function fxIssHtml(x){const L=x.iss||[],sb=L.find(i=>i.z==='sib'&&i.opt&&i.opt.length===2),rest=L.filter(i=>i!==sb);
+ if(!sb||!rest.length)return'<div class="fx-iss">'+L.map(i=>issHtml(i,0,x.isV)).join('')+'</div>';
+ const p1=Object.assign({},sb,{opt:[sb.opt[0]],a:'เลือกได้ 2 แนวทาง: แนวทาง 1 ไม่แก้ Creative แต่ลองกลุ่มเป้าหมายอื่นเพิ่ม หรือแนวทาง 2 แก้ Creative ตามการ์ดด้านขวา'}),o2=sb.opt[1];
+ return'<div class="fx-iss fx-two"><div class="fx-p1">'+issHtml(p1,0,x.isV)+'</div><section class="fx-p2" style="--c:'+FZ.sib[0]+'"><header class="fx-p2h"><span class="opt2-n">แนวทาง 2</span><b>แก้ Creative ตามคำแนะนำ</b><small>'+rest.length+' จุดที่ตัวเลขชี้ว่าควรปรับ · แก้แล้วเปิดเป็นแอดใหม่คู่กับตัวเดิม แล้วเทียบทุน/แชท</small></header><div class="fx-p2g">'+rest.map(i=>issHtml(i,0,x.isV)).join('')+'</div></section></div>';}
 /* R61 recommendation block: action first, steps, then explanation as chat bubbles */
 function issHtml(i,pd,isV){const p=pd?'pd':'fx',k=i.k,ST=i.x.map(t=>stepTeams(t,isV)),AT=[...new Set(ST.flat())];
  return'<div class="'+p+'-is2" style="--c:'+FZ[i.z][0]+';--b:'+FZ[i.z][1]+'"><div class="'+p+'-ih"><span class="'+p+'-z2">'+i.l+'</span>'+(k?'<span class="'+p+'-k2">'+k.l+' <b>'+k.v+'</b>'+(k.b?'<small>'+(k.bl||'เฉลี่ย')+' '+k.b+'</small>':'')+'</span>':'')+'</div>'+
@@ -5170,7 +5186,7 @@ function fxCard(x,B){const url=c=>c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig
     return'<div class="fx-rc'+(lo?' lo':hi?' hi':'')+'"><span class="fx-rl">'+(x.vl?(o.i===0?'3 วิ':o.sec+' วิ'):o.lab)+'</span><b>'+Math.round(v*100)+'%</b><span class="fx-rn2">'+fm(Math.round(v*x.vp))+' ครั้ง</span>'+(b!=null?'<span class="fx-rb"><em>เฉลี่ย '+Math.round(b*100)+'%</em><i class="'+(d>0?'up':d<0?'dn':'eq')+'">'+(d>0?'▲ '+d:d<0?'▼ '+(-d):'=')+'</i></span>':'')+'</div>';}).join('')+'</div></div><p class="fx-rn">% = สัดส่วนคนที่ยังดูอยู่ · ▲▼ = ต่างจากค่าเฉลี่ยบัญชีกี่จุด · แดง = ต่ำกว่าเฉลี่ยชัดเจน · เขียว = สูงกว่าเฉลี่ย</p>';})():'';
   return'<article class="fx-c" data-ad="'+esc(x.d.id||'')+'"><div class="fx-t">'+pvImg(c.img,x.isV,u)+'</div><div class="fx-i"><h4>'+esc(x.d.n)+'</h4><p class="xs mut fx-sub">'+esc(x.as.n||'')+'</p>'+
    '<div class="fx-m"><span>ใช้ไป <b>'+fm(x.sp)+' ฿</b></span><span>แชท <b>'+x.chat+'</b></span><span class="'+(x.cpc?'dn':'')+'">ทุน/แชท <b>'+(x.cpc?fm(x.cpc)+' ฿':'ไม่มีแชท')+'</b></span>'+(()=>{const pu=PUR(x);return'<span class="pu'+(pu?'':' no')+'">ซื้อ <b>'+(pu?pu+' ครั้ง':'ไม่มี')+'</b></span>'+(pu?'<span class="pu">ทุน/ซื้อ <b>'+fm(x.sp/pu)+' ฿</b></span>':'');})()+'<span>CTR <b>'+x.ctr.toFixed(2)+'%</b></span>'+(x.hook!=null?'<span>ดูเกิน 3 วิ <b>'+x.hook.toFixed(1)+'%</b></span>':'')+(x.isV&&x.vw.vp?(()=>{const m=medWatch(x.v3,x.vw,x.vl);return m!=null?'<span>คนส่วนใหญ่ดูถึง <b>'+(typeof m==='string'?m:m.toFixed(1)+' วิ')+'</b></span>':'';})():'')+(dt?'<span>ปิด <b>'+dt+'</b></span>':'')+'<span>'+(x.isV?'วิดีโอ'+(x.vl?' '+Math.round(x.vl)+' วิ':''):'รูปภาพ')+'</span></div>'+ret+'</div>'+
-   '<div class="fx-iss">'+x.iss.map(i=>issHtml(i,0,x.isV)).join('')+'</div></article>';}
+   fxIssHtml(x)+'</article>';}
 /* R45 per-ad fix popup from Performance */
 function openFx(id){const F=fixData();if(!F)return;const x=F.L.find(y=>y.d.id===id);if(!x){toast('ไม่พบข้อมูลโฆษณานี้');return;}
  if(!x.iss){x.sib=(x.k&&F.KM[x.k]||[]).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.iss=fixIssues(x,F.B);}
