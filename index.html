@@ -3409,6 +3409,73 @@ a.logo:hover{transform:scale(1.03)}
 #setHead #stepnav>button.on::after{display:none}
 #setHead #stepnav>button:focus-visible{outline:2px solid #ffd9c2;outline-offset:2px}
 @media(max-width:760px){#setHead #stepnav>button{background-image:none!important;padding:7px 9px!important}}
+
+/* R155 popup dropdowns */
+select.inp.sp-hid{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;margin:0!important;overflow:hidden}
+.sp-b{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.sp-b>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-b>.vi{flex:none;width:15px;height:15px;color:#6c4df6}
+.sp-b em{flex:none;font-style:normal;font-size:10.5px;font-weight:600;color:#5b3fd6;background:color-mix(in srgb,#6c4df6 10%,var(--bg));border-radius:999px;padding:2px 8px}
+.sp-b .sp-cv{color:var(--mut)!important;transition:transform .2s}
+.sp-b.open .sp-cv{transform:rotate(180deg)}
+.sp-b:hover:not(:disabled){border-color:#6c4df6;box-shadow:0 0 0 3px color-mix(in srgb,#6c4df6 12%,transparent)}
+.sp-b.open{border-color:#6c4df6;box-shadow:0 0 0 3px color-mix(in srgb,#6c4df6 18%,transparent)}
+.sp-b:focus-visible{outline:2px solid #6c4df6;outline-offset:2px}
+.sp-b:disabled{opacity:.55;cursor:not-allowed}
+.pf-sort+.sp-b,#chL+.sp-b{width:auto;min-height:34px;padding:6px 10px;font-size:12.5px}
+.sp-m{position:fixed;z-index:500;max-width:min(420px,calc(100vw - 24px));max-height:min(380px,calc(100vh - 24px));overflow:auto;background:var(--bg);border-radius:16px;padding:6px;box-shadow:0 18px 44px -12px rgba(30,27,75,.35),0 0 0 1px color-mix(in srgb,#6c4df6 14%,transparent);display:flex;flex-direction:column;gap:2px;animation:spIn .16s ease-out}
+@keyframes spIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sp-o{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;border-radius:11px;padding:8px 10px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;transition:background-color .12s}
+.sp-o:hover,.sp-o:focus-visible{background:color-mix(in srgb,#6c4df6 8%,var(--bg));outline:none}
+.sp-o.on{background:color-mix(in srgb,#6c4df6 12%,var(--bg))}
+.sp-o:disabled{opacity:.45;cursor:not-allowed}
+.sp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sp-t b{font-size:13px;font-weight:600}.sp-t small{font-size:11.5px;color:var(--mut);line-height:1.4}
+.sp-o:not(.rich) .sp-t b{font-weight:500}
+.sp-ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,#6c4df6 12%,var(--bg));color:#6c4df6}
+.sp-ic .vi{width:16px;height:16px}
+.sp-o.on .sp-ic{background:#6c4df6;color:#fff}
+.sp-o em{flex:none;font-style:normal;font-size:10.5px;font-weight:600;color:#5b3fd6;background:color-mix(in srgb,#6c4df6 10%,var(--bg));border-radius:999px;padding:2px 8px}
+.sp-ck{flex:none;width:16px;display:grid;place-items:center;color:#6c4df6;visibility:hidden}.sp-ck .vi{width:15px;height:15px}
+.sp-o.on .sp-ck{visibility:visible}
+html[data-theme=dark] .sp-m{background:#16151d;box-shadow:0 18px 44px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1);color:#eeedf4}
+
+/* R156 template popup extras + chat preview */
+.sp-o em.ai{color:#fff;background:#6c4df6}.sp-t small .sp-hl{color:var(--ink);font-weight:600}
+.ctpl-a{display:flex;gap:6px;align-items:center}
+.cpv-b{display:inline-flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,#6c4df6 35%,var(--line));background:color-mix(in srgb,#6c4df6 7%,var(--bg));color:#5b3fd6;border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color .15s,box-shadow .15s}
+.cpv-b:hover{background:color-mix(in srgb,#6c4df6 14%,var(--bg));box-shadow:0 0 0 3px color-mix(in srgb,#6c4df6 12%,transparent)}
+.cpv-b .vi{width:14px;height:14px}
+.pid-m#chpM{z-index:400}
+.chp-bx{width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);border-radius:22px;padding:16px 18px;box-shadow:0 30px 70px -20px rgba(20,18,40,.5);display:flex;flex-direction:column;gap:12px}
+.chp-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.chp-hd b{display:block;font-size:15px}.chp-hd small{color:var(--mut);font-size:12px}
+.chp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chp-cap{font-size:12px;font-weight:600;color:#5b3fd6;margin:0 0 6px 4px}
+.chp-scr{border-radius:22px;border:6px solid #1e1b4b;background:#fff;color:#050505;overflow:hidden;height:520px;display:flex;flex-direction:column;font-size:12.5px}
+.chp-fh,.chp-mh{display:flex;align-items:center;gap:8px;padding:10px 12px}.chp-fh span,.chp-mh span{display:flex;flex-direction:column;line-height:1.25}.chp-fh small,.chp-mh small{color:#65676b;font-size:11px}
+.chp-av{flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#8b72ff,#6c4df6);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.chp-pt{margin:0;padding:0 12px 8px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.chp-img{flex:1;min-height:0;background:#f0f2f5;display:grid;place-items:center;overflow:hidden}.chp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.chp-ph{color:#8a8d91}.chp-ph .vi{width:28px;height:28px}
+.chp-cta{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f0f2f5}.chp-cta span{flex:1;min-width:0;display:flex;flex-direction:column}.chp-cta b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chp-cta small{color:#65676b;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chp-cta button{flex:none;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:8px;background:#e4e6eb;color:#050505;font:inherit;font-size:12px;font-weight:600;padding:7px 10px}.chp-cta button .vi{width:13px;height:13px}
+.chp-mh{border-bottom:1px solid #e4e6eb}
+.chp-body{flex:1;min-height:0;overflow:hidden;padding:10px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.chp-ad{align-self:flex-end;width:72%;border:1px solid #e4e6eb;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.chp-adi{height:84px;background:#f0f2f5;display:grid;place-items:center;overflow:hidden}.chp-adi img{width:100%;height:100%;object-fit:cover}
+.chp-ad span{padding:6px 9px;display:flex;flex-direction:column}.chp-ad b{font-size:12px}.chp-ad small{color:#65676b;font-size:10.5px}
+.chp-me{align-self:flex-end;max-width:75%;background:#6c4df6;color:#fff;border-radius:16px 16px 4px 16px;padding:7px 11px;line-height:1.4}
+.chp-pg{display:flex;gap:6px;align-items:flex-end}.chp-pg .chp-av{width:22px;height:22px;font-size:10px}
+.chp-pg div{max-width:78%;background:#f0f0f0;border-radius:16px 16px 16px 4px;padding:7px 11px;line-height:1.45}
+.chp-qr{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.chp-qr span{border:1px solid #6c4df6;color:#5b3fd6;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600}
+.chp-in{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid #e4e6eb;color:#6c4df6}.chp-in span{flex:1;background:#f0f2f5;border-radius:999px;padding:6px 12px;color:#8a8d91}.chp-in .vi{width:16px;height:16px}
+.chp-note{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--mut);background:var(--sf);border-radius:12px;padding:9px 12px;line-height:1.5}.chp-note .vi{flex:none;width:15px;height:15px;color:#c8933a;margin-top:2px}
+@media(max-width:640px){.chp-two{grid-template-columns:1fr}.chp-scr{height:460px}}
+
+/* R157 no replayed status-switch animation on every table re-render (filter flicker) */
+.stw i,.stw i::after{animation:none!important}
+.crt{background:color-mix(in srgb,#6c4df6 8%,var(--bg))}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4549,7 +4616,7 @@ function renderCrSel(){const st=cs();$('crSelN').textContent=S.crs.length+' ช�
  if(!S.crs.length){$('crSel').innerHTML='<p class="sm mut" style="padding:10px 0">ยังไม่ได้เลือก Creative แตะการ์ดด้านบนเพื่อเลือก</p>';return;}
  $('crSel').innerHTML=S.crs.map(id=>{const c=CR.find(x=>x.id===id);const t=tplOf(st,id),ai=aiTpl(id),cp=COPY[t];
   return'<div class="csr"><div class="cth" style="background:'+(c.img?'center/cover no-repeat url('+esc(JSON.stringify(c.img))+')':'linear-gradient(135deg,'+HUE[c.f]+')')+'"><span>'+c.f+'</span></div><div class="cinfo"><b>'+esc(c.n)+'</b><small>'+c.id+' · '+(()=>{const[hk,hd]=crHH(c);return hk==null?'':'Hook '+hk.toFixed(0)+'% · Hold '+hd.toFixed(0)+'% · ';})()+(c.real?'ใช้ไป '+fm(c.sp)+' ฿ · ทุน/แชท '+(c.cpc?fm(c.cpc)+' ฿':'-'):'ROAS '+c.roas.toFixed(1))+' · ทัก IB '+fm(c.ib)+'</small></div>'+
-  '<div class="ctpl"><select class="inp" data-id="'+id+'" aria-label="เทมเพลตข้อความของ '+esc(c.n)+'">'+COPY.map((x,i)=>'<option value="'+i+'"'+(i===t?' selected':'')+'>'+esc(x.n)+(i===ai?' · AI แนะนำ':'')+'</option>').join('')+'</select><button type="button" class="ibtn sm" data-et="'+t+'" title="แก้เทมเพลตนี้" aria-label="แก้เทมเพลตนี้"><svg class="vi s"><use href="#i-edit"/></svg></button><div class="cprev"><b>'+esc(fillV(cp.h)||'-')+'</b><span>'+esc(fillV(cp.p).split('\n')[0])+'</span></div></div>'+
+  '<div class="ctpl"><select class="inp" data-id="'+id+'" aria-label="เทมเพลตข้อความของ '+esc(c.n)+'">'+COPY.map((x,i)=>'<option value="'+i+'"'+(i===t?' selected':'')+'>'+esc(x.n)+(i===ai?' · AI แนะนำ':'')+'</option>').join('')+'</select><span class="ctpl-a"><button type="button" class="ibtn sm" data-et="'+t+'" title="แก้เทมเพลตนี้" aria-label="แก้เทมเพลตนี้"><svg class="vi s"><use href="#i-edit"/></svg></button><button type="button" class="cpv-b" data-cpv="'+id+'" title="ดูว่าลูกค้าจะเห็นโฆษณาและหน้าแชทอย่างไร">'+I('msg','s')+'พรีวิวหน้าแชท</button></span><div class="cprev"><b>'+esc(fillV(cp.h)||'-')+'</b><span>'+esc(fillV(cp.p).split('\n')[0])+'</span></div></div>'+
   '<button class="ibtn" data-rm="'+id+'" aria-label="เอาออก"><svg class="vi"><use href="#i-trash"/></svg></button></div>';}).join('');}
 $('crSel').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const st=cs();st.cp=st.cp||{};st.cp[id]=+e.target.value;renderCrSel();renderPub();});
 $('crSel').addEventListener('click',e=>{const et=e.target.closest('[data-et]');if(et){openTpl(+et.dataset.et);return;}const b=e.target.closest('[data-rm]');if(!b)return;S.crs=S.crs.filter(x=>x!==b.dataset.rm);renderSets();renderCr();renderNames();renderSum();renderPub();});
@@ -6166,6 +6233,51 @@ async function ppLoad(force){if(typeof window.__fetchPagePosts!=='function')retu
  try{renderCr();}catch(e){}}
 function fmtD(t){const d=new Date(t);return isNaN(d)?'':d.getDate()+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][d.getMonth()]+' '+String(d.getFullYear()+543).slice(2);}
 $('crs').addEventListener('click',e=>{if(e.target.closest('.pp-lk'))e.stopPropagation();},true);document.addEventListener('click',e=>{if(!e.target.closest('#ppHd'))return;const a=e.target.closest('[data-ppask]');if(a){e.stopPropagation();window.__askPagePerm&&window.__askPagePerm().then(ok=>{if(ok)ppLoad(1);else toast('ยังไม่ได้อนุญาตอ่านโพสต์หน้าเพจ',1);});return;}if(e.target.closest('[data-ppre]')){e.stopPropagation();ppLoad(1);}},true);
+/* R155 every dropdown opens as an in-app popup; objective and CTA show what each fits */
+const SPD={tO:{sales:['cart','ขายสินค้า/บริการ วัดผลที่ยอดซื้อ','Sales'],msg:['msg','ให้คนทักแชท Messenger / IG / LINE','MSG'],leads:['doc','เก็บเบอร์และข้อมูลผ่านฟอร์ม','LD'],aware:['eye','ให้คนเห็นแบรนด์มากที่สุด','AWN']},
+ tC:{'ซื้อเลย':['cart','พาไปหน้าซื้อ เหมาะกับแคมเปญยอดขาย','Sales'],'ส่งข้อความ':['msg','เปิดแชททันที เหมาะกับแคมเปญข้อความ / ทัก IB','MSG'],'ดูเพิ่มเติม':['ext','พาไปดูรายละเอียด ใช้ได้ทุกแคมเปญ','ทุกแบบ'],'สมัครเลย':['doc','เปิดฟอร์มกรอกข้อมูล เหมาะกับแคมเปญ Leads','LD'],'รับข้อเสนอ':['tag','เน้นโปรโมชัน เหมาะกับยอดขายหรือ Leads','Sales']}};
+const SPV=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+function spTxt(o){return String(o.text).replace(/\s*·\s*AI แนะนำ$/,'');}
+function spDesc(sel,o){const M=SPD[sel.id];if(M)return M[o.value]||null;if(sel.closest('.ctpl')&&typeof COPY!=='undefined'){const c=COPY[+o.value];if(!c)return null;const ai=/AI แนะนำ$/.test(o.text);return[c.c==='ส่งข้อความ'?'msg':c.o==='sales'?'cart':'doc','<b class="sp-hl">'+esc(fillV(c.h)||'')+'</b> '+esc(fillV(c.p).split('\n')[0]).slice(0,70),ai?'AI แนะนำ':'',ai];}return null;}
+function spEnh(sel){if(sel.__sp||sel.hidden||sel.multiple||sel.id==='actSel'||!sel.isConnected)return;sel.__sp=1;
+ const b=document.createElement('button');b.type='button';b.className='sp-b';b.setAttribute('aria-haspopup','listbox');if(sel.getAttribute('aria-label'))b.setAttribute('aria-label',sel.getAttribute('aria-label'));if(sel.id)b.dataset.for=sel.id;sel.after(b);sel.classList.add('sp-hid');sel.tabIndex=-1;
+ const lab=()=>{const o=sel.options[sel.selectedIndex],m=o&&spDesc(sel,o);b.disabled=sel.disabled;b.innerHTML=(m?I(m[0],'s'):'')+'<span>'+esc(o?spTxt(o):'')+'</span>'+(m&&m[2]?'<em>'+m[2]+'</em>':'')+I('chev','s sp-cv');};lab();sel.__lab=lab;
+ try{Object.defineProperty(sel,'value',{get(){return SPV.get.call(sel);},set(v){SPV.set.call(sel,v);lab();},configurable:true});}catch(e){}
+ sel.addEventListener('change',lab);new MutationObserver(lab).observe(sel,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+ const lb=sel.id&&document.querySelector('label[for="'+sel.id+'"]');if(lb)lb.addEventListener('click',e=>{e.preventDefault();b.focus();spOpen(sel,b);});
+ b.addEventListener('click',e=>{e.stopPropagation();const m=$('spM');if(m&&!m.hidden&&m.__sel===sel){spClose();return;}spOpen(sel,b);});}
+function spClose(){const m=$('spM');if(!m||m.hidden)return;m.hidden=true;const b=m.__btn;m.__sel=null;if(b){b.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+function spOpen(sel,b){if(sel.disabled)return;let m=$('spM');if(!m){m=document.createElement('div');m.id='spM';m.className='sp-m';m.setAttribute('role','listbox');m.hidden=true;document.body.appendChild(m);
+  m.addEventListener('click',e=>{const o=e.target.closest('[data-v]');if(!o)return;const S=m.__sel;if(!S)return;S.value=o.dataset.v;S.dispatchEvent(new Event('input',{bubbles:true}));S.dispatchEvent(new Event('change',{bubbles:true}));spClose();m.__btn&&m.__btn.focus();});
+  m.addEventListener('keydown',e=>{const L=[...m.querySelectorAll('[data-v]')],i=L.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=L[(i+(e.key==='ArrowDown'?1:-1)+L.length)%L.length];n&&n.focus();}else if(e.key==='Escape'||e.key==='Tab'){spClose();m.__btn&&m.__btn.focus();}});
+  document.addEventListener('click',e=>{if(!e.target.closest('#spM,.sp-b'))spClose();});addEventListener('resize',spClose);document.addEventListener('scroll',e=>{if(!m.hidden&&!m.contains(e.target))spClose();},true);}
+ spClose();const cur=SPV.get.call(sel),M=[...sel.options].some(o=>spDesc(sel,o));
+ m.innerHTML=[...sel.options].filter(o=>!o.hidden).map(o=>{const d=spDesc(sel,o),on=o.value===cur;return'<button type="button" role="option" class="sp-o'+(on?' on':'')+(d?' rich':'')+'" data-v="'+esc(o.value)+'" aria-selected="'+on+'"'+(o.disabled?' disabled':'')+'>'+(d?'<span class="sp-ic">'+I(d[0],'s')+'</span><span class="sp-t"><b>'+esc(spTxt(o))+'</b><small>'+d[1]+'</small></span>'+(d[2]?'<em'+(d[3]?' class="ai"':'')+'>'+d[2]+'</em>':''):'<span class="sp-t"><b>'+esc(o.text)+'</b></span>')+'<i class="sp-ck">'+I('check','s')+'</i></button>';}).join('');
+ m.classList.toggle('wide',!!M);m.__sel=sel;m.__btn=b;b.classList.add('open');b.setAttribute('aria-expanded','true');m.hidden=false;
+ const r=b.getBoundingClientRect(),w=Math.max(r.width,M?340:180);m.style.minWidth=Math.min(w,innerWidth-24)+'px';const mh=m.offsetHeight,below=innerHeight-r.bottom-12;
+ let top=below>=Math.min(mh,220)||r.top<mh?r.bottom+6:r.top-mh-6;top=Math.max(12,Math.min(top,innerHeight-mh-12));let left=Math.min(r.left,innerWidth-m.offsetWidth-12);m.style.top=top+'px';m.style.left=Math.max(12,left)+'px';
+ const f=m.querySelector('.sp-o.on')||m.querySelector('.sp-o');f&&f.focus({preventScroll:true});f&&f.scrollIntoView({block:'nearest'});}
+function spScan(){document.querySelectorAll('select.inp').forEach(spEnh);}
+spScan();let SPT=0;new MutationObserver(()=>{if(SPT)return;SPT=requestAnimationFrame(()=>{SPT=0;spScan();});}).observe(document.body,{childList:true,subtree:true});
+
+/* R156 chat preview: what the customer sees in the feed and after tapping the button */
+function chatPrev(id){const st=cs(),t=tplOf(st,id),cp=COPY[t]||COPY[0],c=(typeof CR!=='undefined'&&CR.find(x=>x.id===id))||{},img=c.img||'';
+ const pg=(typeof VARS!=='undefined'&&(VARS.page||VARS.brand))||'เพจของคุณ',pt=fillV(cp.p),h=fillV(cp.h)||'',d=fillV(cp.d)||'',isM=cp.c==='ส่งข้อความ'||cp.o==='msg';
+ const QR=cp.o==='sales'?['ราคาเท่าไหร่','โปรนี้ถึงวันไหน','สั่งซื้ออย่างไร']:cp.o==='leads'?['ขอรายละเอียด','ให้ติดต่อกลับ','ราคาเท่าไหร่']:['ราคาเท่าไหร่','ขอดูรีวิว','จองคิว','โปรตอนนี้'];
+ const av='<i class="chp-av">'+esc(String(pg).slice(0,1))+'</i>',pic=img?'<img src="'+esc(img)+'" alt="" referrerpolicy="no-referrer">':'<span class="chp-ph">'+I('image','s')+'</span>';
+ const feed='<div class="chp-ph1"><div class="chp-cap">หน้าฟีด</div><div class="chp-scr"><div class="chp-fh">'+av+'<span><b>'+esc(pg)+'</b><small>ได้รับการสนับสนุน</small></span></div><p class="chp-pt">'+esc(pt).replace(/\n/g,'<br>')+'</p><div class="chp-img">'+pic+'</div><div class="chp-cta"><span><b>'+esc(h)+'</b><small>'+esc(d)+'</small></span><button type="button" tabindex="-1">'+(isM?I('msg','s'):'')+esc(cp.c)+'</button></div></div></div>';
+ const chat='<div class="chp-ph1"><div class="chp-cap">'+(isM?'หลังกด "'+esc(cp.c)+'" (Messenger)':'หน้าแชท (ถ้าลูกค้าทักมา)')+'</div><div class="chp-scr chp-ms"><div class="chp-mh">'+av+'<span><b>'+esc(pg)+'</b><small>ปกติตอบกลับภายในไม่กี่นาที</small></span></div><div class="chp-body">'+
+  '<div class="chp-ad"><div class="chp-adi">'+pic+'</div><span><b>'+esc(h||cp.n)+'</b><small>คุณตอบกลับโฆษณา</small></span></div>'+
+  '<div class="chp-me">สวัสดีครับ สนใจรายละเอียดเพิ่มเติม</div>'+
+  '<div class="chp-pg">'+av+'<div>สวัสดีค่ะ ขอบคุณที่สนใจ'+(h?' '+esc(h):'')+' แอดมินยินดีให้ข้อมูลค่ะ เลือกหัวข้อด้านล่าง หรือพิมพ์คำถามได้เลยค่ะ</div></div>'+
+  '<div class="chp-qr">'+QR.map(q=>'<span>'+q+'</span>').join('')+'</div></div><div class="chp-in"><span>Aa</span>'+I('send','s')+'</div></div></div>';
+ let m=$('chpM');if(!m){m=document.createElement('div');m.id='chpM';m.className='pid-m cv-m';m.hidden=true;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-chx]'))chClose();});}
+ m.innerHTML='<div class="chp-bx" role="dialog" aria-modal="true" aria-label="พรีวิวหน้าแชท"><div class="chp-hd"><div><b>พรีวิว: '+esc(cp.n)+'</b><small>'+esc(c.n||'')+'</small></div><button class="cv-x" data-chx="1" aria-label="ปิด">'+I('x','s')+'</button></div><div class="chp-two">'+feed+chat+'</div><p class="chp-note">'+I('bulb','s')+(isM?'ตัวอย่างโดยประมาณ ข้อความต้อนรับและคำถามสำเร็จรูปตั้งได้ใน Meta Business Suite > กล่องข้อความ > ระบบอัตโนมัติ ควรให้ตรงกับโฆษณานี้':'ปุ่ม "'+esc(cp.c)+'" พาไปหน้าเว็บ ไม่ได้เปิดแชท ถ้าแคมเปญนี้วัดผลที่แชท ควรเปลี่ยนปุ่มเป็น "ส่งข้อความ"')+'</p></div>';
+ m.hidden=false;document.body.style.overflow='hidden';}
+function chClose(){const m=$('chpM');if(!m||m.hidden)return;m.hidden=true;m.innerHTML='';document.body.style.overflow='';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpv]');if(!b)return;e.preventDefault();chatPrev(b.dataset.cpv);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')chClose();});
+
 }
 
 /* R42 control sub-menu */
