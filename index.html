@@ -2600,6 +2600,14 @@ html.burger input:not([type=checkbox]):not([type=radio]):not([type=range]):not([
 .bg-crumb{position:fixed;left:0;top:0;pointer-events:none;z-index:2147483000;will-change:transform,opacity}
 /* R81 no flashing: entry motion plays once when a page opens; later re-renders inside the page stay still */
 html.settled .view>*,html.settled .view :is(.card,.kpi,.stepnav button,.cc,.crow,.csr,.ct-i,.gs,.rrow,.trc,.tr-r,.cac,.life,.aio,.pfc,.dts,.parsed span,.vr,.ab1 i,.bar i,.at i,.ag2c i,.cbar,.hb i,polyline,.donut circle,.donut2 path,.cmp-ac,.cmp-sec){animation:none!important}
+/* R82 reason first in the detail popup */
+.why-h{margin:0 0 14px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--wc) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--wc) 35%,transparent);border-left:6px solid var(--wc)}
+.why-t{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--wc);margin-bottom:6px}.why-t .pill{margin-left:auto;font-size:12.5px}
+.why-ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(--wc);color:#fff}.why-ic .vi{width:15px;height:15px}
+.why-m{margin:0 0 10px;font-size:16px;font-weight:600;line-height:1.55;color:var(--ink)}
+.why-l{background:var(--bg);border-radius:12px;padding:10px 12px;margin-bottom:10px}.why-l>b{font-size:12px;color:var(--mut);font-weight:600}.why-l ol{margin:6px 0 0;padding-left:20px;display:grid;gap:5px}.why-l li{font-size:13.5px;line-height:1.55}.why-l li::marker{color:var(--wc);font-weight:700}
+.why-sub{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut);font-weight:600;margin:4px 0 8px}
+.pfc.inm .pfc-r{display:none}.pfc.inm .pfc-b{grid-template-columns:1fr!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4417,7 +4425,9 @@ function openPf(lv,n,p){const r=pfFind(lv,n,p);if(!r)return;const cols=colsFor(r
  $('pfMbc').innerHTML=bc.map(b=>'<button type="button" data-go="'+b[0]+'" data-n="'+esc(b[1])+'" data-p="'+esc(b[2])+'">'+LVN[b[0]]+': '+esc(b[1])+'</button>').join(I('arrow','s'))+(bc.length?I('arrow','s'):'')+'<span>'+LVN[lv]+'</span>';
  $('pfMt').textContent=r.n;$('pfMi').innerHTML=I(lv==='c'?'target':lv==='a'?'users':'image');
  const kids=lv==='c'?ROWS.a.filter(a=>a.par===r.n).map(a=>['a',a]):lv==='a'?ROWS.d.filter(d=>d.par===r.n).map(d=>['d',d]):[];
- $('pfMB').innerHTML=(lv==='d'?crPrev(r):'')+cardHtml(r,cols,0).replace('<article class="pfc"','<article class="pfc inm"')+(kids.length?'<h4 class="pfm-kh">'+I(lv==='c'?'layers':'image','s')+(lv==='c'?'Ad set ในแคมเปญนี้':'Creative ใน Ad set นี้')+' <span class="pill">'+kids.length+'</span></h4><div class="pfm-k">'+kids.map(([l,k])=>{const v=verdict(k);return'<button type="button" data-go="'+l+'" data-n="'+esc(k.n)+'" data-p="'+esc(k.par)+'"><span class="tr-ic">'+I(l==='a'?'users':'image','s')+'</span><span class="pk-n"><b>'+esc(k.n)+'</b><small>'+KEYM[k.ty].slice(1,3).concat(['hook','hold']).map(m=>COL[m][0]+' '+COL[m][1](k[m])).join(' · ')+'</small></span><span class="pill '+v[1]+'">'+v[0]+'</span>'+I('arrow','s')+'</button>';}).join('')+'</div>':'');
+ const vv=verdict(r),vc={ok:'#2f8f6a',warn:'#c8933a',bad:'#c0392b'}[vv[1]]||'#6c4df6';
+ const why='<section class="why-h" style="--wc:'+vc+'"><div class="why-t"><span class="why-ic">'+I('bulb','s')+'</span><span>เหตุผลที่ AI แนะนำ</span><span class="pill '+vv[1]+'">'+vv[0]+'</span></div><p class="why-m">'+esc(vv[2])+'</p>'+(vv[3].length?'<div class="why-l"><b>ควรทำอะไร</b><ol>'+vv[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+'<a class="btn sec sm" href="#control" style="text-decoration:none">'+I('wand','s')+'ไปปรับที่หน้าควบคุมแอด</a></section><h4 class="why-sub">'+I('chart','s')+'ตัวเลขประกอบ</h4>';
+ $('pfMB').innerHTML=why+(lv==='d'?crPrev(r):'')+cardHtml(r,cols,0).replace('<article class="pfc"','<article class="pfc inm"')+(kids.length?'<h4 class="pfm-kh">'+I(lv==='c'?'layers':'image','s')+(lv==='c'?'Ad set ในแคมเปญนี้':'Creative ใน Ad set นี้')+' <span class="pill">'+kids.length+'</span></h4><div class="pfm-k">'+kids.map(([l,k])=>{const v=verdict(k);return'<button type="button" data-go="'+l+'" data-n="'+esc(k.n)+'" data-p="'+esc(k.par)+'"><span class="tr-ic">'+I(l==='a'?'users':'image','s')+'</span><span class="pk-n"><b>'+esc(k.n)+'</b><small>'+KEYM[k.ty].slice(1,3).concat(['hook','hold']).map(m=>COL[m][0]+' '+COL[m][1](k[m])).join(' · ')+'</small></span><span class="pill '+v[1]+'">'+v[0]+'</span>'+I('arrow','s')+'</button>';}).join('')+'</div>':'');
  const m=$('pfM');m.hidden=false;document.body.classList.add('mopen');m.querySelector('.mbox').scrollTop=0;m.querySelector('.mbody').scrollTop=0;setTimeout(()=>$('pfMx').focus({preventScroll:true}),40);}
 /* ---- R19: creative preview in detail ---- */
 function crOf(r){if(!REALON||!REAL.ads)return null;const sets=REAL.adsets||[];const d=REAL.ads.find(x=>x.n===r.n&&(sets.find(a=>a.id===x.aid)||{}).n===r.par)||REAL.ads.find(x=>x.n===r.n);return d?{ad:d,c:d.cr||{}}:null;}
