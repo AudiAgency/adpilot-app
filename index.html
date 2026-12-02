@@ -2715,6 +2715,16 @@ mark.hl.r{background:linear-gradient(transparent 42%,#ffc9cf 42%)}mark.hl.g{back
 @media (min-width:900px){#crs.crs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 /* R93 account picker manage row */
 .acc-fm .acc-mg{border-top:1px solid var(--line);margin-top:4px;padding-top:8px}.acc-fm .acc-mg b{color:#5b3fd6}.acc-fm .acc-mg i{visibility:hidden}
+/* R94 creative sort popup */
+.srt{position:relative}.srt-b{display:flex;align-items:center;gap:8px;width:100%;min-height:34px;padding:5px 12px;border:0;border-radius:12px;background:var(--sf);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}.srt-b .vi{color:#6c4df6}.srt-b b{font-weight:600}.srt-cv{margin-left:auto;color:var(--mut)!important;transition:transform .2s}.srt-b[aria-expanded=true] .srt-cv{transform:rotate(180deg)}
+.srt-m{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:240px;padding:6px;border-radius:16px;background:var(--bg);box-shadow:0 18px 40px -16px rgba(30,27,75,.45),inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:2px}
+.srt-m button{display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:11px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.srt-m button:hover{background:var(--sf)}.srt-m button[aria-selected=true]{background:color-mix(in srgb,#6c4df6 10%,transparent)}
+.srt-m b{display:block;font-size:13px;font-weight:600}.srt-m small{display:block;font-size:11px;color:var(--mut)}.srt-i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.srt-m button[aria-selected=true]::after{content:"";margin-left:auto;width:6px;height:11px;border:solid #6c4df6;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+/* R95 creative picker: one row, scroll sideways */
+#crs.crs{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:176px;grid-template-rows:auto;overflow-x:auto;overflow-y:hidden;max-height:none!important;height:auto!important;padding:4px 4px 12px!important;scroll-snap-type:x proximity;scrollbar-width:thin;align-items:stretch}
+#crs.crs>.cr{scroll-snap-align:start}
+@media (max-width:560px){#crs.crs{grid-auto-columns:150px}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2945,7 +2955,7 @@ mark.hl.r{background:linear-gradient(transparent 42%,#ffc9cf 42%)}mark.hl.g{back
         </div>
         <div class="hd">
           <div class="seg" id="crMode"><button data-m="ai" class="on">AI เลือกตามความเหมาะสม</button><button data-m="top">เลือกจากตัวที่ผลงานดี</button></div>
-          <div style="min-width:200px"><label class="f" for="crSort">เรียงตาม</label><select class="inp" id="crSort"><option value="score">คะแนนความเหมาะสม (AI)</option><option value="ib">ทัก IB มากสุด</option><option value="pur">ยอดซื้อมากสุด</option><option value="roas">ROAS สูงสุด</option><option value="ctr">CTR สูงสุด</option></select></div>
+          <div style="min-width:200px"><label class="f" for="crSort">เรียงตาม</label><select class="inp" id="crSort" hidden><option value="ib">ทัก IB มากสุด</option><option value="pur">ยอดซื้อมากสุด</option></select><div class="srt" id="crSortP"><button type="button" class="srt-b" aria-haspopup="listbox" aria-expanded="false"><svg class="vi s"><use href="#i-msg"/></svg><b>ทัก IB มากสุด</b><svg class="vi s srt-cv"><use href="#i-chev"/></svg></button><div class="srt-m" role="listbox" hidden><button type="button" role="option" data-v="ib"><span class="srt-i" style="--c:#6c4df6"><svg class="vi s"><use href="#i-msg"/></svg></span><span><b>ทัก IB มากสุด</b><small>ชิ้นที่ได้แชทมากอยู่บนสุด</small></span></button><button type="button" role="option" data-v="pur"><span class="srt-i" style="--c:#1f8a5b"><svg class="vi s"><use href="#i-cart"/></svg></span><span><b>ยอดซื้อมากสุด</b><small>ชิ้นที่มีคนซื้อมากอยู่บนสุด</small></span></button></div></div></div>
         </div>
         <div class="crtray" id="crTray"></div>
         <div class="crs" id="crs" style="margin-top:14px"></div>
@@ -3554,7 +3564,7 @@ const CR=[{id:'CR01',s:'inject',n:'รีวิวก่อน-หลังโ�
 function crRel(c){if(c.real)return 0;if(!S.svc)return c.s&&!['inject','skin'].includes(c.s)?-30:0;if(c.s===S.svc)return 30;return c.s?-40:0;}
 const AUD=[{k:'broad',t:'Broad (Advantage+ audience)',c:'BRD',d:'ให้ Meta หาคนเองจากสัญญาณ Pixel เหมาะเมื่อมีข้อมูลการซื้อแล้ว'},{k:'int',t:'Interest',c:'INT',d:'เจาะตามความสนใจด้านล่าง เหมาะกับแบรนด์ใหม่'},{k:'lal',t:'Lookalike 1-3%',c:'LAL',d:'คล้ายลูกค้าที่เคยซื้อ 180 วัน'},{k:'rt',t:'Retarget',c:'RT',d:'คนดูวิดีโอ 50% / ทักเพจ / เข้าเว็บ 30 วัน'}];
 
-const S={btm:'daily',life:45000,dS:'',dE:'',btype:'CBO',obj:'msg',cat:'clinic',bud:1500,mode:'new',ec:0,tg:[0],cur:0,sets:[],crHold:null,saved:null,crMode:'ai',crSort:'score',pub:'mcp',lastField:'nc',tpl:'0'};
+const S={btm:'daily',life:45000,dS:'',dE:'',btype:'CBO',obj:'msg',cat:'clinic',bud:1500,mode:'new',ec:0,tg:[0],cur:0,sets:[],crHold:null,saved:null,crMode:'ai',crSort:'ib',pub:'mcp',lastField:'nc',tpl:'0'};
 const TPL=[['{brand}_{obj}_{date}','{obj}_{aud}_{age}_{gender}','{cr}_{format}_{aud}_v{ver}'],['{brand}_{obj}_{geo}_{date}','{set}_{aud}_{age}_{gender}_{geo}_{place}','{brand}_{cr}_{format}_{hook}_{aud}_v{ver}'],['{brand}-{obj}','{aud}-{age}','{cr}-{aud}']];
 /* per-ad-set settings: S.amin, S.crs ... read and write the ad set being edited */
 const cs=()=>S.mode==='creative'?S.crHold:S.sets[S.cur];
@@ -3767,7 +3777,7 @@ function renderCrSel(){const st=cs();$('crSelN').textContent=S.crs.length+' ช�
 $('crSel').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const st=cs();st.cp=st.cp||{};st.cp[id]=+e.target.value;renderCrSel();renderPub();});
 $('crSel').addEventListener('click',e=>{const et=e.target.closest('[data-et]');if(et){openTpl(+et.dataset.et);return;}const b=e.target.closest('[data-rm]');if(!b)return;S.crs=S.crs.filter(x=>x!==b.dataset.rm);renderSets();renderCr();renderNames();renderSum();renderPub();});
 $('bulkApply').onclick=()=>{const st=cs();st.cp=st.cp||{};S.crs.forEach(id=>{st.cp[id]=+$('copySel').value;});renderCrSel();renderPub();toast('ใช้เทมเพลตเดียวกันกับทุกชิ้นแล้ว',1);};
-function renderCr(){if(syncCR()){try{renderSets();renderNames();renderSum();}catch(e){}}crSrcNote();[...$('crMode').children].forEach(b=>b.classList.toggle('on',b.dataset.m===S.crMode));$('crSort').value=S.crSort;
+function renderCr(){if(syncCR()){try{renderSets();renderNames();renderSum();}catch(e){}}crSrcNote();try{crSortSync();}catch(e){}[...$('crMode').children].forEach(b=>b.classList.toggle('on',b.dataset.m===S.crMode));$('crSort').value=S.crSort;
  const k=S.crSort;const list=CR.slice().sort((x,y)=>k==='score'?score(y)-score(x):y[k]-x[k]);list.sort((x,y)=>(y.ai?1:0)-(x.ai?1:0));const shown=S.crMode==='top'?list.filter(c=>c.roas>=3||c.ib>=400):list;
  const E=EXIST[S.ec];const used=id=>S.mode==='creative'?S.tg.filter(i=>E.sets[i].crs.includes(id)).length:0;
  $('crs').innerHTML=shown.map(c=>{const u=used(c.id),all=u&&u===S.tg.length;return'<button class="cr '+(S.crs.includes(c.id)?'on':'')+(all?' used':'')+'" data-id="'+c.id+'"'+(all?' disabled':'')+'>'+thumb(c)+'<div class="bd"><div class="nm">'+esc(c.n)+'</div>'+(all?'<span class="pill">ใช้อยู่แล้ว</span>':u?'<span class="pill warn">มีใน '+u+' Ad set</span>':'')+'<div class="ms">'+(()=>{const[hk,hd]=crHH(c);return'<span>Hook <b class="num '+tone('hook',hk)+'">'+(hk==null?'-':hk.toFixed(0)+'%')+'</b></span><span>Hold <b class="num '+tone('hold',hd)+'">'+(hd==null?'-':hd.toFixed(0)+'%')+'</b></span>';})()+'<span>ทัก IB <b class="num">'+fm(c.ib)+'</b></span><span>ซื้อ <b class="num">'+fm(c.pur)+'</b></span>'+(c.real?'<span>ทุน/แชท <b class="num">'+(c.cpc?fm(c.cpc)+' ฿':'-')+'</b></span>':'<span>ROAS <b class="num">'+c.roas.toFixed(1)+'</b></span>')+'<span>CTR <b class="num">'+c.ctr.toFixed(1)+'%</b></span></div>'+(S.crs.includes(c.id)?'<span class="cr-sel">'+I('check','s')+'เลือกแล้ว<em>'+I('x','s')+'เอาออก</em></span>':'')+'<div style="margin-top:8px">'+(c.ai?'<span class="pill aip">'+I('spark','s')+'สร้างด้วย AI</span>':'<span class="pill ai">'+I('spark','s')+'เหมาะสม '+score(c)+'</span>')+'</div></div></button>';}).join('');
@@ -3886,8 +3896,13 @@ $('ints').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;co
 $('loc').onclick=e=>{const tr=e.target.closest('[data-p]');if(!tr)return;const n=tr.dataset.p;S.locs=S.locs.includes(n)?S.locs.filter(x=>x!==n):[...S.locs,n];renderAud();renderNames();renderSum();};
 $('plMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.plMode=b.dataset.m;renderPl();renderNames();renderSum();};
 $('pl').onclick=e=>{if(S.plMode!=='man')return;const tr=e.target.closest('tr[data-k]');if(!tr)return;const k=tr.dataset.k;S.pls=S.pls.includes(k)?S.pls.filter(x=>x!==k):[...S.pls,k];renderPl();renderSum();};
-$('crMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.crMode=b.dataset.m;if(S.crMode==='top'&&S.crSort==='score')S.crSort=S.obj==='msg'?'ib':'pur';renderCr();};
+$('crMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.crMode=b.dataset.m;renderCr();};
 $('crSort').onchange=e=>{S.crSort=e.target.value;renderCr();};
+/* R94 sort picker as a small popup: only chats or purchases */
+(()=>{const P=$('crSortP'),b=P.querySelector('.srt-b'),m=P.querySelector('.srt-m'),tg=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);};
+ b.onclick=e=>{e.stopPropagation();tg(m.hidden);};document.addEventListener('click',e=>{if(!P.contains(e.target))tg(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape')tg(false);});
+ m.onclick=e=>{const o=e.target.closest('[data-v]');if(!o)return;tg(false);if(S.crSort!==o.dataset.v){S.crSort=o.dataset.v;renderCr();}};})();
+function crSortSync(){if(!['ib','pur'].includes(S.crSort))S.crSort='ib';const P=$('crSortP');if(!P)return;const ib=S.crSort==='ib';P.querySelector('.srt-b b').textContent=ib?'ทัก IB มากสุด':'ยอดซื้อมากสุด';P.querySelector('.srt-b use').setAttribute('href',ib?'#i-msg':'#i-cart');P.querySelectorAll('[data-v]').forEach(x=>{const on=x.dataset.v===S.crSort;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);});}crSortSync();
 
 /* ---- AI creative generator (simulated) ---- */
 let AIG={t:'Image',r:'4:5',s:'clean',n:0,out:[]};
