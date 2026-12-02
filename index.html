@@ -4049,6 +4049,8 @@ window.__fetchPagePosts=async(acc,force)=>{if(!TOK)throw new Error('ยังไ
  const out=[];for(const pg of pages.slice(0,5)){const j=await F(GR+pg.id+'/published_posts?'+new URLSearchParams({fields:'id,message,full_picture,created_time,permalink_url,attachments{media_type,target{id}}',limit:40,access_token:pg.access_token}));
   if(j.error)throw new Error(j.error.message);(j.data||[]).forEach(x=>{const at=(x.attachments&&x.attachments.data&&x.attachments.data[0])||{};const mt=String(at.media_type||'').toUpperCase();out.push({id:x.id,pg:pg.id,pgn:pg.name,msg:x.message||'',img:x.full_picture||'',ct:x.created_time||'',lk:x.permalink_url||'',t:mt==='VIDEO'?'VIDEO':mt==='ALBUM'?'ALBUM':'IMAGE',v:mt==='VIDEO'&&at.target?at.target.id:''});});}
  out.sort((a,b)=>String(b.ct).localeCompare(String(a.ct)));try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:out}));}catch(e){}return out;};
+/* R162 page name by id (for previews), cached */
+window.__pageName=async id=>{if(!TOK)return'';const K='ap-pgn-'+id;try{const c=localStorage.getItem(K);if(c)return c;}catch(e){}const j=await G(String(id),{fields:'name'}).catch(()=>null);const n=(j&&j.name)||'';if(n){try{localStorage.setItem(K,n);}catch(e){}}return n;};
 /* R109 real Custom & Lookalike audiences per ad account (cached 6 h per account) */
 window.__AUDS=window.__AUDS||{};
 window.__fetchAud=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-aud-'+acc;
@@ -4461,7 +4463,7 @@ function syncCR(){const ads=REALON&&REAL&&REAL.ads&&REAL.ads.length?REAL.ads:nul
  const G={};ads.forEach(d=>{const c=d.cr||{},m=String(d.n||'').match(/id\.?\s*(\d{10,})/i),k=c.s?'s:'+c.s:m?'p:'+m[1]:c.v?'v:'+c.v:'a:'+d.id;const g=G[k]=G[k]||{ads:[],sp:0,imp:0,chat:0,pur:0,clk:0,v3:0,tp:0,on:0};g.ads.push(d);
   g.sp+=+d.sp||0;g.imp+=+d.imp||0;g.chat+=+d.chat||0;g.pur+=+d.pur||0;g.clk+=d.clk!=null?+d.clk:Math.round((d.ctr||0)*(d.imp||0)/100);g.v3+=+d.v3||0;g.tp+=+d.tp||0;if(d.st==='ACTIVE')g.on++;});
  const L=Object.values(G).map(g=>{const d=g.ads.slice().sort((a,b)=>(b.sp||0)-(a.sp||0))[0],c=d.cr||{},v=adIsV(d),nm=String(d.n||'').replace(/\s*-?\s*id\.?\s*\d{10,}/i,'').trim()||String(d.n||'');
-  return{real:1,n:nm,full:d.n,f:v?(/REEL/i.test(d.n)?'Reels':'Video'):(c.t==='CAROUSEL'?'Carousel':'Image'),img:c.img||'',ib:g.chat,pur:g.pur,sp:g.sp,cpc:g.chat?g.sp/g.chat:null,ctr:g.imp?g.clk/g.imp*100:0,roas:0,h:0,hk:v&&g.imp?g.v3/g.imp*100:null,hd:v&&g.v3?g.tp/g.v3*100:null,on:g.on,nads:g.ads.length};})
+  return{real:1,sid:c.s||'',n:nm,full:d.n,f:v?(/REEL/i.test(d.n)?'Reels':'Video'):(c.t==='CAROUSEL'?'Carousel':'Image'),img:c.img||'',ib:g.chat,pur:g.pur,sp:g.sp,cpc:g.chat?g.sp/g.chat:null,ctr:g.imp?g.clk/g.imp*100:0,roas:0,h:0,hk:v&&g.imp?g.v3/g.imp*100:null,hd:v&&g.v3?g.tp/g.v3*100:null,on:g.on,nads:g.ads.length};})
   .sort((a,b)=>(b.ib-a.ib)||(b.sp-a.sp));
  CR.length=0;L.forEach((c,i)=>{c.id='CR'+String(i+1).padStart(2,'0');CR.push(c);});PPL.forEach(c=>CR.push(c));
  try{S.sets.forEach(st=>{st.crs=topCr(st.aud,3);});if(S.crHold)S.crHold.crs=[];}catch(e){}return true;}
@@ -6307,7 +6309,10 @@ spScan();let SPT=0;new MutationObserver(()=>{if(SPT)return;SPT=requestAnimationF
 
 /* R156 chat preview: what the customer sees in the feed and after tapping the button */
 function chatPrev(id){const st=cs(),t=tplOf(st,id),cp=COPY[t]||COPY[0],c=(typeof CR!=='undefined'&&CR.find(x=>x.id===id))||{},img=c.img||'';
- const pg=(typeof VARS!=='undefined'&&(VARS.page||VARS.brand))||'เพจของคุณ',pt=fillV(cp.p),h=fillV(cp.h)||'',d=fillV(cp.d)||'',isM=cp.c==='ส่งข้อความ'||cp.o==='msg';
+ const pid=String(c.ps||c.sid||'').split('_')[0],PN=window.__PGN=window.__PGN||{};
+ if(pid&&!c.pgn&&!PN[pid]&&typeof window.__pageName==='function'){PN[pid]='';window.__pageName(pid).then(n=>{if(n){PN[pid]=n;const m=$('chpM');if(m&&!m.hidden&&m.__id===id)chatPrev(id);}}).catch(()=>{});}
+ /* R162 the creative's own page name */
+ const pg=c.pgn||(pid&&PN[pid])||(pid?'เพจ '+pid:'เพจของคุณ'),pt=fillV(cp.p),h=fillV(cp.h)||'',d=fillV(cp.d)||'',isM=cp.c==='ส่งข้อความ'||cp.o==='msg';
  const QR=cp.o==='sales'?['ราคาเท่าไหร่','โปรนี้ถึงวันไหน','สั่งซื้ออย่างไร']:cp.o==='leads'?['ขอรายละเอียด','ให้ติดต่อกลับ','ราคาเท่าไหร่']:['ราคาเท่าไหร่','ขอดูรีวิว','จองคิว','โปรตอนนี้'];
  const av='<i class="chp-av">'+esc(String(pg).slice(0,1))+'</i>',pic=img?'<img src="'+esc(img)+'" alt="" referrerpolicy="no-referrer">':'<span class="chp-ph">'+I('image','s')+'</span>';
  const feed='<div class="chp-ph1"><div class="chp-cap">หน้าฟีด</div><div class="chp-scr"><div class="chp-fh">'+av+'<span><b>'+esc(pg)+'</b><small>ได้รับการสนับสนุน</small></span></div><p class="chp-pt">'+esc(pt).replace(/\n/g,'<br>')+'</p><div class="chp-img">'+pic+'</div><div class="chp-cta"><span><b>'+esc(h)+'</b><small>'+esc(d)+'</small></span><button type="button" tabindex="-1">'+(isM?I('msg','s'):'')+esc(cp.c)+'</button></div></div></div>';
@@ -6318,7 +6323,7 @@ function chatPrev(id){const st=cs(),t=tplOf(st,id),cp=COPY[t]||COPY[0],c=(typeof
   '<div class="chp-qr">'+QR.map(q=>'<span>'+q+'</span>').join('')+'</div></div><div class="chp-in"><span>Aa</span>'+I('send','s')+'</div></div></div>';
  let m=$('chpM');if(!m){m=document.createElement('div');m.id='chpM';m.className='pid-m cv-m';m.hidden=true;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-chx]'))chClose();});}
  m.innerHTML='<div class="chp-bx" role="dialog" aria-modal="true" aria-label="พรีวิวหน้าแชท"><div class="chp-hd"><div><b>พรีวิว: '+esc(cp.n)+'</b><small>'+esc(c.n||'')+'</small></div><button class="cv-x" data-chx="1" aria-label="ปิด">'+I('x','s')+'</button></div><div class="chp-two">'+feed+chat+'</div><p class="chp-note">'+I('bulb','s')+(isM?'ตัวอย่างโดยประมาณ ข้อความต้อนรับและคำถามสำเร็จรูปตั้งได้ใน Meta Business Suite > กล่องข้อความ > ระบบอัตโนมัติ ควรให้ตรงกับโฆษณานี้':'ปุ่ม "'+esc(cp.c)+'" พาไปหน้าเว็บ ไม่ได้เปิดแชท ถ้าแคมเปญนี้วัดผลที่แชท ควรเปลี่ยนปุ่มเป็น "ส่งข้อความ"')+'</p></div>';
- m.hidden=false;document.body.style.overflow='hidden';}
+ m.__id=id;m.hidden=false;document.body.style.overflow='hidden';}
 function chClose(){const m=$('chpM');if(!m||m.hidden)return;m.hidden=true;m.innerHTML='';document.body.style.overflow='';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cpv]');if(!b)return;e.preventDefault();chatPrev(b.dataset.cpv);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')chClose();});
