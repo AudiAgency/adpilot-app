@@ -2800,6 +2800,30 @@ button.ap-it{cursor:pointer}button.ap-it:hover{background:var(--sf)}
 #tree .adth img,#tree .adth svg{width:100%;height:100%;object-fit:cover;display:block}
 #tree .adth i{position:absolute;right:2px;bottom:2px;width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff}#tree .adth i .vi{width:7px;height:7px}
 #tree .lv.has-th{align-items:center;padding:3px 0!important}
+/* R103 Gemini logo + setup guide */
+.gem{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+.aig-mode .gem{margin-top:1px}
+.aig-gd>summary .gem{width:18px;height:18px}
+.gm-tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:2px 0 10px}
+.gm-c{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,#9177c7 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#9177c7 22%,transparent)}
+.gm-c>div{flex:1;min-width:0}.gm-c b{display:block;font-size:12.5px;font-weight:600}.gm-c small{display:block;font-size:11px;color:var(--mut);line-height:1.45}
+.gm-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);box-shadow:0 4px 10px -6px rgba(30,27,75,.4);flex:none}.gm-ic .gem{width:18px;height:18px}
+.gm-c .pill{flex:none;font-size:10.5px}
+.gm-st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:gm}
+.gm-st>li{counter-increment:gm;display:flex;flex-direction:column;gap:4px;padding:10px 11px;border-radius:12px;background:var(--sf);font-size:11.8px;line-height:1.55}
+.gm-st>li>b{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600}
+.gm-st>li>b::before{content:counter(gm);width:19px;height:19px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:10.5px;color:#fff;background:linear-gradient(135deg,#4796e3,#9177c7,#ca6673)}
+.gm-st i{font-style:normal;font-weight:600}.gm-st code{font-size:11px;padding:1px 5px;border-radius:5px;background:color-mix(in srgb,#6c4df6 10%,transparent);color:#5b3fd6}
+.gm-st a{color:#4f6fd9;font-weight:600;word-break:break-all}
+.gm-st em{font-style:normal;font-size:11px;color:#b26a1d}
+.gm-ck{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:10px 0 6px;padding:9px 11px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.gm-ck .btn{display:inline-flex;align-items:center;gap:6px}
+#gmRes{list-style:none;display:flex;flex-wrap:wrap;gap:6px 12px;margin:0;padding:0;font-size:11.5px}
+#gmRes li{display:flex;align-items:center;gap:5px;color:var(--mut)}#gmRes li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+#gmRes li.ok{color:var(--ink)}#gmRes li.ok::before{background:#1f8a5b}#gmRes li.bad{color:#c23b4e}#gmRes li.bad::before{background:#c23b4e}
+#gmMsg{flex:1 1 100%;margin:0}#gmMsg:empty{display:none}
+.gm-nt{margin:6px 0 12px;font-size:11px;color:var(--mut);line-height:1.55}
+@media(max-width:640px){.gm-st{grid-template-columns:1fr}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3017,7 +3041,18 @@ button.ap-it{cursor:pointer}button.ap-it:hover{background:var(--sf)}
         <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-image"/></svg></span><h2>5. เลือก Creative</h2><span class="pill ai" data-curset style="margin-left:auto"></span></div>
         <div class="aig" id="aig">
           <div class="aig-h"><span class="aig-ic"><svg class="vi"><use href="#i-spark"/></svg></span><div><b>สร้าง Creative ด้วย AI</b><small>พิมพ์สิ่งที่อยากได้ AI สร้างรูปหรือวิดีโอ พร้อมเขียนแคปชั่นให้</small></div><button class="btn sec sm" id="aigTg" type="button">ย่อ</button></div>
-          <div class="aig-b" id="aigB"><p class="aig-mode" id="aigMode"></p><details class="aig-gd" open><summary><svg class="vi s"><use href="#i-bulb"/></svg><b>ทำภาพหรือวิดีโอได้จริง ต้องมีอะไรบ้าง</b><small>แนวทาง 6 ขั้น</small></summary><p class="aig-gn"><svg class="vi s"><use href="#i-alert"/></svg><span>ตัวสร้างในหน้านี้ทำ<b>ภาพร่างไอเดียและแคปชั่น</b> เพื่อให้เห็นทิศทางก่อน ไฟล์จริงต้องทำตามขั้นด้านล่าง แล้วอัปโหลดเข้าบัญชีโฆษณา</span></p><ol class="aig-gs"><li style="--c:#c2569b"><b><svg class="vi s"><use href="#i-image"/></svg>เตรียมของจริง</b><ul><li>โลโก้ PNG พื้นใส สีและฟอนต์แบรนด์</li><li>ภาพคลินิก หมอ และบริการจริง</li><li>รีวิวก่อน-หลังที่ลูกค้า<em>ยินยอมเป็นลายลักษณ์อักษร</em></li><li>ราคาและโปรที่ยืนยันแล้ว พร้อมวันหมดเขต</li></ul></li><li style="--c:#5b3fd6"><b><svg class="vi s"><use href="#i-doc"/></svg>เขียนบรีฟ 1 หน้า</b><ul><li>เป้าหมาย เช่น ให้คนทักแชทจองคิว</li><li>กลุ่มเป้าหมายและปัญหาของเขา</li><li>ข้อความหลัก 1 ประโยค ข้อเสนอ และคำชวนทัก</li><li>สิ่งที่ห้ามพูดหรือห้ามใช้</li></ul></li><li style="--c:#d9822b"><b><svg class="vi s"><use href="#i-spark"/></svg>เลือกเครื่องมือ</b><ul><li>ภาพ: Advantage+ Creative ใน Ads Manager, Canva, Adobe Firefly</li><li>วิดีโอ: CapCut (ตัดต่อและซับอัตโนมัติ), Runway หรือ Kling สำหรับฉากสั้น</li><li>ใช้ AI ตกแต่งพื้นหลัง ขยายภาพ หรือทำหลายเวอร์ชัน แต่ใช้หน้าคนและผลลัพธ์จากภาพจริง</li></ul></li><li style="--c:#2a6fa8"><b><svg class="vi s"><use href="#i-layout"/></svg>ทำตามสเปก Meta</b><ul><li>Feed 4:5 (1080×1350) · Reels และ Stories 9:16 (1080×1920) · สี่เหลี่ยม 1:1 (1080×1080)</li><li>วิดีโอ 6–15 วิ เปิดด้วยผลลัพธ์ใน 3 วิแรก ใส่ซับเพราะคนมักปิดเสียง</li><li>ข้อความบนภาพสั้น ไม่เกิน 6–8 คำ เว้นขอบบนและล่างของ 9:16</li></ul></li><li style="--c:#c23b4e"><b><svg class="vi s"><use href="#i-shield"/></svg>ตรวจก่อนยิง</b><ul><li>โฆษณาสถานพยาบาลต้องได้รับอนุญาตจาก สบส. ก่อนเผยแพร่</li><li>ห้ามใช้ AI สร้างผลลัพธ์ก่อน-หลังหรือรีวิวที่ไม่ใช่ของจริง</li><li>เลี่ยงคำที่ทำให้รู้สึกแย่กับรูปร่างหน้าตา ตามนโยบายโฆษณาของ Meta</li></ul></li><li style="--c:#1f8a5b"><b><svg class="vi s"><use href="#i-send"/></svg>อัปโหลดและเลือกใช้</b><ul><li>อัปโหลดไฟล์เข้าคลังสื่อของบัญชีโฆษณา หรือส่งไฟล์ในแชทให้ช่วยอัปโหลด (ยืนยันทุกครั้ง)</li><li>กลับมาที่แท็บ "เลือก Creative" ชิ้นงานจากบัญชีจะขึ้นให้เลือก</li><li>ทำอย่างน้อย 3 เวอร์ชันต่อ Ad set เพื่อให้ระบบทดสอบได้</li></ul></li></ol><div class="aig-ga"><button type="button" class="btn sec sm" id="aigBrief"><svg class="vi s"><use href="#i-copy"/></svg>คัดลอกบรีฟให้ทีมกราฟิก</button><small class="mut">ใช้คำสั่ง ประเภท สัดส่วน และสไตล์ที่เลือกด้านล่าง</small></div></details>
+          <div class="aig-b" id="aigB"><p class="aig-mode" id="aigMode"></p><details class="aig-gd" id="aigGd" open><summary><svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gemG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4796e3"/><stop offset=".55" stop-color="#9177c7"/><stop offset="1" stop-color="#ca6673"/></linearGradient></defs><path fill="url(#gemG)" d="M12 2c.5 5.3 4.7 9.5 10 10-5.3.5-9.5 4.7-10 10-.5-5.3-4.7-9.5-10-10 5.3-.5 9.5-4.7 10-10z"/></svg><b>เปิดใช้ AI สร้างภาพและวิดีโอจริง ทำยังไง</b><small>ทำครั้งเดียว 4 ขั้น</small></summary>
+<div class="gm-tr"><div class="gm-c"><span class="gm-ic"><svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gemG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4796e3"/><stop offset=".55" stop-color="#9177c7"/><stop offset="1" stop-color="#ca6673"/></linearGradient></defs><path fill="url(#gemG)" d="M12 2c.5 5.3 4.7 9.5 10 10-5.3.5-9.5 4.7-10 10-.5-5.3-4.7-9.5-10-10 5.3-.5 9.5-4.7 10-10z"/></svg></span><div><b>ภาพ · Gemini 2.5 Flash Image</b><small>ราว 1–2 บาทต่อภาพ · ใช้ได้หลังทำ 4 ขั้นด้านล่าง</small></div><span class="pill ok">พร้อมในแอป</span></div>
+<div class="gm-c"><span class="gm-ic"><svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gemG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4796e3"/><stop offset=".55" stop-color="#9177c7"/><stop offset="1" stop-color="#ca6673"/></linearGradient></defs><path fill="url(#gemG)" d="M12 2c.5 5.3 4.7 9.5 10 10-5.3.5-9.5 4.7-10 10-.5-5.3-4.7-9.5-10-10 5.3-.5 9.5-4.7 10-10z"/></svg></span><div><b>วิดีโอ · Veo 3</b><small>คลิป 8 วินาที ราว 40–110 บาทต่อคลิป · ต้องเปิด Billing</small></div><span class="pill warn">เพิ่มให้หลังต่อ API</span></div></div>
+<ol class="gm-st">
+<li><b>สร้างกุญแจ API</b><span>เข้า <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> ล็อกอิน Google แล้วกด <i>Create API key</i> คัดลอกเก็บไว้</span><em>แนะนำผูกบัตรที่ Billing ของ Google Cloud ด้วย ไม่งั้นจะติดโควตาฟรี และวิดีโอจะใช้ไม่ได้</em></li>
+<li><b>ติดตั้งตัวสร้างภาพใน Supabase</b><span>Supabase › โปรเจกต์ AdPilot › <i>Edge Functions</i> › <i>Deploy a new function</i> › <i>Via editor</i> ตั้งชื่อ <code>ai-image</code> วางโค้ดจากไฟล์ <code>supabase_ai_image.ts</code> แล้วกด <i>Deploy</i></span></li>
+<li><b>ใส่กุญแจไว้ที่ Supabase</b><span><i>Edge Functions</i> › <i>Secrets</i> › <i>Add new secret</i> ชื่อ <code>GEMINI_API_KEY</code> ช่องค่าวางกุญแจจากขั้น 1 แล้วกด <i>Save</i></span><em>กุญแจอยู่ที่ Supabase เท่านั้น ห้ามวางในแอป ห้ามส่งในแชท</em></li>
+<li><b>ตรวจความพร้อม</b><span>เปิดแอปจากลิงก์ GitHub แล้วล็อกอินด้วย Google กดปุ่มด้านล่าง ไฟต้องเขียวครบ 4 ดวง จากนั้นพิมพ์บรีฟแล้วกดสร้างได้เลย</span></li>
+</ol>
+<div class="gm-ck"><button type="button" class="btn sec sm" id="gmChk"><svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gemG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4796e3"/><stop offset=".55" stop-color="#9177c7"/><stop offset="1" stop-color="#ca6673"/></linearGradient></defs><path fill="url(#gemG)" d="M12 2c.5 5.3 4.7 9.5 10 10-5.3.5-9.5 4.7-10 10-.5-5.3-4.7-9.5-10-10 5.3-.5 9.5-4.7 10-10z"/></svg>ตรวจความพร้อม (ไม่เสียเงิน)</button><ul id="gmRes"><li data-k="login">ล็อกอินแอป</li><li data-k="fn">ติดตั้ง ai-image</li><li data-k="key">กุญแจ Gemini ใช้ได้</li><li data-k="acc">สิทธิ์ผู้ใช้</li></ul><p class="xs mut" id="gmMsg"></p></div>
+<p class="gm-nt">ก่อนเอาภาพไปยิงแอด: ภาพก่อน-หลังและรีวิวต้องมาจากลูกค้าจริงที่ยินยอมเท่านั้น · ตรวจราคาและโปรให้ตรง · ขนาด Feed 4:5 · Reels/Stories 9:16</p>
+</details>
             <textarea class="inp" id="aigP" aria-label="คำสั่งสร้าง Creative">ภาพก่อน-หลังโบท็อกซ์กราม สาววัยทำงาน โทนขาวสะอาด มีข้อความโปรลด 40%</textarea>
             <div class="aig-o">
               <div><label class="f">ประเภท</label><div class="seg" id="aigT"><button type="button" data-t="Image" class="on"><svg class="vi s"><use href="#i-image"/></svg>รูปภาพ</button><button type="button" data-t="Reels"><svg class="vi s"><use href="#i-eye"/></svg>วิดีโอสั้น</button></div></div>
@@ -3316,6 +3351,17 @@ function gateMsg(html){$g('fbgBody').innerHTML=html;st('');}
 async function sbLogout(){try{if(sb)await sb.auth.signOut();}catch(e){}try{sessionStorage.clear();}catch(e){}if(window.FB&&FB.logout)try{FB.logout(()=>location.reload());setTimeout(()=>location.reload(),1500);return;}catch(e){}location.reload();}
 window.__sbLogout=sbLogout;
 /* R98 AI image generation through the Supabase Edge Function "ai-image" (Gemini key stays on the server) */
+/* R103 free readiness check: the function answers before making any image */
+window.__aiPing=async()=>{const o={login:false,fn:null,key:null,acc:null,msg:''};if(!sb){o.msg='ต้องล็อกอินแอปผ่าน Google ก่อน';return o;}
+ const {data:se}=await sb.auth.getSession();if(!se||!se.session){o.msg='ต้องล็อกอินแอปผ่าน Google ก่อน';return o;}o.login=true;
+ const r=await sb.functions.invoke('ai-image',{body:{check:true}});let j=r.data,st=200;
+ if(r.error){st=r.error.context&&r.error.context.status||0;try{j=await r.error.context.json();}catch(e){j=null;}}
+ if(r.error&&(!st||st===404||/Failed to send/i.test(r.error.message||''))){o.fn=false;o.msg='ยังไม่ได้ติดตั้งตัวสร้างภาพ ai-image ใน Supabase (ขั้น 2)';return o;}
+ o.fn=true;const m=j&&j.error||'';
+ if(st===500&&/GEMINI_API_KEY/.test(m)){o.key=false;o.msg='ยังไม่ได้ใส่ GEMINI_API_KEY ใน Secrets (ขั้น 3)';return o;}
+ if(st===401){o.login=false;o.msg=m;return o;}if(st===403){o.acc=false;o.msg=m||'บัญชีนี้ยังไม่ได้รับสิทธิ์';return o;}
+ o.acc=true;if(j&&j.ok){o.key=true;o.msg='พร้อมใช้งาน · รุ่น '+(j.model||'');}else{o.key=false;o.msg=m||'กุญแจ Gemini ใช้ไม่ได้ ตรวจกุญแจใน Secrets อีกครั้ง';}
+ if(st===400&&!(j&&j.ok)&&/ไม่มีคำสั่ง/.test(m)){o.key=null;o.msg='ตัวสร้างภาพเป็นรุ่นเก่า กรุณา Deploy โค้ดล่าสุดอีกครั้ง (ขั้น 2)';}return o;};
 window.__aiImage=async(prompts,ratio)=>{if(!sb)throw new Error('ต้องล็อกอินแอปผ่าน Google ก่อน');const r=await sb.functions.invoke('ai-image',{body:{prompts,ratio}});
  if(r.error){let m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.error)m=j.error;}catch(e){}if(/Failed to send|not found|404/i.test(m))m='ยังไม่ได้ติดตั้งตัวสร้างภาพ (ai-image) ใน Supabase';throw new Error(m);}return r.data;};
 async function loadPerm(uid){
@@ -3977,6 +4023,7 @@ $('ints').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;co
 $('loc').onclick=e=>{const tr=e.target.closest('[data-p]');if(!tr)return;const n=tr.dataset.p;S.locs=S.locs.includes(n)?S.locs.filter(x=>x!==n):[...S.locs,n];renderAud();renderNames();renderSum();};
 $('plMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.plMode=b.dataset.m;renderPl();renderNames();renderSum();};
 $('pl').onclick=e=>{if(S.plMode!=='man')return;const tr=e.target.closest('tr[data-k]');if(!tr)return;const k=tr.dataset.k;S.pls=S.pls.includes(k)?S.pls.filter(x=>x!==k):[...S.pls,k];renderPl();renderSum();};
+try{$('gmChk').onclick=gmCheck;}catch(e){}
 $('crMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.crMode=b.dataset.m;renderCr();};
 $('crSort').onchange=e=>{S.crSort=e.target.value;renderCr();};
 /* R94 sort picker as a small popup: only chats or purchases */
@@ -4025,7 +4072,13 @@ $('aigGo').onclick=()=>{const p=$('aigP').value.trim();if(!p){toast('พิม�
    $('aigGo').disabled=false;renderAig();toast('Gemini สร้างภาพให้ '+ok.length+' แบบแล้ว',1);})
   .catch(e=>{toast('สร้างภาพจริงไม่สำเร็จ: '+e.message);mock();});return;}
  setTimeout(()=>{mock();toast(AIG.t==='Image'?'สร้างภาพร่างให้ 3 แบบแล้ว (ยังไม่ได้ต่อ AI จริง)':'สร้างภาพร่างวิดีโอให้ 3 แบบแล้ว',1);},1400);};
-function aigMode(){const n=$('aigMode');if(!n)return;const real=typeof window.__aiImage==='function';n.className='aig-mode'+(real?' on':'');n.innerHTML=real?I('check','s')+'<span><b>สร้างภาพจริงด้วย Google Gemini</b> · ราว 1–2 บาทต่อภาพ · ภาพที่ได้กดใช้เป็น Creative ได้ทันที</span>':I('alert','s')+'<span><b>โหมดภาพร่าง</b> · ภาพจริงสร้างได้เมื่อเปิดแอปผ่านลิงก์ GitHub ที่ล็อกอินแล้ว และติดตั้งตัวสร้างภาพใน Supabase</span>';}
+/* R103 readiness check for Gemini (free: no image is generated) */
+function gmSet(k,st){const li=document.querySelector('#gmRes [data-k="'+k+'"]');if(li)li.className=st;}
+async function gmCheck(){const M=$('gmMsg'),B=$('gmChk');['login','fn','key','acc'].forEach(k=>gmSet(k,''));M.textContent='กำลังตรวจ...';B.disabled=true;
+ try{if(typeof window.__aiPing!=='function'){gmSet('login','bad');M.textContent='ต้องเปิดแอปจากลิงก์ GitHub และล็อกอินด้วย Google ก่อน (ลิงก์ Claude ตรวจไม่ได้)';return;}
+  const r=await window.__aiPing();const o={login:r.login,fn:r.fn,key:r.key,acc:r.acc};Object.entries(o).forEach(([k,v])=>gmSet(k,v===true?'ok':v===false?'bad':''));M.textContent=r.msg||'';}
+ catch(e){M.textContent='ตรวจไม่สำเร็จ: '+e.message;}finally{B.disabled=false;}}
+function aigMode(){const n=$('aigMode');if(!n)return;const real=typeof window.__aiImage==='function';n.className='aig-mode'+(real?' on':'');n.innerHTML=real?'<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gemM" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4796e3"/><stop offset=".55" stop-color="#9177c7"/><stop offset="1" stop-color="#ca6673"/></linearGradient></defs><path fill="url(#gemM)" d="M12 2c.5 5.3 4.7 9.5 10 10-5.3.5-9.5 4.7-10 10-.5-5.3-4.7-9.5-10-10 5.3-.5 9.5-4.7 10-10z"/></svg><span><b>สร้างภาพจริงด้วย Google Gemini</b> · ราว 1–2 บาทต่อภาพ · ภาพที่ได้กดใช้เป็น Creative ได้ทันที</span>':I('alert','s')+'<span><b>โหมดภาพร่าง</b> · ภาพจริงสร้างได้เมื่อเปิดแอปผ่านลิงก์ GitHub ที่ล็อกอินแล้ว และติดตั้งตัวสร้างภาพใน Supabase</span>';}
 try{aigMode();}catch(e){}
 $('aigOut').onclick=e=>{const ed=e.target.closest('[data-ed]');if(ed){AIG.out[+ed.dataset.ed].ed=1;renderAig();const ta=$('aigOut').querySelector('[data-ep="'+ed.dataset.ed+'"]');if(ta)ta.focus();return;}
  const ok=e.target.closest('[data-ok]');if(ok){const o=AIG.out[+ok.dataset.ok];o.ed=0;renderAig();if(o.cpi!=null){renderCrSel();renderPub();}toast('บันทึกแคปชั่นแล้ว',1);return;}
