@@ -4519,7 +4519,7 @@ function pfFoot(rows,cols,ckc,crc){if(!rows.length)return'';const T=agg(rows),n=
  const avg=k=>{if(NO.includes(k))return null;const V=rows.map(r=>r[k]).filter(v=>typeof v==='number'&&isFinite(v));return V.length?V.reduce((a,v)=>a+v,0)/V.length:null;};
  const cell=(k,v,isAvg)=>'<td class="n" data-l="'+COL[k][0]+'">'+(v==null?'<span class="mut">-</span>':isAvg&&SK.includes(k)&&k!=='sp'?(v<100?(Math.round(v*10)/10).toLocaleString('th-TH'):fm(v)):COL[k][1](v))+'</td>';
  const lead=(t,sub)=>(ckc?'<td class="ck"></td>':'')+(crc?'<td class="pcr"></td>':'')+'<td class="pfn"><b>'+t+'</b><small>'+sub+'</small></td><td class="aic"></td>';
- return'<tfoot class="pf-foot"><tr class="pf-tot">'+lead('รวม',n+' รายการที่แสดง')+cols.map(k=>cell(k,tot(k))).join('')+'</tr><tr class="pf-avg">'+lead('เฉลี่ยต่อรายการ','ค่าเฉลี่ยของ '+n+' รายการ')+cols.map(k=>cell(k,avg(k),1)).join('')+'</tr></tfoot>';}
+ return'<tfoot class="pf-foot"><tr class="pf-tot">'+lead('รวม',n+' รายการที่แสดง')+cols.map(k=>cell(k,tot(k))).join('')+'</tr></tfoot>';}
 function renderPerf(){renderTabs();
  const cnt=t=>ROWS.c.filter(r=>t==='all'||r.ty===t).length;
  $('ptype').innerHTML=[['all','ทั้งหมด']].concat(Object.entries(PT).map(([k,x])=>[k,x.c])).map(([k,t])=>'<button data-t="'+k+'" class="'+(PTY===k?'on':'')+'"'+(k!=='all'?' style="--tc:'+PT[k].col+'"':'')+'>'+(k!=='all'?'<i class="tdot"></i>':'')+t+' <span class="xs mut">'+cnt(k)+'</span></button>').join('');
