@@ -3840,11 +3840,11 @@ const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 /* R129 whole-account ad history (any date): which posts were already tried in which ad sets, with lifetime results. Cached 6 h, browser only */
 window.__HIST=window.__HIST||{};
-window.__fetchHist=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-hist-'+acc;
+window.__fetchHist=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-hist2-'+acc;
  try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<6*3600e3){window.__HIST[acc]=c.d;return c.d;}}catch(e){}
- const [A,I]=await Promise.all([G(acc+'/ads',{fields:'id,adset_id,adset{name},effective_status,created_time,updated_time,creative{effective_object_story_id,video_id}',limit:400}),G(acc+'/insights',{level:'ad',date_preset:'maximum',fields:'ad_id,spend,actions',limit:500}).catch(()=>[])]);
+ const [A,I]=await Promise.all([G(acc+'/ads',{fields:'id,name,adset_id,adset{name},effective_status,created_time,updated_time,creative{effective_object_story_id,object_story_id,video_id}',limit:400}),G(acc+'/insights',{level:'ad',date_preset:'maximum',fields:'ad_id,spend,actions',limit:500}).catch(()=>[])]);
  const M={};(Array.isArray(I)?I:[]).forEach(r=>{M[r.ad_id]=[num(r.spend),act(r.actions,'onsite_conversion.messaging_conversation_started_7d')];});
- const d=(Array.isArray(A)?A:[]).map(x=>{const cr=x.creative||{},k=cr.effective_object_story_id?'s:'+cr.effective_object_story_id:cr.video_id?'v:'+cr.video_id:'';const r=M[x.id]||[0,0];return[x.id,k,x.adset_id||'',(x.adset&&x.adset.name)||'',x.effective_status==='ACTIVE'?1:0,(x.created_time||'').slice(0,10),x.effective_status==='ACTIVE'?'':(x.updated_time||'').slice(0,10),Math.round(r[0]),r[1]];}).filter(r=>r[1]);
+ const d=(Array.isArray(A)?A:[]).map(x=>{const cr=x.creative||{},KS=[],so=cr.effective_object_story_id||cr.object_story_id||'';if(so){KS.push('s:'+so);const q=String(so).split('_')[1];if(q)KS.push('p:'+q);}const nm=String(x.name||'').match(/id\.?\s*(\d{10,})/i);if(nm)KS.push('p:'+nm[1]);if(cr.video_id)KS.push('v:'+cr.video_id);const k=[...new Set(KS)].join('|');const r=M[x.id]||[0,0];return[x.id,k,x.adset_id||'',(x.adset&&x.adset.name)||'',x.effective_status==='ACTIVE'?1:0,(x.created_time||'').slice(0,10),x.effective_status==='ACTIVE'?'':(x.updated_time||'').slice(0,10),Math.round(r[0]),r[1]];}).filter(r=>r[1]);
  window.__HIST[acc]=d;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){try{localStorage.removeItem(K);}catch(_){}}return d;};
 /* R132 Page posts for the creative picker: pages linked to the ad account, read with page tokens (asks pages_show_list + pages_read_engagement on a click) */
 window.__askPagePerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement',auth_type:'rerequest'});});
@@ -4939,7 +4939,7 @@ function effOn(r,lv){if(!isOnRaw(r))return false;if(lv==='d'){const a=ROWS.a.fin
 function lvOf(r){return ROWS.c.includes(r)?'c':ROWS.a.includes(r)?'a':'d';}
 function stOk(r,lv){lv=lv||lvOf(r);if(PST==='all')return true;const on=effOn(r,lv);if(PST==='on')return on;if(on)return false;if(lv==='d'&&PSIB!=='all'){const h=sibHas(r);if(PSIB==='g2')return h;if(h)return false;const t=!!triedFor((REAL.ads||[]).find(a=>a.id===r.id));return PSIB==='g3'?t:!t;}return true;}
 /* R118 does this paused ad's creative still run in another active ad set? (same rule as the fix tab) */
-function sibHas(r){if(typeof REAL==='undefined'||!REAL||!REAL.ads||!r||!r.id)return false;const A=REAL.ads;if(sibHas.n!==A){sibHas.n=A;const S={};(REAL.adsets||[]).forEach(a=>S[a.id]=a);const ck=d=>{const c=d.cr||{};if(c.s)return's:'+c.s;const m=String(d.n||'').match(/id\.?\s*(\d{10,})/i);if(m)return'p:'+m[1];if(c.v)return'v:'+c.v;return'';};const KM={},K={};A.forEach(d=>{const k=ck(d);K[d.id]=k;if(k)(KM[k]=KM[k]||[]).push(d);});const M={};A.forEach(d=>{const k=K[d.id];M[d.id]=!!k&&KM[k].some(y=>y!==d&&y.st==='ACTIVE'&&((S[y.aid]||{}).st||'ACTIVE')==='ACTIVE');});sibHas.m=M;}return !!sibHas.m[r.id];}
+function sibHas(r){if(typeof REAL==='undefined'||!REAL||!REAL.ads||!r||!r.id)return false;const A=REAL.ads;if(sibHas.n!==A){sibHas.n=A;const S={};(REAL.adsets||[]).forEach(a=>S[a.id]=a);const ck=d=>{const c=d.cr||{};if(c.s)return's:'+c.s;const m=String(d.n||'').match(/id\.?\s*(\d{10,})/i);if(m)return'p:'+m[1];if(c.v)return'v:'+c.v;return'';};const KM={},K={};A.forEach(d=>{let ks=adKeys(d);if(!ks.length){const k0=ck(d);if(k0)ks=[k0];}K[d.id]=ks;ks.forEach(k=>(KM[k]=KM[k]||[]).push(d));});const M={};A.forEach(d=>{const ks=K[d.id];M[d.id]=ks.some(k=>KM[k].some(y=>y!==d&&y.st==='ACTIVE'&&((S[y.aid]||{}).st||'ACTIVE')==='ACTIVE'));});sibHas.m=M;}return !!sibHas.m[r.id];}
 function stw(r,lv){const on=effOn(r,lv||lvOf(r)),why=!isOnRaw(r)?'ปิดอยู่':!on?'ปิดตามระดับบน':r.st==='issue'?'เปิด · มีปัญหา':'เปิดอยู่';return'<span class="stw '+(on?'on':'off')+(r.st==='issue'?' iss':'')+'" title="'+why+'"><i></i><em>'+(on?'เปิด':'ปิด')+'</em></span>';}
 function bench(lv){const L=(ROWS[lv]||[]).filter(x=>x.ty==='msg'&&x.chat>0),sp=L.reduce((t,x)=>t+(x.sp||0),0),ch=L.reduce((t,x)=>t+(x.chat||0),0),P=(ROWS[lv]||[]).filter(x=>x.pur>0),psp=P.reduce((t,x)=>t+(x.sp||0),0),pp=P.reduce((t,x)=>t+x.pur,0);
  let ut=null;try{ut=+localStorage.getItem('ap-tgt-cpchat-'+(REAL&&REAL.account&&REAL.account.id||''))||null;}catch(e){}return{cpchat:ut||(ch?sp/ch:null),user:!!ut,cpp:pp?psp/pp:null};}
@@ -5101,10 +5101,14 @@ let DT='ov';try{const v=localStorage.getItem('ap-dtab');if(['ov','buy','chat','f
 
 /* R129 "already tried in another ad set": whole-account history (live) or the in-range ads (snapshot) */
 function histAct(d){const a=(d&&d.accId)||(REAL&&REAL.account&&REAL.account.id)||'';return a&&a!=='__all'?'act_'+String(a).replace(/^act_/,''):'';}
+/* R147 every id a post can be matched by: full story id, post id alone, post id in the ad name, video id */
+function adKeys(d){const c=(d&&d.cr)||{},K=[];if(c.s){K.push('s:'+c.s);const q=String(c.s).split('_')[1];if(q)K.push('p:'+q);}const m=String((d&&d.n)||'').match(/id\.?\s*(\d{10,})/i);if(m)K.push('p:'+m[1]);if(c.v)K.push('v:'+c.v);return[...new Set(K)];}
+function keyHit(K,k){if(!k)return false;return String(k).split('|').some(x=>K.includes(x));}
+function sibAll(x,KM){const o=new Set();(x.ks||(x.k?[x.k]:[])).forEach(k=>(KM[k]||[]).forEach(y=>o.add(y)));return[...o];}
 function adKey(d){const c=(d&&d.cr)||{};if(c.s)return's:'+c.s;const m=String((d&&d.n)||'').match(/id\.?\s*(\d{10,})/i);if(m)return'p:'+m[1];if(c.v)return'v:'+c.v;return'';}
-function triedFor(d){if(!d||!d.id)return null;const k=adKey(d);if(!k)return null;const a=histAct(d),H=(window.__HIST||{})[a];const R=[];
- if(H){H.forEach(r=>{if(r[1]===k&&r[0]!==d.id&&r[2]!==d.aid)R.push({as:r[2],n:r[3],sp:r[7],chat:r[8],on:r[4],et:r[6]||r[5]});});}
- else{(REAL.ads||[]).forEach(y=>{if(y.id!==d.id&&y.aid!==d.aid&&adKey(y)===k){const as=(REAL.adsets||[]).find(z=>z.id===y.aid)||{};R.push({as:y.aid,n:as.n||'',sp:y.sp||0,chat:y.chat||0,on:y.st==='ACTIVE'?1:0,et:y.et||''});}});}
+function triedFor(d){if(!d||!d.id)return null;const K=adKeys(d);if(!K.length)return null;const a=histAct(d),H=(window.__HIST||{})[a];const R=[];
+ if(H){H.forEach(r=>{if(r[0]!==d.id&&r[2]!==d.aid&&keyHit(K,r[1]))R.push({as:r[2],n:r[3],sp:r[7],chat:r[8],on:r[4],et:r[6]||r[5]});});}
+ else{(REAL.ads||[]).forEach(y=>{if(y.id!==d.id&&y.aid!==d.aid&&adKeys(y).some(x=>K.includes(x))){const as=(REAL.adsets||[]).find(z=>z.id===y.aid)||{};R.push({as:y.aid,n:as.n||'',sp:y.sp||0,chat:y.chat||0,on:y.st==='ACTIVE'?1:0,et:y.et||''});}});}
  if(!R.length)return null;const sets={};R.forEach(r=>{const o=sets[r.as]||(sets[r.as]={n:r.n,sp:0,chat:0,et:''});o.sp+=r.sp;o.chat+=r.chat;if((r.et||'')>o.et)o.et=r.et||'';});const L=Object.values(sets),sp=L.reduce((t,o)=>t+o.sp,0),chat=L.reduce((t,o)=>t+o.chat,0);
  return{n:L.length,sets:L.sort((a,b)=>b.sp-a.sp),sp,chat,cpc:chat?sp/chat:null,full:!!H};}
 function histKick(after){const a=histAct((REAL.ads||[])[0]);if(!a||typeof window.__fetchHist!=='function')return;const P=window.__HISTP=window.__HISTP||{};if(P[a]||(window.__HIST||{})[a])return;P[a]=1;window.__fetchHist(a).then(()=>{try{after&&after();}catch(e){}}).catch(()=>{P[a]=2;try{after&&after();}catch(e){}});}
@@ -5120,9 +5124,9 @@ function fixData(){if(!REALON||!REAL.ads)return null;const S={},C={};(REAL.adset
  const B={cpc:(bench('d').cpchat)||(sum(G,'chat')?sum(G,'sp')/sum(G,'chat'):null),ctr:sum(G,'imp')?sum(G,'clk')/sum(G,'imp')*100:0,c2c:sum(G,'clk')?sum(G,'chat')/sum(G,'clk')*100:0,hook:sum(Vh,'imp')?sum(Vh,'v3')/sum(Vh,'imp')*100:null,
   ret:V.length?[0,1,2,3,4].map(i=>{const n=V.reduce((t,x)=>t+x.ret[i]*x.vp,0),dn=sum(V,'vp');return dn?n/dn:0;}):null};
  const fc=f=>{const A=L.filter(x=>x.isV===f);const c=sum(A,'chat');return c?sum(A,'sp')/c:null;};B.fv=fc(true);B.fi=fc(false);
- const ck=x=>{const c=x.cr;if(c.s)return's:'+c.s;const m=String(x.d.n||'').match(/id\.?\s*(\d{10,})/i);if(m)return'p:'+m[1];if(c.v)return'v:'+c.v;return'';};const KM={};L.forEach(x=>{x.k=ck(x);if(x.k)(KM[x.k]=KM[x.k]||[]).push(x);});
+ const ck=x=>{const c=x.cr;if(c.s)return's:'+c.s;const m=String(x.d.n||'').match(/id\.?\s*(\d{10,})/i);if(m)return'p:'+m[1];if(c.v)return'v:'+c.v;return'';};const KM={};L.forEach(x=>{x.ks=adKeys(x.d);if(!x.ks.length){const k0=ck(x);if(k0)x.ks=[k0];}x.k=x.ks[0]||'';x.ks.forEach(k=>(KM[k]=KM[k]||[]).push(x));});
  const bad=L.filter(x=>x.d.st!=='ACTIVE'&&(x.chat===0||(B.cpc&&x.cpc>=B.cpc*1.3))).sort((a,b)=>b.sp-a.sp);
- bad.forEach(x=>{x.sib=(x.k&&KM[x.k]||[]).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.tried=x.sib.length?null:triedFor(x.d);});
+ bad.forEach(x=>{x.sib=sibAll(x,KM).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.tried=x.sib.length?null:triedFor(x.d);});
  return{L,B,KM,bad:bad.map(x=>Object.assign(x,{iss:fixIssues(x,B)}))};}
 function fxPts(x){const F=[null,.25,.5,.75,1],r1=v=>Math.round(v*10)/10;const O=F.map((f,i)=>{const t=i===0?3:x.vl?f*x.vl:null;return{i,t,lab:i===0?'3 วิ':Math.round(f*100)+'%',sec:t!=null?r1(t):null};});
  if(x.vl)O.sort((a,b)=>a.t-b.t);return O;}
@@ -5206,7 +5210,7 @@ function fxCard(x,B){const url=c=>c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig
    fxIssHtml(x)+'</article>';}
 /* R45 per-ad fix popup from Performance */
 function openFx(id){const F=fixData();if(!F)return;const x=F.L.find(y=>y.d.id===id);if(!x){toast('ไม่พบข้อมูลโฆษณานี้');return;}
- if(!x.iss){x.sib=(x.k&&F.KM[x.k]||[]).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.iss=fixIssues(x,F.B);}
+ if(!x.iss){x.sib=sibAll(x,F.KM).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.iss=fixIssues(x,F.B);}
  let m=document.getElementById('fxM');if(!m){m=document.createElement('div');m.id='fxM';m.className='fx-m-ov';m.innerHTML='<div class="fx-m-bx" role="dialog" aria-modal="true"><header><div><b>แนวทางปรับ Creative</b><small>เทียบกับค่าเฉลี่ยแอด MSG ที่ได้แชทในบัญชีนี้</small></div><button type="button" class="pdf-btn sm fx-m-pdf" data-pdf1="">'+I('dl','s')+'PDF ตัวนี้</button><button type="button" class="fx-m-x" aria-label="ปิด">'+I('x')+'</button></header><div class="fx-m-c"></div></div>';document.body.appendChild(m);
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.fx-m-x')){m.hidden=true;document.body.classList.remove('mopen');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('mopen');}});}
  const B=F.B;m.querySelector('.fx-m-c').innerHTML='<div class="fx-bm"><b>ค่าเฉลี่ยบัญชี</b><span>ทุน/แชท <b>'+(B.cpc?fm(B.cpc)+' ฿':'-')+'</b></span><span>CTR <b>'+B.ctr.toFixed(2)+'%</b></span><span>กดแล้วทัก <b>'+B.c2c.toFixed(1)+'%</b></span>'+(B.hook?'<span>ดูเกิน 3 วิ <b>'+B.hook.toFixed(1)+'%</b></span>':'')+'</div>'+(()=>{window.__fxW=innerWidth>=1100?Math.min(1000,Math.round((Math.min(1320,innerWidth-32)-180)*0.85)):0;try{return fxCard(x,B);}finally{window.__fxW=0;}})();
@@ -5308,7 +5312,7 @@ function pdfDoc(L,B,title){const e=v=>esc(v==null?'':String(v)),P=v=>v==null?'-'
  return el;}
 /* R54 PDF: preview in an isolated frame (no app CSS, no scroll offset), then build the PDF inside that frame */
 function pdfPick(ids){const {F,L:all}=pdfList();if(!F)return null;let L=all;
- if(ids){L=ids.map(id=>{let x=F.L.find(y=>y.d.id===id);if(x&&!x.iss){x.sib=(x.k&&F.KM[x.k]||[]).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.iss=fixIssues(x,F.B);}return x;}).filter(Boolean);}
+ if(ids){L=ids.map(id=>{let x=F.L.find(y=>y.d.id===id);if(x&&!x.iss){x.sib=sibAll(x,F.KM).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.iss=fixIssues(x,F.B);}return x;}).filter(Boolean);}
  return{F,L,ids};}
 function pdfFrameDoc(el){return'<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>html,body{margin:0;background:#e9e6f5}body{padding:20px 0 40px;display:flex;justify-content:center}.pdr{box-shadow:0 12px 32px -12px rgba(30,27,75,.35);border-radius:6px;padding:22px 26px!important}@media print{html,body{background:#fff;padding:0}.pdr{box-shadow:none;padding:0!important}}<\/style></head><body>'+el.outerHTML+'<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script></body></html>';}
 let PDS=null;
