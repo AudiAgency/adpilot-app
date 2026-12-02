@@ -2577,6 +2577,13 @@ body{background:radial-gradient(1200px 700px at 8% -10%,light-dark(#e9e3ff,#362e
 .cmp-bs{all:unset;cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start;padding:6px 10px;border-radius:12px;border:1px dashed transparent;font-weight:600;font-size:12.5px}.cmp-t2 th .cmp-bs>i{display:none}.cmp-bs::before{content:'';position:absolute;left:9px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
 .cmp-bs{padding-left:22px;position:relative}.cmp-bs:hover{border-color:color-mix(in srgb,var(--ac) 50%,transparent);background:color-mix(in srgb,var(--ac) 6%,transparent)}.cmp-bs small{font-weight:500;font-size:10.5px;color:var(--mut);margin:0}.cmp-bs.on{background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent)}.cmp-bs.on small{color:var(--ac);font-weight:700}
 .cmp-bs:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* R76 unusual-day analysis */
+#chart rect.cbar.anb{fill:#e0566e!important;fill-opacity:.85!important}#chart .anm{cursor:pointer}#chart .anm circle{fill:#e0566e;stroke:var(--bg);stroke-width:2}#chart .anm text{fill:#fff;font-weight:800;font-size:11px}
+.ch-an{margin-top:12px}.an-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.an-h .vi{color:#e0566e}.an-h b{font-size:13.5px}.an-h small{font-size:11.5px;color:var(--mut)}
+.an-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}.an-c{border:1px solid color-mix(in srgb,#e0566e 25%,var(--line));background:color-mix(in srgb,#e0566e 5%,var(--bg));border-radius:14px;padding:10px 12px;transition:box-shadow .2s}
+.an-c.on{box-shadow:0 0 0 2px #e0566e}.an-ct{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:6px}.an-d{background:#e0566e;color:#fff;font-weight:700;border-radius:8px;padding:2px 8px;font-size:12px}
+.an-c ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}.an-c li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5}.an-c li .vi{flex:none;margin-top:3px;color:#b04a5e}.an-tag{font-style:normal;font-size:11px;background:var(--sf2);border-radius:999px;padding:1px 7px}
+.an-ok{display:flex;gap:8px;align-items:center;font-size:12.5px;color:light-dark(#1f7a50,#6fd3a3)}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2851,7 +2858,7 @@ body{background:radial-gradient(1200px 700px at 8% -10%,light-dark(#e9e3ff,#362e
       <label class="ch-cmp"><span class="xs mut">เทียบกับ</span><select class="inp" id="chL" aria-label="ค่าที่ใช้เทียบเป็นเส้น"></select></label></div>
       <div class="ch-m" id="chM" role="tablist" aria-label="เลือกค่าที่จะดูในกราฟ"></div>
       <div class="fig" id="chart"></div>
-      <div class="ch-lg" id="chLg"></div></section>
+      <div class="ch-lg" id="chLg"></div><div class="ch-an" id="chAn"></div></section>
     <section class="card dal" data-dt="ov" style="--ic:#c8933a"><h2><svg class="vi"><use href="#i-bulb"/></svg>AI แจ้งเตือน</h2><div class="plan al" id="alerts"></div></section>
   <section class="card dga" data-dt="aud" style="--ic:#d0708a"><div class="ch-h"><h2><svg class="vi"><use href="#i-gender"/></svg>เพศและอายุ <small class="xs mut">ใครเห็นโฆษณา</small></h2><div class="seg" id="gaM"></div></div>
     <div class="ga2"><div class="g2c"><div class="g2h">เพศ</div><div id="gDonut"></div><div class="glg2" id="gLg"></div></div><div class="a2c"><div class="g2h">ช่วงอายุ <span class="abk"><span class="gico" style="--gc:#d0708a"><svg class="vi"><use href="#i-female"/></svg></span>หญิง <span class="gico" style="--gc:#6c5ce7"><svg class="vi"><use href="#i-male"/></svg></span>ชาย</span></div><div class="acol" id="dAgeBars"></div></div></div>
@@ -3845,10 +3852,47 @@ function chSeries(){if(CTY==='all'||!REALON||!REAL.cdaily)return DV;const ids=(R
 const ch=$('chart');function draw(){const W=ch.clientWidth,H=ch.clientHeight;if(!W)return;const SV=chSeries(),A=SV[CM],B=CL?SV[CL]:null;const m={l:44,r:B?44:12,t:22,b:26};const iw=W-m.l-m.r,ih=H-m.t-m.b;const bw=iw/A.length;
  const ma=nice(Math.max(...A)*1.08),mb=B?nice(Math.max(...B)*1.08):1;const ca=MC[CM][2],cb=B?MC[CL][2]:'';const top=A.indexOf(Math.max(...A));
  let s='<svg viewBox="0 0 '+W+' '+H+'">';[0,.25,.5,.75,1].forEach(f=>{const y=m.t+ih-f*ih;s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"'+(f?' stroke-dasharray="3 4"':'')+'/><text x="'+(m.l-8)+'" y="'+(y+4)+'" text-anchor="end">'+mfmt(CM,ma*f,1)+'</text>'+(B?'<text x="'+(W-m.r+8)+'" y="'+(y+4)+'" style="fill:'+cb+'">'+mfmt(CL,mb*f,1)+'</text>':'');});
- A.forEach((v,i)=>{const h=v/ma*ih;const x=m.l+i*bw+bw*0.24;s+='<rect class="cbar" x="'+x+'" y="'+(m.t+ih-h)+'" width="'+(bw*0.52)+'" height="'+h+'" rx="6" fill="'+ca+'" fill-opacity="'+(i===top?.9:.32)+'"><title>'+DLBL[i]+' · '+MC[CM][0]+' '+mfmt(CM,v)+'</title></rect><text x="'+(x+bw*0.26)+'" y="'+(H-6)+'" text-anchor="middle">'+DLBL[i]+'</text>';});
+ const AN=findAnom(CM),ANI=new Set(AN.map(o=>o.i));A.forEach((v,i)=>{const h=v/ma*ih;const x=m.l+i*bw+bw*0.24;s+='<rect class="cbar'+(ANI.has(i)?' anb':'')+'" x="'+x+'" y="'+(m.t+ih-h)+'" width="'+(bw*0.52)+'" height="'+h+'" rx="6" fill="'+ca+'" fill-opacity="'+(i===top?.9:.32)+'"><title>'+DLBL[i]+' · '+MC[CM][0]+' '+mfmt(CM,v)+'</title></rect><text x="'+(x+bw*0.26)+'" y="'+(H-6)+'" text-anchor="middle">'+DLBL[i]+'</text>';});
  const lbY=[];A.forEach((v,i)=>{const h=v/ma*ih;const inside=!!B&&h>22;const y=inside?m.t+ih-8:m.t+ih-h-7;lbY.push(inside?-99:y);s+='<text class="dl'+(inside?' in':'')+'" x="'+(m.l+i*bw+bw/2)+'" y="'+y+'" text-anchor="middle" style="fill:'+(inside&&i===top?'#fff':i===top?'var(--ink)':'var(--mut)')+';font-weight:'+(i===top?600:500)+'">'+mfmt(CM,v,1)+'</text>';});
  if(B){const pts=B.map((v,i)=>[m.l+i*bw+bw/2,m.t+ih-v/mb*ih]);s+='<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+cb+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';pts.forEach((p,i)=>{s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="var(--bg)" stroke="'+cb+'" stroke-width="2"><title>'+DLBL[i]+' · '+MC[CL][0]+' '+mfmt(CL,B[i])+'</title></circle>';let ly=p[1]-9;if(Math.abs(ly-lbY[i])<13)ly=Math.min(ly,lbY[i])-13;if(ly<10)ly=p[1]+16;s+='<text class="dl dlb" x="'+p[0]+'" y="'+ly+'" text-anchor="middle" style="fill:'+cb+'">'+mfmt(CL,B[i],1)+'</text>';});}
- ch.innerHTML=s+'</svg>';}
+ AN.forEach(o=>{const v=A[o.i],h=v/ma*ih,cx=m.l+o.i*bw+bw/2,cy=Math.max(10,m.t+ih-h-24);s+='<g class="anm" data-ai="'+o.i+'" tabindex="0" role="button"><circle cx="'+cx+'" cy="'+cy+'" r="8"/><text x="'+cx+'" y="'+(cy+3.5)+'" text-anchor="middle">!</text><title>วันที่ผิดปกติ กดเพื่อดูสาเหตุ</title></g>';});
+ ch.innerHTML=s+'</svg>';renderAnom();}
+ch.addEventListener('click',e=>{const g=e.target.closest('.anm');if(!g)return;const c=document.querySelector('#chAn .an-c[data-ai="'+g.dataset.ai+'"]');if(c){document.querySelectorAll('#chAn .an-c.on').forEach(z=>z.classList.remove('on'));c.classList.add('on');c.scrollIntoView({behavior:'smooth',block:'nearest'});}});
+
+/* R76 unusual days: explain spikes in cost/chat and drops in chats */
+function chDays(){const L=[];if(CTY==='all'||!REAL.cdaily){const by={};dashDaily().forEach(x=>{by[x.d]=x;});for(let d=RG.since;d<=RG.until;d=addD(d,1)){const x=by[d]||{};L.push({d,sp:+x.sp||0,imp:+x.imp||0,reach:+x.reach||0,clk:x.clk!=null?+x.clk:(+x.ctr||0)*(+x.imp||0)/100,chat:+x.chat||0});}return L;}
+ const ids=new Set((REAL.campaigns||[]).filter(c=>ctyOf(c)===CTY).map(c=>c.id)),by={};ids.forEach(id=>(REAL.cdaily[id]||[]).forEach(x=>{const o=by[x[0]]||(by[x[0]]={sp:0,imp:0,reach:0,clk:0,chat:0});o.sp+=x[1];o.imp+=x[2];o.reach+=x[3];o.clk+=x[4];o.chat+=x[5];}));
+ for(let d=RG.since;d<=RG.until;d=addD(d,1))L.push({d,...(by[d]||{sp:0,imp:0,reach:0,clk:0,chat:0})});return L;}
+const med=a=>{const b=a.slice().sort((x,y)=>x-y),n=b.length;return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):0;};
+function findAnom(k){if(!REALON||(k!=='cpmsg'&&k!=='msg'))return[];const L=chDays();if(L.length<5)return[];
+ const cp=L.map(x=>x.chat?x.sp/x.chat:null),ch=L.map(x=>x.chat),mcp=med(cp.filter(v=>v!=null&&v>0)),mch=med(ch.filter(v=>v>0)),out=[];
+ L.forEach((x,i)=>{if(k==='cpmsg'){if(x.sp<=0)return;if(!x.chat){if(mcp&&x.sp>mcp*0.8)out.push({i,sev:9,v:null});return;}const r=cp[i]/mcp;if(mcp&&r>=1.3)out.push({i,sev:r,v:cp[i]});}
+  else{if(mch<3)return;const r=x.chat/mch;if(r<=0.65)out.push({i,sev:1/Math.max(r,0.05),v:x.chat});}});
+ return out.sort((a,b)=>b.sev-a.sev).slice(0,4).sort((a,b)=>a.i-b.i).map(o=>({...o,base:k==='cpmsg'?mcp:mch,L}));}
+function anomWhy(a,k){const L=a.L,bad=new Set(findAnom(k).map(o=>o.i)),N=L.filter((x,i)=>!bad.has(i)&&x.sp>0),x=L[a.i],S=(arr,f)=>arr.reduce((t,y)=>t+y[f],0);
+ const nb={sp:S(N,'sp')/(N.length||1),imp:S(N,'imp'),reach:S(N,'reach'),clk:S(N,'clk'),chat:S(N,'chat'),spt:S(N,'sp')};
+ const cpm0=nb.imp?nb.spt/nb.imp*1000:0,ctr0=nb.imp?nb.clk/nb.imp*100:0,c2c0=nb.clk?nb.chat/nb.clk*100:0,fq0=nb.reach?nb.imp/nb.reach:0;
+ const cpm=x.imp?x.sp/x.imp*1000:0,ctr=x.imp?x.clk/x.imp*100:0,c2c=x.clk?x.chat/x.clk*100:0,fq=x.reach?x.imp/x.reach:0;
+ const pc=(v,b)=>b?(v/b-1)*100:0,F=[];
+ const P=(t,w,ic)=>F.push({t,w,ic});
+ if(k==='cpmsg'||k==='msg'){
+  if(cpm0&&pc(cpm,cpm0)>=20)P('ค่าโฆษณาแพงขึ้น (CPM '+fm(cpm)+' ฿ จากปกติ '+fm(cpm0)+' ฿, +'+Math.round(pc(cpm,cpm0))+'%)',pc(cpm,cpm0),'tag');
+  if(ctr0&&pc(ctr,ctr0)<=-20)P('คนกดโฆษณาน้อยลง (CTR '+ctr.toFixed(2)+'% จากปกติ '+ctr0.toFixed(2)+'%) Creative อาจเริ่มล้าหรือไม่ตรงกลุ่ม',-pc(ctr,ctr0),'click');
+  if(c2c0&&x.clk>=5&&pc(c2c,c2c0)<=-25)P('คนกดแล้วไม่ทักแชท (กดแล้วทัก '+c2c.toFixed(1)+'% จากปกติ '+c2c0.toFixed(1)+'%) ลองดูข้อความต้อนรับ ข้อเสนอ หรือแอดมินตอบช้า',-pc(c2c,c2c0),'msg');
+  if(fq0&&fq>=fq0*1.25&&fq>=1.3)P('คนเห็นโฆษณาซ้ำมากขึ้น (ความถี่ '+fq.toFixed(2)+' จากปกติ '+fq0.toFixed(2)+') กลุ่มเป้าหมายเริ่มอิ่มตัว',pc(fq,fq0),'repeat');}
+ if(k==='cpmsg'&&nb.sp&&x.sp>=nb.sp*1.4)P('ใช้เงินวันนั้นสูงกว่าปกติ '+Math.round(pc(x.sp,nb.sp))+'% ('+fm(x.sp)+' ฿ จากเฉลี่ย '+fm(nb.sp)+' ฿) การเพิ่มงบเร็วทำให้ระบบต้องเรียนรู้ใหม่',pc(x.sp,nb.sp)/2,'wallet');
+ if(k==='msg'&&nb.sp&&x.sp<=nb.sp*0.7)P('ใช้เงินน้อยกว่าปกติ '+Math.round(-pc(x.sp,nb.sp))+'% ('+fm(x.sp)+' ฿ จากเฉลี่ย '+fm(nb.sp)+' ฿) แอดอาจถูกปิด งบหมด หรือการจ่ายเงินติดขัด แชทจึงลดตาม',-pc(x.sp,nb.sp)*1.2,'wallet');
+ const wd=new Date(x.d+'T00:00:00').getDay();if(wd===0||wd===6)P('ตรงกับวันหยุดสุดสัปดาห์ ('+['อาทิตย์','','','','','','เสาร์'][wd]+') คนทักน้อยกว่าวันธรรมดาได้',5,'clock');
+ /* campaigns behind it */
+ const camp=[];if(REAL.cdaily){const days=new Set(N.map(y=>y.d));(REAL.campaigns||[]).filter(c=>CTY==='all'||ctyOf(c)===CTY).forEach(c=>{const R=REAL.cdaily[c.id]||[],t=R.find(r=>r[0]===x.d),b=R.filter(r=>days.has(r[0]));if(!t&&!b.length)return;const bs=b.reduce((u,r)=>u+r[1],0)/(N.length||1),bc=b.reduce((u,r)=>u+r[5],0)/(N.length||1),ts=t?t[1]:0,tc=t?t[5]:0;
+  if(k==='cpmsg'){const ex=ts-tc*(a.base||0);if(ts>0&&ex>0)camp.push({c,ts,tc,bs,bc,sc:ex});}else{const dr=bc-tc;if(dr>0)camp.push({c,ts,tc,bs,bc,sc:dr});}});camp.sort((p,q)=>q.sc-p.sc);}
+ const CP=camp.slice(0,2).map(o=>'<li>'+I('target','s')+'<span><b>'+esc(o.c.n)+'</b> วันนั้นใช้ '+fm(o.ts)+' ฿ ได้แชท '+fm(o.tc)+(o.tc?' ('+fm(o.ts/o.tc)+' ฿/แชท)':'')+' · ปกติ '+fm(o.bs)+' ฿ ได้ '+o.bc.toFixed(o.bc<10?1:0)+' แชท/วัน'+(o.ts<o.bs*0.3&&k==='msg'?' <em class="an-tag">แคมเปญนี้แทบไม่ได้ใช้เงิน</em>':'')+'</span></li>');
+ F.sort((p,q)=>q.w-p.w);
+ return{F:F.slice(0,3),CP,x};}
+function renderAnom(){const el=$('chAn');if(!el)return;const A=findAnom(CM);if(!A.length){el.innerHTML=REALON&&(CM==='cpmsg'||CM==='msg')?'<div class="an-ok">'+I('check','s')+'<span>ช่วงนี้ไม่มีวันที่'+(CM==='cpmsg'?'ทุนต่อแชทแพงโดด':'แชทลดลงผิดปกติ')+'</span></div>':'';return;}
+ el.innerHTML='<div class="an-h">'+I('alert','s')+'<b>วันที่ดูผิดปกติ</b><small>'+(CM==='cpmsg'?'ทุนต่อแชทแพงกว่าปกติ (ค่ากลาง '+fm(A[0].base)+' ฿) ตั้งแต่ 30% ขึ้นไป':'แชทน้อยกว่าปกติ (ค่ากลาง '+fm(A[0].base)+' แชท/วัน) ตั้งแต่ 35% ขึ้นไป')+' · กดที่ ! บนกราฟเพื่อดูวันนั้น</small></div><div class="an-l">'+A.map(a=>{const W=anomWhy(a,CM),x=W.x,dl=+x.d.slice(8)+'/'+(+x.d.slice(5,7));
+  const head=CM==='cpmsg'?(a.v==null?'ใช้ '+fm(x.sp)+' ฿ แต่ไม่ได้แชทเลย':'ทุน/แชท <b>'+fm(a.v)+' ฿</b> แพงกว่าปกติ '+Math.round((a.v/a.base-1)*100)+'%'):'แชท <b>'+fm(a.v)+'</b> น้อยกว่าปกติ '+Math.round((1-a.v/a.base)*100)+'%';
+  return'<div class="an-c" data-ai="'+a.i+'"><div class="an-ct"><span class="an-d">'+dl+'</span><span>'+head+'</span></div><ul>'+(W.F.length?W.F.map(f=>'<li>'+I(f.ic,'s')+'<span>'+f.t+'</span></li>').join(''):'<li>'+I('bulb','s')+'<span>ตัวชี้วัดอื่นใกล้เคียงปกติ อาจเป็นความผันผวนรายวันเมื่อจำนวนแชทน้อย</span></li>')+W.CP.join('')+'</ul></div>';}).join('')+'</div>';}
 function setCM(k){CM=k;if(CL===k)CL='';renderKpis();renderChCtl();draw();}
 $('kpis').onclick=e=>{const b=e.target.closest('[data-m]');if(b){setCM(b.dataset.m);if(innerWidth<760)$('chart').scrollIntoView({behavior:'smooth',block:'center'});}};
 $('chM').onclick=e=>{const b=e.target.closest('[data-m]');if(b)setCM(b.dataset.m);};
