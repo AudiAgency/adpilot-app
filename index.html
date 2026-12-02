@@ -2695,6 +2695,21 @@ mark.hl.r{background:linear-gradient(transparent 42%,#ffc9cf 42%)}mark.hl.g{back
 .pfd-m span{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfd-m b{font-size:13.5px;font-weight:600;white-space:nowrap}
 .pfd-fn .fnl{font-size:12px}
 @media (max-width:640px){.pfd-gs{grid-template-columns:1fr}}
+/* R91 equal fix cards */
+.fx-g.fx-g2{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))!important;align-items:stretch!important;gap:12px}
+.fx-mc{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px;border-radius:20px;background:light-dark(#fbfaff,#2f2a55);box-shadow:inset 0 0 0 1px var(--line)}
+.fx-mt{position:relative;border-radius:12px;overflow:hidden;background:var(--sf);aspect-ratio:9/16;align-self:start}.fx-mt .pv-img{position:absolute;inset:0}.fx-mt .pv-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fx-mt .pv-play{transform:scale(.75)}.fx-mt small{font-size:10px;text-align:center;padding:4px}
+.fx-mi{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fx-mn{font-size:13px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.fx-ms{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-4px}
+.fx-mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.fx-mk>div{display:flex;flex-direction:column;padding:4px 8px;border-radius:9px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.fx-mk span{font-size:10.5px;color:var(--mut);white-space:nowrap}.fx-mk b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-mk .dn b{color:#c23b4e}.fx-mk .pu b{color:#b45309}.fx-mk .mu b{color:var(--mut);font-weight:500}
+.fx-mz{display:flex;flex-wrap:wrap;gap:4px}.fx-mz span{font-size:10.5px;font-weight:600;color:var(--c);background:var(--b);border-radius:999px;padding:1px 8px}
+.fx-ma{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border-radius:10px;background:var(--b);font-size:12px;line-height:1.45}.fx-ma span{flex:none;font-size:10.5px;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:1px 6px;margin-top:1px}.fx-ma b{font-weight:600;color:#1e1b4b}
+.fx-mf{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}.fx-mf small{font-size:11px}.fx-mf .btn{display:inline-flex;align-items:center;gap:4px}
+@media (max-width:560px){.fx-g.fx-g2{grid-template-columns:1fr!important}.fx-mc{grid-template-columns:84px minmax(0,1fr)}.fx-mk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4386,14 +4401,22 @@ function openFx(id){const F=fixData();if(!F)return;const x=F.L.find(y=>y.d.id===
  const B=F.B;m.querySelector('.fx-m-c').innerHTML='<div class="fx-bm"><b>ค่าเฉลี่ยบัญชี</b><span>ทุน/แชท <b>'+(B.cpc?fm(B.cpc)+' ฿':'-')+'</b></span><span>CTR <b>'+B.ctr.toFixed(2)+'%</b></span><span>กดแล้วทัก <b>'+B.c2c.toFixed(1)+'%</b></span>'+(B.hook?'<span>ดูเกิน 3 วิ <b>'+B.hook.toFixed(1)+'%</b></span>':'')+'</div>'+fxCard(x,B);
  const pb=m.querySelector('.fx-m-pdf');if(pb)pb.dataset.pdf1=id;m.hidden=false;document.body.classList.add('mopen');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;e.preventDefault();e.stopPropagation();openFx(b.dataset.fx);},true);
+/* R91 equal summary cards for paused MSG creatives; full guidance opens in the popup */
+function fxMini(x,B){const c=x.cr,u=c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||'',pu=PUR(x),dt=x.d.et?fdt(Date.parse(String(x.d.et).slice(0,10)+'T00:00:00')):'',top=x.iss[0],Z=[...new Set(x.iss.map(i=>i.z))];
+ const k=(l,v,cl)=>'<div'+(cl?' class="'+cl+'"':'')+'><span>'+l+'</span><b class="num">'+v+'</b></div>';
+ return'<article class="fx-mc" data-ad="'+esc(x.d.id||'')+'"><div class="fx-mt">'+pvImg(c.img,x.isV,u)+'</div><div class="fx-mi"><div class="fx-mn" title="'+esc(x.d.n)+'">'+esc(x.d.n)+'</div><small class="mut fx-ms" title="'+esc(x.as.n||'')+'">'+esc(x.as.n||'')+'</small>'+
+  '<div class="fx-mk">'+k('ใช้ไป',fm(x.sp)+' ฿')+k('แชท',fm(x.chat))+k('ทุน/แชท',x.cpc?fm(x.cpc)+' ฿':'ไม่มีแชท',x.cpc&&B.cpc&&x.cpc>B.cpc?'dn':x.chat?'':'dn')+k('ซื้อ',pu?pu+' ครั้ง':'ไม่มี',pu?'pu':'mu')+k('CTR',x.ctr.toFixed(2)+'%')+k(x.isV?'ดูเกิน 3 วิ':'รูปแบบ',x.isV?(x.hook!=null?x.hook.toFixed(1)+'%':'-'):'รูปภาพ')+'</div>'+
+  '<div class="fx-mz">'+Z.map(z=>'<span style="--c:'+FZ[z][0]+';--b:'+FZ[z][1]+'">'+FZN[z]+'</span>').join('')+'</div>'+
+  (top?'<div class="fx-ma" style="--c:'+FZ[top.z][0]+';--b:'+FZ[top.z][1]+'"><span>ทำก่อน</span><b>'+(top.a||top.x[0])+'</b></div>':'')+
+  '<div class="fx-mf"><small class="mut">'+(dt?'ปิด '+dt+' · ':'')+x.iss.length+' จุดที่ควรแก้</small><button type="button" class="btn sec sm" data-fx="'+esc(x.d.id||'')+'">ดูเพิ่ม'+I('arrow','s')+'</button></div></div></article>';}
 function renderFix(){const box=$('fixBox');if(!box)return;const F=fixData();if(!F){box.innerHTML='<p class="xs mut">ยังไม่มีข้อมูลจริง</p>';return;}
  $('fixRg').textContent='ข้อมูลช่วง '+rgTxt(REAL.range);$('fixN').textContent=F.bad.length?F.bad.length+' ชิ้น · ใช้ไปรวม '+fm(F.bad.reduce((t,x)=>t+x.sp,0))+' ฿':'';
  if(!F.bad.length){box.innerHTML='<p class="xs mut">ไม่มี Creative MSG ที่ปิดแล้วและได้แชทน้อยหรือทุนแพงในช่วงนี้</p>';return;}
  const cnt={};F.bad.forEach(x=>[...new Set(x.iss.map(i=>i.z))].forEach(z=>cnt[z]=(cnt[z]||0)+1));
  const B=F.B,url=c=>c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||'',PL=['3 วิ','25%','50%','75%','100%'];
  const head='<div class="fx-sum"><div class="fx-bm"><b>เทียบกับค่าเฉลี่ยแอด MSG ที่ได้แชท</b><span>ทุน/แชท <b>'+(B.cpc?fm(B.cpc)+' ฿':'-')+'</b></span><span>CTR <b>'+B.ctr.toFixed(2)+'%</b></span><span>กดแล้วทัก <b>'+B.c2c.toFixed(1)+'%</b></span>'+(B.hook?'<span>ดูเกิน 3 วิ <b>'+B.hook.toFixed(1)+'%</b></span>':'')+'</div><div class="fx-chips"><span class="mut xs">จุดที่ต้องแก้บ่อยสุด</span>'+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(z=>'<button class="fx-chip'+(FXF===z?' on':'')+'" data-fz="'+z+'" style="--c:'+FZ[z][0]+';--b:'+FZ[z][1]+'">'+FZN[z]+' <b>'+cnt[z]+'</b></button>').join('')+(FXF?'<button class="fx-chip clr" data-fz="">ดูทั้งหมด</button>':'')+'</div></div>';
- const cards=F.bad.filter(x=>(!FXF||x.iss.some(i=>i.z===FXF))&&fxQ(x)).map(x=>fxCard(x,B)).join('');
- box.innerHTML=head+'<div class="fx-g">'+(cards||'<p class="xs mut">ไม่พบรายการที่ตรงกับ "'+esc(PQ)+'"</p>')+'</div>';try{pdfCount();}catch(e){}}
+ const cards=F.bad.filter(x=>(!FXF||x.iss.some(i=>i.z===FXF))&&fxQ(x)).map(x=>fxMini(x,B)).join('');
+ box.innerHTML=head+'<div class="fx-g fx-g2">'+(cards||'<p class="xs mut">ไม่พบรายการที่ตรงกับ "'+esc(PQ)+'"</p>')+'</div>';try{pdfCount();}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fz]');if(!b||!b.closest('#fixBox'))return;FXF=FXF===b.dataset.fz?'':b.dataset.fz;renderFix();});
 (()=>{try{const F=fixData();const el=$('dtFixN');if(el)el.textContent=F&&F.bad.length?F.bad.length:'';}catch(e){}})();
 
