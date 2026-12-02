@@ -4035,14 +4035,14 @@ window.__adLife=async ids=>{if(!TOK)throw new Error('ยังไม่ได้
  if(bad)throw new Error('lifetime fetch failed');return L;};
 /* R132 Page posts for the creative picker: pages linked to the ad account, read with page tokens (asks pages_show_list + pages_read_engagement on a click) */
 window.__askPagePerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement',auth_type:'rerequest'});});
-window.__fetchPagePosts=async(acc,force)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-pp2-'+acc;
+window.__fetchPagePosts=async(acc,force,pids)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc=String(acc||'').replace(/^act_/,'');acc=acc&&acc!=='__all'?'act_'+acc:'';pids=(Array.isArray(pids)?pids:[]).filter(Boolean);const K='ap-pp3-'+(pids.length?pids.join('.'):acc);
  if(!force){try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<3600e3)return c.d;}catch(e){}}
  const P=await G('me/permissions',{}).catch(()=>[]);const ok=n=>(Array.isArray(P)?P:[]).some(x=>x.permission===n&&x.status==='granted');
  if(!ok('pages_show_list')||!ok('pages_read_engagement')){const e=new Error('ต้องอนุญาตอ่านโพสต์หน้าเพจ');e.code='perm';throw e;}
  /* R161 only the page(s) this ad account actually advertises: page ids from its ads' story ids, ranked by use; promote_pages only as a fallback */
- const [AD,AC]=await Promise.all([F(GR+acc+'/ads?'+new URLSearchParams({fields:'creative{effective_object_story_id,object_story_id}',limit:300,access_token:TOK})).catch(()=>({})),G('me/accounts',{fields:'id,name,access_token',limit:100})]);
+ const [AD,AC]=await Promise.all([pids.length||!acc?Promise.resolve({}):F(GR+acc+'/ads?'+new URLSearchParams({fields:'creative{effective_object_story_id,object_story_id}',limit:100,access_token:TOK})).catch(()=>({})),G('me/accounts',{fields:'id,name,access_token',limit:100})]);
  const cnt={};((AD&&AD.data)||[]).forEach(x=>{const c=x.creative||{},so=String(c.effective_object_story_id||c.object_story_id||'');const pid=so.split('_')[0];if(pid&&so.includes('_'))cnt[pid]=(cnt[pid]||0)+1;});
- let want=Object.keys(cnt);if(!want.length){const PG=await G(acc+'/promote_pages',{fields:'id,name',limit:50}).catch(()=>[]);want=(Array.isArray(PG)?PG:[]).map(x=>x.id);}
+ pids.forEach((x,i)=>{cnt[x]=(cnt[x]||0)+1000-i;});let want=Object.keys(cnt);if(!want.length&&acc){const PG=await G(acc+'/promote_pages',{fields:'id,name',limit:50}).catch(()=>[]);want=(Array.isArray(PG)?PG:[]).map(x=>x.id);}
  if(!want.length)throw new Error('ยังหาเพจของบัญชีโฆษณานี้ไม่เจอ (บัญชีนี้ยังไม่มีแอดที่ใช้โพสต์จากเพจ)');
  const W=new Set(want);let pages=(Array.isArray(AC)?AC:[]).filter(x=>x.access_token&&W.has(x.id)).sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0));
  if(!pages.length)throw new Error('เพจของบัญชีโฆษณานี้ไม่ได้อยู่ในเพจที่บัญชี Facebook นี้ดูแล ให้ผู้ดูแลเพจเพิ่มสิทธิ์ แล้วกดดึงใหม่');
@@ -6273,7 +6273,7 @@ function ppHead(){const live=typeof window.__fetchPagePosts==='function';
 function ppCard(c){const on=S.crs.includes(c.id),n=ppUsed(c.ps);
  return'<button class="cr pp '+(on?'on':'')+'" data-id="'+c.id+'">'+thumb(c)+'<div class="bd"><div class="nm" title="'+esc(c.full||'')+'">'+esc(c.n)+'</div><div class="ms"><span>โพสต์ <b>'+esc(c.ct||'-')+'</b></span><span>'+(n?'เคยขึ้นแอด <b class="num">'+n+'</b> ตัว':'<b>ยังไม่เคยขึ้นแอด</b>')+'</span></div>'+(on?'<span class="cr-sel">'+I('check','s')+'เลือกแล้ว<em>'+I('x','s')+'เอาออก</em></span>':'')+(c.lk?'<a class="pp-lk" href="'+esc(c.lk)+'" target="_blank" rel="noopener">'+I('ext','s')+'ดูโพสต์</a>':'')+'</div></button>';}
 async function ppLoad(force){if(typeof window.__fetchPagePosts!=='function')return;PPST={st:'load',err:''};try{renderCr();}catch(e){}
- try{const L=await window.__fetchPagePosts(histAct(),force);PPL.forEach(c=>{const i=CR.indexOf(c);if(i>=0)CR.splice(i,1);});PPL.length=0;
+ try{const PC={};(REAL.ads||[]).forEach(d=>{const so=String((d.cr||{}).s||'');if(so.includes('_')){const k=so.split('_')[0];PC[k]=(PC[k]||0)+(+d.sp||1);}});const L=await window.__fetchPagePosts(histAct()||histAct((REAL.ads||[])[0]),force,Object.keys(PC).sort((a,b)=>PC[b]-PC[a]));PPL.forEach(c=>{const i=CR.indexOf(c);if(i>=0)CR.splice(i,1);});PPL.length=0;
   L.forEach((x,i)=>{const t=String(x.msg||'').replace(/\s+/g,' ').trim();PPL.push({id:'PP'+String(i+1).padStart(2,'0'),pp:1,real:1,n:t?t.slice(0,70)+(t.length>70?'…':''):'(โพสต์ไม่มีข้อความ)',full:t,f:x.t==='VIDEO'?'Video':x.t==='ALBUM'?'Carousel':'Image',img:x.img||'',ps:x.id,lk:x.lk||'',ct:x.ct?fmtD(x.ct):'',pgn:x.pgn||'',v:x.v||'',ib:0,pur:0,sp:0,cpc:null,ctr:0,roas:0,h:0,hk:null,hd:null,on:0});});
   PPL.forEach(c=>CR.push(c));S.crs=S.crs.filter(id=>!/^PP/.test(id)||PPL.some(c=>c.id===id));PPST={st:'ok',err:''};}
  catch(e){PPST=e&&e.code==='perm'?{st:'perm',err:''}:{st:'err',err:(e&&e.message)||'ไม่ทราบสาเหตุ'};}
