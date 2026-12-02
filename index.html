@@ -4035,13 +4035,17 @@ window.__adLife=async ids=>{if(!TOK)throw new Error('ยังไม่ได้
  if(bad)throw new Error('lifetime fetch failed');return L;};
 /* R132 Page posts for the creative picker: pages linked to the ad account, read with page tokens (asks pages_show_list + pages_read_engagement on a click) */
 window.__askPagePerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement',auth_type:'rerequest'});});
-window.__fetchPagePosts=async(acc,force)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-pp-'+acc;
+window.__fetchPagePosts=async(acc,force)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-pp2-'+acc;
  if(!force){try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<3600e3)return c.d;}catch(e){}}
  const P=await G('me/permissions',{}).catch(()=>[]);const ok=n=>(Array.isArray(P)?P:[]).some(x=>x.permission===n&&x.status==='granted');
  if(!ok('pages_show_list')||!ok('pages_read_engagement')){const e=new Error('ต้องอนุญาตอ่านโพสต์หน้าเพจ');e.code='perm';throw e;}
- const [PG,AC]=await Promise.all([G(acc+'/promote_pages',{fields:'id,name',limit:50}).catch(()=>[]),G('me/accounts',{fields:'id,name,access_token',limit:100})]);
- const want=new Set((Array.isArray(PG)?PG:[]).map(x=>x.id));let pages=(Array.isArray(AC)?AC:[]).filter(x=>x.access_token&&(!want.size||want.has(x.id)));
- if(!pages.length)throw new Error('ไม่พบเพจที่คุณดูแลซึ่งผูกกับบัญชีโฆษณานี้');
+ /* R161 only the page(s) this ad account actually advertises: page ids from its ads' story ids, ranked by use; promote_pages only as a fallback */
+ const [AD,AC]=await Promise.all([F(GR+acc+'/ads?'+new URLSearchParams({fields:'creative{effective_object_story_id,object_story_id}',limit:300,access_token:TOK})).catch(()=>({})),G('me/accounts',{fields:'id,name,access_token',limit:100})]);
+ const cnt={};((AD&&AD.data)||[]).forEach(x=>{const c=x.creative||{},so=String(c.effective_object_story_id||c.object_story_id||'');const pid=so.split('_')[0];if(pid&&so.includes('_'))cnt[pid]=(cnt[pid]||0)+1;});
+ let want=Object.keys(cnt);if(!want.length){const PG=await G(acc+'/promote_pages',{fields:'id,name',limit:50}).catch(()=>[]);want=(Array.isArray(PG)?PG:[]).map(x=>x.id);}
+ if(!want.length)throw new Error('ยังหาเพจของบัญชีโฆษณานี้ไม่เจอ (บัญชีนี้ยังไม่มีแอดที่ใช้โพสต์จากเพจ)');
+ const W=new Set(want);let pages=(Array.isArray(AC)?AC:[]).filter(x=>x.access_token&&W.has(x.id)).sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0));
+ if(!pages.length)throw new Error('เพจของบัญชีโฆษณานี้ไม่ได้อยู่ในเพจที่บัญชี Facebook นี้ดูแล ให้ผู้ดูแลเพจเพิ่มสิทธิ์ แล้วกดดึงใหม่');
  const out=[];for(const pg of pages.slice(0,5)){const j=await F(GR+pg.id+'/published_posts?'+new URLSearchParams({fields:'id,message,full_picture,created_time,permalink_url,attachments{media_type,target{id}}',limit:40,access_token:pg.access_token}));
   if(j.error)throw new Error(j.error.message);(j.data||[]).forEach(x=>{const at=(x.attachments&&x.attachments.data&&x.attachments.data[0])||{};const mt=String(at.media_type||'').toUpperCase();out.push({id:x.id,pg:pg.id,pgn:pg.name,msg:x.message||'',img:x.full_picture||'',ct:x.created_time||'',lk:x.permalink_url||'',t:mt==='VIDEO'?'VIDEO':mt==='ALBUM'?'ALBUM':'IMAGE',v:mt==='VIDEO'&&at.target?at.target.id:''});});}
  out.sort((a,b)=>String(b.ct).localeCompare(String(a.ct)));try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:out}));}catch(e){}return out;};
