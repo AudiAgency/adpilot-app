@@ -3382,6 +3382,21 @@ a.logo:hover{transform:scale(1.03)}
 .fx-rtc .fx-alh{align-self:stretch}
 @media(max-width:1100px){.fx-alc,.fx-rtc{grid-template-columns:1fr}}
 .fx-alp1 .tm{display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:var(--t);background:#fff;border:1px solid color-mix(in srgb,var(--t) 55%,transparent);border-radius:999px;padding:1px 9px;line-height:1.5;vertical-align:1px;white-space:nowrap}
+
+/* R153 audience tab balance: gender/age | location side by side, who-buys full width; compact location */
+.dgrid[data-t="aud"]{align-items:stretch}
+.dgrid[data-t="aud"] .drg{grid-column:auto}
+.dgrid[data-t="aud"] .dwho{grid-column:1/-1}
+.dgrid[data-t="aud"] .lm-w{grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:16px;margin-top:6px}
+.dgrid[data-t="aud"] .lm-mw{padding:8px;border-radius:14px}
+.dgrid[data-t="aud"] .lm-map{max-height:300px}
+.dgrid[data-t="aud"] .lm-side h4{font-size:12.5px;margin-bottom:4px}
+.dgrid[data-t="aud"] .lm-top{gap:1px}
+.dgrid[data-t="aud"] .lm-top li{grid-template-columns:20px minmax(0,1.4fr) minmax(40px,.8fr) auto;gap:8px;padding:4px 8px;border-radius:10px}
+.dgrid[data-t="aud"] .lm-i{width:20px;height:20px;font-size:10.5px}
+.dgrid[data-t="aud"] .lm-n b{font-size:12.5px}.dgrid[data-t="aud"] .lm-n small{font-size:10.5px}
+.dgrid[data-t="aud"] .lm-b{height:6px}.dgrid[data-t="aud"] .lm-v{font-size:12.5px;min-width:44px}
+@media(max-width:1100px){.dgrid[data-t="aud"]{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
