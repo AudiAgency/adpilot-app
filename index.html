@@ -3840,12 +3840,17 @@ const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 /* R129 whole-account ad history (any date): which posts were already tried in which ad sets, with lifetime results. Cached 6 h, browser only */
 window.__HIST=window.__HIST||{};
-window.__fetchHist=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-hist2-'+acc;
+window.__fetchHist=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-hist3-'+acc;
  try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<6*3600e3){window.__HIST[acc]=c.d;return c.d;}}catch(e){}
- const [A,I]=await Promise.all([G(acc+'/ads',{fields:'id,name,adset_id,adset{name},effective_status,created_time,updated_time,creative{effective_object_story_id,object_story_id,video_id}',limit:400}),G(acc+'/insights',{level:'ad',date_preset:'maximum',fields:'ad_id,spend,actions',limit:500}).catch(()=>[])]);
+ const [A,I]=await Promise.all([G(acc+'/ads',{fields:'id,name,adset_id,adset{name},effective_status,created_time,updated_time,creative{effective_object_story_id,object_story_id,video_id}',limit:400}),G(acc+'/insights',{level:'ad',date_preset:'maximum',fields:'ad_id,spend,actions',limit:500}).catch(()=>null)]);const NOI=!Array.isArray(I);
  const M={};(Array.isArray(I)?I:[]).forEach(r=>{M[r.ad_id]=[num(r.spend),act(r.actions,'onsite_conversion.messaging_conversation_started_7d')];});
- const d=(Array.isArray(A)?A:[]).map(x=>{const cr=x.creative||{},KS=[],so=cr.effective_object_story_id||cr.object_story_id||'';if(so){KS.push('s:'+so);const q=String(so).split('_')[1];if(q)KS.push('p:'+q);}const nm=String(x.name||'').match(/id\.?\s*(\d{10,})/i);if(nm)KS.push('p:'+nm[1]);if(cr.video_id)KS.push('v:'+cr.video_id);const k=[...new Set(KS)].join('|');const r=M[x.id]||[0,0];return[x.id,k,x.adset_id||'',(x.adset&&x.adset.name)||'',x.effective_status==='ACTIVE'?1:0,(x.created_time||'').slice(0,10),x.effective_status==='ACTIVE'?'':(x.updated_time||'').slice(0,10),Math.round(r[0]),r[1]];}).filter(r=>r[1]);
+ const d=(Array.isArray(A)?A:[]).map(x=>{const cr=x.creative||{},KS=[],so=cr.effective_object_story_id||cr.object_story_id||'';if(so){KS.push('s:'+so);const q=String(so).split('_')[1];if(q)KS.push('p:'+q);}const nm=String(x.name||'').match(/id\.?\s*(\d{10,})/i);if(nm)KS.push('p:'+nm[1]);if(cr.video_id)KS.push('v:'+cr.video_id);const k=[...new Set(KS)].join('|');const r=M[x.id]||(NOI?[-1,-1]:[0,0]);return[x.id,k,x.adset_id||'',(x.adset&&x.adset.name)||'',x.effective_status==='ACTIVE'?1:0,(x.created_time||'').slice(0,10),x.effective_status==='ACTIVE'?'':(x.updated_time||'').slice(0,10),r[0]<0?-1:Math.round(r[0]),r[1]];}).filter(r=>r[1]);
  window.__HIST[acc]=d;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){try{localStorage.removeItem(K);}catch(_){}}return d;};
+/* R148 lifetime spend + chats for given ad ids (any date), 50 per call */
+window.__LIFE=window.__LIFE||{};
+window.__adLife=async ids=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');const L=window.__LIFE;let bad=0;
+ for(let i=0;i<ids.length;i+=50){const c=ids.slice(i,i+50);try{const j=await G('',{ids:c.join(','),fields:'insights.date_preset(maximum){spend,actions}'});c.forEach(id=>{const r=((j[id]||{}).insights||{}).data;const x=Array.isArray(r)&&r[0];L[id]=x?[Math.round(num(x.spend)),act(x.actions,'onsite_conversion.messaging_conversation_started_7d')]:[0,0];});}catch(e){bad++;}}
+ if(bad)throw new Error('lifetime fetch failed');return L;};
 /* R132 Page posts for the creative picker: pages linked to the ad account, read with page tokens (asks pages_show_list + pages_read_engagement on a click) */
 window.__askPagePerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement',auth_type:'rerequest'});});
 window.__fetchPagePosts=async(acc,force)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-pp-'+acc;
@@ -5106,14 +5111,22 @@ function adKeys(d){const c=(d&&d.cr)||{},K=[];if(c.s){K.push('s:'+c.s);const q=S
 function keyHit(K,k){if(!k)return false;return String(k).split('|').some(x=>K.includes(x));}
 function sibAll(x,KM){const o=new Set();(x.ks||(x.k?[x.k]:[])).forEach(k=>(KM[k]||[]).forEach(y=>o.add(y)));return[...o];}
 function adKey(d){const c=(d&&d.cr)||{};if(c.s)return's:'+c.s;const m=String((d&&d.n)||'').match(/id\.?\s*(\d{10,})/i);if(m)return'p:'+m[1];if(c.v)return'v:'+c.v;return'';}
+/* R148 judge "tried" on each ad's lifetime results (history rows, else per-ad lifetime fetch), never on the selected range */
+let LIFEQ=new Set(),LIFET=0;
+function lifeKick(ids){if(typeof window.__adLife!=='function')return;const L=window.__LIFE=window.__LIFE||{},P=window.__LIFEP=window.__LIFEP||{};ids.forEach(i=>{if(!L[i]&&!P[i])LIFEQ.add(i);});if(!LIFEQ.size||LIFET)return;
+ LIFET=setTimeout(()=>{const q=[...LIFEQ];LIFEQ.clear();LIFET=0;q.forEach(i=>P[i]=1);window.__adLife(q).then(()=>{try{renderFix();}catch(e){}}).catch(()=>{q.forEach(i=>P[i]=2);try{renderFix();}catch(e){}});},250);}
 function triedFor(d){if(!d||!d.id)return null;const K=adKeys(d);if(!K.length)return null;const a=histAct(d),H=(window.__HIST||{})[a];const R=[];
- if(H){H.forEach(r=>{if(r[0]!==d.id&&r[2]!==d.aid&&keyHit(K,r[1]))R.push({as:r[2],n:r[3],sp:r[7],chat:r[8],on:r[4],et:r[6]||r[5]});});}
- else{(REAL.ads||[]).forEach(y=>{if(y.id!==d.id&&y.aid!==d.aid&&adKeys(y).some(x=>K.includes(x))){const as=(REAL.adsets||[]).find(z=>z.id===y.aid)||{};R.push({as:y.aid,n:as.n||'',sp:y.sp||0,chat:y.chat||0,on:y.st==='ACTIVE'?1:0,et:y.et||''});}});}
- if(!R.length)return null;const sets={};R.forEach(r=>{const o=sets[r.as]||(sets[r.as]={n:r.n,sp:0,chat:0,et:''});o.sp+=r.sp;o.chat+=r.chat;if((r.et||'')>o.et)o.et=r.et||'';});const L=Object.values(sets),sp=L.reduce((t,o)=>t+o.sp,0),chat=L.reduce((t,o)=>t+o.chat,0);
- return{n:L.length,sets:L.sort((a,b)=>b.sp-a.sp),sp,chat,cpc:chat?sp/chat:null,full:!!H};}
-function histKick(after){const a=histAct((REAL.ads||[])[0]);if(!a||typeof window.__fetchHist!=='function')return;const P=window.__HISTP=window.__HISTP||{};if(P[a]||(window.__HIST||{})[a])return;P[a]=1;window.__fetchHist(a).then(()=>{try{after&&after();}catch(e){}}).catch(()=>{P[a]=2;try{after&&after();}catch(e){}});}
-function triedTag(t,B){if(!t)return'';const good=t.cpc!=null&&B&&B.cpc&&t.cpc<=B.cpc*1.1;const bad=!good&&(t.chat===0||t.cpc!=null&&B&&B.cpc&&t.cpc>B.cpc*1.3);
- return'<div class="fx-tr '+(good?'good':bad?'bad':'mid')+'"><b>'+(good?'เคยดีใน Ad set อื่น':bad?'เคยลองแล้ว ผลไม่ดี':'เคยลองใน Ad set อื่นแล้ว')+'</b><span>'+t.n+' Ad set · ใช้ '+fm(t.sp)+' ฿ · แชท '+fm(t.chat)+(t.cpc?' · '+fm(t.cpc)+' ฿/แชท':'')+(t.full?' (ตลอดอายุ)':' (ช่วงที่เลือก)')+'</span><small>'+t.sets.slice(0,2).map(o=>esc(o.n)+(o.et?' · ถึง '+o.et.slice(8,10)+'/'+o.et.slice(5,7):'')).join('<br>')+(t.sets.length>2?'<br>+'+(t.sets.length-2)+' Ad set':'')+'</small></div>';}
+ if(H){H.forEach(r=>{if(r[0]!==d.id&&r[2]!==d.aid&&keyHit(K,r[1]))R.push({id:r[0],as:r[2],n:r[3],sp:Math.max(0,r[7]),chat:Math.max(0,r[8]),on:r[4],et:r[6]||r[5],lt:r[7]>=0});});}
+ else{(REAL.ads||[]).forEach(y=>{if(y.id!==d.id&&y.aid!==d.aid&&adKeys(y).some(x=>K.includes(x))){const as=(REAL.adsets||[]).find(z=>z.id===y.aid)||{};R.push({id:y.id,as:y.aid,n:as.n||'',sp:y.sp||0,chat:y.chat||0,on:y.st==='ACTIVE'?1:0,et:y.et||'',lt:false});}});}
+ if(!R.length)return null;const LF=window.__LIFE||{},LP=window.__LIFEP||{},need=[];
+ R.forEach(r=>{const l=LF[r.id];if(l){r.sp=l[0];r.chat=l[1];r.lt=true;}else if(!r.lt){need.push(r.id);if(H){const y=(REAL.ads||[]).find(z=>z.id===r.id);if(y){r.sp=y.sp||0;r.chat=y.chat||0;}}}});
+ if(need.length)lifeKick(need);const wait=need.some(i=>LP[i]!==2)&&typeof window.__adLife==='function';
+ const sets={};R.forEach(r=>{const o=sets[r.as]||(sets[r.as]={n:r.n,sp:0,chat:0,et:''});o.sp+=r.sp;o.chat+=r.chat;if((r.et||'')>o.et)o.et=r.et||'';});const L=Object.values(sets),sp=L.reduce((t,o)=>t+o.sp,0),chat=L.reduce((t,o)=>t+o.chat,0);
+ return{n:L.length,sets:L.sort((a,b)=>b.sp-a.sp),sp,chat,cpc:chat?sp/chat:null,full:!need.length,wait};}
+function histKick(after){if(typeof window.__fetchHist!=='function')return;const P=window.__HISTP=window.__HISTP||{};const A=[...new Set((REAL.ads||[]).map(histAct).filter(Boolean))];
+ A.forEach(a=>{if(P[a]||(window.__HIST||{})[a])return;P[a]=1;window.__fetchHist(a).then(()=>{try{after&&after();}catch(e){}}).catch(()=>{P[a]=2;try{after&&after();}catch(e){}});});}
+function triedTag(t,B){if(!t)return'';const good=!t.wait&&t.cpc!=null&&B&&B.cpc&&t.cpc<=B.cpc*1.1;const bad=!t.wait&&!good&&(t.chat===0||t.cpc!=null&&B&&B.cpc&&t.cpc>B.cpc*1.3);
+ return'<div class="fx-tr '+(good?'good':bad?'bad':'mid')+'"><b>'+(good?'เคยดีใน Ad set อื่น':bad?'เคยลองแล้ว ผลไม่ดี':'เคยลองใน Ad set อื่นแล้ว')+'</b><span>'+t.n+' Ad set · ใช้ '+fm(t.sp)+' ฿ · แชท '+fm(t.chat)+(t.cpc?' · '+fm(t.cpc)+' ฿/แชท':'')+(t.full?' (ตลอดอายุ)':t.wait?' (กำลังโหลดผลตลอดอายุ...)':' (ช่วงที่เลือก · โหลดผลตลอดอายุไม่สำเร็จ)')+'</span><small>'+t.sets.slice(0,2).map(o=>esc(o.n)+(o.et?' · ถึง '+o.et.slice(8,10)+'/'+o.et.slice(5,7):'')).join('<br>')+(t.sets.length>2?'<br>+'+(t.sets.length-2)+' Ad set':'')+'</small></div>';}
 /* R43 creative fix analysis: paused MSG ads with few/expensive chats */
 function fixData(){if(!REALON||!REAL.ads)return null;const S={},C={};(REAL.adsets||[]).forEach(a=>S[a.id]=a);(REAL.campaigns||[]).forEach(c=>C[c.id]=c);
  const ty=c=>c.rt==='tp'||/\bTP\b|THRUPLAY/i.test(c.n||'')?'tp':/\bAWN\b|AWARE|REACH/i.test(c.n||'')?'aware':/\bLD\b|LEAD/i.test(c.n||'')?'leads':'msg';
