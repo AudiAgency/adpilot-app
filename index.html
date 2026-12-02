@@ -621,8 +621,8 @@ html{background:var(--pg)}
 .lg-other{display:flex;gap:8px;margin-top:10px}
 .lg-other .inp{flex:1}
 .lg-err{display:flex;gap:8px;align-items:flex-start;background:var(--bad-s);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
-.lo{border:0;background:transparent;color:#9fb0cc;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none}
-.lo:hover{background:rgba(255,255,255,.08);color:#fff}
+button.lo{border:0;background:transparent;color:#9fb0cc;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none}
+button.lo:hover{background:rgba(255,255,255,.08);color:#fff}
 .sb .acct2 #uRole{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .actsw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px;background:var(--bg);max-width:min(340px,52vw)}
 .actsw select{border:0;background:transparent;font-size:13px;font-weight:500;min-width:0;max-width:100%;padding:4px 2px;cursor:pointer}
@@ -2825,6 +2825,9 @@ button.ap-it{cursor:pointer}button.ap-it:hover{background:var(--sf)}
 .gm-nt{margin:6px 0 12px;font-size:11px;color:var(--mut);line-height:1.55}
 @media(max-width:640px){.gm-st{grid-template-columns:1fr}}
 .fx-gseg{margin:0 0 10px}
+/* R105 wider Creative fix popup */
+#fxM .fx-m-bx{width:min(1320px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+#fxM .fx-rtw .fx-rc{align-items:center;text-align:center}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4520,7 +4523,7 @@ const hlT=t=>String(t).replace(HLR,(m,a,b,c,d)=>'<mark class="hl '+(a?'r':b?'g':
 const FZ={img:['#c2569b','#fdebf5'],sib:['#1e1b4b','#e7e3ff'],v0:['#c23b4e','#fde8ea'],vm:['#a8651a','#fff2df'],cap:['#5b3fd6','#efebff'],ib:['#2a6fa8','#e5f1fb'],fmt:['#1f8a5b','#e3f6ec'],data:['#6b6890','#eeedf3'],gen:['#6b6890','#eeedf3']};
 const FZN={img:'ภาพนิ่ง',sib:'ยังเปิดอยู่ใน Ad set อื่น',v0:'วิดีโอ 3 วิแรก',vm:'วิดีโอช่วงกลาง/ท้าย',cap:'แคปชั่น',ib:'หลังกดไม่ทัก',fmt:'รูปแบบ',data:'ข้อมูลน้อย',gen:'ข้อเสนอ/กลุ่มเป้าหมาย'};let FXF='',FXG='all';
 function fxCurve(x,B,pd){if(!x.ret)return'';/* R84 pro retention chart: smooth line, gradient area, value pills, worst-drop band */
- const O=fxPts(x),nar=!pd&&innerWidth<640,W=nar?360:600,H=nar?214:232,L=nar?32:40,R=nar?16:20,T=34,Bt=40,pw=W-L-R,ph=H-T-Bt,uid='fg'+(fxCurve.n=(fxCurve.n||0)+1);
+ const O=fxPts(x),nar=!pd&&innerWidth<640,W=nar?360:(!pd&&window.__fxW||600),H=nar?214:232,L=nar?32:40,R=nar?16:20,T=34,Bt=40,pw=W-L-R,ph=H-T-Bt,uid='fg'+(fxCurve.n=(fxCurve.n||0)+1);
  const pts=[{lab:'เริ่ม',v:1,b:1,n:x.vp}].concat(O.map(o=>({lab:x.vl?(o.i===0?'3 วิ':o.sec+' วิ'):o.lab,v:x.ret[o.i],b:B.ret?B.ret[o.i]:null,n:Math.round(x.ret[o.i]*x.vp)})));
  const X=i=>L+i/(pts.length-1)*pw,Y=v=>T+(1-Math.max(0,Math.min(1,v)))*ph,f1=v=>v.toFixed(1);
  const mono=Q=>{const n=Q.length,d=[],m=[];if(n<2)return'';for(let i=0;i<n-1;i++)d.push((Q[i+1][1]-Q[i][1])/(Q[i+1][0]-Q[i][0]));m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
@@ -4563,7 +4566,7 @@ function openFx(id){const F=fixData();if(!F)return;const x=F.L.find(y=>y.d.id===
  if(!x.iss){x.sib=(x.k&&F.KM[x.k]||[]).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.iss=fixIssues(x,F.B);}
  let m=document.getElementById('fxM');if(!m){m=document.createElement('div');m.id='fxM';m.className='fx-m-ov';m.innerHTML='<div class="fx-m-bx" role="dialog" aria-modal="true"><header><div><b>แนวทางปรับ Creative</b><small>เทียบกับค่าเฉลี่ยแอด MSG ที่ได้แชทในบัญชีนี้</small></div><button type="button" class="pdf-btn sm fx-m-pdf" data-pdf1="">'+I('dl','s')+'PDF ตัวนี้</button><button type="button" class="fx-m-x" aria-label="ปิด">'+I('x')+'</button></header><div class="fx-m-c"></div></div>';document.body.appendChild(m);
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.fx-m-x')){m.hidden=true;document.body.classList.remove('mopen');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('mopen');}});}
- const B=F.B;m.querySelector('.fx-m-c').innerHTML='<div class="fx-bm"><b>ค่าเฉลี่ยบัญชี</b><span>ทุน/แชท <b>'+(B.cpc?fm(B.cpc)+' ฿':'-')+'</b></span><span>CTR <b>'+B.ctr.toFixed(2)+'%</b></span><span>กดแล้วทัก <b>'+B.c2c.toFixed(1)+'%</b></span>'+(B.hook?'<span>ดูเกิน 3 วิ <b>'+B.hook.toFixed(1)+'%</b></span>':'')+'</div>'+fxCard(x,B);
+ const B=F.B;m.querySelector('.fx-m-c').innerHTML='<div class="fx-bm"><b>ค่าเฉลี่ยบัญชี</b><span>ทุน/แชท <b>'+(B.cpc?fm(B.cpc)+' ฿':'-')+'</b></span><span>CTR <b>'+B.ctr.toFixed(2)+'%</b></span><span>กดแล้วทัก <b>'+B.c2c.toFixed(1)+'%</b></span>'+(B.hook?'<span>ดูเกิน 3 วิ <b>'+B.hook.toFixed(1)+'%</b></span>':'')+'</div>'+(()=>{window.__fxW=innerWidth>=1100?Math.min(1000,Math.round((Math.min(1320,innerWidth-32)-180)*0.85)):0;try{return fxCard(x,B);}finally{window.__fxW=0;}})();
  const pb=m.querySelector('.fx-m-pdf');if(pb)pb.dataset.pdf1=id;m.hidden=false;document.body.classList.add('mopen');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;e.preventDefault();e.stopPropagation();openFx(b.dataset.fx);},true);
 /* R91 equal summary cards for paused MSG creatives; full guidance opens in the popup */
