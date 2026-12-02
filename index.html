@@ -2986,6 +2986,9 @@ html[data-theme=dark] .fx-rb i.eq{background:rgba(255,255,255,.08)!important;col
 #perf:has(thead th:nth-child(14)) td.pfn b{width:0;min-width:100%}
 @media(max-width:1600px){#perf:has(thead th:nth-child(14)):has(th.pcr-h) th.n,#perf:has(thead th:nth-child(14)):has(th.pcr-h) td.n{padding-left:3px!important;padding-right:3px!important}#perf:has(thead th:nth-child(14)):has(th.pcr-h) thead th.n{min-width:46px}}
 @media(max-width:1600px){#perf:has(thead th:nth-child(14)):has(th.pcr-h) td.pfn,#perf:has(thead th:nth-child(14)):has(th.pcr-h) th.pfn-h{width:clamp(140px,10vw,180px)!important;min-width:clamp(140px,10vw,180px)!important}}
+/* R118 closed-ads split on Performance */
+.psib-f .pd-seg button{padding:6px 11px}
+.pd-d2{background:#6c4df6}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3296,6 +3299,7 @@ html[data-theme=dark] .fx-rb i.eq{background:rgba(255,255,255,.08)!important;col
   <div class="pf-bar">
     <div class="fg"><span class="fl">ประเภทแคมเปญ</span><div class="seg typ" id="ptype"></div></div><div class="fg tgt-f"><span class="fl" title="AI ใช้ตัวเลขนี้ตัดสินว่าทุนต่อแชทแพงหรือถูก ถ้าเว้นว่าง จะใช้ค่าเฉลี่ยทุนต่อแชทของทั้งบัญชีในช่วงที่เลือก">เป้าทุน/แชท</span><label class="tgt-in"><input type="number" min="1" step="1" id="tgtChat" class="inp" placeholder="เฉลี่ยบัญชี"><span>฿</span></label></div>
     <div class="fg"><span class="fl">สถานะ</span><div class="seg pst" id="pst"></div></div>
+    <div class="fg psib-f" id="psibF" hidden><span class="fl">ตัวที่ปิดแล้ว</span><div class="pd-seg psib" id="psib"></div></div>
     <div class="fg"><span class="fl" title="สีเขียว/แดงของตัวเลข เทียบกับค่าเฉลี่ยของกลุ่มนี้ (แคมเปญประเภทเดียวกัน)">เทียบค่าเฉลี่ยกับ</span><div class="seg pcmp" id="pcmp"></div></div>
     <div class="fg" hidden><span class="fl">มุมมอง</span><div class="seg" id="pfView"><button data-pv="tree"><svg class="vi s"><use href="#i-layers"/></svg>โครงสร้าง</button><button data-pv="card"><svg class="vi s"><use href="#i-layout"/></svg>การ์ด</button><button data-pv="table"><svg class="vi s"><use href="#i-rule"/></svg>ตาราง</button></div></div>
     <div class="fg pf-qf"><span class="fl">ค้นหา</span><label class="pf-q"><svg class="vi s"><use href="#i-search"/></svg><input id="pfQ" type="search" autocomplete="off" placeholder="ชื่อ หรือ ID · กด Enter เพื่อค้นหลายคำ" aria-label="ค้นหาชื่อหรือ ID"><button type="button" class="pf-qx" data-qx hidden aria-label="ล้างคำค้น"><svg class="vi s"><use href="#i-x"/></svg></button></label></div><button type="button" class="pdf-btn" data-pdf hidden><svg class="vi s"><use href="#i-dl"/></svg>PDF แนวทางปรับ ตัวที่ปิด <b class="pdf-n"></b></button>
@@ -4520,11 +4524,13 @@ function tone(k,v,ty){if(v==null||isNaN(v))return'';if(/^cp(7|14|30)$/.test(k))k
  const LOW={cpchat:1,cpa:1,cpm:1,f:1,cptp:1,cpl:1},HIGH={ctr:1,hook:1,hold:1,roas:1};if(!LOW[k]&&!HIGH[k])return'';const A=tavg(null,k==='cpchat'?null:ty)[k];if(A==null||!isFinite(A))return'';
  return LOW[k]?(v<=A?'up':'dn'):(v>=A?'up':'dn');}
 let LASTV='';try{LASTV=sessionStorage.getItem('ap-lastv')||'';}catch(e){}
-let LV='c',SEL=0,PTY='all',SORT=null,PV='table',PST='all',CMP='all';try{CMP=localStorage.getItem('ap-cmp')||'all';}catch(e){}
+let LV='c',SEL=0,PTY='all',SORT=null,PV='table',PST='all',CMP='all',PSIB='all';try{CMP=localStorage.getItem('ap-cmp')||'all';}catch(e){}
 const isOnRaw=r=>r.st!=='paused';
 function effOn(r,lv){if(!isOnRaw(r))return false;if(lv==='d'){const a=ROWS.a.find(x=>x.n===r.par);return a?effOn(a,'a'):true;}if(lv==='a'){const c=ROWS.c.find(x=>x.n===r.par);return c?isOnRaw(c):true;}return true;}
 function lvOf(r){return ROWS.c.includes(r)?'c':ROWS.a.includes(r)?'a':'d';}
-function stOk(r,lv){lv=lv||lvOf(r);if(PST==='all')return true;const on=effOn(r,lv);return PST==='on'?on:!on;}
+function stOk(r,lv){lv=lv||lvOf(r);if(PST==='all')return true;const on=effOn(r,lv);if(PST==='on')return on;if(on)return false;if(lv==='d'&&PSIB!=='all'){const h=sibHas(r);return PSIB==='g2'?h:!h;}return true;}
+/* R118 does this paused ad's creative still run in another active ad set? (same rule as the fix tab) */
+function sibHas(r){if(typeof REAL==='undefined'||!REAL||!REAL.ads||!r||!r.id)return false;const A=REAL.ads;if(sibHas.n!==A){sibHas.n=A;const S={};(REAL.adsets||[]).forEach(a=>S[a.id]=a);const ck=d=>{const c=d.cr||{};if(c.s)return's:'+c.s;const m=String(d.n||'').match(/id\.?\s*(\d{10,})/i);if(m)return'p:'+m[1];if(c.v)return'v:'+c.v;return'';};const KM={},K={};A.forEach(d=>{const k=ck(d);K[d.id]=k;if(k)(KM[k]=KM[k]||[]).push(d);});const M={};A.forEach(d=>{const k=K[d.id];M[d.id]=!!k&&KM[k].some(y=>y!==d&&y.st==='ACTIVE'&&((S[y.aid]||{}).st||'ACTIVE')==='ACTIVE');});sibHas.m=M;}return !!sibHas.m[r.id];}
 function stw(r,lv){const on=effOn(r,lv||lvOf(r)),why=!isOnRaw(r)?'ปิดอยู่':!on?'ปิดตามระดับบน':r.st==='issue'?'เปิด · มีปัญหา':'เปิดอยู่';return'<span class="stw '+(on?'on':'off')+(r.st==='issue'?' iss':'')+'" title="'+why+'"><i></i><em>'+(on?'เปิด':'ปิด')+'</em></span>';}
 function bench(lv){const L=(ROWS[lv]||[]).filter(x=>x.ty==='msg'&&x.chat>0),sp=L.reduce((t,x)=>t+(x.sp||0),0),ch=L.reduce((t,x)=>t+(x.chat||0),0),P=(ROWS[lv]||[]).filter(x=>x.pur>0),psp=P.reduce((t,x)=>t+(x.sp||0),0),pp=P.reduce((t,x)=>t+x.pur,0);
  let ut=null;try{ut=+localStorage.getItem('ap-tgt-cpchat-'+(REAL&&REAL.account&&REAL.account.id||''))||null;}catch(e){}return{cpchat:ut||(ch?sp/ch:null),user:!!ut,cpp:pp?psp/pp:null};}
@@ -4585,6 +4591,7 @@ function renderPerf(){renderTabs();
  const pc=k=>ROWS[LV].filter(r=>(PTY==='all'||r.ty===PTY)&&(k==='all'||(k==='on')===effOn(r,LV))).length;
  $('pcmp').innerHTML=[['all','ทุกสถานะ'],['on','ตัวเปิด'],['off','ตัวปิด']].map(([k,t])=>'<button data-c="'+k+'" class="'+(CMP===k?'on':'')+'">'+(k!=='all'?'<i class="sdot '+k+'"></i>':'')+t+'</button>').join('');
  $('pst').innerHTML=[['all','ทุกสถานะ'],['on','เปิดอยู่'],['off','ปิดแล้ว']].map(([k,t])=>'<button data-s="'+k+'" class="'+(PST===k?'on':'')+'">'+(k!=='all'?'<i class="sdot '+k+'"></i>':'')+t+' <span class="xs mut">'+pc(k)+'</span></button>').join('');
+ {const showS=PST==='off'&&LV==='d';$('psibF').hidden=!showS;if(!showS)PSIB='all';else{const B=ROWS.d.filter(r=>(PTY==='all'||r.ty===PTY)&&!effOn(r,'d')&&selOk(r,'d')),g2=B.filter(sibHas).length,g1=B.length-g2;const gb=(k,n,d,t,tt)=>'<button type="button" data-sg="'+k+'" title="'+tt+'" class="'+(PSIB===k?'on':'')+'"'+(n||k==='all'?'':' disabled')+'>'+(d?'<em class="'+d+'"></em>':'')+t+' <i>'+n+'</i></button>';$('psib').innerHTML=gb('all',B.length,'','ทั้งหมด','แอดที่ปิดแล้วทั้งหมด')+gb('g1',g1,'pd-d1','ไม่มีที่อื่นเปิด','Creative นี้ไม่ได้เปิดใช้ใน Ad set อื่นเลย')+gb('g2',g2,'pd-d2','ยังเปิดใน Ad set อื่น','Creative เดียวกันยังเปิดอยู่ใน Ad set อื่น');}}
  const cols=colsFor(PTY);
  const camps=ROWS.c.filter(r=>(PTY==='all'||r.ty===PTY)&&(!SELX.c.size||SELX.c.has(r.n)));const VIS=ROWS[LV].filter(r=>(PTY==='all'||r.ty===PTY)&&stOk(r,LV)&&selOk(r,LV)&&(LV!=='d'||!SELX.d.size||SELX.d.has(dkey(r)))),T=agg(VIS);
  const kk=PTY==='msg'?['sp','chat','cpchat','pur','cpa','hook','hold']:PTY==='tp'?['sp','tp','cptp','hook','hold','f']:PTY==='aware'?['sp','reach','imp','cpm','f','hook','hold']:PTY==='leads'?['sp','lead','cpl','ctr','cpm','hook','hold']:['sp','chat','cpchat','pur','cpa','cpm','hook','hold'];
@@ -5022,6 +5029,7 @@ $('colP').addEventListener('dragover',e=>{if(DRK&&e.target.closest('li.on'))e.pr
 $('colP').addEventListener('drop',e=>{const li=e.target.closest('li.on');if(!DRK||!li)return;e.preventDefault();const cur=colsFor(PTY).slice();const t=li.dataset.k;if(t!==DRK){cur.splice(cur.indexOf(DRK),1);cur.splice(cur.indexOf(t),0,DRK);UCOLS=cur;saveCols();}DRK=null;});
 renderPre();
 $('pcmp').onclick=e=>{const b=e.target.closest('button');if(!b)return;CMP=b.dataset.c;try{localStorage.setItem('ap-cmp',CMP);}catch(x){}renderPerf();toast('สีตัวเลขเทียบกับค่าเฉลี่ย'+{all:'ทุกสถานะ',on:'ตัวที่เปิดอยู่',off:'ตัวที่ปิดแล้ว'}[CMP],1);};
+$('psib').onclick=e=>{const b=e.target.closest('button[data-sg]');if(!b||b.disabled)return;PSIB=b.dataset.sg;SEL=0;renderPerf();};
 $('pst').onclick=e=>{const b=e.target.closest('button');if(!b)return;PST=b.dataset.s;SEL=0;renderPerf();};
 $('pfSort').onchange=e=>{SORT=e.target.value?[e.target.value,-1]:null;SEL=0;renderPerf();};
 $('perf').onclick=e=>{if(e.target.closest('a'))return;const ab=e.target.closest('[data-ai]');if(ab){const r=pfRows()[+ab.dataset.ai];if(r)openPf(LV,r.n,r.par||'');return;}const ck=e.target.closest('[data-ck]');if(ck||e.target.closest('td.ck,th.ck')){if(!ck)return;const rows=pfRows();const SS=SELX[LV];if(ck.dataset.ck==='all'){const all=rows.every(r=>SS.has(rowKey(r)));rows.forEach(r=>all?SS.delete(rowKey(r)):SS.add(rowKey(r)));}else{const r=rows[+ck.dataset.ck];const k=rowKey(r);SS.has(k)?SS.delete(k):SS.add(k);}if(LV==='c')SELX.a.clear();if(LV!=='d')SELX.d.clear();renderPerf();return;}const th=e.target.closest('th.sortable');if(th){const k=th.dataset.k;SORT=SORT&&SORT[0]===k?[k,-SORT[1]]:[k,-1];SEL=0;renderPerf();return;}const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=pfRows()[+tr.dataset.i];if(r)openPf(LV,r.n,r.par||'');};
