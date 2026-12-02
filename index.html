@@ -3355,6 +3355,11 @@ a.logo:hover{transform:scale(1.03)}
 .tr-more summary:hover{color:#6c4df6}.fx-tr .tr-ld{color:var(--mut)}
 
 .fx-trw{margin:12px 0 4px;grid-column:1/-1;min-width:0;width:100%}.fx-trw .fx-tr{padding:12px 14px;border-radius:14px}.fx-trw .tr-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+
+/* R151 label fix cards as fix options */
+.fx-fixg{grid-column:1/-1;border:1.5px dashed color-mix(in srgb,#1e1b4b 22%,var(--line));border-radius:20px;padding:14px 14px 12px;margin-top:6px}
+.fx-fixg .opt2-n{display:inline-flex;align-items:center;gap:5px;--c:#1e1b4b}.fx-fixg .opt2-n svg{width:13px;height:13px}
+.fx-no{font-style:normal;display:inline-block;margin-right:7px;padding-right:7px;border-right:1px solid color-mix(in srgb,var(--c) 30%,transparent);font-weight:600;opacity:.8}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -5263,12 +5268,12 @@ function stepTeams(t,isV){let r=TEAMS.filter(x=>x[2].test(t)).map(x=>x[0]);if(is
 const tmChip=n=>'<span class="tm" style="--t:'+(TCOL[n]||'#6c4df6')+'">'+n+'</span>';
 /* R144 two paths side by side: path 1 (keep creative, try other audiences) on the left, path 2 = the fix cards grouped on the right */
 function fxIssHtml(x){const L=x.iss||[],sb=L.find(i=>(i.z==='sib'||i.z==='alt')&&i.opt&&i.opt.length===2),rest=L.filter(i=>i!==sb);
- if(!sb||!rest.length)return'<div class="fx-iss">'+L.map(i=>issHtml(i,0,x.isV)).join('')+'</div>';
+ if(!sb||!rest.length){const FX=L.filter(i=>!i.opt),OP=L.filter(i=>i.opt);return(OP.length?'<div class="fx-iss">'+OP.map(i=>issHtml(i,0,x.isV)).join('')+'</div>':'')+(FX.length?'<section class="fx-fixg"><header class="fx-p2h"><span class="opt2-n">'+I('edit','s')+'แนวทางแก้</span><b>'+FX.length+' จุดที่ควรปรับ</b><small>แต่ละการ์ดคือ 1 แนวทางแก้ เรียงจากจุดที่น่าจะได้ผลมากสุดก่อน ทำทีละข้อแล้วเปิดเป็นแอดใหม่คู่กับตัวเดิม เพื่อเทียบทุน/แชท</small></header><div class="fx-iss">'+FX.map((i,n)=>issHtml(i,0,x.isV,n+1)).join('')+'</div></section>':'');}
  const p1=Object.assign({},sb,{opt:[sb.opt[0]],a:sb.z==='alt'?sb.a+' · หรือแนวทาง 2 แก้ Creative ตามการ์ดด้านขวา':'เลือกได้ 2 แนวทาง: แนวทาง 1 ไม่แก้ Creative แต่ลองกลุ่มเป้าหมายอื่นเพิ่ม หรือแนวทาง 2 แก้ Creative ตามการ์ดด้านขวา'}),o2=sb.opt[1];
- return'<div class="fx-iss fx-two"><div class="fx-p1">'+issHtml(p1,0,x.isV)+'</div><section class="fx-p2" style="--c:'+FZ.sib[0]+'"><header class="fx-p2h"><span class="opt2-n">แนวทาง 2</span><b>แก้ Creative ตามคำแนะนำ</b>'+(o2.rec?'<em class="opt2-rec">แนะนำ</em>':'')+'<small>'+rest.length+' จุดที่ตัวเลขชี้ว่าควรปรับ · แก้แล้วเปิดเป็นแอดใหม่คู่กับตัวเดิม แล้วเทียบทุน/แชท</small></header><div class="fx-p2g">'+rest.map(i=>issHtml(i,0,x.isV)).join('')+'</div></section></div>';}
+ return'<div class="fx-iss fx-two"><div class="fx-p1">'+issHtml(p1,0,x.isV)+'</div><section class="fx-p2" style="--c:'+FZ.sib[0]+'"><header class="fx-p2h"><span class="opt2-n">แนวทาง 2</span><b>แก้ Creative ตามคำแนะนำ</b>'+(o2.rec?'<em class="opt2-rec">แนะนำ</em>':'')+'<small>'+rest.length+' จุดที่ตัวเลขชี้ว่าควรปรับ · แก้แล้วเปิดเป็นแอดใหม่คู่กับตัวเดิม แล้วเทียบทุน/แชท</small></header><div class="fx-p2g">'+rest.map((i,n)=>issHtml(i,0,x.isV,n+1)).join('')+'</div></section></div>';}
 /* R61 recommendation block: action first, steps, then explanation as chat bubbles */
-function issHtml(i,pd,isV){const p=pd?'pd':'fx',k=i.k,ST=i.x.map(t=>stepTeams(t,isV)),AT=[...new Set(ST.flat())];
- return'<div class="'+p+'-is2" style="--c:'+FZ[i.z][0]+';--b:'+FZ[i.z][1]+'"><div class="'+p+'-ih"><span class="'+p+'-z2">'+i.l+'</span>'+(k?'<span class="'+p+'-k2">'+k.l+' <b>'+k.v+'</b>'+(k.b?'<small>'+(k.bl||'เฉลี่ย')+' '+k.b+'</small>':'')+'</span>':'')+'</div>'+
+function issHtml(i,pd,isV,no){const p=pd?'pd':'fx',k=i.k,ST=i.x.map(t=>stepTeams(t,isV)),AT=[...new Set(ST.flat())];
+ return'<div class="'+p+'-is2" style="--c:'+FZ[i.z][0]+';--b:'+FZ[i.z][1]+'"><div class="'+p+'-ih"><span class="'+p+'-z2">'+(no?'<em class="fx-no">แนวทางแก้ '+no+'</em>':'')+i.l+'</span>'+(k?'<span class="'+p+'-k2">'+k.l+' <b>'+k.v+'</b>'+(k.b?'<small>'+(k.bl||'เฉลี่ย')+' '+k.b+'</small>':'')+'</span>':'')+'</div>'+
   '<div class="'+p+'-a2"><span class="'+p+'-at">ทำ</span><b>'+(i.a||i.x[0])+'</b></div>'+
   (i.opt?'<div class="'+p+'-opts">'+i.opt.map((o,n)=>{const OT=o.x.map(t=>stepTeams(t,isV)),OA=[...new Set(OT.flat())];return'<div class="opt2'+(o.rec?' rec':'')+'"><div class="opt2-h"><span class="opt2-n">แนวทาง '+(n+1)+'</span><b>'+o.t+'</b>'+(o.rec?'<em class="opt2-rec">แนะนำ</em>':'')+'</div><p class="opt2-d">'+o.d+'</p>'+(o.sets&&o.sets.length?'<ul class="opt2-sets">'+o.sets.map((a,j)=>'<li><span class="os-i">'+(j+1)+'</span><div><b title="'+esc(a.n)+'">'+esc(a.n)+'</b><small>'+audTag(a.k,o.P)+(a.dif?'<em>กลุ่มต่างจากเดิม</em>':'<em class="sm">กลุ่มเดียวกับเดิม</em>')+'</small></div><span class="os-v"><b>'+fm(a.cpc)+' ฿</b><small>ทุน/แชท · '+fm(a.chat)+' แชท</small></span></li>').join('')+'</ul>':'')+(o.pid?'<div class="opt2-pid"><span>Post ID</span><b class="rid rid-in" data-cp="'+esc(o.pid)+'" title="กดเพื่อคัดลอก Post ID แบบเต็ม (Page_Post) ไปวางใน Ads Manager">'+esc(o.pid.split('_')[1]||o.pid)+'</b><small>Page '+esc(o.pid.split('_')[0]||'')+' · กดเพื่อคัดลอก ID แบบเต็มไปวางใน Ads Manager</small></div>':'')+'<div class="'+p+'-tms"><span>ทีมที่ทำ</span>'+OA.map(tmChip).join('')+'</div><ol class="'+p+'-x2">'+o.x.map((t,j)=>'<li><span>'+t+(OA.length>1?' '+OT[j].map(tmChip).join(''):'')+'</span></li>').join('')+'</ol></div>';}).join('')+'</div>':
   '<div class="'+p+'-tms"><span>ทีมที่ต้องแก้</span>'+AT.map(tmChip).join('')+'</div>'+
