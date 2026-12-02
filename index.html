@@ -4060,10 +4060,14 @@ function openPdfPreview(ids){const P=pdfPick(ids);if(!P){toast('ยังไม�
  const fr=m.querySelector('.pd-fr');fr.srcdoc=pdfFrameDoc(el);m.hidden=false;document.body.classList.add('mopen');}
 function pdfWin(){const fr=document.querySelector('#pdM .pd-fr');return fr&&fr.contentWindow;}
 function waitLib(w,ms){return new Promise((ok,no)=>{const t0=Date.now();(function tick(){try{if(w.html2pdf)return ok(w.html2pdf);}catch(e){return no(e);}if(Date.now()-t0>ms)return no(new Error('timeout'));setTimeout(tick,200);})();});}
+/* Inside claude.ai the page may only hand files over through the downloads capability; elsewhere a normal link works */
+let DLNS;async function dlNs(){if(DLNS!==undefined)return DLNS;try{DLNS=window.claude&&typeof window.claude.use==='function'?await window.claude.use('downloads'):null;}catch(e){DLNS=null;}return DLNS;}
+async function saveBlob(blob,fn){const dl=await dlNs();if(dl){try{await dl.save({filename:fn,data:blob});return true;}catch(e){const c=e&&e.code;toast(c==='declined'?'ยกเลิกการบันทึกไฟล์':c==='rate_limited'?'มีหน้าต่างบันทึกเปิดอยู่ ลองใหม่อีกครั้ง':'บันทึกไฟล์ในหน้านี้ไม่ได้ ลองเปิดจากลิงก์สาธารณะ',1);return false;}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);return true;}
 async function pdfDownload(){const w=pdfWin();if(!w||!PDS)return;const b=document.querySelector('#pdM [data-pdfgo]');b.disabled=true;b.classList.add('busy');const old=b.innerHTML;b.innerHTML=I('dl','s')+'กำลังสร้าง…';
  try{const h=await waitLib(w,20000);try{await w.document.fonts.ready;}catch(e){}const d=w.document,el=d.querySelector('.pdr');w.scrollTo(0,0);
   const opt=w.JSON.parse(JSON.stringify({margin:[10,9,12,9],filename:PDS.fn,image:{type:'jpeg',quality:.92},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',imageTimeout:8000,logging:false,scrollX:0,scrollY:0,windowWidth:d.documentElement.clientWidth},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pd-c','.pd-sum','.fx-cv']}}));/* options must be built in the frame's realm (html2pdf checks instanceof Array) */
-  const blob=await h().set(opt).from(el).outputPdf('blob');const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=PDS.fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
+  const blob=await h().set(opt).from(el).outputPdf('blob');if(!(await saveBlob(blob,PDS.fn)))return;
   toast('ดาวน์โหลด PDF แล้ว ('+PDS.n+' ชิ้น)',1);}
  catch(err){toast('สร้าง PDF ไม่สำเร็จ เปิดหน้าพิมพ์ให้แทน เลือก "บันทึกเป็น PDF"',1);try{w.focus();w.print();}catch(e){}}
  finally{b.disabled=false;b.classList.remove('busy');b.innerHTML=old;}}
