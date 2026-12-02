@@ -3322,6 +3322,37 @@ a.logo:hover{transform:scale(1.03)}
 .pid-pl .vi{width:11px;height:11px;margin-left:1px}
 .pid-crt:hover{transform:scale(1.05);box-shadow:0 0 0 2px #6c4df6,0 10px 20px -10px rgba(108,77,246,.6)}
 @media(max-width:700px){.pid-t td.pid-th{grid-column:1/-1}.pid-crt{width:64px!important;height:84px!important}}
+
+/* R149 never-tried: recommended path + suggested ad sets */
+.opt2.rec{border-color:color-mix(in srgb,#6c4df6 55%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,#6c4df6 10%,transparent)}
+.opt2-rec{font-style:normal;font-size:11.5px;font-weight:600;color:#1f7a4d;background:color-mix(in srgb,#1f9d5b 13%,var(--bg));border-radius:999px;padding:3px 10px}
+.opt2-sets{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.opt2-sets li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,#6c4df6 4%,var(--bg))}
+.opt2-sets .os-i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#6c4df6;color:#fff;font-size:11.5px;font-weight:600}
+.opt2-sets li>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.opt2-sets li>div>b{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.opt2-sets li>div>small{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.opt2-sets li>div em{font-style:normal;font-size:11px;color:#1f7a4d}.opt2-sets li>div em.sm{color:var(--mut)}
+.opt2-sets .os-v{flex:none;text-align:right;display:flex;flex-direction:column}
+.opt2-sets .os-v b{font-size:14px;color:var(--ink,#1e1b4b)}.opt2-sets .os-v small{font-size:11px;color:var(--mut)}
+
+.fx-p1 .fx-opts{grid-template-columns:minmax(0,1fr)}.opt2{min-width:0}.opt2>*{min-width:0}
+.opt2-sets li{flex-wrap:wrap}.opt2-sets li>div{flex:1 1 150px}.opt2-sets .os-v{margin-left:auto}
+
+/* R149 fix: path 1 column wraps text */
+.fx-p1 .opt2,.fx-p1 .opt2 *{white-space:normal}.fx-p1 .opt2{align-items:stretch}.fx-p1 .opt2 .tm{white-space:nowrap}
+/* R150 tried: every ad set, full name, verdict */
+.tr-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tr-l li{padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.fx-tr .tr-l li b{font-size:12px;color:var(--ink,#1e1b4b);line-height:1.45;overflow-wrap:anywhere;white-space:normal}
+.fx-tr .tr-l li .tr-n{font-weight:500;font-size:11.5px;color:var(--mut);margin:0}
+.tr-l li em{font-style:normal;font-size:11.5px;line-height:1.45;font-weight:600}
+.tr-l li.tr-bad{border-left-color:#e5484d}.tr-l li.tr-bad em{color:#c0262d}
+.tr-l li.tr-good{border-left-color:#2f9e6a}.tr-l li.tr-good em{color:#23794f}
+.tr-l li.tr-mid{border-left-color:#c9a05a}.tr-l li.tr-mid em{color:#94691f}
+.tr-l li.tr-on{border-left-color:#6c4df6}.tr-l li.tr-on em{color:#5b3fd6}
+.tr-more{margin-top:6px}.tr-more summary{cursor:pointer;font-size:11.5px;font-weight:600;color:#5b3fd6;padding:4px 0}
+.tr-more summary:hover{color:#6c4df6}.fx-tr .tr-ld{color:var(--mut)}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3849,7 +3880,9 @@ window.__fetchHist=async acc=>{if(!TOK)throw new Error('ยังไม่ได
 /* R148 lifetime spend + chats for given ad ids (any date), 50 per call */
 window.__LIFE=window.__LIFE||{};
 window.__adLife=async ids=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');const L=window.__LIFE;let bad=0;
- for(let i=0;i<ids.length;i+=50){const c=ids.slice(i,i+50);try{const j=await G('',{ids:c.join(','),fields:'insights.date_preset(maximum){spend,actions}'});c.forEach(id=>{const r=((j[id]||{}).insights||{}).data;const x=Array.isArray(r)&&r[0];L[id]=x?[Math.round(num(x.spend)),act(x.actions,'onsite_conversion.messaging_conversation_started_7d')]:[0,0];});}catch(e){bad++;}}
+ for(let i=0;i<ids.length;i+=25){const c=ids.slice(i,i+25);try{const j=await G('',{ids:c.join(','),fields:'insights.date_preset(maximum).time_increment(7).limit(200){spend,actions,date_start,date_stop}'});
+  c.forEach(id=>{const R=(((j[id]||{}).insights||{}).data||[]).map(x=>[num(x.spend),act(x.actions,'onsite_conversion.messaging_conversation_started_7d'),x.date_start||'',x.date_stop||'']).filter(r=>r[0]>0).sort((a,b)=>a[2]<b[2]?-1:1);
+   const sp=R.reduce((t,r)=>t+r[0],0),ch=R.reduce((t,r)=>t+r[1],0),lw=R[R.length-1]||null;L[id]=[Math.round(sp),ch,lw?Math.round(lw[0]):0,lw?lw[1]:0,lw?lw[2]:'',lw?lw[3]:'',R.length];});}catch(e){bad++;}}
  if(bad)throw new Error('lifetime fetch failed');return L;};
 /* R132 Page posts for the creative picker: pages linked to the ad account, read with page tokens (asks pages_show_list + pages_read_engagement on a click) */
 window.__askPagePerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement',auth_type:'rerequest'});});
@@ -5119,14 +5152,26 @@ function triedFor(d){if(!d||!d.id)return null;const K=adKeys(d);if(!K.length)ret
  if(H){H.forEach(r=>{if(r[0]!==d.id&&r[2]!==d.aid&&keyHit(K,r[1]))R.push({id:r[0],as:r[2],n:r[3],sp:Math.max(0,r[7]),chat:Math.max(0,r[8]),on:r[4],et:r[6]||r[5],lt:r[7]>=0});});}
  else{(REAL.ads||[]).forEach(y=>{if(y.id!==d.id&&y.aid!==d.aid&&adKeys(y).some(x=>K.includes(x))){const as=(REAL.adsets||[]).find(z=>z.id===y.aid)||{};R.push({id:y.id,as:y.aid,n:as.n||'',sp:y.sp||0,chat:y.chat||0,on:y.st==='ACTIVE'?1:0,et:y.et||'',lt:false});}});}
  if(!R.length)return null;const LF=window.__LIFE||{},LP=window.__LIFEP||{},need=[];
- R.forEach(r=>{const l=LF[r.id];if(l){r.sp=l[0];r.chat=l[1];r.lt=true;}else if(!r.lt){need.push(r.id);if(H){const y=(REAL.ads||[]).find(z=>z.id===r.id);if(y){r.sp=y.sp||0;r.chat=y.chat||0;}}}});
- if(need.length)lifeKick(need);const wait=need.some(i=>LP[i]!==2)&&typeof window.__adLife==='function';
- const sets={};R.forEach(r=>{const o=sets[r.as]||(sets[r.as]={n:r.n,sp:0,chat:0,et:''});o.sp+=r.sp;o.chat+=r.chat;if((r.et||'')>o.et)o.et=r.et||'';});const L=Object.values(sets),sp=L.reduce((t,o)=>t+o.sp,0),chat=L.reduce((t,o)=>t+o.chat,0);
- return{n:L.length,sets:L.sort((a,b)=>b.sp-a.sp),sp,chat,cpc:chat?sp/chat:null,full:!need.length,wait};}
+ const tr=[];R.forEach(r=>{const l=LF[r.id];if(l){r.sp=l[0];r.chat=l[1];r.lt=true;if(l.length>2){r.lsp=l[2];r.lch=l[3];r.lst=l[4];r.wk=l[6];}}else{tr.push(r.id);if(!r.lt){need.push(r.id);if(H){const y=(REAL.ads||[]).find(z=>z.id===r.id);if(y){r.sp=y.sp||0;r.chat=y.chat||0;}}}}});
+ if(tr.length)lifeKick(tr);const wait=need.some(i=>LP[i]!==2)&&typeof window.__adLife==='function',twait=tr.some(i=>LP[i]!==2)&&typeof window.__adLife==='function';
+ const sets={};R.forEach(r=>{const o=sets[r.as]||(sets[r.as]={n:r.n,sp:0,chat:0,et:'',on:0,lsp:0,lch:0,hasL:0,wk:0,lst:''});o.sp+=r.sp;o.chat+=r.chat;if(r.on)o.on=1;if((r.et||'')>o.et)o.et=r.et||'';if(r.lsp!=null){o.hasL=1;o.lsp+=r.lsp;o.lch+=r.lch;o.wk=Math.max(o.wk,r.wk||0);if((r.lst||'')>o.lst)o.lst=r.lst;}});const L=Object.values(sets),sp=L.reduce((t,o)=>t+o.sp,0),chat=L.reduce((t,o)=>t+o.chat,0);
+ return{n:L.length,sets:L.sort((a,b)=>b.sp-a.sp),sp,chat,cpc:chat?sp/chat:null,full:!need.length,wait,twait};}
+/* R150 per ad set verdict from the numbers: late cost rise, never chatted, always expensive, closed early, or fine */
+function trWhy(o,B){const bc=B&&B.cpc,cpc=o.chat?o.sp/o.chat:null,lc=o.lch?o.lsp/o.lch:null,dd=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
+ if(o.on)return['on','ยังเปิดอยู่'];
+ if(bc&&o.sp<bc*1.5&&!o.chat)return['mid','ปิดเร็ว ใช้แค่ '+fm(o.sp)+' ฿ ยังน้อยเกินตัดสิน'];
+ if(!o.chat)return['bad','ใช้ '+fm(o.sp)+' ฿ ไม่ได้แชทเลย น่าจะถูกปิดเพราะไม่มีผล'];
+ if(o.hasL&&o.wk>1&&cpc&&(o.lch===0&&o.lsp>=cpc||lc&&lc>cpc*1.3))return['bad','ช่วงท้ายแพงขึ้น: สัปดาห์สุดท้าย'+(o.lst?' (เริ่ม '+dd(o.lst)+')':'')+' '+(o.lch?fm(lc)+' ฿/แชท':'ใช้ '+fm(o.lsp)+' ฿ ไม่ได้แชท')+' จากทั้งอายุ '+fm(cpc)+' ฿ น่าจะถูกปิดเพราะแพงขึ้น'];
+ if(bc&&cpc>bc*1.3)return['bad','แพงกว่าค่าเฉลี่ยตลอด '+fm(cpc)+' ฿/แชท (เฉลี่ย '+fm(bc)+' ฿)'];
+ if(bc&&cpc<=bc*1.1)return['good','ผลดีจนปิด '+fm(cpc)+' ฿/แชท'+(o.hasL&&lc?' ช่วงท้าย '+fm(lc)+' ฿':'')+' ตัวเลขไม่ได้ชี้ว่าควรปิด อาจปิดเพราะหมดโปรหรือปรับโครงสร้าง'];
+ return['mid','ทุน/แชท '+fm(cpc)+' ฿ ใกล้ค่าเฉลี่ย'+(o.hasL&&lc?' ช่วงท้าย '+fm(lc)+' ฿':'')];}
 function histKick(after){if(typeof window.__fetchHist!=='function')return;const P=window.__HISTP=window.__HISTP||{};const A=[...new Set((REAL.ads||[]).map(histAct).filter(Boolean))];
  A.forEach(a=>{if(P[a]||(window.__HIST||{})[a])return;P[a]=1;window.__fetchHist(a).then(()=>{try{after&&after();}catch(e){}}).catch(()=>{P[a]=2;try{after&&after();}catch(e){}});});}
 function triedTag(t,B){if(!t)return'';const good=!t.wait&&t.cpc!=null&&B&&B.cpc&&t.cpc<=B.cpc*1.1;const bad=!t.wait&&!good&&(t.chat===0||t.cpc!=null&&B&&B.cpc&&t.cpc>B.cpc*1.3);
- return'<div class="fx-tr '+(good?'good':bad?'bad':'mid')+'"><b>'+(good?'เคยดีใน Ad set อื่น':bad?'เคยลองแล้ว ผลไม่ดี':'เคยลองใน Ad set อื่นแล้ว')+'</b><span>'+t.n+' Ad set · ใช้ '+fm(t.sp)+' ฿ · แชท '+fm(t.chat)+(t.cpc?' · '+fm(t.cpc)+' ฿/แชท':'')+(t.full?' (ตลอดอายุ)':t.wait?' (กำลังโหลดผลตลอดอายุ...)':' (ช่วงที่เลือก · โหลดผลตลอดอายุไม่สำเร็จ)')+'</span><small>'+t.sets.slice(0,2).map(o=>esc(o.n)+(o.et?' · ถึง '+o.et.slice(8,10)+'/'+o.et.slice(5,7):'')).join('<br>')+(t.sets.length>2?'<br>+'+(t.sets.length-2)+' Ad set':'')+'</small></div>';}
+ const row=o=>{const w=trWhy(o,B),cpc=o.chat?fm(o.sp/o.chat)+' ฿/แชท':'ไม่มีแชท';return'<li class="tr-'+w[0]+'"><b>'+esc(o.n||'-')+'</b><span class="tr-n">ใช้ '+fm(o.sp)+' ฿ · แชท '+fm(o.chat)+' · '+cpc+(o.on?'':o.et?' · ปิด '+o.et.slice(8,10)+'/'+o.et.slice(5,7):'')+'</span><em>'+w[1]+'</em></li>';};
+ const A=t.sets,top=A.slice(0,4),more=A.slice(4);
+ return'<div class="fx-tr '+(good?'good':bad?'bad':'mid')+'"><b>'+(good?'เคยดีใน Ad set อื่น':bad?'เคยลองแล้ว ผลไม่ดี':'เคยลองใน Ad set อื่นแล้ว')+'</b><span>'+t.n+' Ad set · ใช้ '+fm(t.sp)+' ฿ · แชท '+fm(t.chat)+(t.cpc?' · '+fm(t.cpc)+' ฿/แชท':'')+(t.full?' (ตลอดอายุ)':t.wait?' (กำลังโหลดผลตลอดอายุ...)':' (ช่วงที่เลือก · โหลดผลตลอดอายุไม่สำเร็จ)')+'</span>'+
+  '<ul class="tr-l">'+top.map(row).join('')+'</ul>'+(more.length?'<details class="tr-more"><summary>ดูอีก '+more.length+' Ad set</summary><ul class="tr-l">'+more.map(row).join('')+'</ul></details>':'')+(t.twait?'<small class="tr-ld">กำลังดึงผลรายสัปดาห์เพื่อดูช่วงท้าย...</small>':'')+'</div>';}
 /* R43 creative fix analysis: paused MSG ads with few/expensive chats */
 function fixData(){if(!REALON||!REAL.ads)return null;const S={},C={};(REAL.adsets||[]).forEach(a=>S[a.id]=a);(REAL.campaigns||[]).forEach(c=>C[c.id]=c);
  const ty=c=>c.rt==='tp'||/\bTP\b|THRUPLAY/i.test(c.n||'')?'tp':/\bAWN\b|AWARE|REACH/i.test(c.n||'')?'aware':/\bLD\b|LEAD/i.test(c.n||'')?'leads':'msg';
@@ -5139,10 +5184,23 @@ function fixData(){if(!REALON||!REAL.ads)return null;const S={},C={};(REAL.adset
  const fc=f=>{const A=L.filter(x=>x.isV===f);const c=sum(A,'chat');return c?sum(A,'sp')/c:null;};B.fv=fc(true);B.fi=fc(false);
  const ck=x=>{const c=x.cr;if(c.s)return's:'+c.s;const m=String(x.d.n||'').match(/id\.?\s*(\d{10,})/i);if(m)return'p:'+m[1];if(c.v)return'v:'+c.v;return'';};const KM={};L.forEach(x=>{x.ks=adKeys(x.d);if(!x.ks.length){const k0=ck(x);if(k0)x.ks=[k0];}x.k=x.ks[0]||'';x.ks.forEach(k=>(KM[k]=KM[k]||[]).push(x));});
  const bad=L.filter(x=>x.d.st!=='ACTIVE'&&(x.chat===0||(B.cpc&&x.cpc>=B.cpc*1.3))).sort((a,b)=>b.sp-a.sp);
- bad.forEach(x=>{x.sib=sibAll(x,KM).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.tried=x.sib.length?null:triedFor(x.d);});
+ FXL=L;bad.forEach(x=>{x.sib=sibAll(x,KM).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.tried=x.sib.length?null:triedFor(x.d);});
  return{L,B,KM,bad:bad.map(x=>Object.assign(x,{iss:fixIssues(x,B)}))};}
 function fxPts(x){const F=[null,.25,.5,.75,1],r1=v=>Math.round(v*10)/10;const O=F.map((f,i)=>{const t=i===0?3:x.vl?f*x.vl:null;return{i,t,lab:i===0?'3 วิ':Math.round(f*100)+'%',sec:t!=null?r1(t):null};});
  if(x.vl)O.sort((a,b)=>a.t-b.t);return O;}
+/* R149 never-tried ads: path 1 = same post in another ad set (named), path 2 = fix the creative */
+let FXL=[];
+function altSets(x){const M={},me=acat((x.as||{}).n);(FXL||[]).forEach(y=>{const a=y.as||{};if(!a.id||a.id===(x.as||{}).id||(x.d.accId&&y.d.accId&&y.d.accId!==x.d.accId))return;const o=M[a.id]||(M[a.id]={id:a.id,n:a.n||'',sp:0,chat:0,on:0,k:acat(a.n)});o.sp+=y.sp;o.chat+=y.chat;if(y.d.st==='ACTIVE'&&(a.st||'ACTIVE')==='ACTIVE')o.on=1;});
+ return Object.values(M).filter(o=>o.on&&o.chat>0).map(o=>Object.assign(o,{cpc:o.sp/o.chat,dif:o.k!==me})).sort((a,b)=>a.cpc-b.cpc).slice(0,3);}
+function altIssue(x,B,R){const CZ=['v0','vm','img','cap','ib'],cr=R.filter(r=>CZ.includes(r.z)),few=R.some(r=>r.z==='data'),ok=x.chat>0&&B.cpc&&x.cpc<=B.cpc*1.6;
+ const p1=few||!cr.length||(ok&&cr.length<2),S=altSets(x),sid=(x.cr&&x.cr.s)||'',me=acat((x.as||{}).n),P=audPerf();
+ const why=p1?(few?'ตัวนี้ใช้เงินน้อยเกินกว่าจะตัดสินว่าชิ้นงานไม่ดี ลองให้โอกาสใน Ad set ที่ได้แชทดีก่อน':!cr.length?'ตัวชี้วัดของชิ้นงาน (คนหยุดดู คนกด คนทัก) ไม่ได้แย่กว่าค่าเฉลี่ยชัดเจน ปัญหาน่าจะอยู่ที่กลุ่มเป้าหมายของ Ad set เดิม':'ได้แชทบ้างแล้ว ทุน/แชท '+fm(x.cpc)+' ฿ ไม่ได้ห่างค่าเฉลี่ยมาก ('+fm(B.cpc)+' ฿) ลองกลุ่มเป้าหมายอื่นก่อนแก้ชิ้นงาน')
+  :'มี '+cr.length+' จุดของชิ้นงานที่แย่กว่าค่าเฉลี่ยชัดเจน ย้ายไป Ad set อื่นก็น่าจะเจอปัญหาเดิม ควรแก้ชิ้นงานก่อน';
+ const O=R.filter(r=>r.z!=='data');
+ const o1={t:'ไม่แก้ Creative ลองใน Ad set อื่น',rec:p1,pid:sid,sets:S,me,P,d:S.length?'Ad set ที่แนะนำ คือตัวที่ยังเปิดอยู่และได้แชทถูกสุดในช่วงที่เลือก':'ตอนนี้ยังไม่มี Ad set อื่นที่เปิดอยู่และได้แชท ลองเปิด Ad set ใหม่ด้วยกลุ่มเป้าหมายที่บัญชีได้แชทถูก',
+  x:[S.length?'เอาตัวเดิม (Post ID เดิม) ไปเปิดใน '+esc(S[0].n)+(S.length>1?' หรือ Ad set อื่นในรายการ':''):'เปิด Ad set ใหม่กลุ่ม '+['lal','int','broad','rtg'].filter(k=>k!==me).sort((a,b)=>((P[a]&&P[a].cpc)||1e9)-((P[b]&&P[b].cpc)||1e9)).slice(0,2).map(k=>AUS[k]).join(' หรือ ')+' แล้วใช้ Post ID เดิม','ใช้งบใกล้เคียงแอดอื่นใน Ad set นั้น ดูผล 3–5 วันก่อนตัดสิน',B.cpc?'ถ้าทุน/แชทยังเกิน '+fm(B.cpc*1.3)+' ฿ ให้ไปแนวทาง 2':'ถ้ายังไม่ได้แชท ให้ไปแนวทาง 2']};
+ const o2={t:'แก้ Creative ตามคำแนะนำ',rec:!p1,d:O.length?'มี '+O.length+' จุดที่ตัวเลขชี้ว่าควรปรับ ดูรายละเอียดในการ์ดด้านขวา':'ตัวเลขไม่ได้ชี้จุดที่ต้องแก้ชัดเจน ลองปรับตามความเหมาะสม',x:(O.length?O.map(r=>r.a):['ลองเปลี่ยน 3 วินาทีแรกให้เปิดด้วยผลลัพธ์','ลองเขียนบรรทัดแรกของแคปชั่นใหม่ ให้เห็นโปรและคำชวนทักทันที']).concat(['เปิดใหม่เป็นแอดคู่กับตัวเดิม แล้วเทียบทุน/แชท'])};
+ return{z:'alt',l:'ยังไม่เคยลองที่อื่น',s:4,a:'แนะนำ'+(p1?'แนวทาง 1 ลองใน Ad set อื่นก่อน':'แนวทาง 2 แก้ Creative ก่อน'),k:{l:'ทุน/แชท',v:x.cpc?fm(x.cpc)+' ฿':'ไม่มีแชท',b:B.cpc?fm(B.cpc)+' ฿':'-'},f:why,w:'ใช้ไป '+fm(x.sp)+' ฿ ใน Ad set เดียว ('+esc((x.as||{}).n||'-')+') ยังไม่เคยเปิดใน Ad set อื่นเลย',opt:[o1,o2],x:[o1.x[0]]};}
 function fixIssues(x,B){const R=[],P=v=>v==null?'-':(v<1?v.toFixed(2):v<10?v.toFixed(1):Math.round(v))+'%',sec=v=>(Math.round(v*10)/10)+' วิ';
  if(x.isV&&x.hook!=null&&B.hook&&x.hook<B.hook*0.8)R.push({z:'v0',l:'วิดีโอ 0–3 วินาทีแรก',s:3,a:'ทำ 3 วินาทีแรกให้คนหยุดดู โดยเปิดด้วยผลลัพธ์ทันที',k:{l:'ดูเกิน 3 วิ',v:P(x.hook),b:P(B.hook)},w:'ถ้า 3 วินาทีแรกไม่ดึง คนจะไม่เห็นข้อเสนอและไม่ทักเลย จุดนี้แก้แล้วได้ผลมากที่สุด',f:'คนหยุดดูเกิน 3 วินาทีแค่ '+P(x.hook)+' ของคนที่เห็น (บัญชีเฉลี่ย '+P(B.hook)+') แปลว่าคนเลื่อนผ่านตั้งแต่ต้น',
   x:['เปิดด้วยภาพผลลัพธ์จริงหรือก่อน-หลัง ในวินาทีแรก','ใส่ข้อความตัวใหญ่บอกปัญหาของลูกค้าตั้งแต่เฟรมแรก','ตัดอินโทร โลโก้ หรือฉากเปิดที่ช้าออก']});
@@ -5169,13 +5227,14 @@ function fixIssues(x,B){const R=[],P=v=>v==null?'-':(v<1?v.toFixed(2):v<10?v.toF
     const sid=(x.cr&&x.cr.s)||'';return[{t:'ไม่แก้ Creative ลองกลุ่มเป้าหมายอื่นเพิ่ม',pid:sid,d:'ตัวนี้ได้แชทดีใน '+esc((best&&best.as.n)||'Ad set อื่น')+' อยู่แล้ว ตัวงานใช้ได้',x:['คงตัวที่เปิดอยู่ใน Ad set ที่ได้แชทดีไว้ ไม่ต้องปิด','เอาตัวเดิม (Post ID เดิม) ไปเปิดใน Ad set ใหม่ที่ใช้กลุ่มเป้าหมายอื่น เช่น Lookalike จากคนที่ทัก หรือ Interest ใกล้เคียง','ปิด Ad set ที่ไม่ได้ผล แล้วดูผลกลุ่มเป้าหมายใหม่ 3–5 วันก่อนตัดสิน']},
      {t:'แก้ Creative ตามคำแนะนำ',d:O.length?'มี '+O.length+' จุดที่ตัวเลขชี้ว่าควรปรับ ดูรายละเอียดในการ์ดด้านล่าง':'ตัวเลขไม่ได้ชี้จุดที่ต้องแก้ชัดเจน ลองปรับตามความเหมาะสม',x:(O.length?O.map(r=>r.a):['ลองเปลี่ยน 3 วินาทีแรกให้เปิดด้วยผลลัพธ์','ลองเขียนบรรทัดแรกของแคปชั่นใหม่ ให้เห็นโปรและคำชวนทักทันที']).concat(['เปิดใหม่เป็นแอดคู่กับตัวเดิม แล้วเทียบทุน/แชท'])}];})():null,x:good?['คงตัวที่เปิดอยู่ไว้ หรือลองกลุ่มเป้าหมายอื่นเพิ่ม']:['แก้ตามจุดด้านล่าง แล้วลองปิดตัวที่ยังเปิดอยู่ใน Ad set อื่นด้วย เพื่อไม่ให้เสียเงินซ้ำ']});}
  if(!R.length)R.push({z:'gen',l:'ภาพรวม',s:1,a:'ปรับข้อเสนอหรือกลุ่มเป้าหมาย',w:'ตัวชิ้นงานไม่ได้แย่กว่าค่าเฉลี่ย จึงควรลองเปลี่ยนสิ่งที่อยู่รอบชิ้นงานก่อน',f:'ตัวชี้วัดของ Creative ใกล้ค่าเฉลี่ย ปัญหาน่าจะอยู่ที่ข้อเสนอหรือกลุ่มเป้าหมายมากกว่าตัวชิ้นงาน',x:['ลองเปลี่ยนข้อเสนอ เช่น ราคาพิเศษ ของแถม หรือประเมินฟรี','ลองใช้ Creative นี้กับกลุ่มเป้าหมายที่ได้แชทถูกกว่า']});
+ if(!(x.sib&&x.sib.length)&&!x.tried&&!R.some(r=>r.z==='sib'))R.push(altIssue(x,B,R));
  return R.sort((a,b)=>b.s-a.s);}
 const PUR=x=>Math.round(+(x&&x.pur!=null?x.pur:x&&x.d&&x.d.pur)||0);
 /* R83 highlight key phrases in the reason bubbles */
 const HLR=/(ชิ้นงานเป็นปัญหาจริง|ตัวงานน่าจะเป็นปัญหาจริง|ยังไม่ได้แชทเลย|ยังแพงกว่าค่าเฉลี่ย|คนเลื่อนผ่านตั้งแต่ต้น|คนส่วนใหญ่จะไม่เห็น|ยังไม่ทำให้อยากรู้ต่อ|คนจะไม่หยุดดู|ไม่ทักเลย|คนหลุดช่วงนี้มากกว่าปกติ|ไม่มีการซื้อ)|(ตัวงานใช้ได้|ชิ้นงานไม่ใช่ปัญหา|ได้ผลดีในกลุ่มอื่น|ได้แชทดี|ได้แชทถูกกว่า|ได้ผลมากที่สุด|มีการซื้อ \d+ ครั้ง)|(กลุ่มเป้าหมายของ Ad set ที่ปิดไป|ปัญหาอยู่หลังการกด|ข้อเสนอหรือกลุ่มเป้าหมาย|อาจปิดเร็วเกินไป)|((?:ทุน\/แชท|CTR|แค่|ใช้ไป|ทุน\/ซื้อ) [\d,\.]+ ?(?:฿|%))/g;
 const hlT=t=>String(t).replace(HLR,(m,a,b,c,d)=>'<mark class="hl '+(a?'r':b?'g':c?'a':'n')+'">'+m+'</mark>');
-const FZ={img:['#c2569b','#fdebf5'],sib:['#1e1b4b','#e7e3ff'],v0:['#c23b4e','#fde8ea'],vm:['#a8651a','#fff2df'],cap:['#5b3fd6','#efebff'],ib:['#2a6fa8','#e5f1fb'],fmt:['#1f8a5b','#e3f6ec'],data:['#6b6890','#eeedf3'],gen:['#6b6890','#eeedf3']};
-const FZN={img:'ภาพนิ่ง',sib:'ยังเปิดอยู่ใน Ad set อื่น',v0:'วิดีโอ 3 วิแรก',vm:'วิดีโอช่วงกลาง/ท้าย',cap:'แคปชั่น',ib:'หลังกดไม่ทัก',fmt:'รูปแบบ',data:'ข้อมูลน้อย',gen:'ข้อเสนอ/กลุ่มเป้าหมาย'};let FXF='',FXG='all';
+const FZ={alt:['#5b3fd6','#efebff'],img:['#c2569b','#fdebf5'],sib:['#1e1b4b','#e7e3ff'],v0:['#c23b4e','#fde8ea'],vm:['#a8651a','#fff2df'],cap:['#5b3fd6','#efebff'],ib:['#2a6fa8','#e5f1fb'],fmt:['#1f8a5b','#e3f6ec'],data:['#6b6890','#eeedf3'],gen:['#6b6890','#eeedf3']};
+const FZN={alt:'ยังไม่เคยลองที่อื่น',img:'ภาพนิ่ง',sib:'ยังเปิดอยู่ใน Ad set อื่น',v0:'วิดีโอ 3 วิแรก',vm:'วิดีโอช่วงกลาง/ท้าย',cap:'แคปชั่น',ib:'หลังกดไม่ทัก',fmt:'รูปแบบ',data:'ข้อมูลน้อย',gen:'ข้อเสนอ/กลุ่มเป้าหมาย'};let FXF='',FXG='all';
 function fxCurve(x,B,pd){if(!x.ret)return'';/* R84 pro retention chart: smooth line, gradient area, value pills, worst-drop band */
  const O=fxPts(x),nar=!pd&&innerWidth<640,W=nar?360:(!pd&&window.__fxW||600),H=nar?214:232,L=nar?32:40,R=nar?16:20,T=34,Bt=40,pw=W-L-R,ph=H-T-Bt,uid='fg'+(fxCurve.n=(fxCurve.n||0)+1);
  const pts=[{lab:'เริ่ม',v:1,b:1,n:x.vp}].concat(O.map(o=>({lab:x.vl?(o.i===0?'3 วิ':o.sec+' วิ'):o.lab,v:x.ret[o.i],b:B.ret?B.ret[o.i]:null,n:Math.round(x.ret[o.i]*x.vp)})));
@@ -5201,15 +5260,15 @@ const TCOL=Object.fromEntries(TEAMS.map(t=>[t[0],t[1]]));
 function stepTeams(t,isV){let r=TEAMS.filter(x=>x[2].test(t)).map(x=>x[0]);if(isV===false){/* image creative: visual work belongs to graphics, a new video is a Creative brief */r=/ทำวิดีโอ|วิดีโอเรื่องเดียวกัน/.test(t)?r.filter(x=>x!=='ตัดต่อ').concat(['Creative']):r.map(x=>x==='ตัดต่อ'?'กราฟิก':x);r=[...new Set(r)];}else if(isV){/* R133 video: the editor does all on-screen text, so no graphics team */r=[...new Set(r.map(x=>x==='กราฟิก'?'ตัดต่อ':x))];}return r.length?r:['Creative'];}
 const tmChip=n=>'<span class="tm" style="--t:'+(TCOL[n]||'#6c4df6')+'">'+n+'</span>';
 /* R144 two paths side by side: path 1 (keep creative, try other audiences) on the left, path 2 = the fix cards grouped on the right */
-function fxIssHtml(x){const L=x.iss||[],sb=L.find(i=>i.z==='sib'&&i.opt&&i.opt.length===2),rest=L.filter(i=>i!==sb);
+function fxIssHtml(x){const L=x.iss||[],sb=L.find(i=>(i.z==='sib'||i.z==='alt')&&i.opt&&i.opt.length===2),rest=L.filter(i=>i!==sb);
  if(!sb||!rest.length)return'<div class="fx-iss">'+L.map(i=>issHtml(i,0,x.isV)).join('')+'</div>';
- const p1=Object.assign({},sb,{opt:[sb.opt[0]],a:'เลือกได้ 2 แนวทาง: แนวทาง 1 ไม่แก้ Creative แต่ลองกลุ่มเป้าหมายอื่นเพิ่ม หรือแนวทาง 2 แก้ Creative ตามการ์ดด้านขวา'}),o2=sb.opt[1];
- return'<div class="fx-iss fx-two"><div class="fx-p1">'+issHtml(p1,0,x.isV)+'</div><section class="fx-p2" style="--c:'+FZ.sib[0]+'"><header class="fx-p2h"><span class="opt2-n">แนวทาง 2</span><b>แก้ Creative ตามคำแนะนำ</b><small>'+rest.length+' จุดที่ตัวเลขชี้ว่าควรปรับ · แก้แล้วเปิดเป็นแอดใหม่คู่กับตัวเดิม แล้วเทียบทุน/แชท</small></header><div class="fx-p2g">'+rest.map(i=>issHtml(i,0,x.isV)).join('')+'</div></section></div>';}
+ const p1=Object.assign({},sb,{opt:[sb.opt[0]],a:sb.z==='alt'?sb.a+' · หรือแนวทาง 2 แก้ Creative ตามการ์ดด้านขวา':'เลือกได้ 2 แนวทาง: แนวทาง 1 ไม่แก้ Creative แต่ลองกลุ่มเป้าหมายอื่นเพิ่ม หรือแนวทาง 2 แก้ Creative ตามการ์ดด้านขวา'}),o2=sb.opt[1];
+ return'<div class="fx-iss fx-two"><div class="fx-p1">'+issHtml(p1,0,x.isV)+'</div><section class="fx-p2" style="--c:'+FZ.sib[0]+'"><header class="fx-p2h"><span class="opt2-n">แนวทาง 2</span><b>แก้ Creative ตามคำแนะนำ</b>'+(o2.rec?'<em class="opt2-rec">แนะนำ</em>':'')+'<small>'+rest.length+' จุดที่ตัวเลขชี้ว่าควรปรับ · แก้แล้วเปิดเป็นแอดใหม่คู่กับตัวเดิม แล้วเทียบทุน/แชท</small></header><div class="fx-p2g">'+rest.map(i=>issHtml(i,0,x.isV)).join('')+'</div></section></div>';}
 /* R61 recommendation block: action first, steps, then explanation as chat bubbles */
 function issHtml(i,pd,isV){const p=pd?'pd':'fx',k=i.k,ST=i.x.map(t=>stepTeams(t,isV)),AT=[...new Set(ST.flat())];
  return'<div class="'+p+'-is2" style="--c:'+FZ[i.z][0]+';--b:'+FZ[i.z][1]+'"><div class="'+p+'-ih"><span class="'+p+'-z2">'+i.l+'</span>'+(k?'<span class="'+p+'-k2">'+k.l+' <b>'+k.v+'</b>'+(k.b?'<small>'+(k.bl||'เฉลี่ย')+' '+k.b+'</small>':'')+'</span>':'')+'</div>'+
   '<div class="'+p+'-a2"><span class="'+p+'-at">ทำ</span><b>'+(i.a||i.x[0])+'</b></div>'+
-  (i.opt?'<div class="'+p+'-opts">'+i.opt.map((o,n)=>{const OT=o.x.map(t=>stepTeams(t,isV)),OA=[...new Set(OT.flat())];return'<div class="opt2"><div class="opt2-h"><span class="opt2-n">แนวทาง '+(n+1)+'</span><b>'+o.t+'</b></div><p class="opt2-d">'+o.d+'</p>'+(o.pid?'<div class="opt2-pid"><span>Post ID</span><b class="rid rid-in" data-cp="'+esc(o.pid)+'" title="กดเพื่อคัดลอก Post ID แบบเต็ม (Page_Post) ไปวางใน Ads Manager">'+esc(o.pid.split('_')[1]||o.pid)+'</b><small>Page '+esc(o.pid.split('_')[0]||'')+' · กดเพื่อคัดลอก ID แบบเต็มไปวางใน Ads Manager</small></div>':'')+'<div class="'+p+'-tms"><span>ทีมที่ทำ</span>'+OA.map(tmChip).join('')+'</div><ol class="'+p+'-x2">'+o.x.map((t,j)=>'<li><span>'+t+(OA.length>1?' '+OT[j].map(tmChip).join(''):'')+'</span></li>').join('')+'</ol></div>';}).join('')+'</div>':
+  (i.opt?'<div class="'+p+'-opts">'+i.opt.map((o,n)=>{const OT=o.x.map(t=>stepTeams(t,isV)),OA=[...new Set(OT.flat())];return'<div class="opt2'+(o.rec?' rec':'')+'"><div class="opt2-h"><span class="opt2-n">แนวทาง '+(n+1)+'</span><b>'+o.t+'</b>'+(o.rec?'<em class="opt2-rec">แนะนำ</em>':'')+'</div><p class="opt2-d">'+o.d+'</p>'+(o.sets&&o.sets.length?'<ul class="opt2-sets">'+o.sets.map((a,j)=>'<li><span class="os-i">'+(j+1)+'</span><div><b title="'+esc(a.n)+'">'+esc(a.n)+'</b><small>'+audTag(a.k,o.P)+(a.dif?'<em>กลุ่มต่างจากเดิม</em>':'<em class="sm">กลุ่มเดียวกับเดิม</em>')+'</small></div><span class="os-v"><b>'+fm(a.cpc)+' ฿</b><small>ทุน/แชท · '+fm(a.chat)+' แชท</small></span></li>').join('')+'</ul>':'')+(o.pid?'<div class="opt2-pid"><span>Post ID</span><b class="rid rid-in" data-cp="'+esc(o.pid)+'" title="กดเพื่อคัดลอก Post ID แบบเต็ม (Page_Post) ไปวางใน Ads Manager">'+esc(o.pid.split('_')[1]||o.pid)+'</b><small>Page '+esc(o.pid.split('_')[0]||'')+' · กดเพื่อคัดลอก ID แบบเต็มไปวางใน Ads Manager</small></div>':'')+'<div class="'+p+'-tms"><span>ทีมที่ทำ</span>'+OA.map(tmChip).join('')+'</div><ol class="'+p+'-x2">'+o.x.map((t,j)=>'<li><span>'+t+(OA.length>1?' '+OT[j].map(tmChip).join(''):'')+'</span></li>').join('')+'</ol></div>';}).join('')+'</div>':
   '<div class="'+p+'-tms"><span>ทีมที่ต้องแก้</span>'+AT.map(tmChip).join('')+'</div>'+
   '<ol class="'+p+'-x2">'+i.x.map((t,j)=>'<li><span>'+t+(AT.length>1?' '+ST[j].map(tmChip).join(''):'')+'</span></li>').join('')+'</ol>')+
   (i.sib?(pd?'<ul class="pd-sib">'+i.sib.map(y=>'<li>'+esc(y.n)+' · '+(y.ch?y.ch+' แชท · ทุน/แชท '+fm(y.cp)+' ฿':'ยังไม่มีแชท')+' · '+(y.pu?'<b class="pu">ซื้อ '+y.pu+' ครั้ง · ทุน/ซื้อ '+fm(y.sp/y.pu)+' ฿</b>':'<span class="pu0">ไม่มีการซื้อ</span>')+' · ใช้ไป '+fm(y.sp)+' ฿</li>').join('')+'</ul>':'<div class="fx-sib">'+i.sib.map(y=>'<div><span>'+I('users','s')+esc(y.n)+'</span><b>'+(y.ch?y.ch+' แชท · '+fm(y.cp)+' ฿':'ยังไม่มีแชท')+'</b>'+(y.pu?'<em class="fx-pu">'+I('cart','s')+'ซื้อ '+y.pu+' · '+fm(y.sp/y.pu)+' ฿</em>':'<em class="fx-pu no">ไม่มีการซื้อ</em>')+'<small>ใช้ไป '+fm(y.sp)+' ฿</small></div>').join('')+'</div>'):'')+
@@ -5223,7 +5282,7 @@ function fxCard(x,B){const url=c=>c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig
    fxIssHtml(x)+'</article>';}
 /* R45 per-ad fix popup from Performance */
 function openFx(id){const F=fixData();if(!F)return;const x=F.L.find(y=>y.d.id===id);if(!x){toast('ไม่พบข้อมูลโฆษณานี้');return;}
- if(!x.iss){x.sib=sibAll(x,F.KM).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.iss=fixIssues(x,F.B);}
+ if(!x.iss){x.sib=sibAll(x,F.KM).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');if(x.tried===undefined)x.tried=x.sib.length?null:triedFor(x.d);x.iss=fixIssues(x,F.B);}
  let m=document.getElementById('fxM');if(!m){m=document.createElement('div');m.id='fxM';m.className='fx-m-ov';m.innerHTML='<div class="fx-m-bx" role="dialog" aria-modal="true"><header><div><b>แนวทางปรับ Creative</b><small>เทียบกับค่าเฉลี่ยแอด MSG ที่ได้แชทในบัญชีนี้</small></div><button type="button" class="pdf-btn sm fx-m-pdf" data-pdf1="">'+I('dl','s')+'PDF ตัวนี้</button><button type="button" class="fx-m-x" aria-label="ปิด">'+I('x')+'</button></header><div class="fx-m-c"></div></div>';document.body.appendChild(m);
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.fx-m-x')){m.hidden=true;document.body.classList.remove('mopen');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('mopen');}});}
  const B=F.B;m.querySelector('.fx-m-c').innerHTML='<div class="fx-bm"><b>ค่าเฉลี่ยบัญชี</b><span>ทุน/แชท <b>'+(B.cpc?fm(B.cpc)+' ฿':'-')+'</b></span><span>CTR <b>'+B.ctr.toFixed(2)+'%</b></span><span>กดแล้วทัก <b>'+B.c2c.toFixed(1)+'%</b></span>'+(B.hook?'<span>ดูเกิน 3 วิ <b>'+B.hook.toFixed(1)+'%</b></span>':'')+'</div>'+(()=>{window.__fxW=innerWidth>=1100?Math.min(1000,Math.round((Math.min(1320,innerWidth-32)-180)*0.85)):0;try{return fxCard(x,B);}finally{window.__fxW=0;}})();
@@ -5325,7 +5384,7 @@ function pdfDoc(L,B,title){const e=v=>esc(v==null?'':String(v)),P=v=>v==null?'-'
  return el;}
 /* R54 PDF: preview in an isolated frame (no app CSS, no scroll offset), then build the PDF inside that frame */
 function pdfPick(ids){const {F,L:all}=pdfList();if(!F)return null;let L=all;
- if(ids){L=ids.map(id=>{let x=F.L.find(y=>y.d.id===id);if(x&&!x.iss){x.sib=sibAll(x,F.KM).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');x.iss=fixIssues(x,F.B);}return x;}).filter(Boolean);}
+ if(ids){L=ids.map(id=>{let x=F.L.find(y=>y.d.id===id);if(x&&!x.iss){x.sib=sibAll(x,F.KM).filter(y=>y!==x&&y.d.st==='ACTIVE'&&(y.as.st||'ACTIVE')==='ACTIVE');if(x.tried===undefined)x.tried=x.sib.length?null:triedFor(x.d);x.iss=fixIssues(x,F.B);}return x;}).filter(Boolean);}
  return{F,L,ids};}
 function pdfFrameDoc(el){return'<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>html,body{margin:0;background:#e9e6f5}body{padding:20px 0 40px;display:flex;justify-content:center}.pdr{box-shadow:0 12px 32px -12px rgba(30,27,75,.35);border-radius:6px;padding:22px 26px!important}@media print{html,body{background:#fff;padding:0}.pdr{box-shadow:none;padding:0!important}}<\/style></head><body>'+el.outerHTML+'<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script></body></html>';}
 let PDS=null;
