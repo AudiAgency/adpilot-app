@@ -2885,6 +2885,49 @@ html[data-theme=dark] .kg::before{height:2px!important;opacity:.55;left:24px!imp
 html[data-theme=dark] .kpi::before,html[data-theme=dark] .kpi>i:first-child{opacity:.7}
 /* white pills: softer pearl instead of pure white */
 html[data-theme=dark] .seg>button.on,html[data-theme=dark] .dtabs>button.on,html[data-theme=dark] .dtabs>button[aria-selected=true],html[data-theme=dark] #ptype>button.on,html[data-theme=dark] #pst>button.on,html[data-theme=dark] #pcmp>button.on,html[data-theme=dark] .pd-seg button.on,html[data-theme=dark] .lang-sw button.on,html[data-theme=dark] #lvl button.on,html[data-theme=dark] .pf-tabs button.on,html[data-theme=dark] .lvtabs button.on,html[data-theme=dark] .sb a.on,html[data-theme=dark] .sb button.on{background:linear-gradient(180deg,#ecebf2,#b9b7c6)!important}
+/* R109 real audiences */
+.ca-acc{display:inline-flex;flex-wrap:wrap;gap:4px;margin-right:8px;vertical-align:middle}
+.ca-acc button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 11.5px Prompt,sans-serif;padding:3px 10px;border-radius:999px;cursor:pointer}
+.ca-acc button.on{background:var(--navy,#1e1b4b);color:#fff;border-color:transparent}
+.ca-off{font-style:normal;color:#c23b4e}
+.car:has(.ca-off){opacity:.6}
+/* R110 dark mode: pastel chips and white boxes become translucent tints; text kept readable everywhere */
+html[data-theme=dark] .fx-chip{background:color-mix(in srgb,var(--c) 18%,#14131a)!important;color:color-mix(in srgb,var(--c) 45%,#fff)!important}
+html[data-theme=dark] .fx-chip.on{border-color:color-mix(in srgb,var(--c) 60%,#fff)!important}
+html[data-theme=dark] .fx-chip.clr{background:#1c1b24!important;color:#eeedf4!important;border-color:rgba(255,255,255,.12)!important}
+html[data-theme=dark] .fx-is2{background:color-mix(in srgb,var(--c,#6c4df6) 10%,#121118)!important;color:#eeedf4!important;border:1px solid color-mix(in srgb,var(--c,#6c4df6) 22%,transparent)}
+html[data-theme=dark] .fx-z2{background:color-mix(in srgb,var(--c) 22%,#14131a)!important;color:color-mix(in srgb,var(--c) 40%,#fff)!important}
+html[data-theme=dark] .fx-a2{background:#1a1922!important;box-shadow:none!important}
+html[data-theme=dark] .fx-a2 b,html[data-theme=dark] .fx-ma b,html[data-theme=dark] .fx-is2 b{color:#eeedf4!important}
+html[data-theme=dark] .fx-is2 .tm,html[data-theme=dark] .tm{background:#1a1922!important;color:color-mix(in srgb,var(--t,#a08bff) 45%,#fff)!important}
+html[data-theme=dark] .fx-msg p{background:#1a1922!important;color:#d9d7e4!important;box-shadow:none!important}
+html[data-theme=dark] .fx-msg p.fx-q{background:color-mix(in srgb,var(--c,#6c4df6) 12%,#1a1922)!important}
+html[data-theme=dark] .fx-ma{background:color-mix(in srgb,var(--c,#6c4df6) 14%,#14131a)!important;color:#d9d7e4!important}
+html[data-theme=dark] .fx-sib,html[data-theme=dark] .fx-sib *{color:#d9d7e4}
+html[data-theme=dark] .pdf-btn{background:rgba(240,140,70,.14)!important;color:#ffb27a!important}
+html[data-theme=dark] .tr-lk{background:rgba(110,150,255,.14)!important;color:#a9c4ff!important}
+html[data-theme=dark] .crow .hint.hk-up{background:rgba(76,195,138,.10)!important;border-color:rgba(76,195,138,.25)!important}
+html[data-theme=dark] .crow .hint.hk-dn{background:rgba(255,122,102,.10)!important;border-color:rgba(255,122,102,.25)!important}
+html[data-theme=dark] .crow .hint.hk-keep{background:rgba(139,114,255,.10)!important}
+html[data-theme=dark] .crow .hint.hk-info{background:rgba(110,150,255,.09)!important}
+html[data-theme=dark] .crow .hint.hk-wait{background:rgba(240,181,82,.09)!important}
+html[data-theme=dark] .crow .hint .hb b{color:#eeedf4!important}html[data-theme=dark] .crow .hint .hb small{color:#a6a3b8!important}
+html[data-theme=dark] .opt.on{background:color-mix(in srgb,#7b5cff 14%,#14131a)!important;color:#eeedf4!important;box-shadow:inset 0 0 0 1px #7b5cff!important}
+html[data-theme=dark] .pfn b{color:#eeedf4}
+html[data-theme=dark] b.num:not(.up):not(.dn):not(.ok):not(.bad){color:#eeedf4}
+html[data-theme=dark] .num.dn,html[data-theme=dark] b.dn{color:#ff8a8a}
+html[data-theme=dark] label.f,html[data-theme=dark] .f{color:#a6a3b8}
+/* readable text floor: muted text never darker than this on black */
+:root[data-theme=dark]{--mut:#a3a0b5}
+.pm-exp{display:flex;align-items:center;gap:8px;flex:1 1 220px}.pm-exp span{font-size:12px;color:var(--mut);white-space:nowrap}.pm-exp .inp{flex:1}
+html[data-theme=dark]{--navy:#8b72ff;--nv:#8b72ff}
+html[data-theme=dark] .pfn b,html[data-theme=dark] tfoot b{color:#c9bfff!important}
+html[data-theme=dark] .fx-k2{color:#a3a0b5!important}
+html[data-theme=dark] .bcat-i.on .bcat-v b,html[data-theme=dark] .bcat-i.on .bcat-v{color:#d9d0ff!important}
+html[data-theme=dark] .pill.ai{background:#5a3fe0!important;color:#fff!important}
+html[data-theme=dark] .fx-rb i.up{background:rgba(76,195,138,.16)!important;color:#7ee0ad!important}
+html[data-theme=dark] .fx-rb i.dn{background:rgba(255,122,102,.16)!important;color:#ff9a8a!important}
+html[data-theme=dark] .fx-rb i.eq{background:rgba(255,255,255,.08)!important;color:#c9c7d4!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3398,6 +3441,13 @@ const num=v=>v==null?0:+v||0;
 const act=(a,t)=>{const x=(a||[]).find(y=>y.action_type===t);return x?num(x.value):0;};
 const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+/* R109 real Custom & Lookalike audiences per ad account (cached 6 h per account) */
+window.__AUDS=window.__AUDS||{};
+window.__fetchAud=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-aud-'+acc;
+ try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<6*3600e3){window.__AUDS[acc]=c.d;return c.d;}}catch(e){}
+ const L=await G(acc+'/customaudiences',{fields:'id,name,subtype,approximate_count_lower_bound,approximate_count_upper_bound,delivery_status',limit:200});
+ const d=(Array.isArray(L)?L:[]).map(x=>({id:x.id,n:x.name,st:x.subtype,on:!x.delivery_status||x.delivery_status.status!=='INACTIVE'&&x.delivery_status.code!==300?1:0,lo:num(x.approximate_count_lower_bound),hi:num(x.approximate_count_upper_bound)}));
+ window.__AUDS[acc]=d;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){}return d;};
 window.__apVlen=async vid=>{if(!TOK||!vid)return null;const K='ap-vlen-'+vid;try{const c=localStorage.getItem(K);if(c)return +c;}catch(e){}try{const j=await F(GR+vid+'?'+new URLSearchParams({fields:'length',access_token:TOK}));if(j&&j.length){try{localStorage.setItem(K,j.length);}catch(e){}return +j.length;}}catch(e){}return null;};window.__apVid=async vid=>{if(!TOK)throw new Error('ไม่ได้ล็อกอิน Facebook');const j=await F(GR+vid+'?'+new URLSearchParams({fields:'source,picture',access_token:TOK}));if(!j.error&&j.source)return j;
  const accs=(window.__ACCTS||[]).map(a=>a.id).filter(x=>x&&x!=='act___all');for(const a of accs){try{const k=await F(GR+a+'/advideos?'+new URLSearchParams({fields:'id,source,picture',filtering:JSON.stringify([{field:'id',operator:'IN',value:[vid]}]),access_token:TOK}));const v=k&&k.data&&k.data.find(x=>x.id===vid&&x.source);if(v)return v;}catch(e){}}
  throw new Error(j.error?j.error.message+' #'+(j.error.code||''):'no source');};
@@ -3516,7 +3566,7 @@ async function renderPerm(B,h){const P=window.__PERM;if(!P||!sb){B.innerHTML='';
  const metaRoles='https://developers.facebook.com/apps/'+APP_ID+'/roles/roles/';
  B.innerHTML='<div class="hd"><div><h1>'+(P.admin?'สิทธิ์ผู้ใช้งาน':'บริษัทของฉัน')+'</h1><p class="mut">'+(P.admin?'คุณเป็นเจ้าของสูงสุด อนุมัติผู้ใช้ สร้างบริษัท และกำหนดว่าใครเป็นเจ้าของบริษัทไหน':'เจ้าของบริษัทเชิญทีมงานและเพิ่มบัญชีโฆษณาของบริษัทได้')+'</p></div>'+(P.admin?'<button class="btn pri" data-x="co-new">'+I('plus','s')+'เพิ่มบริษัท</button>':'')+'</div>'+
   (P.admin?'<div class="kpis pm-k"><div class="kpi"><div class="xs mut">บริษัท</div><div class="v">'+D.co.length+'</div></div><div class="kpi"><div class="xs mut">ผู้ใช้</div><div class="v">'+D.pr.length+'</div></div><div class="kpi"><div class="xs mut">รออนุมัติ</div><div class="v">'+pend.length+'</div></div><div class="kpi"><div class="xs mut">บัญชีแอดที่ผูกไว้</div><div class="v">'+D.ac.length+'</div></div></div>':'')+
-  '<form class="card pm-new" id="pmNew" hidden><h2>'+I('building')+'เพิ่มบริษัทใหม่</h2><div class="pm-row"><input class="inp" name="cn" placeholder="ชื่อบริษัท" required><input class="inp" type="date" name="ce" title="วันหมดอายุ (ไม่ใส่ก็ได้)"><button class="btn pri sm">บันทึก</button><button type="button" class="btn sec sm" data-x="co-x">ยกเลิก</button></div></form>'+
+  '<form class="card pm-new" id="pmNew" hidden><h2>'+I('building')+'เพิ่มบริษัทใหม่</h2><div class="pm-row"><input class="inp" name="cn" placeholder="ชื่อบริษัท" required><label class="pm-exp"><span>หมดอายุ (ไม่ใส่ก็ได้)</span><input class="inp" type="date" name="ce" title="วันหมดอายุสิทธิ์ของบริษัท ถ้าไม่ใส่ใช้ได้ไม่มีกำหนด"></label><button class="btn pri sm">บันทึก</button><button type="button" class="btn sec sm" data-x="co-x">ยกเลิก</button></div></form>'+
   '<div class="pm-lay"><div class="pm-main">'+(P.admin?(setTimeout(()=>stgLoad().catch(e=>{const b=document.getElementById('pmStg');if(b)b.querySelector('p').textContent='โหลดไม่สำเร็จ: '+e.message;}),0),'<section class="card pm-stg" id="pmStg"><h2>'+I('layers')+'พื้นที่เก็บข้อมูล<span class="pill">เห็นเฉพาะเจ้าของสูงสุด</span></h2><p class="xs mut">กำลังโหลด...</p></section>'):'')+
   (P.admin?'<section class="card"><h2>'+I('clock')+'ผู้ใช้รออนุมัติ <span class="pill">'+pend.length+'</span></h2>'+(pend.length?'<div class="pm-list">'+pend.map(p=>'<form class="pm-r pm-ap" data-u="'+p.id+'"><b class="pm-av">'+ini(p.name)+'</b><span class="pm-n">'+esc(p.name||'ผู้ใช้')+'<small class="mut">'+(p.email?esc(p.email)+' · ':'')+'ล็อกอินครั้งแรก '+fmtT(p.created_at)+'</small></span><div class="pm-row">'+(D.co.length?'<select class="inp" name="co">'+D.co.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select>'+roleSel('ro',true)+'<button class="btn pri sm">อนุมัติ</button>':'<span class="xs mut">สร้างบริษัทก่อนจึงอนุมัติได้</span>')+'<button type="button" class="btn sec sm" data-x="u-block" data-u="'+p.id+'">ระงับ</button></div></form>').join('')+'</div>':'<p class="xs mut">ยังไม่มีผู้ใช้รออนุมัติ</p>')+
    '<p class="xs mut pm-note">'+I('alert','s')+'ตอนนี้แอป Meta ยังอยู่โหมดทดสอบ คนที่จะล็อกอินได้ต้องถูกเพิ่มเป็น "ผู้ทดสอบ" ก่อน <a href="'+metaRoles+'" target="_blank" rel="noopener">เปิดหน้าบทบาทของแอป Meta</a></p></section>':'')+
@@ -4075,23 +4125,34 @@ $('bud').oninput=e=>{S.bud=Math.max(0,+e.target.value||0);renderAud();renderSum(
 $('btype').onchange=e=>{S.btype=e.target.value;if(S.btype==='ABO')S.sets.forEach(x=>{x.bud=Math.round(S.bud/S.sets.length/10)*10;});renderAll();};
 
 /* ---- custom & lookalike audiences from the ad account ---- */
-const CAUD=[{id:'ca1',n:'ทักแชทเพจ 180 วัน',k:'custom',src:'Messenger',ic:'msg',sz:48},{id:'ca2',n:'เข้าเว็บไซต์ 30 วัน',k:'custom',src:'Pixel',ic:'click',sz:22},{id:'ca3',n:'ดูวิดีโอ 50% 90 วัน',k:'custom',src:'วิดีโอ',ic:'eye',sz:135},{id:'ca4',n:'มีส่วนร่วมกับ IG 365 วัน',k:'custom',src:'Instagram',ic:'heart',sz:210},
- {id:'ca5',n:'ลูกค้าที่ทำหัตถการแล้ว 180 วัน',k:'custom',src:'รายชื่อลูกค้า',ic:'users',sz:6.4},{id:'ca6',n:'จองคิวผ่านฟอร์ม 90 วัน',k:'custom',src:'Lead form',ic:'doc',sz:3.1},
- {id:'la1',n:'Lookalike 1% · ลูกค้าที่ทำหัตถการ',k:'lal',src:'TH 1%',ic:'users',sz:520},{id:'la2',n:'Lookalike 1-3% · ทักแชท',k:'lal',src:'TH 1-3%',ic:'msg',sz:1560},{id:'la3',n:'Lookalike 3% · มีส่วนร่วม IG',k:'lal',src:'TH 3%',ic:'heart',sz:1580}];
-let CAQ='',CAT2='';
-function caDef(st){if(!st.caAuto)return;st.caAuto=false;st.exc=['ca5'];st.inc=st.aud==='rt'?['ca1','ca2','ca3']:st.aud==='lal'?['la1','la2']:[];}
-function caList(){const a=(typeof ACT!=='undefined'&&ACT)||'';return a&&!/1029384756|^$/.test(a)?CAUD.filter((x,i)=>i%3===0):CAUD;}
-function renderCA(){const st=cs();if(!st||!$('ca'))return;if(S.mode==='creative'){$('ca').hidden=true;return;}$('ca').hidden=false;st.inc=st.inc||[];st.exc=st.exc||[];caDef(st);
- const L=caList();const acc=(typeof myAccts==='function'&&USER)?myAccts().find(x=>x.id===ACT):null;$('caSrc').textContent='จากบัญชี '+(acc?acc.n:'แอดที่เลือก')+' · '+L.length+' กลุ่ม';
- const chip=(id,t)=>{const c=CAUD.find(x=>x.id===id);return c?'<span class="cac '+t+'">'+I(c.ic,'s')+esc(c.n)+'<button type="button" data-rm="'+id+'" data-t="'+t+'" aria-label="เอาออก">'+I('x','s')+'</button></span>':'';};
+/* R109 Custom & Lookalike audiences come from the real ad account (each account its own list) */
+const CA_ST={CUSTOM:['รายชื่อลูกค้า','users'],WEBSITE:['Pixel เว็บไซต์','click'],ENGAGEMENT:['มีส่วนร่วม','heart'],PLATFORM:['มีส่วนร่วมเพจ/IG','msg'],VIDEO:['ดูวิดีโอ','eye'],LEAD:['Lead form','doc'],OFFLINE_CONVERSION:['ออฟไลน์','doc'],APP:['แอป','click'],LOOKALIKE:['Lookalike','users']};
+const CAM={};let CAQ='',CAT2='',CAACC='',CAST='';
+function caMap(a){const st=CA_ST[a.st]||[a.st||'Custom','users'],lal=a.st==='LOOKALIKE',m=lal&&String(a.n).match(/(\d+(?:\s*-\s*\d+)?)\s*%/);
+ const o={id:a.id,n:a.n,k:lal?'lal':'custom',src:lal?'TH'+(m?' '+m[1].replace(/\s/g,'')+'%':''):st[0],ic:/vdo|video|วิดีโอ/i.test(a.n)?'eye':/\bIB\b|inbox|ทัก/i.test(a.n)?'msg':st[1],sz:a.hi?(a.lo+a.hi)/2000:0,small:!a.hi||a.hi<=1000,off:!a.on};CAM[o.id]=o;return o;}
+function caAccts(){const AL=(window.__ACCTS||[]).filter(a=>a.id!=='act___all');if(AL.length)return AL.map(a=>({id:'act_'+String(a.id).replace(/^act_/,''),n:a.n}));
+ const r=typeof REAL!=='undefined'&&REAL&&REAL.account;return r?[{id:'act_'+String(r.id).replace(/^act_/,''),n:r.name}]:[];}
+function caCur(){const L=caAccts();if(!L.find(a=>a.id===CAACC)){const f=window.__ACCF?'act_'+String(window.__ACCF).replace(/^act_/,''):'';CAACC=((L.find(a=>a.id===f)||L[0])||{}).id||'';}return CAACC;}
+function caList(){const a=caCur();CAST='';if(!a){CAST='none';return[];}let raw=(window.__AUDS||{})[a];
+ if(!raw&&typeof REAL!=='undefined'&&REAL&&REAL.auds&&REAL.account&&a==='act_'+String(REAL.account.id).replace(/^act_/,''))raw=REAL.auds;
+ if(!raw){const E=(window.__AUDE||{})[a];if(E){CAST='err:'+E;return[];}
+  if(typeof window.__fetchAud==='function'){const P=window.__AUDP=window.__AUDP||{};if(!P[a]){P[a]=1;window.__fetchAud(a).then(()=>{try{renderCA();}catch(e){}}).catch(e=>{(window.__AUDE=window.__AUDE||{})[a]=e.message||'error';try{renderCA();}catch(x){}});}CAST='load';return[];}
+  CAST='none';return[];}
+ return raw.map(caMap).sort((x,y)=>(x.off-y.off)||(x.k===y.k?y.sz-x.sz:x.k==='custom'?-1:1));}
+function caDef(st,L){if(!st.caAuto||!L.length)return;st.caAuto=false;const on=L.filter(x=>!x.off);
+ st.inc=st.aud==='rt'?on.filter(x=>x.k==='custom'&&!/csv|phone|ลูกค้า/i.test(x.n)).slice(0,3).map(x=>x.id):st.aud==='lal'?on.filter(x=>x.k==='lal'&&!x.small).slice(0,2).map(x=>x.id):[];st.exc=[];}
+function renderCA(){const st=cs();if(!st||!$('ca'))return;if(S.mode==='creative'){$('ca').hidden=true;return;}$('ca').hidden=false;st.inc=st.inc||[];st.exc=st.exc||[];
+ const L=caList();caDef(st,L);const AC=caAccts(),cur=caCur(),acc=AC.find(x=>x.id===cur);
+ $('caSrc').innerHTML=(AC.length>1?'<span class="ca-acc">'+AC.map(a=>'<button type="button" data-caacc="'+a.id+'" class="'+(a.id===cur?'on':'')+'">'+esc(a.n)+'</button>').join('')+'</span>':'')+'<span>จากบัญชี '+esc(acc?acc.n:'แอดที่เลือก')+' · '+L.length+' กลุ่ม</span>';
+ const chip=(id,t)=>{const c=CAM[id];return c?'<span class="cac '+t+'">'+I(c.ic,'s')+esc(c.n)+'<button type="button" data-rm="'+id+'" data-t="'+t+'" aria-label="เอาออก">'+I('x','s')+'</button></span>':'';};
  $('caInc').innerHTML=st.inc.map(id=>chip(id,'inc')).join('')||'<span class="xs mut">ยังไม่ได้เลือก · ใช้ Detailed targeting / Broad</span>';
  $('caExc').innerHTML=st.exc.map(id=>chip(id,'exc')).join('')||'<span class="xs mut">ไม่มี</span>';
  [...$('caTy').children].forEach(b=>b.classList.toggle('on',b.dataset.t===CAT2));
  const q=CAQ.trim().toLowerCase();const rows=L.filter(x=>(!CAT2||x.k===CAT2)&&(!q||(x.n+' '+x.src).toLowerCase().includes(q)));
- $('caList').innerHTML=rows.map(x=>{const i=st.inc.includes(x.id),e=st.exc.includes(x.id);return'<div class="car'+(i?' is-in':e?' is-ex':'')+'"><span class="cai '+x.k+'">'+I(x.ic,'s')+'</span><div class="can"><b>'+esc(x.n)+'</b><small>'+(x.k==='lal'?'Lookalike':'Custom')+' · '+esc(x.src)+' · ~'+(x.sz>=100?fm(x.sz)+'k':x.sz+'k')+' คน</small></div><button type="button" class="btn sm ca-b in'+(i?' on':'')+'" data-add="'+x.id+'" data-t="inc">'+I(i?'check':'plus','s')+'รวม</button><button type="button" class="btn sm ca-b ex'+(e?' on':'')+'" data-add="'+x.id+'" data-t="exc">'+I(e?'check':'minus','s')+'ยกเว้น</button></div>';}).join('')||'<p class="sm mut">ไม่พบกลุ่มที่ค้นหา</p>';}
+ $('caList').innerHTML=rows.map(x=>{const i=st.inc.includes(x.id),e=st.exc.includes(x.id);return'<div class="car'+(i?' is-in':e?' is-ex':'')+'"><span class="cai '+x.k+'">'+I(x.ic,'s')+'</span><div class="can"><b>'+esc(x.n)+'</b><small>'+(x.k==='lal'?'Lookalike':'Custom')+' · '+esc(x.src)+' · '+(x.small?'ต่ำกว่า 1k':'~'+(x.sz>=100?fm(Math.round(x.sz))+'k':x.sz.toFixed(1).replace(/\.0$/,'')+'k'))+' คน'+(x.off?' · <em class="ca-off">ไม่พร้อมใช้</em>':'')+'</small></div><button type="button" class="btn sm ca-b in'+(i?' on':'')+'" data-add="'+x.id+'" data-t="inc">'+I(i?'check':'plus','s')+'รวม</button><button type="button" class="btn sm ca-b ex'+(e?' on':'')+'" data-add="'+x.id+'" data-t="exc">'+I(e?'check':'minus','s')+'ยกเว้น</button></div>';}).join('')||'<p class="sm mut ca-em">'+(CAST==='load'?'กำลังดึงกลุ่มจาก Meta...':CAST.startsWith('err:')?'ดึงกลุ่มจาก Meta ไม่สำเร็จ: '+esc(CAST.slice(4)):CAST==='none'?'ยังไม่ได้เชื่อมบัญชีโฆษณา':!L.length?'บัญชีนี้ยังไม่มี Custom หรือ Lookalike audience ใน Meta':'ไม่พบกลุ่มที่ค้นหา')+'</p>';}
 $('ca').addEventListener('click',e=>{const st=cs();const rm=e.target.closest('[data-rm]');if(rm){st[rm.dataset.t]=st[rm.dataset.t].filter(x=>x!==rm.dataset.rm);renderCA();renderSum();return;}
  const ad=e.target.closest('[data-add]');if(ad){const id=ad.dataset.add,t=ad.dataset.t,o=t==='inc'?'exc':'inc';if(st[t].includes(id))st[t]=st[t].filter(x=>x!==id);else{st[t]=[...st[t],id];st[o]=st[o].filter(x=>x!==id);}renderCA();renderSum();return;}
- const ty=e.target.closest('#caTy button');if(ty){CAT2=ty.dataset.t;renderCA();}});
+ const ty=e.target.closest('#caTy button');if(ty){CAT2=ty.dataset.t;renderCA();return;}const ca=e.target.closest('[data-caacc]');if(ca){CAACC=ca.dataset.caacc;renderCA();}});
 $('caQ').oninput=e=>{CAQ=e.target.value;renderCA();};
 $('aud').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.aud=b.dataset.k;cs().caAuto=true;renderAll();};
 ['amin','amax'].forEach(id=>$(id).onchange=()=>{let a=+$('amin').value||18,b=+$('amax').value||65;S.amin=Math.min(a,b);S.amax=Math.max(a,b);renderAll();});
