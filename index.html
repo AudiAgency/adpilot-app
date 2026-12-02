@@ -2974,6 +2974,12 @@ html[data-theme=dark] .fx-rb i.eq{background:rgba(255,255,255,.08)!important;col
 @media(max-width:1600px){#perf:has(thead th:nth-child(14)) thead th{min-width:46px}#perf:has(thead th:nth-child(14)) thead th.ck,#perf:has(thead th:nth-child(14)) thead th.pcr-h,#perf:has(thead th:nth-child(14)) thead th.pfn-h{min-width:0}}
 @media(max-width:1600px){#perf:has(thead th:nth-child(14)) thead th{min-width:48px}#perf:has(thead th:nth-child(14)) thead th.ck,#perf:has(thead th:nth-child(14)) thead th.pcr-h,#perf:has(thead th:nth-child(14)) thead th.pfn-h,#perf:has(thead th:nth-child(14)) thead th.aic-h{min-width:0}#perf:has(thead th:nth-child(14)) td.pfn,#perf:has(thead th:nth-child(14)) th.pfn-h{width:clamp(150px,11vw,190px)!important;min-width:clamp(150px,11vw,190px)!important}
 .pft td.aic .aim{font-size:0;gap:0}.pft td.aic .aim svg{width:13px;height:13px}.pft td.aic .aib-s{padding:4px 6px 4px 4px!important;gap:2px!important}.pft td.aic,.pft th.aic-h{padding-left:6px!important;padding-right:8px!important}}
+/* R116 account cards: stats re-flow into 2 even rows when the card is narrow, numbers never spill */
+.cmp-ac{container-type:inline-size;min-width:0}
+.cmp-am span{min-width:0}
+.cmp-am b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container (max-width:600px){.cmp-am{grid-template-columns:repeat(6,minmax(0,1fr))!important}.cmp-am span:nth-child(-n+2){grid-column:span 3}.cmp-am span:nth-child(n+3){grid-column:span 2}}
+@container (max-width:300px){.cmp-am{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cmp-am span:nth-child(n){grid-column:span 1}.cmp-am span:last-child{grid-column:1/-1}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
