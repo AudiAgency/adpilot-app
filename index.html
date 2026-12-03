@@ -4325,6 +4325,56 @@ html[data-theme=dark] .nh-c button.on{background:#6c4df6;color:#fff}
 html[data-theme=dark] .nh-row .nm{color:#eeedf4}
 html[data-theme=dark] .nc-pg{background:#1b1a23}
 @media (max-width:760px){.nh-g{grid-template-columns:1fr}.nh-l{margin-top:4px}}
+
+/* R274 naming: tokens inside the real names */
+.nh2{gap:6px!important;padding:12px 14px!important}
+#nHelp,.nh-adv{grid-column:1/-1}
+.nl-n .tk.au::after{display:none}
+.nh2 .nh-h{margin-bottom:4px}
+.nh2 .lg-au{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3f9a72;vertical-align:middle}
+.nl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;padding:6px 8px;border-radius:12px;background:#fff;border:1px solid #eee9ff}
+.nl-t{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#8a85a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.nl-t img{width:22px;height:22px;border-radius:6px;object-fit:cover;flex:none}
+.nl-n{display:flex;flex-wrap:wrap;align-items:center;row-gap:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#2a2450;line-height:1.5;min-width:0}
+.nl-n .tx{white-space:pre;color:#8a85a3}
+.nl-n .tk{position:relative;font:inherit;font-weight:600;color:#5b3fd6;background:#f1edff;border:0;border-radius:7px;padding:1px 6px;margin:0 1px;cursor:pointer;line-height:1.45}
+.nl-n .tk:hover,.nl-n .tk.op{background:#6c4df6;color:#fff}
+.nl-n .tk.au::after{content:"";position:absolute;top:-2px;right:-2px;width:6px;height:6px;border-radius:50%;background:#3f9a72;box-shadow:0 0 0 1.5px #fff}
+.nl-n .tk.lk{background:transparent;color:#2a2450;font-weight:500;cursor:help;padding:1px 2px}
+.nl-n .tk.lk:hover{background:#f5f2ff;color:#2a2450}
+.nl-n .tk.em{background:transparent;color:#6c4df6;border:1px dashed #c9bdff;font-weight:500}
+.tk-pop{position:fixed;z-index:120;background:#fff;border:1px solid #e6e0ff;border-radius:16px;box-shadow:0 22px 50px -20px rgba(40,25,110,.45);padding:10px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.tk-pop[hidden]{display:none}
+.tp-h{font-size:11.5px;font-weight:600;color:#8a85a3}
+.tp-c{display:flex;flex-wrap:wrap;gap:6px}
+.tp-c button{border:1px solid #e0d9ff;background:#fff;color:#2a2450;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.tp-c button:hover{background:#f5f2ff;border-color:#b9a8ff}
+.tp-c button.on{background:#6c4df6;border-color:#6c4df6;color:#fff}
+.tp-in{display:flex;gap:6px}.tp-in input{flex:1;min-width:0;border:1px solid #e0d9ff;border-radius:10px;padding:6px 10px;font:inherit;font-size:13px}
+.tp-ok{border:0;background:#6c4df6;color:#fff;border-radius:10px;padding:0 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.tp-au{border:0;background:none;color:#3f9a72;font:inherit;font-size:12px;cursor:pointer;text-align:left;padding:2px 0}
+html[data-theme=dark] .nl,html[data-theme=dark] .tk-pop,html[data-theme=dark] .tp-c button,html[data-theme=dark] .tp-in input{background:#1b1a23;border-color:rgba(255,255,255,.1);color:#eeedf4}
+html[data-theme=dark] .nl-n{color:#eeedf4}html[data-theme=dark] .nl-n .tk{background:rgba(123,92,255,.18);color:#c9bdff}html[data-theme=dark] .nl-n .tk.lk{background:transparent;color:#eeedf4}
+@media (max-width:760px){.nl{grid-template-columns:1fr;gap:4px}}
+
+/* R274 Performance: status and comparison filters as icon buttons with a menu */
+.sdd{position:relative;display:inline-flex}
+.sdd-b{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid #e6e0ff;background:#fff;display:grid;place-items:center;cursor:pointer;color:#6c4df6;box-shadow:0 1px 2px rgba(30,27,75,.05)}
+.sdd-b:hover,.sdd.open .sdd-b{background:#f5f2ff;border-color:#b9a8ff}
+.sdd-b svg{width:18px;height:18px}
+.sdd-b .sdd-v{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;font-weight:700;line-height:14px;padding:0 5px;border-radius:7px;background:#6c4df6;color:#fff;white-space:nowrap;box-shadow:0 0 0 2px #fff}
+.sdd-b .sdd-v.df{background:#ece8fb;color:#6b6688}
+.sdd-m{position:absolute;top:calc(100% + 10px);left:0;z-index:70;background:#fff;border:1px solid #e6e0ff;border-radius:16px;box-shadow:0 20px 44px -18px rgba(40,25,110,.45);padding:10px;min-width:200px;display:none;flex-direction:column;gap:6px}
+.sdd.open .sdd-m{display:flex}
+.sdd-m .sdd-t{font-size:11.5px;font-weight:600;color:#8a85a3;padding:0 4px}
+html:not(#_) .sdd-m .seg{display:flex!important;flex-direction:column!important;align-items:stretch;background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;gap:4px;overflow:visible}
+html:not(#_):not(#__) .sdd-m .seg{height:auto!important;min-height:0!important}
+html:not(#_) .sdd-m .seg{display:grid!important;grid-template-columns:1fr!important;grid-auto-flow:row!important;width:auto!important;height:auto!important;max-width:none!important}
+html:not(#_) .sdd-m .seg>*{position:static!important;transform:none!important;width:100%!important;justify-content:flex-start;border-radius:10px!important;text-align:left;margin:0!important}
+html:not(#_) .sdd-m .seg::before,html:not(#_) .sdd-m .seg::after{display:none!important}
+.fg.sdd-fg>.fl{display:none}
+.fg.sdd-fg{align-self:flex-end}
+html[data-theme=dark] .sdd-b,html[data-theme=dark] .sdd-m{background:#1b1a23;border-color:rgba(255,255,255,.1)}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -7073,41 +7123,63 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
  /* ---- step 1 helper panel ---- */
  const esc2=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const chips=(g,list,cur,extra)=>list.map(v=>'<button type="button" data-ng="'+g+'" data-nv="'+esc2(v)+'" class="'+(v===cur?'on':'')+'"'+(extra||'')+'>'+esc2(v)+'</button>').join('');
- const host=document.createElement('div');host.className='nh';host.id='nHelp';const anchor=$('nc').closest('div');anchor.parentNode.insertBefore(host,anchor);
+ const host=document.createElement('div');host.className='nh nh2';host.id='nHelp';const anchor=$('nc').closest('div');const s1g=anchor.closest('.s1g');if(s1g)s1g.after(host);else anchor.parentNode.insertBefore(host,anchor);
  const rawWrap=document.createElement('details');rawWrap.className='nh-adv';rawWrap.innerHTML='<summary>แก้รูปแบบชื่อเอง (ขั้นสูง)</summary>';
+ /* R274: every code is a token inside the real name; tap a token to change it in a small menu */
+ const TKG={page:'เพจ',service:'บริการ',funnel:'Funnel',objective:'Objective',goal:'Goal',budget:'Budget',ddmmyy:'วันที่ (DDMMYY)',audience:'Audience',ctype:'CreativeType',case:'CaseName',pillar:'Pillar',postid:'Post ID',sex:'เพศ',amin:'อายุ',amax:'อายุ'};
+ const AUTOK={page:1,funnel:1,objective:1,goal:1,ddmmyy:1};
+ function line(tpl,ctx,scope){/* scope: {k:'c'} campaign, {k:'a',i} ad set, {k:'d',id} ad */
+  return tpl.split(/(\{\w+\})/).map(part=>{const m=part.match(/^\{(\w+)\}$/);if(!m)return part?'<span class="tx">'+esc2(part)+'</span>':'';const k=m[1];let v=ctx[k];v=v==null?'':String(v);
+   const lock=k==='sex'||k==='amin'||k==='amax'||(k==='audience'&&scope.k==='c')||(k==='budget'&&false);
+   const known=k in TKG;if(!known)return'<span class="tx">'+esc2(v)+'</span>';
+   const empty=!v,lab=empty?(k==='case'?'+ เคส':k==='postid'?'+ Post ID':'+'):v;
+   const auto=(AUTOK[k]&&!NS[k==='ddmmyy'?'date':k])||(k==='audience'&&scope.k==='a'&&!NS.aud[scope.i]);
+   return'<button type="button" class="tk'+(lock?' lk':'')+(empty?' em':'')+(auto?' au':'')+'" data-tk="'+k+'"'+(scope.k==='a'?' data-ni="'+scope.i+'"':'')+(scope.k==='d'?' data-ncr="'+esc2(scope.id)+'"':'')+' title="'+esc2(TKG[k]+(lock?' · มาจากการตั้งค่าชุดโฆษณา':auto?' · เลือกให้อัตโนมัติ กดเพื่อเปลี่ยน':' · กดเพื่อเปลี่ยน'))+'">'+esc2(lab)+'</button>';}).join('');}
  function render(){const ap=isAP();host.hidden=!ap;
-  /* tuck the raw pattern inputs away while the AdPilot template is used */
-  const rows=['nc','na','nd'].map(id=>$(id).closest('div'));if(ap){if(!rawWrap.isConnected)rows[0].parentNode.insertBefore(rawWrap,rows[0]);rows.forEach(r=>{if(r.parentNode!==rawWrap)rawWrap.appendChild(r);});const tk=$('tok');if(tk){tk.hidden=true;if(tk.previousElementSibling&&tk.previousElementSibling.matches('p.xs'))tk.previousElementSibling.hidden=true;}}
-  else{if(rawWrap.isConnected){rows.forEach(r=>rawWrap.parentNode.insertBefore(r,rawWrap));rawWrap.remove();}const tk=$('tok');if(tk){tk.hidden=false;if(tk.previousElementSibling&&tk.previousElementSibling.matches('p.xs'))tk.previousElementSibling.hidden=false;}}
+  const rows=['nc','na','nd'].map(id=>$(id).closest('div'));const tk=$('tok'),tkp=tk&&tk.previousElementSibling&&tk.previousElementSibling.matches('p.xs')?tk.previousElementSibling:null,brand=$('brand')&&$('brand').closest('div');
+  if(ap){if(!rawWrap.isConnected)rows[0].parentNode.insertBefore(rawWrap,rows[0]);rows.forEach(r=>{if(r.parentNode!==rawWrap)rawWrap.appendChild(r);});if(tk)tk.hidden=true;if(tkp)tkp.hidden=true;if(brand)brand.hidden=true;}
+  else{if(rawWrap.isConnected){rows.forEach(r=>rawWrap.parentNode.insertBefore(r,rawWrap));rawWrap.remove();}if(tk)tk.hidden=false;if(tkp)tkp.hidden=false;if(brand)brand.hidden=false;}
   if(!ap)return;syncPages();
-  const pc=pageCodes(),autoTag=(on)=>on?'<i>อัตโนมัติ</i>':'';
-  let h='<div class="nh-h">'+I('tag','s')+'<b>ตั้งชื่อด้วย AdPilot Message Template</b><small>กดเลือกรหัส ชื่อแคมเปญ ชุดโฆษณา และโฆษณาจะเติมให้ครบ</small><a href="#naming">'+I('edit','s')+'แก้รายการรหัส</a></div><div class="nh-g">';
-  h+='<span class="nh-l">เพจ'+autoTag(!NS.page)+'</span><div class="nh-c">'+(pc.length?chips('page',pc,V.page()):'<span class="nh-sm">ยังไม่พบเพจ ใส่รหัสเองได้</span>')+'<button type="button" class="add" data-nadd="page">+ เพิ่ม</button></div>';
-  h+='<span class="nh-l">บริการ</span><div class="nh-c">'+chips('service',NC.service,V.service())+'<button type="button" class="add" data-nadd="service">+ เพิ่ม</button></div>';
-  h+='<span class="nh-l">Funnel'+autoTag(!NS.funnel)+'</span><div class="nh-c">'+chips('funnel',NC.funnel,V.funnel())+'</div>';
-  h+='<span class="nh-l">Objective'+autoTag(!NS.objective)+'</span><div class="nh-c">'+chips('objective',NC.objective,V.objective())+'</div>';
-  h+='<span class="nh-l">Goal'+autoTag(!NS.goal)+'</span><div class="nh-c">'+chips('goal',NC.goal,V.goal())+'</div>';
-  h+='<span class="nh-l">Budget</span><div class="nh-c">'+chips('budget',NC.budget,V.budget())+'<span class="nh-sm">ผูกกับการจัดสรรงบในขั้นงบประมาณ</span></div>';
-  h+='<span class="nh-l">วันที่'+autoTag(!NS.date)+'</span><div class="nh-c"><input data-nin="date" inputmode="numeric" maxlength="6" placeholder="'+ddmmyy()+'" value="'+esc2(NS.date)+'"><span class="nh-sm">ว่างไว้ = วันที่สร้าง ('+ddmmyy()+')</span></div>';
-  h+='<span class="nh-l">Pillar หลัก</span><div class="nh-c">'+chips('pillar',NC.pillar,V.pillar())+'</div></div>';
   let N=null;try{N=names();}catch(e){}
-  if(N){h+='<div class="nh-sec"><b>'+I('target','s')+'แคมเปญ</b><div class="nh-row"><div class="nm">'+esc2(N.c)+'</div></div></div>';
-   if(S.mode!=='creative'&&S.sets&&S.sets.length){h+='<div class="nh-sec"><b>'+I('users','s')+'ชุดโฆษณา · เลือก Audience</b>'+S.sets.map((st,i)=>{const nm=N.sets[i]?N.sets[i].n:'';return'<div class="nh-row"><div class="nm"><em>ชุด '+(i+1)+'</em>'+esc2(nm)+'</div><div class="nh-c">'+chips('aud',NC.audience,setAud(st),' data-ni="'+i+'"')+'<span class="nh-sm">เพศและอายุดึงจากชุดนี้</span></div></div>';}).join('')+'</div>';}
-   const ads=[];N.sets.forEach((x,si)=>{(x.st&&x.st.crs||[]).forEach((id,k)=>{ads.push({id,n:x.ads[k],si});});});
-   if(ads.length){const seen=new Set();h+='<div class="nh-sec"><b>'+I('image','s')+'โฆษณา · CreativeType, CaseName, Pillar, Post ID</b>'+ads.filter(a=>{if(seen.has(a.id))return false;seen.add(a.id);return true;}).slice(0,24).map(a=>{const cr=CR.find(x=>x.id===a.id);const ci=crInfo(cr);
-    return'<div class="nh-row"><div class="nm"><em>'+esc2(a.id)+'</em>'+esc2(a.n||'')+'</div><div class="nh-c">'+chips('ctype',NC.ctype,ci.ctype,' data-ncr="'+esc2(a.id)+'"')+'<input data-nin="case" data-ncr="'+esc2(a.id)+'" placeholder="CaseName" value="'+esc2(ci.case)+'">'+chips('apil',NC.pillar,ci.pillar,' data-ncr="'+esc2(a.id)+'"')+'<input data-nin="postid" data-ncr="'+esc2(a.id)+'" placeholder="Post ID" style="width:170px" value="'+esc2(ci.postid)+'"></div></div>';}).join('')+'</div>';}}
+  const b=baseCtx();let h='<div class="nh-h">'+I('tag','s')+'<b>ชื่อที่จะใช้</b><small>กดรหัสสีม่วงเพื่อเปลี่ยน</small><a href="#naming">'+I('edit','s')+'แก้รายการรหัส</a></div>';
+  h+='<div class="nl"><span class="nl-t">'+I('target','s')+'แคมเปญ</span><div class="nl-n">'+(S.mode==='new'?line($('nc').value,b,{k:'c'}):'<span class="tx">'+esc2(N?N.c:'')+'</span><small class="nh-sm">ใช้แคมเปญเดิม</small>')+'</div></div>';
+  if(S.mode!=='creative'&&S.sets&&S.sets.length)S.sets.forEach((st,i)=>{h+='<div class="nl"><span class="nl-t">'+I('users','s')+'ชุด '+(i+1)+'</span><div class="nl-n">'+line($('na').value,{...b,...sctx(st)},{k:'a',i})+'</div></div>';});
+  if(N){const st0=N.sets[0]&&N.sets[0].st;const seen=new Set();const crs=[];N.sets.forEach(x=>(x.st&&x.st.crs||[]).forEach(id=>{if(!seen.has(id)){seen.add(id);crs.push([id,x.st]);}}));
+   const sc=st=>S.mode==='creative'?{...b,audience:'',sex:'',amin:'',amax:''}:{...b,...sctx(st)};
+   crs.slice(0,12).forEach(([id,st])=>{const cr=CR.find(x=>x.id===id);const ci=crInfo(cr);h+='<div class="nl nl-d"><span class="nl-t">'+(cr&&cr.img?'<img src="'+esc2(cr.img)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':I('image','s'))+esc2(id)+'</span><div class="nl-n">'+line($('nd').value,{...sc(st),...ci,cr:id},{k:'d',id})+'</div></div>';});
+   if(crs.length>12)h+='<p class="nh-sm" style="margin:2px 0 0">และอีก '+(crs.length-12)+' โฆษณา ใช้ค่าตามด้านบน</p>';
+   if(N.sets.length>1&&crs.length)h+='<p class="nh-sm" style="margin:2px 0 0">โฆษณาในชุดอื่นใช้ค่าเดียวกัน ต่างกันแค่ Audience ของชุด</p>';}
   host.innerHTML=h;}
- function refresh(keepFocus){const a=document.activeElement,ki=a&&a.dataset?[a.dataset.nin,a.dataset.ncr,a.selectionStart]:null;try{renderNames();renderSum();renderPub();}catch(e){}render();
-  if(keepFocus&&ki&&ki[0]){const el=host.querySelector('[data-nin="'+ki[0]+'"]'+(ki[1]?'[data-ncr="'+ki[1]+'"]':':not([data-ncr])'));if(el){el.focus();try{el.setSelectionRange(ki[2],ki[2]);}catch(_){}}}}
+ /* popover menu for one token */
+ const pop=document.createElement('div');pop.className='tk-pop';pop.hidden=true;document.body.appendChild(pop);let popT=null;
+ const closePop=()=>{pop.hidden=true;if(popT)popT.classList.remove('op');popT=null;};
+ function listOf(k){return k==='page'?pageCodes():k==='service'?NC.service:k==='audience'?NC.audience:k==='ctype'?NC.ctype:k==='pillar'?NC.pillar:NC[k]||[];}
+ function curOf(t){const k=t.dataset.tk;if(k==='audience')return setAud(S.sets[+t.dataset.ni]);if(t.dataset.ncr){const cr=CR.find(x=>x.id===t.dataset.ncr);return crInfo(cr)[k];}return k==='ddmmyy'?V.date():(V[k]?V[k]():'');}
+ function openPop(t){const k=t.dataset.tk;if(t.classList.contains('lk')){toast(k==='audience'?'Audience ของแคมเปญรวมจากแต่ละชุด เปลี่ยนที่บรรทัดชุดโฆษณา':'เพศและอายุมาจากการตั้งค่าชุดโฆษณาในขั้นกลุ่มเป้าหมาย');return;}
+  if(popT===t&&!pop.hidden){closePop();return;}closePop();popT=t;t.classList.add('op');const cur=curOf(t);const isIn=k==='ddmmyy'||k==='case'||k==='postid';
+  let h='<div class="tp-h">'+esc2(TKG[k])+'</div>';
+  if(isIn)h+='<div class="tp-in"><input value="'+esc2(k==='ddmmyy'?NS.date:cur)+'" placeholder="'+esc2(k==='ddmmyy'?ddmmyy():k==='case'?'เช่น พลอย':'ตัวเลข Post ID')+'"'+(k!=='case'?' inputmode="numeric"':'')+'><button type="button" class="tp-ok">ตกลง</button></div>'+(k==='ddmmyy'?'<button type="button" class="tp-au" data-tpau="1">ใช้วันที่สร้าง ('+ddmmyy()+')</button>':k==='case'?'<button type="button" class="tp-au" data-tpclr="1">ไม่ใส่เคส</button>':'');
+  else{h+='<div class="tp-c">'+listOf(k).map(v=>'<button type="button" data-tpv="'+esc2(v)+'" class="'+(v===cur?'on':'')+'">'+esc2(v)+'</button>').join('')+'</div>';
+   if(k==='page'||k==='service'||k==='pillar'||k==='ctype'||k==='audience')h+='<div class="tp-in"><input placeholder="'+(k==='page'?'เพิ่มรหัสเพจ 2-3 ตัว':'เพิ่มค่าใหม่')+'"><button type="button" class="tp-ok">เพิ่ม</button></div>';
+   if(AUTOK[k]||k==='audience')h+='<button type="button" class="tp-au" data-tpau="1">ให้ระบบเลือกอัตโนมัติ</button>';}
+  pop.innerHTML=h;pop.hidden=false;const r=t.getBoundingClientRect(),pw=Math.min(300,innerWidth-16);pop.style.width=pw+'px';let x=r.left;if(x+pw>innerWidth-8)x=innerWidth-8-pw;pop.style.left=Math.max(8,x)+'px';
+  const ph=pop.offsetHeight;pop.style.top=(r.bottom+6+ph>innerHeight&&r.top-6-ph>0?r.top-6-ph:r.bottom+6)+'px';const inp=pop.querySelector('input');if(inp&&isIn){inp.focus();inp.select();}}
+ function setVal(t,v,isAuto){const k=t.dataset.tk;
+  if(k==='audience'){if(isAuto)delete NS.aud[t.dataset.ni];else NS.aud[t.dataset.ni]=v;}
+  else if(t.dataset.ncr){const id=t.dataset.ncr;NS.ad[id]=Object.assign(NS.ad[id]||{},{[k]:v});}
+  else if(k==='budget'){S.btype=v;const bt=$('btype');if(bt){bt.value=v;bt.dispatchEvent(new Event('change',{bubbles:true}));}}
+  else if(k==='ddmmyy')NS.date=isAuto?'':String(v).replace(/\D/g,'').slice(0,6);
+  else NS[k]=isAuto?'':v;saveS();closePop();refresh();}
+ function addVal(t,v){const k=t.dataset.tk;v=v.trim();if(!v)return;if(k==='page'){v=v.toUpperCase().slice(0,4);NC.pageExtra=NC.pageExtra||[];if(!NC.pageExtra.includes(v))NC.pageExtra.push(v);}else{const L=k==='service'?NC.service:NC[k];if(!L.includes(v))L.push(v);}saveC();setVal(t,v);}
+ pop.addEventListener('click',e=>{if(!popT)return;const t=popT;const o=e.target.closest('[data-tpv]');if(o){setVal(t,o.dataset.tpv);return;}
+  if(e.target.closest('[data-tpau]')){setVal(t,'',true);return;}if(e.target.closest('[data-tpclr]')){setVal(t,'');return;}
+  if(e.target.closest('.tp-ok')){const v=pop.querySelector('input').value;const k=t.dataset.tk;if(k==='ddmmyy'||k==='case'||k==='postid')setVal(t,v.trim());else addVal(t,v);}});
+ pop.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=pop.querySelector('.tp-ok');if(b)b.click();}if(e.key==='Escape')closePop();});
+ host.addEventListener('click',e=>{const t=e.target.closest('.tk');if(t){e.stopPropagation();openPop(t);}});
+ document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('#nHelp .tk'))closePop();});
+ addEventListener('scroll',()=>{if(!pop.hidden)closePop();},{passive:true,capture:true});
+ function refresh(){try{renderNames();renderSum();renderPub();}catch(e){}render();}
  window.__apNameRefresh=refresh;
- host.addEventListener('click',e=>{const b=e.target.closest('[data-ng]');if(b){const g=b.dataset.ng,v=b.dataset.nv;
-   if(g==='aud'){NS.aud[b.dataset.ni]=v;}else if(g==='ctype'){const id=b.dataset.ncr;NS.ad[id]=Object.assign(NS.ad[id]||{},{ctype:v});}else if(g==='apil'){const id=b.dataset.ncr;NS.ad[id]=Object.assign(NS.ad[id]||{},{pillar:v});}
-   else if(g==='budget'){S.btype=v;const bt=$('btype');if(bt){bt.value=v;bt.dispatchEvent(new Event('change',{bubbles:true}));}}
-   else NS[g]=v;saveS();refresh();return;}
-  const ad=e.target.closest('[data-nadd]');if(ad){const g=ad.dataset.nadd;const v=(prompt(g==='page'?'รหัสเพจ 2-3 ตัวอักษร':'ชื่อบริการ (สั้นๆ)')||'').trim();if(!v)return;
-   if(g==='page'){const c=v.toUpperCase().slice(0,4);NC.pageExtra=NC.pageExtra||[];if(!NC.pageExtra.includes(c))NC.pageExtra.push(c);NS.page=c;}else{if(!NC.service.includes(v))NC.service.push(v);NS.service=v;}saveC();saveS();refresh();}});
- host.addEventListener('input',e=>{const t=e.target;if(!t.dataset.nin)return;const v=t.value.trim();if(t.dataset.ncr){const id=t.dataset.ncr;NS.ad[id]=Object.assign(NS.ad[id]||{},{[t.dataset.nin]:v});}else NS[t.dataset.nin]=t.dataset.nin==='date'?v.replace(/\D/g,''):v;saveS();clearTimeout(host.__t);host.__t=setTimeout(()=>refresh(true),250);});
- host.addEventListener('change',e=>{const t=e.target;if(t.dataset.nsel==='pillar'){const id=t.dataset.ncr;NS.ad[id]=Object.assign(NS.ad[id]||{},{pillar:t.value});saveS();refresh();}});
  /* keep the panel in sync with the rest of the setup */
  const _rn=renderNames;renderNames=function(){_rn.apply(this,arguments);if(isAP()&&!host.__busy){host.__busy=1;try{if(!host.contains(document.activeElement))render();}finally{host.__busy=0;}}};
  sel.addEventListener('change',()=>{try{localStorage.setItem('ap-tpl',sel.value);}catch(_){}render();});
@@ -7996,4 +8068,19 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
  lv();const lb=document.querySelector('header.top .live-b');if(lb)new MutationObserver(lv).observe(lb,{childList:true,subtree:true,characterData:true});else setTimeout(lv,1500);
 })();
 
+
+/* R274 Performance filter dropdowns */
+(function sdd(){const P=[['pst','สถานะ','<path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1011.4 0"/>'],['pcmp','เทียบค่าเฉลี่ยกับ','<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>']];
+ if(!document.getElementById('pst')){sdd.n=(sdd.n||0)+1;if(sdd.n<200)setTimeout(sdd,200);return;}
+ P.forEach(([id,label,ic])=>{const seg=document.getElementById(id);if(!seg||seg.closest('.sdd'))return;const fg=seg.closest('.fg');if(!fg)return;fg.classList.add('sdd-fg');
+  const w=document.createElement('div');w.className='sdd';w.innerHTML='<button type="button" class="sdd-b" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg><i class="sdd-v"></i></button><div class="sdd-m" role="menu"><div class="sdd-t">'+label+'</div></div>';
+  seg.parentNode.insertBefore(w,seg);w.querySelector('.sdd-m').appendChild(seg);const b=w.querySelector('.sdd-b'),v=w.querySelector('.sdd-v');
+  const upd=()=>{const on=seg.querySelector('button.on')||seg.querySelector('button');const first=seg.querySelector('button');const t=on?on.textContent.replace(/\s+/g,' ').trim():'';const short=t.replace(/\s*\d+$/,'');v.textContent=short;v.classList.toggle('df',on===first);b.title=label+': '+t;b.setAttribute('aria-label',b.title);};
+  upd();new MutationObserver(upd).observe(seg,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  b.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('.sdd.open').forEach(x=>{if(x!==w)x.classList.remove('open');});const o=!w.classList.contains('open');w.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
+  seg.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>{w.classList.remove('open');b.setAttribute('aria-expanded','false');upd();},60);});
+ });
+ document.addEventListener('click',e=>{document.querySelectorAll('.sdd.open').forEach(x=>{if(!x.contains(e.target))x.classList.remove('open');});});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sdd.open').forEach(x=>x.classList.remove('open'));});
+})();
 </script>
