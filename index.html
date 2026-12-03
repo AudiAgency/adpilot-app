@@ -3895,6 +3895,40 @@ html[data-theme=dark] .wk-hl-l em,html[data-theme=dark] .wk-t3 .wk-k em{color:#b
 .wk-tb{border-top:1px solid var(--line)!important;box-shadow:inset 0 3px 0 var(--gc)}
 @media (max-width:900px){.wk-crg{grid-template-columns:1fr}}
 @media (max-width:700px){#v-weekly .wk-chw{overflow-x:auto;scrollbar-width:thin}#v-weekly .wk-svg2{min-width:760px}}
+
+/* R254 creative tab balanced + preview popup */
+.wk-crs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.wk-cs{display:flex;flex-direction:column;gap:4px;padding:16px 18px!important;border-radius:16px}
+.wk-csl{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}.wk-csl .stw.sd i{width:10px!important;height:10px!important}
+.wk-cs b{font-size:28px;font-weight:700;line-height:1.15}.wk-cs.act b{color:#2f7d5b}.wk-cs.nw b{color:#2f7d5b}.wk-cs.of b{color:#7a8496}.wk-cs small{font-size:12px;color:var(--mut)}
+.wk-lg3 i.nw,.wk-lg.nw{background:#3f9a72}.wk-lg3 i.of,.wk-lg.of{background:#c9cfdb}
+.wk-lg{display:inline-block;width:10px;height:10px;border-radius:3px}
+.wk-cch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.wk-ccol{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 10px 10px;border:1px solid transparent;border-radius:14px;background:none;font:inherit;color:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+.wk-ccol:hover{background:light-dark(#f7f5ff,#1b1926);border-color:light-dark(#e6e0ff,#34314a)}
+.wk-cbars{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:170px;border-bottom:1px solid var(--line)}
+.wk-cb{position:relative;width:min(40px,34%);height:max(var(--h),3px);border-radius:8px 8px 3px 3px;transition:filter .15s}.wk-cb.nw{background:#3f9a72}.wk-cb.of{background:#c9cfdb}
+.wk-cb:hover{filter:brightness(1.08)}
+.wk-cb em{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-4px);font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}.wk-cb.nw em{color:#2f7d5b}.wk-cb.of em{color:#7a8496}
+.wk-ccol.run .wk-cb{opacity:.6}
+.wk-cx{display:flex;flex-direction:column;align-items:center}.wk-cx b{font-size:12.5px}.wk-cx small{font-size:11px;color:var(--mut)}
+.wk-mo{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(24,18,60,.38);backdrop-filter:blur(3px);opacity:0;transition:opacity .18s}.wk-mo.on{opacity:1}
+.wk-mob{width:min(980px,100%);max-height:min(86vh,900px);display:flex;flex-direction:column;background:var(--bg,#fff);border-radius:20px;box-shadow:0 30px 70px -20px rgba(30,20,90,.45);overflow:hidden;transform:translateY(8px);transition:transform .2s}.wk-mo.on .wk-mob{transform:none}
+.wk-moh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}.wk-moh b{display:block;font-size:16px}.wk-moh small{font-size:12px;color:var(--mut)}
+.wk-moc{overflow:auto;padding:14px 20px;display:flex;flex-direction:column;gap:16px}
+.wk-mos h3{display:flex;align-items:center;gap:8px;font-size:14px;margin:0 0 10px}
+.wk-cgr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.wk-ci{display:flex;gap:10px;padding:8px;border:1px solid var(--line);border-radius:14px;background:light-dark(#fff,#16151d)}
+.wk-cth{position:relative;flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;background:light-dark(#efebff,#24212f);display:grid;place-items:center;color:#6c4df6}
+.wk-cth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wk-cth i{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff}.wk-cth i .vi{width:12px;height:12px}
+.wk-cin{min-width:0;display:flex;flex-direction:column;gap:2px}.wk-cin b{font-size:12px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+.wk-cin small{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-cmeta{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mut);margin-top:auto}.wk-cmeta .stw.sd i{width:8px!important;height:8px!important}
+.wk-mof{padding:10px 20px;border-top:1px solid var(--line);margin:0}
+@media (max-width:700px){.wk-crs3{grid-template-columns:1fr}.wk-cch{grid-template-columns:repeat(5,minmax(64px,1fr));overflow-x:auto}.wk-cbars{height:130px}}
+.wk-crs3>.card{margin:0!important;align-self:stretch}
+.wk-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#c9cfdb}.wk-dot.on{background:#3f9a72;box-shadow:0 0 0 3px color-mix(in srgb,#3f9a72 20%,transparent)}
+.wk-mox{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.wk-mox:hover{background:light-dark(#f3f0ff,#24212f)}.wk-mox .vi{width:15px;height:15px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4420,11 +4454,11 @@ const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 /* R129 whole-account ad history (any date): which posts were already tried in which ad sets, with lifetime results. Cached 6 h, browser only */
 window.__HIST=window.__HIST||{};
-window.__fetchHist=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-hist3-'+acc;
+window.__fetchHist=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-hist4-'+acc;
  try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<6*3600e3){window.__HIST[acc]=c.d;return c.d;}}catch(e){}
- const [A,I]=await Promise.all([G(acc+'/ads',{fields:'id,name,adset_id,adset{name},effective_status,created_time,updated_time,creative{effective_object_story_id,object_story_id,video_id}',limit:400}),G(acc+'/insights',{level:'ad',date_preset:'maximum',fields:'ad_id,spend,actions',limit:500}).catch(()=>null)]);const NOI=!Array.isArray(I);
+ const [A,I]=await Promise.all([G(acc+'/ads',{fields:'id,name,adset_id,adset{name},effective_status,created_time,updated_time,creative{effective_object_story_id,object_story_id,video_id,thumbnail_url}',limit:400}),G(acc+'/insights',{level:'ad',date_preset:'maximum',fields:'ad_id,spend,actions',limit:500}).catch(()=>null)]);const NOI=!Array.isArray(I);
  const M={};(Array.isArray(I)?I:[]).forEach(r=>{M[r.ad_id]=[num(r.spend),act(r.actions,'onsite_conversion.messaging_conversation_started_7d')];});
- const d=(Array.isArray(A)?A:[]).map(x=>{const cr=x.creative||{},KS=[],so=cr.effective_object_story_id||cr.object_story_id||'';if(so){KS.push('s:'+so);const q=String(so).split('_')[1];if(q)KS.push('p:'+q);}const nm=String(x.name||'').match(/id\.?\s*(\d{10,})/i);if(nm)KS.push('p:'+nm[1]);if(cr.video_id)KS.push('v:'+cr.video_id);const k=[...new Set(KS)].join('|');const r=M[x.id]||(NOI?[-1,-1]:[0,0]);return[x.id,k,x.adset_id||'',(x.adset&&x.adset.name)||'',x.effective_status==='ACTIVE'?1:0,(x.created_time||'').slice(0,10),x.effective_status==='ACTIVE'?'':(x.updated_time||'').slice(0,10),r[0]<0?-1:Math.round(r[0]),r[1]];}).filter(r=>r[1]);
+ const d=(Array.isArray(A)?A:[]).map(x=>{const cr=x.creative||{},KS=[],so=cr.effective_object_story_id||cr.object_story_id||'';if(so){KS.push('s:'+so);const q=String(so).split('_')[1];if(q)KS.push('p:'+q);}const nm=String(x.name||'').match(/id\.?\s*(\d{10,})/i);if(nm)KS.push('p:'+nm[1]);if(cr.video_id)KS.push('v:'+cr.video_id);const k=[...new Set(KS)].join('|');const r=M[x.id]||(NOI?[-1,-1]:[0,0]);return[x.id,k,x.adset_id||'',(x.adset&&x.adset.name)||'',x.effective_status==='ACTIVE'?1:0,(x.created_time||'').slice(0,10),x.effective_status==='ACTIVE'?'':(x.updated_time||'').slice(0,10),r[0]<0?-1:Math.round(r[0]),r[1],x.name||'',cr.thumbnail_url||''];}).filter(r=>r[1]);
  window.__HIST[acc]=d;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){try{localStorage.removeItem(K);}catch(_){}}return d;};
 /* R189 weekly KPI page: per-campaign daily insights for a fixed window (4 weeks back + this week), independent of the dashboard range; cached 1 h */
 window.__wkFetch=async(since,until,WR,TR)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');const d=window.__REAL||{},acc=d.account||{};
@@ -6616,9 +6650,20 @@ const WKG=[
 const WKV={sp:1,chat:1,pur:1,imp:1,clk:1};
 function wkDelta(c,p,g,cn,pn,k){if(c==null||p==null||!p)return'';let pd=0;if(WKV[k]&&cn&&pn&&cn!==pn){c=c/cn;p=p/pn;pd=1;}const pc=(c-p)/p*100,r=Math.round(pc),cl=!r||!g?'eq':(Math.sign(r)*g>0?'up':'dn');
  return'<span class="wk-d '+cl+'"'+(pd?' title="จำนวนวันไม่เท่ากัน จึงเทียบค่าเฉลี่ยต่อวัน"':'')+'>'+(pd?'<i class="wk-pd">/วัน</i>':'')+(r===0?'±0%':(pc>0?'▲':'▼')+' '+(Math.abs(pc)<10?Math.abs(pc).toFixed(1):Math.round(Math.abs(pc)))+'%')+'</span>';}
-function wkCr(ids,W,allC){const H=(window.__HIST||{})[histAct()];const as={};(REAL.adsets||[]).forEach(a=>as[a.id]=a.cid);const okA=aid=>allC||ids.includes(as[aid]);
- let L;if(H&&H.length)L=H.map(r=>({aid:r[2],on:!!r[4],ct:r[5],off:r[6]}));else L=(REAL.ads||[]).map(d=>({aid:d.aid,on:d.st==='ACTIVE',ct:d.ct,off:d.st==='ACTIVE'?'':(d.et||'')}));
- L=L.filter(x=>okA(x.aid));return{src:H&&H.length?'hist':'snap',act:L.filter(x=>x.on).length,tot:L.length,wk:W.map(([a,b])=>({nw:L.filter(x=>x.ct&&x.ct>=a&&x.ct<=b).length,off:L.filter(x=>!x.on&&x.off&&x.off>=a&&x.off<=b).length}))};}
+function wkCr(ids,W,allC){const H=(window.__HIST||{})[histAct()];const as={},asn={};(REAL.adsets||[]).forEach(a=>{as[a.id]=a.cid;asn[a.id]=a.n;});const okA=aid=>allC||ids.includes(as[aid]);const RA={};(REAL.ads||[]).forEach(d=>RA[d.id]=d);
+ let L;if(H&&H.length)L=H.map(r=>{const d=RA[r[0]]||{},c=d.cr||{},sk=(String(r[1]).match(/s:([\d_]+)/)||[])[1]||c.s||'';return{id:r[0],aid:r[2],asn:r[3]||asn[r[2]]||'',on:!!r[4],ct:r[5],off:r[6],n:r[9]||d.n||'',img:r[10]||c.img||'',s:sk,v:!!(c.v||/v:/.test(r[1])),sp:r[7],chat:r[8]};});
+ else L=(REAL.ads||[]).map(d=>{const c=d.cr||{};return{id:d.id,aid:d.aid,asn:asn[d.aid]||'',on:d.st==='ACTIVE',ct:d.ct,off:d.st==='ACTIVE'?'':(d.et||''),n:d.n||'',img:c.img||'',s:c.s||'',v:adIsV(d),sp:d.sp,chat:d.chat};});
+ L=L.filter(x=>okA(x.aid));const wk=W.map(([a,b])=>{const nwL=L.filter(x=>x.ct&&x.ct>=a&&x.ct<=b),offL=L.filter(x=>!x.on&&x.off&&x.off>=a&&x.off<=b);return{nw:nwL.length,off:offL.length,nwL,offL};});
+ window.__wkCR={W,wk};return{src:H&&H.length?'hist':'snap',act:L.filter(x=>x.on).length,tot:L.length,wk};}
+function wkCrCard(x,off){const th=x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';const u=x.s?'https://www.facebook.com/'+x.s:'';const T=u?'a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" title="เปิดดูบน Facebook"':'span';
+ return'<li class="wk-ci"><'+T+' class="wk-cth"><i>'+I(x.v?'play':'image','s')+'</i>'+th+'</'+(u?'a':'span')+'><div class="wk-cin"><b title="'+esc(x.n)+'">'+esc(x.n||x.id)+'</b><small>'+esc(x.asn||'')+'</small><span class="wk-cmeta"><i class="wk-dot'+(x.on?' on':'')+'" title="'+(x.on?'เปิดอยู่':'ปิดแล้ว')+'"></i>'+(off?'ปิด '+wkS(x.off):'ขึ้น '+wkS(x.ct))+(x.sp>=0&&x.sp!=null?' · '+fm(x.sp)+' ฿':'')+(x.chat>0?' · '+fm(x.chat)+' แชท':'')+'</span></div></li>';}
+function wkCrOpen(i,f){const D=window.__wkCR;if(!D||!D.wk[i])return;const x=D.wk[i],[a,b]=D.W[i];let m=document.getElementById('wkMo');if(!m){m=document.createElement('div');m.id='wkMo';m.className='wk-mo';document.body.appendChild(m);}
+ const sec=(L,off,t,c)=>'<section class="wk-mos" data-f="'+(off?'off':'nw')+'"><h3><i class="wk-lg '+c+'"></i>'+t+' <span class="mut">'+L.length+' ตัว</span></h3>'+(L.length?'<ul class="wk-cgr">'+L.slice().sort((p,q)=>(q.sp||0)-(p.sp||0)).map(y=>wkCrCard(y,off)).join('')+'</ul>':'<p class="mut xs">ไม่มีในสัปดาห์นี้</p>')+'</section>';
+ m.innerHTML='<div class="wk-mob" role="dialog" aria-modal="true" aria-label="ครีเอทีฟสัปดาห์ '+(i+1)+'"><div class="wk-moh"><div><b>ครีเอทีฟ สัปดาห์ '+(i+1)+'</b><small>'+wkS(a)+' – '+wkS(b)+' · ขึ้นใหม่ '+x.nw+' · ปิด '+x.off+'</small></div><button type="button" class="wk-mox" aria-label="ปิด">'+I('x','s')+'</button></div><div class="wk-moc">'+(f==='off'?sec(x.offL,1,'ปิด','of')+sec(x.nwL,0,'ขึ้นใหม่','nw'):sec(x.nwL,0,'ขึ้นใหม่','nw')+sec(x.offL,1,'ปิด','of'))+'</div><p class="xs mut wk-mof">กดที่ภาพเพื่อเปิดดูโพสต์บน Facebook · เรียงตามยอดใช้จ่าย</p></div>';
+ m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'));}
+function wkCrClose(){const m=document.getElementById('wkMo');if(m){m.classList.remove('on');m.hidden=true;}}
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-wcr]');if(c){wkCrOpen(+c.dataset.wcr,c.dataset.f||'');return;}const m=document.getElementById('wkMo');if(m&&!m.hidden&&(e.target===m||e.target.closest('.wk-mox')))wkCrClose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')wkCrClose();});
 function wkNice(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
 function wkChart(rows,W,tot,ci){const CH={chat:['chat','cpchat','แชท','ต้นทุน/แชท',fN,fB],pur:['pur','cpa','ซื้อ','ต้นทุน/การซื้อ',fN,fB],sp:['sp','cpm','ยอดใช้จ่าย','CPM',fB,fB]}[WK.ch]||[];const [bk,lk,bl,ll,bf,lf]=CH;
  const cw=1160,ch=290,ml=16,mr=16,mt=26,mb=46,iw=cw-ml-mr,ih=ch-mt-mb,n=rows.length,bw=iw/n,lt=mt+10,lh=ih*.24,bt=mt+ih*.48;
@@ -6664,8 +6709,12 @@ function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;
  const headT=cur?'<div class="wk-cap">'+I('history','s')+'<b>สัปดาห์ล่าสุดที่ครบ 7 วัน</b> สัปดาห์ '+(ci+1)+' · '+wkS(W[ci][0])+' – '+wkS(W[ci][1])+'</div>':'';
  // creative
  const CR=wkCr(ids,W,!WK.cid&&WK.ty==='all');const crMax=Math.max(1,...CR.wk.map(x=>Math.max(x.nw,x.off)));
- const crN=CR.wk.reduce((a,x)=>a+x.nw,0),crO=CR.wk.reduce((a,x)=>a+x.off,0);const crc='<div class="wk-crg"><section class="card wk-crs"><div class="wk-act"><span class="stw sd on"><i></i></span><div><b class="num">'+fm(CR.act)+'</b><small>โฆษณาที่ Active อยู่ตอนนี้'+(!WK.cid&&WK.ty==='all'?' ทั้งบัญชี':' ในแคมเปญที่เลือก')+'</small></div></div><div class="wk-crt"><div><small>ขึ้นใหม่ใน 5 สัปดาห์</small><b class="num nw">+'+crN+'</b><small>เฉลี่ย '+(crN/CR.wk.length).toFixed(1)+' / สัปดาห์</small></div><div><small>ปิดใน 5 สัปดาห์</small><b class="num of">−'+crO+'</b><small>เฉลี่ย '+(crO/CR.wk.length).toFixed(1)+' / สัปดาห์</small></div></div></section><section class="card wk-crc"><div class="wk-sh"><h2>ครีเอทีฟ ขึ้นใหม่ / ปิด รายสัปดาห์</h2></div>'+
-  '<ul class="wk-crl">'+CR.wk.map((x,i)=>'<li><span class="wk-crw">สัปดาห์ '+(i+1)+'<small>'+wkS(W[i][0])+' – '+wkS(W[i][1])+'</small></span><span class="wk-crb"><i class="nw" style="--w:'+(x.nw/crMax*100).toFixed(0)+'%"></i><b>+'+x.nw+'</b></span><span class="wk-crb"><i class="of" style="--w:'+(x.off/crMax*100).toFixed(0)+'%"></i><b>−'+x.off+'</b></span></li>').join('')+'</ul><p class="xs mut wk-crn"><i class="wk-lg nw"></i>ขึ้นใหม่ <i class="wk-lg of"></i>ปิด'+(CR.src==='snap'?' · นับจากโฆษณาที่มียอดใช้จ่ายในข้อมูลชุดนี้':' · นับจากประวัติโฆษณาทั้งบัญชี')+'</p></section></div>';
+ const crN=CR.wk.reduce((a,x)=>a+x.nw,0),crO=CR.wk.reduce((a,x)=>a+x.off,0),allS=!WK.cid&&WK.ty==='all';
+ const crS=[['act','Active อยู่ตอนนี้',fm(CR.act),allS?'ทั้งบัญชี':'ในแคมเปญที่เลือก'],['nw','ขึ้นใหม่ใน '+W.length+' สัปดาห์','+'+crN,'เฉลี่ย '+(crN/W.length).toFixed(1)+' ตัว / สัปดาห์'],['of','ปิดใน '+W.length+' สัปดาห์','−'+crO,'เฉลี่ย '+(crO/W.length).toFixed(1)+' ตัว / สัปดาห์']];
+ const crc='<div class="wk-crs3">'+crS.map(([c,l,v,d])=>'<div class="card wk-cs '+c+'"><span class="wk-csl">'+(c==='act'?'<i class="wk-dot on"></i>':'<i class="wk-lg '+c+'"></i>')+l+'</span><b class="num">'+v+'</b><small>'+d+'</small></div>').join('')+'</div>'+
+  '<section class="card wk-crc"><div class="wk-sh"><div><h2>ครีเอทีฟ ขึ้นใหม่ / ปิด รายสัปดาห์</h2><p class="wk-lg3"><span><i class="nw"></i>ขึ้นใหม่</span><span><i class="of"></i>ปิด</span><span>กดที่สัปดาห์เพื่อดูว่าเป็นตัวไหนบ้าง</span></p></div></div>'+
+  '<div class="wk-cch">'+CR.wk.map((x,i)=>'<button type="button" class="wk-ccol'+(rows[i]&&rows[i].run?' run':'')+'" data-wcr="'+i+'" aria-label="ดูครีเอทีฟสัปดาห์ '+(i+1)+'"><span class="wk-cbars"><span class="wk-cb nw" data-wcr="'+i+'" data-f="nw" style="--h:'+(x.nw/crMax*100).toFixed(0)+'%"><em>+'+x.nw+'</em></span><span class="wk-cb of" data-wcr="'+i+'" data-f="off" style="--h:'+(x.off/crMax*100).toFixed(0)+'%"><em>−'+x.off+'</em></span></span><span class="wk-cx"><b>สัปดาห์ '+(i+1)+'</b><small>'+wkS(W[i][0])+' – '+wkS(W[i][1])+'</small></span></button>').join('')+'</div>'+
+  '<p class="xs mut wk-crn">'+(CR.src==='snap'?'นับจากโฆษณาที่มียอดใช้จ่ายในข้อมูลชุดนี้':'นับจากประวัติโฆษณาทั้งบัญชี')+'</p></section>';
  // chart
  const chs=[['chat','แชท · ต้นทุน/แชท'],['pur','ซื้อ · ต้นทุน/การซื้อ'],['sp','ยอดใช้จ่าย · CPM']],chB={chat:'แชท',pur:'ซื้อ',sp:'ยอดใช้จ่าย'};
  const chL=chs.find(c=>c[0]===WK.ch)[1].split(' · ');const chart='<section class="card wk-chc"><div class="wk-sh"><div><h2>แนวโน้มรายสัปดาห์</h2><p class="wk-lg3"><span><i class="b"></i>'+chL[0]+'</span><span><i class="l"></i>'+chL[1]+'</span><span><i class="a"></i>ค่าเฉลี่ยทั้งช่วง</span></p></div><div class="seg wk-chs">'+chs.map(c=>'<button type="button" data-wch="'+c[0]+'" class="'+(WK.ch===c[0]?'on':'')+'">'+chB[c[0]]+'</button>').join('')+'</div></div><div class="wk-chw">'+wkChart(rows,W,tot,ci)+'<div class="wk-tip" hidden></div></div></section>';
