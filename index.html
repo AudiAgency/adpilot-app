@@ -3808,6 +3808,64 @@ html[data-theme=dark] .wk-bl{fill:#b9a8ff}html[data-theme=dark] .wk-dt{fill:#111
 /* R188b weekly chart + per-day marker */
 .wk-bl,.wk-ll{font-size:13px!important}.wk-xl{font-size:12px!important}.wk-zl{font:500 11px Prompt,sans-serif;fill:var(--mut)}.wk-sep{stroke:var(--line);stroke-dasharray:3 4}
 .wk-d .wk-pd{font-style:normal;font-weight:500;opacity:.75;margin-right:3px}
+/* R189 weekly KPI v2 layout */
+#v-weekly .wk-bar{align-items:flex-end}
+.wk-live{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);padding:6px 10px;border-radius:999px;background:light-dark(#fff,#24222e);border:1px solid light-dark(#e6e0ff,#34314a)}
+.wk-live.ok{color:#2f7d5b}.wk-live.er{color:#b3413a}.wk-live.ld{color:#5b3fd6}.wk-live .vi{width:13px;height:13px}
+.wk-cap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin:2px 0 10px}.wk-cap b{color:var(--ink)}.wk-cap .vi{width:15px;height:15px;color:#6c4df6}
+.wk-hl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.wk-hc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:18px;background:var(--lx-card,var(--bg));border:1px solid var(--line);box-shadow:0 14px 30px -24px rgba(23,19,58,.45)}
+.wk-hc.fo{background:linear-gradient(180deg,light-dark(#f7f4ff,#211e30),light-dark(#fff,#1a1824));border-color:light-dark(#d9cfff,#3b3460);box-shadow:0 16px 32px -22px rgba(108,77,246,.5)}
+.wk-hl-l{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut)}.wk-hl-l .vi{width:14px;height:14px}
+.wk-hl-l em,.wk-t3 .wk-k em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#5b3fd6;background:color-mix(in srgb,#6c4df6 12%,transparent);padding:1px 6px;border-radius:6px;margin-left:auto}
+html[data-theme=dark] .wk-hl-l em,html[data-theme=dark] .wk-t3 .wk-k em{color:#b9a8ff}
+.wk-hc>b{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.1}.wk-hc.fo>b{color:#4a32c4}html[data-theme=dark] .wk-hc.fo>b{color:#c9bbff}
+.wk-hl-d{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wk-hl-d small{font-size:11px;color:var(--mut)}
+.wk-r2{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);gap:14px;margin-bottom:14px;align-items:stretch}
+.wk-r3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+.wk-chc,.wk-crc,.wk-tb{padding:16px 18px}
+.wk-sh .seg.wk-chs{min-height:34px}.wk-sh .seg.wk-chs button{min-height:28px;padding:0 10px;font-size:12px}
+.wk-chw{position:relative}
+.wk-svg2{width:100%;height:auto;display:block;overflow:visible}
+.wk-gr{stroke:var(--line);stroke-width:1}.wk-ax{font:500 11px Prompt,sans-serif;fill:var(--mut)}.wk-ax.l{text-anchor:end}.wk-ax.r{text-anchor:start}
+.wk-at{font:600 11px Prompt,sans-serif;fill:var(--mut)}.wk-at.l{text-anchor:end;fill:#5b3fd6}.wk-at.r{text-anchor:start;fill:#c2557a}
+.wk-bv{font:700 12.5px Prompt,sans-serif;text-anchor:middle;fill:#4a32c4}html[data-theme=dark] .wk-bv{fill:#c9bbff}
+.wk-xl2{font:600 12px Prompt,sans-serif;text-anchor:middle;fill:var(--ink)}.wk-xd{font:400 11px Prompt,sans-serif;text-anchor:middle;fill:var(--mut)}
+.wk-ln2{fill:none;stroke:#e0668c;stroke-width:3;stroke-linecap:round}.wk-pt2{fill:var(--bg,#fff);stroke:#e0668c;stroke-width:3}
+.wk-lv{font:700 12px Prompt,sans-serif;text-anchor:middle;fill:#c2557a;paint-order:stroke;stroke:var(--bg,#fff);stroke-width:4px}
+.wk-avg{stroke:#c2557a;stroke-width:1.5;stroke-dasharray:5 5;opacity:.7}.wk-avgt{font:600 11px Prompt,sans-serif;text-anchor:end;fill:#c2557a;paint-order:stroke;stroke:var(--bg,#fff);stroke-width:4px}
+.wk-hit{fill:#6c4df6;fill-opacity:0;cursor:crosshair}.wk-hit.on{fill-opacity:.06}
+.wk-tip{position:absolute;z-index:5;min-width:190px;padding:10px 12px;border-radius:12px;background:var(--bg,#fff);border:1px solid light-dark(#e6e0ff,#34314a);box-shadow:0 16px 34px -14px rgba(40,24,120,.35);font-size:12px;pointer-events:none}
+.wk-tip b{display:block;font-size:13px}.wk-tip small{display:block;color:var(--mut);margin-bottom:6px}.wk-tip dl{display:grid;grid-template-columns:auto auto;gap:3px 14px;margin:0}.wk-tip dt{color:var(--mut)}.wk-tip dd{margin:0;text-align:right;font-weight:600}
+.wk-lgd{margin:6px 0 0;line-height:1.9}.wk-lg.a{width:14px;height:0;border-top:2px dashed #c2557a;border-radius:0;vertical-align:3px}.wk-lg.h{background:repeating-linear-gradient(45deg,rgba(108,77,246,.45) 0 2px,rgba(108,77,246,.15) 2px 5px)}.wk-lg.l{background:#e0668c}
+.wk-crc{display:flex;flex-direction:column}
+.wk-act{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:light-dark(#f2fbf6,#16241d);border:1px solid light-dark(#cfeedd,#244a37);margin-bottom:12px}
+.wk-act .stw.sd i{width:12px!important;height:12px!important}.wk-act b{display:block;font-size:26px;font-weight:700;line-height:1.1;color:#2f7d5b}.wk-act small{font-size:12px;color:var(--mut)}
+.wk-crl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1}
+.wk-crl li{display:grid;grid-template-columns:minmax(96px,auto) 1fr 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}.wk-crl li:last-child{border-bottom:0}
+.wk-crw{font-size:12.5px;font-weight:600}.wk-crw small{display:block;font-weight:400;font-size:10.5px;color:var(--mut)}
+.wk-crb{display:flex;align-items:center;gap:6px}.wk-crb i{display:block;height:8px;border-radius:4px;width:var(--w);min-width:3px;max-width:70%}.wk-crb i.nw{background:#3f9a72}.wk-crb i.of{background:#c9cfdb}
+.wk-crb b{font-size:13px;font-weight:700}.wk-crb:nth-child(2) b{color:#2f7d5b}.wk-crb:nth-child(3) b{color:#7a8496}
+.wk-lg.nw{background:#3f9a72}.wk-lg.of{background:#c9cfdb}.wk-crn{margin:8px 0 0}
+.wk-tb .wk-sh h2{gap:10px}.wk-gi{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--gc) 14%,transparent);color:var(--gc)}.wk-gi .vi{width:15px;height:15px}
+.wk-tb{border-top:3px solid var(--gc)!important}
+.wk-t3{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.wk-t3 th,.wk-t3 td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.wk-t3 thead th{font-weight:600;background:color-mix(in srgb,var(--gc) 6%,var(--bg));vertical-align:bottom}
+.wk-t3 thead th b{display:block;font-size:12.5px}.wk-t3 thead th small{display:block;font-size:10.5px;font-weight:400;color:var(--mut)}
+.wk-t3 .wk-pt{display:inline-block;margin-top:3px;font-style:normal;font-size:10px;font-weight:600;color:#a4501f;background:#fff3ea;border-radius:6px;padding:1px 6px}.wk-t3 .wk-pt.run{color:#5b3fd6;background:color-mix(in srgb,#6c4df6 12%,transparent)}
+.wk-t3 .wk-k{text-align:left}.wk-t3 tbody .wk-k{font-weight:500;color:var(--ink)}.wk-t3 tbody .wk-k>*{vertical-align:middle}.wk-t3 tbody .wk-k .vi{width:14px;height:14px;margin-right:7px;color:var(--mut)}.wk-t3 tbody .wk-k em{margin-left:6px}
+.wk-t3 td b{display:block;font-weight:600}.wk-t3 td .wk-d{margin-top:3px}
+.wk-t3 tr.wk-fo th.wk-k{box-shadow:inset 3px 0 0 #6c4df6;font-weight:700}.wk-t3 tr.wk-fo td b{font-size:14px;font-weight:700}
+.wk-t3 tr.wk-fo td,.wk-t3 tr.wk-fo th{background:color-mix(in srgb,#6c4df6 3.5%,transparent)}
+.wk-t3 .wk-run{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,#6c4df6 4%,transparent) 6px 12px)}
+.wk-t3 .wk-av{background:color-mix(in srgb,#c8933a 8%,transparent)!important;border-left:1px solid var(--line)}.wk-t3 .wk-tt{background:color-mix(in srgb,#6c4df6 7%,transparent)!important}
+.wk-t3 td.wk-best{box-shadow:inset 0 0 0 2px color-mix(in srgb,#6c4df6 45%,transparent);border-radius:10px}
+.wk-t3 tbody tr:hover td,.wk-t3 tbody tr:hover th{background-color:color-mix(in srgb,#6c4df6 5%,transparent)}
+.wk-foot{margin:12px 2px 0}
+@media(max-width:1280px){.wk-r3{grid-template-columns:1fr}.wk-hl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.wk-r2{grid-template-columns:1fr}}
+@media(max-width:700px){.wk-hl{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-live{margin-left:0}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4141,7 +4199,7 @@ html[data-theme=dark] .wk-bl{fill:#b9a8ff}html[data-theme=dark] .wk-dt{fill:#111
 
 <!-- ============ CONTROL ============ -->
 <main id="v-weekly" class="view pad" hidden>
-  <div class="hd"><div><h1>เทียบ KPI รายสัปดาห์</h1><p class="mut">ดูผลทีละสัปดาห์ในเดือนที่เลือก เทียบกับสัปดาห์ก่อนหน้า ใช้ข้อมูลรายวันชุดเดียวกับแดชบอร์ดและ Performance</p></div></div>
+  <div class="hd"><div><h1>เทียบ KPI รายสัปดาห์</h1><p class="mut">4 สัปดาห์ล่าสุดกับสัปดาห์นี้ เทียบทีละสัปดาห์ ดึงข้อมูลชุดนี้ให้เองทุกครั้งที่เปิด หรือเลือกดูทั้งเดือนได้</p></div></div>
   <div class="wk-bar" id="wkBar"></div>
   <div id="wkBody"></div>
 </main>
@@ -4339,6 +4397,13 @@ window.__fetchHist=async acc=>{if(!TOK)throw new Error('ยังไม่ได
  const M={};(Array.isArray(I)?I:[]).forEach(r=>{M[r.ad_id]=[num(r.spend),act(r.actions,'onsite_conversion.messaging_conversation_started_7d')];});
  const d=(Array.isArray(A)?A:[]).map(x=>{const cr=x.creative||{},KS=[],so=cr.effective_object_story_id||cr.object_story_id||'';if(so){KS.push('s:'+so);const q=String(so).split('_')[1];if(q)KS.push('p:'+q);}const nm=String(x.name||'').match(/id\.?\s*(\d{10,})/i);if(nm)KS.push('p:'+nm[1]);if(cr.video_id)KS.push('v:'+cr.video_id);const k=[...new Set(KS)].join('|');const r=M[x.id]||(NOI?[-1,-1]:[0,0]);return[x.id,k,x.adset_id||'',(x.adset&&x.adset.name)||'',x.effective_status==='ACTIVE'?1:0,(x.created_time||'').slice(0,10),x.effective_status==='ACTIVE'?'':(x.updated_time||'').slice(0,10),r[0]<0?-1:Math.round(r[0]),r[1]];}).filter(r=>r[1]);
  window.__HIST[acc]=d;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){try{localStorage.removeItem(K);}catch(_){}}return d;};
+/* R189 weekly KPI page: per-campaign daily insights for a fixed window (4 weeks back + this week), independent of the dashboard range; cached 1 h */
+window.__wkFetch=async(since,until)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');const d=window.__REAL||{},acc=d.account||{};
+ const ids=(window.__ACCSEL&&window.__ACCSEL.length)?window.__ACCSEL.slice():acc.id==='__all'?Object.keys(d.byAcc||{}):[acc.id];const K='ap-wk2-'+ids.join(',')+'-'+since+'-'+until;
+ try{const c=JSON.parse(sessionStorage.getItem(K)||'null');if(c&&Date.now()-c.t<3600e3)return c.d;}catch(e){}
+ const cd={},nm={};await Promise.all(ids.filter(Boolean).map(async id=>{const L=await G('act_'+String(id).replace(/^act_/,'')+'/insights',{level:'campaign',time_range:JSON.stringify({since,until}),time_increment:1,fields:'campaign_id,campaign_name,objective,date_start,spend,impressions,reach,clicks,actions',limit:500});
+  (Array.isArray(L)?L:[]).forEach(x=>{nm[x.campaign_id]=[x.campaign_name,x.objective||''];const pu=act(x.actions,'omni_purchase')||act(x.actions,'onsite_conversion.purchase')||act(x.actions,'purchase');(cd[x.campaign_id]=cd[x.campaign_id]||[]).push([x.date_start,+num(x.spend).toFixed(2),num(x.impressions),num(x.reach),num(x.clicks),act(x.actions,'onsite_conversion.messaging_conversation_started_7d'),pu]);});}));
+ const out={cd,nm,accs:ids};try{sessionStorage.setItem(K,JSON.stringify({t:Date.now(),d:out}));}catch(e){}return out;};
 /* R148 lifetime spend + chats for given ad ids (any date), 50 per call */
 window.__LIFE=window.__LIFE||{};
 window.__adLife=async ids=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');const L=window.__LIFE;let bad=0;
@@ -6492,50 +6557,99 @@ $('accBody').addEventListener('submit',e=>{const f=e.target;if(f.id==='coNew')re
 
 /* ---- routing ---- */
 
-/* R188 Weekly KPI: weeks in a month, start day chosen by the user, per campaign type or campaign; data = REAL.cdaily (same daily data as dashboard) */
-const WK={m:'',st:'d1',ty:'all',cid:''};try{Object.assign(WK,JSON.parse(localStorage.getItem('ap-wk')||'{}'));}catch(e){}
+/* R189 Weekly KPI v2: always 4 weeks back + this week (own fetch), or a chosen month; 3 KPI tables with averages; pro combo chart; creative launches/offs per week */
+const WK={rng:'roll',st:'w1',ty:'all',cid:'',ch:'chat'};try{Object.assign(WK,JSON.parse(localStorage.getItem('ap-wk2')||'{}'));}catch(e){}
 const WKD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],WKM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],WKMF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-const wkD=d=>new Date(d+'T00:00:00'),wkS=d=>{const x=wkD(d);return x.getDate()+' '+WKM[x.getMonth()];};
-function wkSave(){try{localStorage.setItem('ap-wk',JSON.stringify(WK));}catch(e){}}
-function wkWeeks(m,st){const [y,mo]=m.split('-').map(Number),last=new Date(y,mo,0).getDate(),ds=i=>m+'-'+String(i).padStart(2,'0'),W=[];
- if(st==='d1'){for(let a=1;a<=last;a+=7){const b=Math.min(a+6,last);W.push([ds(a),ds(b)]);}return W;}
- const wd=+st.slice(1);for(let i=1;i<=last;i++){const d=ds(i);if(wkD(d).getDay()===wd)W.push([d,addD(d,6)]);}return W;}
-function wkAgg(ids,a,b){const o={sp:0,imp:0,clk:0,chat:0,pur:0,days:new Set()};ids.forEach(id=>(REAL.cdaily[id]||[]).forEach(x=>{if(x[0]<a||x[0]>b)return;o.sp+=x[1];o.imp+=x[2];o.clk+=x[4];o.chat+=x[5];o.pur+=x[6];o.days.add(x[0]);}));
- o.cpchat=o.chat?o.sp/o.chat:null;o.cpa=o.pur?o.sp/o.pur:null;o.cvr=o.chat?o.pur/o.chat*100:null;o.cpm=o.imp?o.sp/o.imp*1000:null;o.ctr=o.imp?o.clk/o.imp*100:null;o.n=o.days.size;return o;}
-const WKK=[['sp','ยอดใช้จ่าย',v=>fm(v)+' ฿',0,'wallet'],['chat','แชท',v=>fm(v),1,'msg'],['cpchat','ต้นทุน/แชท',v=>fm(v)+' ฿',-1,'coin'],['pur','ซื้อ',v=>fm(v),1,'cart'],['cpa','ต้นทุน/การซื้อ',v=>fm(v)+' ฿',-1,'coin'],['cvr','ซื้อ/แชท',v=>v.toFixed(1)+'%',1,'up'],['imp','Imp.',v=>fm(v),1,'eye'],['cpm','CPM',v=>fm(v)+' ฿',-1,'tag'],['clk','คลิก',v=>fm(v),1,'click'],['ctr','CTR',v=>v.toFixed(2)+'%',1,'click']];
+const wkD=d=>new Date(d+'T00:00:00'),wkS=d=>{const x=wkD(d);return x.getDate()+' '+WKM[x.getMonth()];},wkN=(a,b)=>Math.round((wkD(b)-wkD(a))/864e5)+1;
+function wkSave(){try{localStorage.setItem('ap-wk2',JSON.stringify(WK));}catch(e){}}
+const WKF={key:'',st:'idle',d:null,err:''};
+function wkSrc(){const cd={},nm={};const put=(id,L)=>{const m=cd[id]||(cd[id]={});L.forEach(x=>{m[x[0]]=x;});};Object.entries(REAL.cdaily||{}).forEach(([id,L])=>put(id,L));if(WKF.d){Object.entries(WKF.d.cd||{}).forEach(([id,L])=>put(id,L));Object.assign(nm,WKF.d.nm||{});}
+ const out={};Object.entries(cd).forEach(([id,m])=>{out[id]=Object.values(m).sort((a,b)=>a[0]<b[0]?-1:1);});return{cd:out,nm};}
+function wkRange(hi){const today=ymdL(new Date()),live=!!(WKF.d||WKF.st==='load'),anchor=live||!hi?today:(hi<today?hi:today);
+ if(WK.rng==='roll'){const wd=WK.st==='d1'?1:+WK.st.slice(1),ad=wkD(anchor),back=(ad.getDay()-wd+7)%7,cur=addD(anchor,-back),W=[];for(let i=4;i>=0;i--){const a=addD(cur,-7*i);W.push([a,addD(a,6)]);}return{W,anchor};}
+ const m=WK.rng,[y,mo]=m.split('-').map(Number),last=new Date(y,mo,0).getDate(),ds=i=>m+'-'+String(i).padStart(2,'0'),W=[];
+ if(WK.st==='d1'){for(let a=1;a<=last;a+=7)W.push([ds(a),ds(Math.min(a+6,last))]);}else{const wd=+WK.st.slice(1);for(let i=1;i<=last;i++){const d=ds(i);if(wkD(d).getDay()===wd)W.push([d,addD(d,6)]);}}return{W,anchor:today};}
+function wkAgg(cd,ids,a,b,anchor){const o={sp:0,imp:0,clk:0,chat:0,pur:0,n:0};const S=new Set();ids.forEach(id=>(cd[id]||[]).forEach(x=>{if(x[0]<a||x[0]>b)return;o.sp+=x[1];o.imp+=x[2];o.clk+=x[4];o.chat+=x[5];o.pur+=x[6];S.add(x[0]);}));o.n=S.size;
+ const e=anchor&&b>anchor?anchor:b;o.need=e<a?0:wkN(a,e);o.len=wkN(a,b);o.run=anchor>=a&&anchor<b;
+ o.cpchat=o.chat?o.sp/o.chat:null;o.cpa=o.pur?o.sp/o.pur:null;o.cvr=o.chat?o.pur/o.chat*100:null;o.cpm=o.imp?o.sp/o.imp*1000:null;o.ctr=o.imp?o.clk/o.imp*100:null;o.cpc=o.clk?o.sp/o.clk:null;
+ ['sp','chat','pur','imp','clk'].forEach(k=>o[k+'D']=o.n?o[k]/o.n:null);return o;}
+const fB=v=>fm(v)+' ฿',fP=d=>v=>v.toFixed(d)+'%',fN=v=>fm(v),fD=v=>v<10?(Math.round(v*10)/10).toLocaleString('th-TH'):fm(v);
+const WKG=[
+ {id:'msg',t:'ข้อความและการซื้อ',ic:'msg',c:'#6c4df6',d:'ผลลัพธ์หลักที่ควรดูทุกสัปดาห์',rows:[['sp','ยอดใช้จ่าย',fB,0,0,'wallet'],['chat','แชท',fN,1,0,'msg'],['cpchat','ต้นทุน/แชท',fB,-1,1,'coin'],['pur','ซื้อ',fN,1,1,'cart'],['cpa','ต้นทุน/การซื้อ',fB,-1,1,'coin'],['cvr','ซื้อ/แชท',fP(1),1,0,'up']]},
+ {id:'vis',t:'การมองเห็นและการคลิก',ic:'eye',c:'#3a9aa3',d:'คนเห็นแอดและกดเข้ามามากแค่ไหน',rows:[['imp','Imp.',fN,1,0,'eye'],['cpm','CPM',fB,-1,0,'tag'],['clk','คลิก',fN,1,0,'click'],['ctr','CTR',fP(2),1,0,'click'],['cpc','ต้นทุน/คลิก',v=>v.toFixed(2)+' ฿',-1,0,'coin']]},
+ {id:'avg',t:'ค่าเฉลี่ยต่อวัน',ic:'clock',c:'#c8933a',d:'เทียบกันได้แม้สัปดาห์มีจำนวนวันไม่เท่ากัน',rows:[['spD','ใช้จ่าย/วัน',fB,0,0,'wallet'],['chatD','แชท/วัน',fD,1,1,'msg'],['purD','ซื้อ/วัน',fD,1,0,'cart'],['impD','Imp./วัน',fN,1,0,'eye'],['clkD','คลิก/วัน',fN,1,0,'click']]}];
 const WKV={sp:1,chat:1,pur:1,imp:1,clk:1};
-function wkDelta(c,p,g,cn,pn,k){if(c==null||p==null||!p)return'';let pd=0;if(WKV[k]&&cn&&pn&&cn!==pn){c=c/cn;p=p/pn;pd=1;}const pc=(c-p)/p*100,r=Math.round(pc),cl=!r||!g?'eq':(Math.sign(r)*g>0?'up':'dn');return'<span class="wk-d '+cl+'"'+(pd?' title="จำนวนวันไม่เท่ากัน จึงเทียบค่าเฉลี่ยต่อวัน"':'')+'>'+(pd?'<i class="wk-pd">/วัน</i>':'')+(r===0?'±0%':(pc>0?'▲':'▼')+' '+(Math.abs(pc)<10?Math.abs(pc).toFixed(1):Math.round(Math.abs(pc)))+'%')+'</span>';}
-function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;
- if(!REALON||!REAL.cdaily||!Object.keys(REAL.cdaily).length){bar.innerHTML='';body.innerHTML='<div class="card wk-empty">'+I('history','s')+'<p>ยังไม่มีข้อมูลรายวันของแคมเปญ ดึงข้อมูลจาก Facebook ก่อนแล้วกลับมาที่หน้านี้</p></div>';return;}
- let lo='9',hi='0';Object.values(REAL.cdaily).forEach(L=>L.forEach(x=>{if(x[0]<lo)lo=x[0];if(x[0]>hi)hi=x[0];}));
- const months=[];for(let m=lo.slice(0,7);m<=hi.slice(0,7);){months.push(m);const[y,mo]=m.split('-').map(Number);m=mo===12?(y+1)+'-01':y+'-'+String(mo+1).padStart(2,'0');}
- if(!months.includes(WK.m))WK.m=months[months.length-1];
- const camps=(REAL.campaigns||[]).filter(c=>(WK.ty==='all'||ctyOf(c)===WK.ty)&&(REAL.cdaily[c.id]||[]).some(x=>x[0].startsWith(WK.m)&&x[1]>0));if(WK.cid&&!camps.some(c=>c.id===WK.cid))WK.cid='';
- const ids=WK.cid?[WK.cid]:camps.map(c=>c.id),tcnt=t=>(REAL.campaigns||[]).filter(c=>(t==='all'||ctyOf(c)===t)&&(REAL.cdaily[c.id]||[]).some(x=>x[0].startsWith(WK.m)&&x[1]>0)).length;
- const stOpt=[['d1','วันที่ 1–7, 8–14 … ของเดือน']].concat([1,2,3,4,5,6,0].map(d=>['w'+d,WKD[d]+' – '+WKD[(d+6)%7]]));
- bar.innerHTML='<div class="wk-g"><span class="fl">เดือน</span><select class="inp" id="wkM">'+months.slice().reverse().map(m=>{const[y,mo]=m.split('-').map(Number);return'<option value="'+m+'"'+(m===WK.m?' selected':'')+'>'+WKMF[mo-1]+' '+(y+543)+'</option>';}).join('')+'</select></div>'+
+function wkDelta(c,p,g,cn,pn,k){if(c==null||p==null||!p)return'';let pd=0;if(WKV[k]&&cn&&pn&&cn!==pn){c=c/cn;p=p/pn;pd=1;}const pc=(c-p)/p*100,r=Math.round(pc),cl=!r||!g?'eq':(Math.sign(r)*g>0?'up':'dn');
+ return'<span class="wk-d '+cl+'"'+(pd?' title="จำนวนวันไม่เท่ากัน จึงเทียบค่าเฉลี่ยต่อวัน"':'')+'>'+(pd?'<i class="wk-pd">/วัน</i>':'')+(r===0?'±0%':(pc>0?'▲':'▼')+' '+(Math.abs(pc)<10?Math.abs(pc).toFixed(1):Math.round(Math.abs(pc)))+'%')+'</span>';}
+function wkCr(ids,W,allC){const H=(window.__HIST||{})[histAct()];const as={};(REAL.adsets||[]).forEach(a=>as[a.id]=a.cid);const okA=aid=>allC||ids.includes(as[aid]);
+ let L;if(H&&H.length)L=H.map(r=>({aid:r[2],on:!!r[4],ct:r[5],off:r[6]}));else L=(REAL.ads||[]).map(d=>({aid:d.aid,on:d.st==='ACTIVE',ct:d.ct,off:d.st==='ACTIVE'?'':(d.et||'')}));
+ L=L.filter(x=>okA(x.aid));return{src:H&&H.length?'hist':'snap',act:L.filter(x=>x.on).length,tot:L.length,wk:W.map(([a,b])=>({nw:L.filter(x=>x.ct&&x.ct>=a&&x.ct<=b).length,off:L.filter(x=>!x.on&&x.off&&x.off>=a&&x.off<=b).length}))};}
+function wkNice(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
+function wkChart(rows,W,tot){const CH={chat:['chat','cpchat','แชท','ต้นทุน/แชท',fN,fB],pur:['pur','cpa','ซื้อ','ต้นทุน/การซื้อ',fN,fB],sp:['sp','cpm','ยอดใช้จ่าย','CPM',fB,fB]}[WK.ch]||[];const [bk,lk,bl,ll,bf,lf]=CH;
+ const cw=760,ch=330,ml=54,mr=62,mt=30,mb=62,iw=cw-ml-mr,ih=ch-mt-mb,n=rows.length,bw=iw/n;
+ const bv=rows.map(r=>r.n?r[bk]:0),lv=rows.map(r=>r.n?r[lk]:null),bmax=wkNice(Math.max(1,...bv)*1.12),lvals=lv.filter(v=>v!=null),lmax=wkNice(Math.max(1,...lvals)*1.2);
+ const by=v=>mt+ih*(1-v/bmax),ly=v=>mt+ih*(1-v/lmax),cx=i=>ml+bw*i+bw/2;
+ let g='<defs><linearGradient id="wkBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#6c4df6" stop-opacity=".55"/></linearGradient><linearGradient id="wkAr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0668c" stop-opacity=".22"/><stop offset="1" stop-color="#e0668c" stop-opacity="0"/></linearGradient><pattern id="wkHt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#6c4df6" fill-opacity=".18"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6c4df6" stroke-width="3" stroke-opacity=".45"/></pattern></defs>';
+ for(let k=0;k<=4;k++){const y=mt+ih*k/4;g+='<line class="wk-gr" x1="'+ml+'" x2="'+(cw-mr)+'" y1="'+y+'" y2="'+y+'"/><text class="wk-ax l" x="'+(ml-8)+'" y="'+(y+4)+'">'+bf(bmax*(1-k/4)).replace(' ฿','')+'</text><text class="wk-ax r" x="'+(cw-mr+8)+'" y="'+(y+4)+'">'+lf(lmax*(1-k/4)).replace(' ฿','')+'</text>';}
+ g+='<text class="wk-at l" x="'+(ml-8)+'" y="'+(mt-14)+'">'+bl+(bk==='sp'?' (฿)':'')+'</text><text class="wk-at r" x="'+(cw-mr+8)+'" y="'+(mt-14)+'">'+ll+' (฿)</text>';
+ rows.forEach((r,i)=>{const v=bv[i],w=Math.min(64,bw*.5),x=cx(i)-w/2,y=by(v),h=mt+ih-y;g+='<rect class="wk-bar2" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="8" fill="'+(r.run?'url(#wkHt)':'url(#wkBg)')+'"/>'+(r.n?'<text class="wk-bv" x="'+cx(i).toFixed(1)+'" y="'+(y-8).toFixed(1)+'">'+bf(v)+'</text>':'');
+  g+='<text class="wk-xl2" x="'+cx(i).toFixed(1)+'" y="'+(ch-mb+22)+'">สัปดาห์ '+(i+1)+(r.run?' · กำลังวิ่ง':'')+'</text><text class="wk-xd" x="'+cx(i).toFixed(1)+'" y="'+(ch-mb+38)+'">'+wkS(W[i][0])+' – '+wkS(W[i][1])+'</text>';});
+ const P=lv.map((v,i)=>v==null?null:[cx(i),ly(v)]),Q=P.filter(Boolean);
+ if(Q.length>1){let d='M'+Q[0][0].toFixed(1)+','+Q[0][1].toFixed(1);for(let i=1;i<Q.length;i++){const [x0,y0]=Q[i-1],[x1,y1]=Q[i],mx=(x0+x1)/2;d+=' C'+mx.toFixed(1)+','+y0.toFixed(1)+' '+mx.toFixed(1)+','+y1.toFixed(1)+' '+x1.toFixed(1)+','+y1.toFixed(1);}
+  g+='<path class="wk-area" d="'+d+' L'+Q[Q.length-1][0].toFixed(1)+','+(mt+ih)+' L'+Q[0][0].toFixed(1)+','+(mt+ih)+' Z" fill="url(#wkAr)"/><path class="wk-ln2" d="'+d+'"/>';}
+ const av=tot[lk];if(av!=null){const y=ly(av);g+='<line class="wk-avg" x1="'+ml+'" x2="'+(cw-mr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"/><text class="wk-avgt" x="'+(cw-mr-4)+'" y="'+(y-6).toFixed(1)+'">เฉลี่ย '+lf(av)+'</text>';}
+ P.forEach((q,i)=>{if(!q)return;g+='<circle class="wk-pt2" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5"/><text class="wk-lv" x="'+q[0].toFixed(1)+'" y="'+(q[1]-11).toFixed(1)+'">'+lf(lv[i])+'</text>';});
+ rows.forEach((r,i)=>{g+='<rect class="wk-hit" data-wi="'+i+'" x="'+(ml+bw*i).toFixed(1)+'" y="'+mt+'" width="'+bw.toFixed(1)+'" height="'+ih+'"/>';});
+ return'<svg viewBox="0 0 '+cw+' '+ch+'" class="wk-svg2" role="img" aria-label="กราฟ'+bl+'และ'+ll+'รายสัปดาห์">'+g+'</svg>';}
+function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;if(!REALON){bar.innerHTML='';body.innerHTML='';return;}
+ const S=wkSrc();let lo='9',hi='0';Object.values(S.cd).forEach(L=>L.forEach(x=>{if(x[0]<lo)lo=x[0];if(x[0]>hi)hi=x[0];}));
+ const months=[];if(hi>'0'){for(let m=lo.slice(0,7);m<=hi.slice(0,7);){months.push(m);const[y,mo]=m.split('-').map(Number);m=mo===12?(y+1)+'-01':y+'-'+String(mo+1).padStart(2,'0');}}
+ if(WK.rng!=='roll'&&!months.includes(WK.rng))WK.rng='roll';if(WK.rng==='roll'&&WK.st==='d1')WK.st='w1';
+ const {W,anchor}=wkRange(hi);
+ // own fetch for the rolling window
+ if(WK.rng==='roll'&&typeof window.__wkFetch==='function'){const since=addD(W[0][0],-7),until=ymdL(new Date()),key=since+'|'+until+'|'+((REAL.account||{}).id||'');if(WKF.key!==key&&WKF.st!=='load'){WKF.key=key;WKF.st='load';WKF.err='';window.__wkFetch(since,until).then(d=>{WKF.d=d;WKF.st='ok';renderWk();}).catch(e=>{WKF.st='err';WKF.err=e&&e.message||'ดึงข้อมูลไม่สำเร็จ';renderWk();});}}
+ try{histKick(()=>{try{if(!$('v-weekly').hidden)renderWk();}catch(e){}});}catch(e){}
+ const cn=id=>{const c=(REAL.campaigns||[]).find(x=>x.id===id);if(c)return c;const q=S.nm[id];return q?{id,n:q[0],rt:/VIDEO|THRUPLAY/i.test(q[1])?'tp':''}:{id,n:id};};
+ const used=Object.keys(S.cd).filter(id=>S.cd[id].some(x=>x[0]>=W[0][0]&&x[0]<=W[W.length-1][1]&&x[1]>0)).map(cn);
+ const tyOf=c=>REAL.campaigns&&REAL.campaigns.some(x=>x.id===c.id)?ctyOf(c):ctyOf0(c);
+ const camps=used.filter(c=>WK.ty==='all'||tyOf(c)===WK.ty).sort((a,b)=>a.n<b.n?-1:1);if(WK.cid&&!camps.some(c=>c.id===WK.cid))WK.cid='';
+ const ids=WK.cid?[WK.cid]:camps.map(c=>c.id),tcnt=t=>used.filter(c=>t==='all'||tyOf(c)===t).length;
+ const stOpt=(WK.rng==='roll'?[]:[['d1','วันที่ 1–7, 8–14 … ของเดือน']]).concat([1,2,3,4,5,6,0].map(d=>['w'+d,WKD[d]+' – '+WKD[(d+6)%7]]));
+ const live=WKF.st==='ok'?'<span class="wk-live ok">'+I('check','s')+'ข้อมูลสดจาก Facebook</span>':WKF.st==='load'?'<span class="wk-live ld">กำลังดึงข้อมูล 5 สัปดาห์ล่าสุด…</span>':WKF.st==='err'?'<span class="wk-live er" title="'+esc(WKF.err)+'">'+I('alert','s')+'ดึงข้อมูลสดไม่ได้ ใช้ข้อมูลที่มี</span>':'<span class="wk-live">ข้อมูลมีถึง '+(hi>'0'?wkS(hi):'-')+'</span>';
+ bar.innerHTML='<div class="wk-g"><span class="fl">ช่วงที่ดู</span><select class="inp" id="wkR"><option value="roll"'+(WK.rng==='roll'?' selected':'')+'>4 สัปดาห์ก่อน + สัปดาห์นี้</option>'+months.slice().reverse().map(m=>{const[y,mo]=m.split('-').map(Number);return'<option value="'+m+'"'+(m===WK.rng?' selected':'')+'>ทั้งเดือน '+WKMF[mo-1]+' '+(y+543)+'</option>';}).join('')+'</select></div>'+
   '<div class="wk-g"><span class="fl">รอบ 7 วัน</span><select class="inp" id="wkSt">'+stOpt.map(o=>'<option value="'+o[0]+'"'+(o[0]===WK.st?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'+
   '<div class="wk-g"><span class="fl">ประเภทแคมเปญ</span><div class="seg typ" id="wkTy">'+[['all','ทั้งหมด']].concat(Object.entries(PT).map(([k,x])=>[k,x.c])).map(([k,t])=>'<button type="button" data-wt="'+k+'" class="'+(WK.ty===k?'on':'')+'"'+(k!=='all'?' style="--tc:'+PT[k].col+'"':'')+'>'+(k!=='all'?'<i class="tdot"></i>':'')+t+' <span class="xs mut">'+tcnt(k)+'</span></button>').join('')+'</div></div>'+
-  '<div class="wk-g wk-cg"><span class="fl">แคมเปญ</span><select class="inp" id="wkC"><option value="">ทุกแคมเปญ ('+camps.length+')</option>'+camps.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===WK.cid?' selected':'')+'>'+esc(c.n)+'</option>').join('')+'</select></div>';
- const W=wkWeeks(WK.m,WK.st),rows=W.map(([a,b])=>wkAgg(ids,a,b)),p0=wkAgg(ids,addD(W[0][0],-7),addD(W[0][0],-1)),tot=wkAgg(ids,W[0][0],W[W.length-1][1]);
- const full=(a,b)=>Math.round((wkD(b)-wkD(a))/864e5)+1;
- const head='<tr><th class="wk-k">KPI</th>'+W.map(([a,b],i)=>{const r=rows[i],need=full(a,b);return'<th><b>สัปดาห์ '+(i+1)+'</b><small>'+wkS(a)+' – '+wkS(b)+'</small>'+(r.n<need?'<em class="wk-pt" title="มีข้อมูล '+r.n+' จาก '+need+' วัน">'+(r.n?r.n+'/'+need+' วัน':'ไม่มีข้อมูล')+'</em>':need<7?'<em class="wk-pt" title="สัปดาห์สั้น เทียบแบบเฉลี่ยต่อวัน">'+need+' วัน</em>':'')+'</th>';}).join('')+'<th class="wk-t"><b>รวม '+W.length+' สัปดาห์</b><small>'+wkS(W[0][0])+' – '+wkS(W[W.length-1][1])+'</small></th></tr>';
- const best=k=>{const g=WKK.find(x=>x[0]===k)[3];if(!g)return-1;let bi=-1,bv=null;rows.forEach((r,i)=>{let v=r[k];if(v==null||!r.n)return;if(WKV[k])v=v/r.n;if(bv==null||(g>0?v>bv:v<bv)){bv=v;bi=i;}});return bi;};
- const tb=WKK.map(([k,l,f,g,ic])=>{const bi=best(k);return'<tr><th class="wk-k">'+I(ic,'s')+l+'</th>'+rows.map((r,i)=>{const q=i?rows[i-1]:p0,v=r[k],pv=q[k];return'<td class="'+(i===bi&&rows.filter(x=>x.n).length>1?'wk-best':'')+'">'+(r.n&&v!=null?'<b class="num">'+f(v)+'</b>'+wkDelta(v,pv,g,r.n,q.n,k):'<span class="mut">-</span>')+'</td>';}).join('')+'<td class="wk-t">'+(tot[k]!=null&&tot.n?'<b class="num">'+f(tot[k])+'</b>':'<span class="mut">-</span>')+'</td></tr>';}).join('');
- // chart: chats (bars) + cost/chat (line) per week
- const cw=460,ch=300,pl=18,pr=18,pt=150,pb=30,bw=(cw-pl-pr)/W.length,mx=Math.max(1,...rows.map(r=>r.chat)),cps=rows.map(r=>r.cpchat).filter(v=>v!=null),mc=Math.max(1,...cps);
- const bars=rows.map((r,i)=>{const h=(ch-pt-pb)*r.chat/mx,x=pl+i*bw+bw*.22,w=bw*.56,y=ch-pb-h;return'<rect class="wk-b" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="6"/><text class="wk-bl" x="'+(x+w/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'">'+(r.n?fm(r.chat):'')+'</text><text class="wk-xl" x="'+(x+w/2).toFixed(1)+'" y="'+(ch-10)+'">สัปดาห์ '+(i+1)+'</text>';}).join('');
- const mn=cps.length?Math.min(...cps):0,rg=Math.max(1,mc-mn);const pts=rows.map((r,i)=>r.cpchat==null||!r.n?null:[pl+i*bw+bw/2,34+(1-(r.cpchat-mn)/rg)*78]);const seg=pts.filter(Boolean);
- const line=seg.length>1?'<polyline class="wk-ln" points="'+seg.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>':'';
- const dots=pts.map((q,i)=>q?'<circle class="wk-dt" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4"/><text class="wk-ll" x="'+q[0].toFixed(1)+'" y="'+(q[1]-9).toFixed(1)+'">'+fm(rows[i].cpchat)+' ฿</text>':'').join('');
- const L=rows.map((r,i)=>[r,i]).filter(([r,i])=>r.n&&r.n>=full(W[i][0],W[i][1])&&full(W[i][0],W[i][1])===7);const last=L.length?L[L.length-1]:null,prev=last?[last[1]?rows[last[1]-1]:p0,last[1]-1]:null;
- const sumc=last?['sp','chat','cpchat','pur','cpa'].map(k=>{const d=WKK.find(x=>x[0]===k);const v=last[0][k],pv=prev[0][k];return'<div class="wk-sc"><span>'+I(d[4],'s')+d[1]+'</span><b class="num">'+(v!=null?d[2](v):'-')+'</b>'+(prev[0].n?wkDelta(v,pv,d[3],last[0].n,prev[0].n,k)+'<small>'+(prev[1]<0?'เทียบ 7 วันก่อนหน้า':'เทียบสัปดาห์ '+(prev[1]+1))+'</small>':'')+'</div>';}).join(''):'';
- body.innerHTML=(last?'<section class="card wk-sum"><div class="wk-sh"><h2>'+I('history','s')+'สัปดาห์ล่าสุดที่ครบ 7 วัน · สัปดาห์ '+(last[1]+1)+'</h2><small class="mut">'+wkS(W[last[1]][0])+' – '+wkS(W[last[1]][1])+'</small></div><div class="wk-scs">'+sumc+'</div></section>':'')+
-  '<div class="wk-grid"><section class="card wk-tbl"><div class="wk-sh"><h2>'+I('chart','s')+'KPI แต่ละสัปดาห์</h2><small class="mut">▲▼ เทียบกับสัปดาห์ก่อนหน้า · เขียว = ดีขึ้น · แดง = แย่ลง · กรอบม่วง = ดีที่สุดของเดือน</small></div><div class="scroll"><table class="wk-t2"><thead>'+head+'</thead><tbody>'+tb+'</tbody></table></div></section>'+
-  '<section class="card wk-ch"><div class="wk-sh"><h2>'+I('msg','s')+'แชทและต้นทุน/แชท</h2><small class="mut"><i class="wk-lg b"></i>แชท <i class="wk-lg l"></i>ต้นทุน/แชท</small></div><svg viewBox="0 0 '+cw+' '+ch+'" class="wk-svg" role="img" aria-label="กราฟแชทและต้นทุนต่อแชทรายสัปดาห์"><line class="wk-sep" x1="'+pl+'" x2="'+(cw-pr)+'" y1="132" y2="132"/><text class="wk-zl" x="'+pl+'" y="14">ต้นทุน/แชท</text><text class="wk-zl" x="'+pl+'" y="148">แชท</text>'+bars+line+dots+'</svg>'+
-  '<p class="xs mut wk-note">'+(WK.cid?'แคมเปญ: '+esc((camps.find(c=>c.id===WK.cid)||{}).n||''):'รวม '+ids.length+' แคมเปญ'+(WK.ty!=='all'?' ประเภท '+PT[WK.ty].c:''))+' · ข้อมูลรายวันมีช่วง '+wkS(lo)+' – '+wkS(hi)+'</p></section></div>';}
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='wkM'){WK.m=t.value;WK.cid='';}else if(t.id==='wkSt')WK.st=t.value;else if(t.id==='wkC')WK.cid=t.value;else return;wkSave();renderWk();});
-document.addEventListener('click',e=>{const b=e.target.closest('#wkTy [data-wt]');if(!b)return;WK.ty=b.dataset.wt;WK.cid='';wkSave();renderWk();});
+  '<div class="wk-g wk-cg"><span class="fl">แคมเปญ</span><select class="inp" id="wkC"><option value="">ทุกแคมเปญ ('+camps.length+')</option>'+camps.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===WK.cid?' selected':'')+'>'+esc(c.n)+'</option>').join('')+'</select></div>'+live;
+ const rows=W.map(([a,b])=>wkAgg(S.cd,ids,a,b,anchor)),p0=wkAgg(S.cd,ids,addD(W[0][0],-7),addD(W[0][0],-1),anchor),tot=wkAgg(S.cd,ids,W[0][0],W[W.length-1][1],anchor),nw=rows.filter(r=>r.n).length||1;
+ if(!tot.n){body.innerHTML='<div class="card wk-empty">'+I('history','s')+'<p>'+(WKF.st==='load'?'กำลังดึงข้อมูล…':'ยังไม่มีข้อมูลในช่วงนี้ '+(typeof window.__wkFetch==='function'?'ลองเข้าสู่ระบบ Facebook แล้วเปิดหน้านี้อีกครั้ง':'ข้อมูลในไฟล์มีถึง '+(hi>'0'?wkS(hi):'-')+' เปิดผ่านลิงก์ GitHub เพื่อดึงข้อมูลสด'))+'</p></div>';return;}
+ // headline: last complete week vs the week before
+ const ci=(()=>{for(let i=rows.length-1;i>=0;i--)if(!rows[i].run&&rows[i].n&&rows[i].len===7)return i;return-1;})(),cur=ci>=0?rows[ci]:null,prv=ci>0?rows[ci-1]:p0;
+ const HK=[['sp','ยอดใช้จ่าย',fB,0,0,'wallet'],['chat','แชท',fN,1,0,'msg'],['cpchat','ต้นทุน/แชท',fB,-1,1,'coin'],['pur','ซื้อ',fN,1,1,'cart'],['cpa','ต้นทุน/การซื้อ',fB,-1,1,'coin']];
+ const head=cur?'<section class="wk-hl">'+HK.map(([k,l,f,g,fo,ic])=>'<div class="wk-hc'+(fo?' fo':'')+'"><span class="wk-hl-l">'+I(ic,'s')+l+(fo?'<em>โฟกัส</em>':'')+'</span><b class="num">'+(cur[k]!=null?f(cur[k]):'-')+'</b><span class="wk-hl-d">'+(prv&&prv.n?wkDelta(cur[k],prv[k],g,cur.n,prv.n,k)+'<small>เทียบสัปดาห์ก่อน '+(prv[k]!=null?f(prv[k]):'-')+'</small>':'<small>ไม่มีสัปดาห์ก่อนให้เทียบ</small>')+'</span></div>').join('')+'</section>':'';
+ const headT=cur?'<div class="wk-cap">'+I('history','s')+'<b>สัปดาห์ล่าสุดที่ครบ 7 วัน</b> สัปดาห์ '+(ci+1)+' · '+wkS(W[ci][0])+' – '+wkS(W[ci][1])+'</div>':'';
+ // creative
+ const CR=wkCr(ids,W,!WK.cid&&WK.ty==='all');const crMax=Math.max(1,...CR.wk.map(x=>Math.max(x.nw,x.off)));
+ const crc='<section class="card wk-crc"><div class="wk-sh"><h2>'+I('image','s')+'ครีเอทีฟ ขึ้นใหม่ / ปิด</h2></div><div class="wk-act"><span class="stw sd on"><i></i></span><div><b class="num">'+fm(CR.act)+'</b><small>โฆษณาที่ Active อยู่ตอนนี้'+(!WK.cid&&WK.ty==='all'?' ทั้งบัญชี':' ในแคมเปญที่เลือก')+'</small></div></div>'+
+  '<ul class="wk-crl">'+CR.wk.map((x,i)=>'<li><span class="wk-crw">สัปดาห์ '+(i+1)+'<small>'+wkS(W[i][0])+' – '+wkS(W[i][1])+'</small></span><span class="wk-crb"><i class="nw" style="--w:'+(x.nw/crMax*100).toFixed(0)+'%"></i><b>+'+x.nw+'</b></span><span class="wk-crb"><i class="of" style="--w:'+(x.off/crMax*100).toFixed(0)+'%"></i><b>−'+x.off+'</b></span></li>').join('')+'</ul><p class="xs mut wk-crn"><i class="wk-lg nw"></i>ขึ้นใหม่ <i class="wk-lg of"></i>ปิด'+(CR.src==='snap'?' · นับจากโฆษณาที่มียอดใช้จ่ายในข้อมูลชุดนี้':' · นับจากประวัติโฆษณาทั้งบัญชี')+'</p></section>';
+ // chart
+ const chs=[['chat','แชท · ต้นทุน/แชท'],['pur','ซื้อ · ต้นทุน/การซื้อ'],['sp','ยอดใช้จ่าย · CPM']];
+ const chart='<section class="card wk-chc"><div class="wk-sh"><h2>'+I('chart','s')+'แนวโน้มรายสัปดาห์</h2><div class="seg wk-chs">'+chs.map(c=>'<button type="button" data-wch="'+c[0]+'" class="'+(WK.ch===c[0]?'on':'')+'">'+c[1]+'</button>').join('')+'</div></div><div class="wk-chw">'+wkChart(rows,W,tot)+'<div class="wk-tip" hidden></div></div><p class="xs mut wk-lgd"><i class="wk-lg b"></i>แท่ง = '+chs.find(c=>c[0]===WK.ch)[1].split(' · ')[0]+' <i class="wk-lg l"></i>เส้น = '+chs.find(c=>c[0]===WK.ch)[1].split(' · ')[1]+' <i class="wk-lg a"></i>เส้นประ = ค่าเฉลี่ยทั้งช่วง <i class="wk-lg h"></i>ลายทาง = สัปดาห์ที่ยังวิ่งไม่ครบ · ชี้ที่แต่ละสัปดาห์เพื่อดูรายละเอียด</p></section>';
+ window.__wkRows={rows,W,CR};
+ // tables
+ const thW=W.map(([a,b],i)=>{const r=rows[i];return'<th class="'+(r.run?'wk-run':'')+'"><b>สัปดาห์ '+(i+1)+'</b><small>'+wkS(a)+' – '+wkS(b)+'</small>'+(r.run?'<em class="wk-pt run">กำลังวิ่ง '+r.n+'/7 วัน</em>':r.n<r.need?'<em class="wk-pt">'+(r.n?'มีข้อมูล '+r.n+'/'+r.need+' วัน':'ไม่มีข้อมูล')+'</em>':r.len<7?'<em class="wk-pt">'+r.len+' วัน</em>':'')+'</th>';}).join('');
+ const tbl=G=>{const isA=G.id==='avg';const best=(k,g)=>{if(!g)return-1;let bi=-1,bv=null;rows.forEach((r,i)=>{let v=r[k];if(v==null||!r.n||r.run)return;if(WKV[k])v=v/r.n;if(bv==null||(g>0?v>bv:v<bv)){bv=v;bi=i;}});return bi;};
+  const body=G.rows.map(([k,l,f,g,fo,ic])=>{const bi=best(k,g),avg=isA?(tot.n?tot[k.replace(/D$/,'')]/tot.n:null):WKV[k]?(tot.n?tot[k]/tot.n*7:null):tot[k];
+   return'<tr class="'+(fo?'wk-fo':'')+'"><th class="wk-k">'+I(ic,'s')+'<span>'+l+'</span>'+(fo?'<em>โฟกัส</em>':'')+'</th>'+rows.map((r,i)=>{const q=i?rows[i-1]:p0,v=r[k];return'<td class="'+(i===bi&&rows.filter(x=>x.n&&!x.run).length>1?'wk-best ':'')+(r.run?'wk-run':'')+'">'+(r.n&&v!=null?'<b class="num">'+f(v)+'</b>'+wkDelta(v,q[k],g,r.n,q.n,k):'<span class="mut">-</span>')+'</td>';}).join('')+
+   '<td class="wk-av">'+(avg!=null&&isFinite(avg)?'<b class="num">'+f(avg)+'</b>':'<span class="mut">-</span>')+'</td>'+(isA?'':'<td class="wk-tt">'+(WKV[k]&&tot[k]!=null?'<b class="num">'+f(tot[k])+'</b>':'<span class="mut">·</span>')+'</td>')+'</tr>';}).join('');
+  return'<section class="card wk-tb" style="--gc:'+G.c+'"><div class="wk-sh"><h2><span class="wk-gi">'+I(G.ic,'s')+'</span>'+G.t+'</h2><small class="mut">'+G.d+'</small></div><div class="scroll"><table class="wk-t3"><thead><tr><th class="wk-k">KPI</th>'+thW+'<th class="wk-av"><b>'+(isA?'เฉลี่ยทั้งช่วง':'เฉลี่ย/สัปดาห์')+'</b><small>'+(isA?'รวม ÷ จำนวนวัน':'คิดต่อ 7 วัน · อัตรา = ทั้งช่วง')+'</small></th>'+(isA?'':'<th class="wk-tt"><b>รวม</b><small>'+wkS(W[0][0])+' – '+wkS(W[W.length-1][1])+'</small></th>')+'</tr></thead><tbody>'+body+'</tbody></table></div></section>';};
+ const note='<p class="xs mut wk-foot">▲▼ เทียบกับสัปดาห์ก่อนหน้า (สัปดาห์แรกเทียบกับ 7 วันก่อนหน้า) · เขียว = ดีขึ้น · แดง = แย่ลง · กรอบม่วง = สัปดาห์ที่ดีที่สุด · '+(WK.cid?'แคมเปญ: '+esc(cn(WK.cid).n):'รวม '+ids.length+' แคมเปญ'+(WK.ty!=='all'?' ประเภท '+PT[WK.ty].c:''))+' · ข้อมูลรายวันชุดเดียวกับแดชบอร์ด</p>';
+ body.innerHTML=headT+head+'<div class="wk-r2">'+chart+crc+'</div>'+tbl(WKG[0])+'<div class="wk-r3">'+tbl(WKG[1])+tbl(WKG[2])+'</div>'+note;}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='wkR'){WK.rng=t.value;WK.cid='';}else if(t.id==='wkSt')WK.st=t.value;else if(t.id==='wkC')WK.cid=t.value;else return;wkSave();renderWk();});
+document.addEventListener('click',e=>{const b=e.target.closest('#wkTy [data-wt]');if(b){WK.ty=b.dataset.wt;WK.cid='';wkSave();renderWk();return;}const c=e.target.closest('[data-wch]');if(c){WK.ch=c.dataset.wch;wkSave();renderWk();}});
+document.addEventListener('mousemove',e=>{const h=e.target.closest&&e.target.closest('.wk-hit'),w=e.target.closest&&e.target.closest('.wk-chw');document.querySelectorAll('.wk-hit.on').forEach(x=>{if(x!==h)x.classList.remove('on');});if(!w)return;const tip=w.querySelector('.wk-tip');if(!h){tip.hidden=true;return;}
+ const D=window.__wkRows;if(!D)return;const i=+h.dataset.wi,r=D.rows[i],[a,b]=D.W[i],cr=D.CR.wk[i];h.classList.add('on');
+ tip.innerHTML='<b>สัปดาห์ '+(i+1)+'</b><small>'+wkS(a)+' – '+wkS(b)+(r.run?' · กำลังวิ่ง '+r.n+' วัน':'')+'</small><dl><dt>ยอดใช้จ่าย</dt><dd>'+fB(r.sp)+'</dd><dt>แชท</dt><dd>'+fN(r.chat)+'</dd><dt>ต้นทุน/แชท</dt><dd>'+(r.cpchat!=null?fB(r.cpchat):'-')+'</dd><dt>ซื้อ</dt><dd>'+fN(r.pur)+'</dd><dt>ต้นทุน/การซื้อ</dt><dd>'+(r.cpa!=null?fB(r.cpa):'-')+'</dd><dt>CPM</dt><dd>'+(r.cpm!=null?fB(r.cpm):'-')+'</dd><dt>ครีเอทีฟ</dt><dd>+'+cr.nw+' / −'+cr.off+'</dd></dl>';
+ tip.hidden=false;const R=w.getBoundingClientRect(),x=e.clientX-R.left,tw=tip.offsetWidth;tip.style.left=Math.max(6,Math.min(R.width-tw-6,x+14))+'px';tip.style.top=Math.max(6,e.clientY-R.top-20)+'px';});
 function route(){{const h=document.documentElement;h.classList.remove('settled');clearTimeout(window.__stT);window.__stT=setTimeout(()=>h.classList.add('settled'),900);}const v=(location.hash||'#setup').slice(1);const ok=VIEWS[v]?v:'setup';
  Object.keys(VIEWS).forEach(n=>{$('v-'+n).hidden=n!==ok;});$('ttl').textContent=VIEWS[ok];if(ok==='naming')renderNList();if(ok==='access')renderAccess();document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));$('mbar').hidden=ok!=='setup';scrollTo(0,0);if(ok==='dashboard')draw();if(ok==='compare')renderCmp();if(ok==='weekly')try{renderWk();}catch(e){console.warn(e);}}
 /* R69 compare ad accounts (needs 2+ linked accounts pulled together) */
