@@ -4215,6 +4215,18 @@ main.view.ap-calm *:not(.lb-sp){animation:none!important}
 /* R269 table view: card lists never flash before the table is built */
 #v-dashboard.dv-t :is(.bcr2,.fx-g):not(.dv-nt){display:none!important}
 .dvt{animation:none!important}
+
+/* R270 page title in the top bar: each page's h1 + subtitle live in the header; the in-page title block is hidden, its tools stay */
+header.top .ttl.ttl2{display:flex!important;flex-direction:column;justify-content:center;gap:1px;line-height:1.25}
+header.top .ttl.ttl2 .tt-h{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .ttl.ttl2 .tt-s{font-size:11.5px;font-weight:400;opacity:.62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+main.view.ttl-up>.hd>div:first-child:has(>h1){display:none!important}
+main.view.ttl-up>.hd{justify-content:flex-end;min-height:0;margin-bottom:10px;background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+main.view.ttl-up>.hd::before,main.view.ttl-up>.hd::after{display:none!important}
+#v-dashboard.ttl-up>.hd{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
+#v-dashboard.ttl-up>.hd>*{pointer-events:auto}
+main.view.ttl-up>.hd:not(:has(>:not(div:first-child:has(>h1))))){display:none!important}
+@media (max-width:760px){header.top .ttl.ttl2 .tt-h{font-size:15px}header.top .ttl.ttl2 .tt-s{font-size:10.5px}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -7726,5 +7738,20 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.dtabs [role=tab],.wk-tabs button,[data-cmt],[data-wkt],[data-dt],[data-dvw]'))setTimeout(()=>enter(1),40);},true);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
  window.__apNum={enter};
+})();
+
+/* R270: mirror each page's h1 + subtitle into the top bar (#ttl) */
+(function(){
+ let raf=0;
+ function sync(){raf=0;const t=document.getElementById('ttl');const v=document.querySelector('main.view:not([hidden])');if(!t||!v)return;
+  const blk=v.querySelector(':scope>.hd>div:first-child');const h=blk&&blk.querySelector(':scope>h1');
+  if(!h){v.classList.remove('ttl-up');if(t.classList.contains('ttl2')){t.classList.remove('ttl2');t.removeAttribute('title');}return;}
+  const ht=h.textContent.trim(),pe=blk.querySelector(':scope>p'),pt=pe?pe.textContent.trim().replace(/\s+/g,' '):'';
+  v.classList.add('ttl-up');const key=ht+'\u0001'+pt;if(t.__k===key&&t.classList.contains('ttl2')&&t.querySelector('.tt-h'))return;
+  t.__k=key;t.classList.add('ttl2');t.title=pt?ht+' · '+pt:ht;t.innerHTML='';const a=document.createElement('span');a.className='tt-h';a.textContent=ht;t.appendChild(a);if(pt){const b=document.createElement('span');b.className='tt-s';b.textContent=pt;t.appendChild(b);}}
+ const q=()=>{if(!raf)raf=requestAnimationFrame(sync);};
+ const go=()=>{const host=document.querySelector('.mainw')||document.body;new MutationObserver(ms=>{for(const m of ms){const n=m.target.nodeType===3?m.target.parentElement:m.target;if(!n||!n.closest)continue;if(n.closest('#ttl')){if(!n.closest('.ttl2')||m.type==='childList'&&!document.querySelector('#ttl .tt-h')){document.getElementById('ttl').__k='';q();return;}continue;}if(n.closest('main.view>.hd')||n.matches&&n.matches('main.view')){q();return;}}}).observe(host,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});q();};
+ addEventListener('hashchange',()=>setTimeout(q,30));
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
