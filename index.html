@@ -3755,6 +3755,13 @@ td .bdg-m{display:block!important;text-align:right;white-space:nowrap;line-heigh
 td .bdg-l{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px}
 .pf-foot .bdg-m{white-space:nowrap!important;display:block!important}
 #perf td .bdg-m,#perf td .bdg-l{white-space:nowrap!important}
+
+/* R187 group filter */
+.bas>li[hidden]{display:none!important}
+#chatAs .bcat-i[data-bk]{cursor:pointer;transition:transform .18s,box-shadow .18s,opacity .18s}
+#chatAs .bcat-i[data-bk]:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px var(--cc)}
+#chatAs .bcat-i.sel,#buyAs .bcat-i.sel{box-shadow:0 0 0 2px var(--cc),0 10px 22px -14px var(--cc)!important}
+#chatAs .bcat-i.dim,#buyAs .bcat-i.dim{opacity:.5}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -5608,20 +5615,21 @@ function renderBuy(){const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
  pvLoad(ec);
  const G={};sets.filter(tyS).forEach(a=>{const k=acat(a.n);const g=G[k]||(G[k]={n:0,sp:0,chat:0,pur:0,buy:0});g.n++;g.sp+=a.sp||0;g.chat+=a.chat||0;g.pur+=a.pur||0;if(a.pur>0)g.buy++;});
  const cats=ACAT.filter(c=>G[c[0]]).sort((x,y)=>G[y[0]].pur-G[x[0]].pur||G[y[0]].sp-G[x[0]].sp);
- const sum='<div class="bcat">'+cats.map(c=>{const g=G[c[0]];return'<div class="bcat-i'+(g.pur?' on':'')+'" style="--cc:'+c[2]+'" data-bk="'+c[0]+'" role="button" tabindex="0" title="กดเพื่อไฮไลต์ชุดโฆษณา '+c[1]+' ด้านล่าง"><div class="bcat-h"><i></i><b>'+c[1]+'</b><small>'+g.n+' ชุด</small></div><div class="bcat-v"><span>ซื้อ <b class="num">'+fm(g.pur)+'</b></span><span>ต้นทุน/การซื้อ <b class="num">'+cp(g.sp,g.pur)+'</b></span><span>ยอดใช้จ่าย <b class="num">'+fm(Math.round(g.sp))+' ฿</b></span><span>แชท <b class="num">'+fm(g.chat)+'</b></span><span>ต้นทุน/แชท <b class="num">'+cp(g.sp,g.chat)+'</b></span><span>ซื้อ/แชท <b class="num">'+cvr(g.pur,g.chat)+'</b></span></div></div>';}).join('')+'</div>';
+ const sum='<div class="bcat">'+cats.map(c=>{const g=G[c[0]];return'<div class="bcat-i'+(g.pur?' on':'')+'" style="--cc:'+c[2]+'" data-bk="'+c[0]+'" role="button" tabindex="0" title="กดเพื่อแสดงเฉพาะชุดโฆษณา '+c[1]+' ด้านล่าง กดซ้ำเพื่อแสดงทั้งหมด"><div class="bcat-h"><i></i><b>'+c[1]+'</b><small>'+g.n+' ชุด</small></div><div class="bcat-v"><span>ซื้อ <b class="num">'+fm(g.pur)+'</b></span><span>ต้นทุน/การซื้อ <b class="num">'+cp(g.sp,g.pur)+'</b></span><span>ยอดใช้จ่าย <b class="num">'+fm(Math.round(g.sp))+' ฿</b></span><span>แชท <b class="num">'+fm(g.chat)+'</b></span><span>ต้นทุน/แชท <b class="num">'+cp(g.sp,g.chat)+'</b></span><span>ซื้อ/แชท <b class="num">'+cvr(g.pur,g.chat)+'</b></span></div></div>';}).join('')+'</div>';
  const as=sets.filter(a=>a.pur>0&&tyS(a)).sort((a,b)=>b.pur-a.pur);
  ea.innerHTML=sum+(as.length?'<div class="bas-h">ชุดโฆษณาที่ได้การซื้อ '+as.length+' ชุด</div><ol class="bas">'+as.map(a=>{const ag=ageOf(a),cn=(camps.find(c=>c.id===a.cid)||{}).n||'',nc=REAL.ads.filter(d=>d.aid===a.id&&d.pur>0).length,cat=ACAT.find(x=>x[0]===acat(a.n))||ACAT[5];
   return'<li data-bk="'+cat[0]+'" style="--cc:'+cat[2]+'"><div class="bnm" title="'+esc(a.n)+'"><i class="bct" style="--cc:'+cat[2]+'">'+cat[1]+'</i>'+st(a)+esc(a.n)+'</div><small class="mut" title="'+esc(cn)+'">'+esc(cn)+'</small><dl class="bmx">'+
   '<div><dt>ซื้อ</dt><dd class="num up">'+fm(a.pur)+'</dd></div><div><dt>ต้นทุน/การซื้อ</dt><dd class="num">'+cp(a.sp,a.pur)+'</dd></div><div><dt>แชท</dt><dd class="num">'+fm(a.chat||0)+'</dd></div><div><dt>ซื้อ/แชท</dt><dd class="num">'+cvr(a.pur,a.chat)+'</dd></div><div><dt>ยอดใช้จ่าย</dt><dd class="num">'+fm(Math.round(a.sp))+' ฿</dd></div><div><dt>อายุ</dt><dd class="num">'+(ag==null?'-':ag+' วัน')+'</dd></div></dl>'+
   '<small class="xs mut">'+nc+' ครีเอทีฟ ที่ได้การซื้อ</small></li>';}).join('')+'</ol>':'<p class="bem">'+I('cart','s')+'ช่วงนี้ยังไม่มีชุดโฆษณาที่ได้การซื้อ</p>');bkApply();}
 /* R159 click an audience card to highlight its ad sets below */
-let BKS='';
-function bkApply(){const ea=$('buyAs');if(!ea)return;const L=[...ea.querySelectorAll('.bas>li')],ol=ea.querySelector('.bas'),h=ea.querySelector('.bas-h');if(BKS&&!ea.querySelector('.bcat-i[data-bk="'+BKS+'"]'))BKS='';
- ea.querySelectorAll('.bcat-i[data-bk]').forEach(c=>{c.classList.toggle('sel',c.dataset.bk===BKS);c.classList.toggle('dim',!!BKS&&c.dataset.bk!==BKS);c.setAttribute('aria-pressed',c.dataset.bk===BKS);});
- L.forEach(li=>{li.classList.toggle('hl',!!BKS&&li.dataset.bk===BKS);li.classList.toggle('dim',!!BKS&&li.dataset.bk!==BKS);});if(ol)ol.classList.toggle('flt',!!BKS);
- if(h){if(!h.dataset.t)h.dataset.t=h.textContent;const n=L.filter(li=>li.dataset.bk===BKS).length,lab=BKS?(ACAT.find(x=>x[0]===BKS)||ACAT[5])[1]:'';h.innerHTML=esc(h.dataset.t)+(BKS?' <span class="bas-f">'+lab+' '+n+' ชุด <button type="button" data-bkx aria-label="ล้างไฮไลต์">'+I('x','s')+'</button></span>':'');}}
-document.addEventListener('click',e=>{const x=e.target.closest('#buyAs [data-bkx]');if(x){BKS='';bkApply();return;}const c=e.target.closest('#buyAs .bcat-i[data-bk]');if(!c)return;BKS=BKS===c.dataset.bk?'':c.dataset.bk;bkApply();if(BKS){const f=$('buyAs').querySelector('.bas>li.hl');f&&f.scrollIntoView({behavior:'smooth',block:'nearest'});}});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#buyAs .bcat-i[data-bk]')){e.preventDefault();e.target.click();}});
+/* R187 audience group cards filter the list below: tap a group to show only its ad sets, tap again to show all (buy + top chat) */
+const BKM={buyAs:'',chatAs:''},BKLIM={chatAs:10};
+function bkApply(id){if(!id){bkApply('buyAs');bkApply('chatAs');return;}const ea=$(id);if(!ea)return;let K=BKM[id];const L=[...ea.querySelectorAll('.bas>li')],ol=ea.querySelector('.bas'),h=ea.querySelector('.bas-h');if(K&&!ea.querySelector('.bcat-i[data-bk="'+K+'"]'))K=BKM[id]='';
+ ea.querySelectorAll('.bcat-i[data-bk]').forEach(c=>{c.classList.toggle('sel',c.dataset.bk===K);c.classList.toggle('dim',!!K&&c.dataset.bk!==K);c.setAttribute('aria-pressed',c.dataset.bk===K);});
+ const lim=BKLIM[id]||1e9;let shown=0;L.forEach(li=>{const m=!K||li.dataset.bk===K,v=m&&shown<lim;if(v)shown++;li.hidden=!v;li.classList.remove('hl','dim');const no=li.querySelector('.bno');if(no)no.textContent=v?shown:'';});if(ol)ol.classList.toggle('flt',!!K);
+ if(h){if(!h.dataset.t)h.dataset.t=h.textContent;const lab=K?(ACAT.find(x=>x[0]===K)||ACAT[5])[1]:'';h.innerHTML=esc(K?h.dataset.t.replace(/\d+ (ชุด|อันดับ)/,shown+' $1'):h.dataset.t)+(K?' <span class="bas-f">เฉพาะ '+lab+' <button type="button" data-bkx aria-label="แสดงทั้งหมด">'+I('x','s')+'</button></span>':'');}}
+document.addEventListener('click',e=>{const box=e.target.closest('#buyAs,#chatAs');if(!box)return;const id=box.id;if(e.target.closest('[data-bkx]')){BKM[id]='';bkApply(id);return;}const c=e.target.closest('.bcat-i[data-bk]');if(!c)return;BKM[id]=BKM[id]===c.dataset.bk?'':c.dataset.bk;bkApply(id);});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#buyAs .bcat-i[data-bk],#chatAs .bcat-i[data-bk]')){e.preventDefault();e.target.click();}});
 renderBuy();
 let DT='ov';try{const v=localStorage.getItem('ap-dtab');if(['ov','buy','chat','fix','aud'].includes(v))DT=v;}catch(e){}
 
@@ -5958,11 +5966,11 @@ window.__CG=ads;
  pvLoad(ec);
  const G={};sets.filter(tyS).forEach(a=>{const k=acat(a.n);const g=G[k]||(G[k]={n:0,sp:0,chat:0,pur:0});g.n++;g.sp+=a.sp||0;g.chat+=a.chat||0;g.pur+=a.pur||0;});
  const cats=ACAT.filter(c=>G[c[0]]&&G[c[0]].chat).sort((x,y)=>G[y[0]].chat-G[x[0]].chat);
- const sum='<div class="bcat">'+cats.map(c=>{const g=G[c[0]];return'<div class="bcat-i on" style="--cc:'+c[2]+'"><div class="bcat-h"><i></i><b>'+c[1]+'</b><small>'+g.n+' ชุด</small></div><div class="bcat-v"><span>แชท <b class="num">'+fm(g.chat)+'</b></span><span>ต้นทุน/แชท <b class="num'+tc(g.sp,g.chat)+'">'+cp(g.sp,g.chat)+'</b></span><span>ยอดใช้จ่าย <b class="num">'+fm(Math.round(g.sp))+' ฿</b></span><span>ซื้อ <b class="num">'+fm(g.pur)+'</b></span></div></div>';}).join('')+'</div>';
- const as=sets.filter(a=>a.chat>0&&tyS(a)).sort((a,b)=>b.chat-a.chat||a.sp/a.chat-b.sp/b.chat).slice(0,10);
- ea.innerHTML=sum+(as.length?'<div class="bas-h">ชุดโฆษณาที่ได้แชทมากสุด '+as.length+' อันดับ</div><ol class="bas">'+as.map(a=>{const ag=ageOf(a),cn=(camps.find(c=>c.id===a.cid)||{}).n||'',nc=REAL.ads.filter(d=>d.aid===a.id&&d.chat>0).length,cat=ACAT.find(x=>x[0]===acat(a.n))||ACAT[5];
-  return'<li><div class="bnm" title="'+esc(a.n)+'"><i class="bct" style="--cc:'+cat[2]+'">'+cat[1]+'</i>'+st(a)+esc(a.n)+'</div><small class="mut" title="'+esc(cn)+'">'+esc(cn)+'</small><dl class="bmx"><div><dt>แชท</dt><dd class="num up">'+fm(a.chat)+'</dd></div><div><dt>ต้นทุน/แชท</dt><dd class="num'+tc(a.sp,a.chat)+'">'+cp(a.sp,a.chat)+'</dd></div><div><dt>ยอดใช้จ่าย</dt><dd class="num">'+fm(Math.round(a.sp))+' ฿</dd></div><div><dt>ซื้อ</dt><dd class="num">'+fm(a.pur||0)+'</dd></div><div><dt>อายุ</dt><dd class="num">'+(ag==null?'-':ag+' วัน')+'</dd></div></dl><small class="xs mut">'+nc+' ครีเอทีฟ ที่ได้แชท</small></li>';}).join('')+'</ol>':'');
- const n=$('dtChatN');if(n)n.textContent=tot?fm(tot):'';}
+ const sum='<div class="bcat">'+cats.map(c=>{const g=G[c[0]];return'<div class="bcat-i on" style="--cc:'+c[2]+'" data-bk="'+c[0]+'" role="button" tabindex="0" title="กดเพื่อแสดงเฉพาะชุดโฆษณา '+c[1]+' ด้านล่าง กดซ้ำเพื่อแสดงทั้งหมด"><div class="bcat-h"><i></i><b>'+c[1]+'</b><small>'+g.n+' ชุด</small></div><div class="bcat-v"><span>แชท <b class="num">'+fm(g.chat)+'</b></span><span>ต้นทุน/แชท <b class="num'+tc(g.sp,g.chat)+'">'+cp(g.sp,g.chat)+'</b></span><span>ยอดใช้จ่าย <b class="num">'+fm(Math.round(g.sp))+' ฿</b></span><span>ซื้อ <b class="num">'+fm(g.pur)+'</b></span></div></div>';}).join('')+'</div>';
+ const as=sets.filter(a=>a.chat>0&&tyS(a)).sort((a,b)=>b.chat-a.chat||a.sp/a.chat-b.sp/b.chat);
+ ea.innerHTML=sum+(as.length?'<div class="bas-h">ชุดโฆษณาที่ได้แชทมากสุด '+Math.min(10,as.length)+' อันดับ</div><ol class="bas">'+as.map(a=>{const ag=ageOf(a),cn=(camps.find(c=>c.id===a.cid)||{}).n||'',nc=REAL.ads.filter(d=>d.aid===a.id&&d.chat>0).length,cat=ACAT.find(x=>x[0]===acat(a.n))||ACAT[5];
+  return'<li data-bk="'+cat[0]+'" style="--cc:'+cat[2]+'"><div class="bnm" title="'+esc(a.n)+'"><i class="bct" style="--cc:'+cat[2]+'">'+cat[1]+'</i>'+st(a)+esc(a.n)+'</div><small class="mut" title="'+esc(cn)+'">'+esc(cn)+'</small><dl class="bmx"><div><dt>แชท</dt><dd class="num up">'+fm(a.chat)+'</dd></div><div><dt>ต้นทุน/แชท</dt><dd class="num'+tc(a.sp,a.chat)+'">'+cp(a.sp,a.chat)+'</dd></div><div><dt>ยอดใช้จ่าย</dt><dd class="num">'+fm(Math.round(a.sp))+' ฿</dd></div><div><dt>ซื้อ</dt><dd class="num">'+fm(a.pur||0)+'</dd></div><div><dt>อายุ</dt><dd class="num">'+(ag==null?'-':ag+' วัน')+'</dd></div></dl><small class="xs mut">'+nc+' ครีเอทีฟ ที่ได้แชท</small></li>';}).join('')+'</ol>':'');
+ const n=$('dtChatN');if(n)n.textContent=tot?fm(tot):'';try{bkApply('chatAs');}catch(e){}}
 try{renderChatTop();}catch(e){console.warn(e);}
 
 /* R123 dashboard: location heat map from Meta region breakdown */
