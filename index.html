@@ -3652,7 +3652,17 @@ html[data-theme=dark] .fl .ii{color:#b9a8ff}html[data-theme=dark] .fl .ii:hover,
 #v-performance .pf-bar>.fg:has(#ptype) .fl{color:#5b3fd6!important;font-weight:600!important}html[data-theme=dark] #v-performance .pf-bar>.fg:has(#ptype) .fl{color:#b9a8ff!important}
 #v-performance .pf-bar>.fg:has(#ptype) #ptype{min-height:40px;background:light-dark(#fff,#24222e)!important;box-shadow:inset 0 0 0 1px light-dark(#e0d9ff,#34314a)!important}
 #v-performance .pf-bar>.fg:has(#ptype) #ptype button{min-height:34px;font-size:13.5px}
-#v-performance .pf-bar>.fg:has(#pst),#v-performance .pf-bar>.fg:has(#pcmp){padding-bottom:12px}
+
+/* R178 balanced bar: row 1 = type + targets, row 2 = status, compare, search, PDF, all on one 40px baseline */
+#v-performance .pf-bar .pf-br{flex-basis:100%;height:0}
+#v-performance .pf-bar>.fg:has(#ptype),#v-performance .pf-bar>.tgt-g{flex:1 1 0;min-width:300px}
+#v-performance .pf-bar>.tgt-g>.tgt-f{flex:1}#v-performance .pf-bar>.tgt-g .tgt-in input{width:100%!important}
+#v-performance .pf-bar>.fg:has(#ptype) #ptype{display:flex;width:100%}#v-performance .pf-bar>.fg:has(#ptype) #ptype button{flex:1;justify-content:center}
+#v-performance #pst,#v-performance #pcmp{height:40px;align-items:center;padding:3px!important;box-sizing:border-box}
+#v-performance #pst button,#v-performance #pcmp button{min-height:0!important;height:34px}
+#v-performance .pf-bar .pdf-btn{height:40px;align-self:flex-end}
+#v-performance .pf-bar .pf-q{height:40px!important;min-height:40px;padding-top:0!important;padding-bottom:0!important}
+#v-performance .pf-bar{margin-bottom:14px!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3964,7 +3974,7 @@ html[data-theme=dark] .fl .ii{color:#b9a8ff}html[data-theme=dark] .fl .ii:hover,
   <div class="hd"><div><h1>Performance และคำแนะนำ</h1><p class="mut">กรองตามประเภทแคมเปญ แตะแถวเพื่อดู Funnel และสิ่งที่ควรทำต่อ</p></div>
     <div class="pf-ctl"><div class="rg" data-rg="live"></div></div></div>
   <div class="pf-bar">
-    <div class="fg"><span class="fl">ประเภทแคมเปญ</span><div class="seg typ" id="ptype"></div></div><div class="tgt-g"><div class="fg tgt-f"><span class="fl" title="AI ใช้ตัวเลขนี้ตัดสินว่าต้นทุนต่อแชทแพงหรือถูก ถ้าเว้นว่าง จะใช้ค่าเฉลี่ยต้นทุนต่อแชทของทั้งบัญชีในช่วงที่เลือก">เป้าต้นทุน/แชท</span><label class="tgt-in"><input type="number" min="1" step="1" id="tgtChat" class="inp" placeholder="เฉลี่ยบัญชี"><span>฿</span></label></div><div class="fg tgt-f"><span class="fl" title="AI ใช้ตัวเลขนี้ตัดสินว่าต้นทุนต่อการซื้อแพงหรือถูก และใช้ระบายสีเขียว/แดงของช่องต้นทุน/ผลลัพธ์ ถ้าเว้นว่าง จะใช้ค่าเฉลี่ยต้นทุนต่อการซื้อของทั้งบัญชีในช่วงที่เลือก">เป้าต้นทุน/การซื้อ</span><label class="tgt-in"><input type="number" min="1" step="1" id="tgtBuy" class="inp" placeholder="เฉลี่ยบัญชี"><span>฿</span></label></div></div>
+    <div class="fg"><span class="fl">ประเภทแคมเปญ</span><div class="seg typ" id="ptype"></div></div><div class="tgt-g"><div class="fg tgt-f"><span class="fl" title="AI ใช้ตัวเลขนี้ตัดสินว่าต้นทุนต่อแชทแพงหรือถูก ถ้าเว้นว่าง จะใช้ค่าเฉลี่ยต้นทุนต่อแชทของทั้งบัญชีในช่วงที่เลือก">เป้าต้นทุน/แชท</span><label class="tgt-in"><input type="number" min="1" step="1" id="tgtChat" class="inp" placeholder="เฉลี่ยบัญชี"><span>฿</span></label></div><div class="fg tgt-f"><span class="fl" title="AI ใช้ตัวเลขนี้ตัดสินว่าต้นทุนต่อการซื้อแพงหรือถูก และใช้ระบายสีเขียว/แดงของช่องต้นทุน/ผลลัพธ์ ถ้าเว้นว่าง จะใช้ค่าเฉลี่ยต้นทุนต่อการซื้อของทั้งบัญชีในช่วงที่เลือก">เป้าต้นทุน/การซื้อ</span><label class="tgt-in"><input type="number" min="1" step="1" id="tgtBuy" class="inp" placeholder="เฉลี่ยบัญชี"><span>฿</span></label></div></div><i class="pf-br" aria-hidden="true"></i>
     <div class="fg"><span class="fl">สถานะ</span><div class="seg pst" id="pst"></div></div>
     <div class="fg psib-f" id="psibF" hidden><span class="fl">ตัวที่ปิดแล้ว</span><div class="pd-seg psib" id="psib"></div></div>
     <div class="fg"><span class="fl" title="สีเขียว/แดงของตัวเลข เทียบกับค่าเฉลี่ยของกลุ่มนี้ (แคมเปญประเภทเดียวกัน)">เทียบค่าเฉลี่ยกับ</span><div class="seg pcmp" id="pcmp"></div></div>
