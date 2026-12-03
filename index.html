@@ -3701,6 +3701,22 @@ html[data-theme=dark] .fl .ii{color:#b9a8ff}html[data-theme=dark] .fl .ii:hover,
 .stw.on.iss i{animation:none!important;background:#d9825f}.stw.on.iss i::before{animation-name:stwIss!important}
 @keyframes stwIss{0%{box-shadow:0 0 0 0 rgba(217,130,95,.5)}70%{box-shadow:0 0 0 5px rgba(217,130,95,0)}100%{box-shadow:0 0 0 0 rgba(217,130,95,0)}}
 @media(prefers-reduced-motion:reduce){.stw i,.stw i::after,.stw i::before{animation:none!important}.stw.on i{background:#3f9a72}.stw.on i::after{transform:translateX(10px)}}
+
+/* R181 compact filter bar: natural widths, one row on wide screens, wraps only when needed */
+#v-performance .pf-bar{gap:8px 10px!important;align-items:flex-end}
+#v-performance .pf-bar .pf-br{display:none}
+#v-performance .pf-bar>.fg:has(#ptype),#v-performance .pf-bar>.tgt-g{flex:0 0 auto!important;min-width:0!important;padding:6px 8px 8px!important;border-radius:14px!important}
+#v-performance .pf-bar>.fg:has(#ptype) #ptype{display:inline-flex!important;width:auto!important;min-height:36px!important}
+#v-performance .pf-bar>.fg:has(#ptype) #ptype button{flex:none!important;min-height:30px!important;font-size:12.5px!important;padding:0 10px!important}
+#v-performance .pf-bar>.tgt-g{gap:8px!important}
+#v-performance .pf-bar>.tgt-g>.tgt-f{flex:none!important}
+#v-performance .pf-bar>.tgt-g .tgt-in input{width:118px!important;height:36px!important;font-size:14px!important;padding:0 26px 0 10px!important;border-radius:10px!important}
+#v-performance .pf-bar>.tgt-g .tgt-in input::placeholder{font-size:12.5px}
+#v-performance #pst,#v-performance #pcmp{height:36px!important}
+#v-performance #pst button,#v-performance #pcmp button{height:30px!important;padding:0 9px!important}
+#v-performance .pf-bar .pf-qf{flex:1 1 220px!important;min-width:200px!important}
+#v-performance .pf-bar .pf-q,#v-performance .pf-bar .pdf-btn{height:36px!important;min-height:36px!important}
+#v-performance .pf-bar .fl{font-size:11px!important;margin-bottom:3px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
