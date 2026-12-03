@@ -3972,6 +3972,59 @@ html[data-theme=dark] #v-weekly .wk-t3 thead th small,html[data-theme=dark] #v-w
 .cmp-tyt td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}.cmp-tyt tr:last-child td{border-bottom:0}.cmp-tyt td small{display:block;font-size:11px;color:var(--mut);margin-left:18px}
 .cmp-tyt tr.best td:last-child b{color:#1f7a50}.cmp-tyt .cmp-rc{min-width:150px}
 @media (max-width:700px){.cmp-tyg{grid-template-columns:1fr}}
+/* R259 AI assistant robot */
+main.view{padding-bottom:max(96px,var(--pb,0px))}
+#apBot{position:fixed;left:0;top:0;z-index:250;width:68px;height:84px;transform:translate(var(--bx,0px),var(--by,0px));transition:transform .75s cubic-bezier(.5,.05,.25,1);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+#apBot.nt{transition:none}
+#apBot .bt-in{position:absolute;inset:0;transform-origin:50% 90%;transition:transform .35s ease}
+#apBot svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 14px rgba(60,35,170,.28))}
+#apBot.act .bt-in{animation:btFloat 3.2s ease-in-out infinite}
+@keyframes btFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#apBot.fly .bt-in{animation:none;transform:rotate(var(--tilt,0deg)) translateY(-4px)}
+#apBot .bt-jet{opacity:0;transition:opacity .2s}#apBot.fly .bt-jet{opacity:1}
+#apBot .bt-eye{transform-box:fill-box;transform-origin:center;animation:btBlink 5s infinite}
+@keyframes btBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#apBot .bt-arm-r{transform-box:fill-box;transform-origin:15% 20%;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+#apBot .bt-arm-l{transform-box:fill-box;transform-origin:85% 20%;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+#apBot.pt-l .bt-arm-l{transform:rotate(75deg)}#apBot.pt-r .bt-arm-r{transform:rotate(-75deg)}#apBot.pt-u .bt-arm-l{transform:rotate(150deg)}#apBot.pt-d .bt-arm-l{transform:rotate(25deg)}
+#apBot .bt-zz{opacity:0}
+/* resting dock */
+#apBot.rest{width:58px;height:58px}
+#apBot.rest .bt-in{animation:none;transform:none}
+#apBot.rest .bt-dock{opacity:1}#apBot .bt-dock{opacity:0;transition:opacity .3s}
+#apBot.rest .bt-eye{animation:none;transform:scaleY(.12)}
+#apBot.rest .bt-zz{opacity:1;animation:btZ 2.6s ease-in-out 3}
+@keyframes btZ{0%{opacity:0;transform:translate(0,4px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+#apBot.rest .bt-arm-l,#apBot.rest .bt-arm-r,#apBot.rest .bt-ant{opacity:.0}
+#apBot:focus-visible{outline:2px solid #7b5cff;outline-offset:4px;border-radius:20px}
+.bt-tip{position:fixed;z-index:249;right:84px;bottom:var(--tb,24px);background:var(--ink,#1e1b4b);color:var(--bg,#fff);font-size:12px;padding:6px 10px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+#apBot.rest:hover+.bt-tip{opacity:1}
+/* card highlight while active */
+body.bot-on .bt-card{cursor:help}
+body.bot-on .bt-card:hover{box-shadow:0 0 0 2px #c9bcff,var(--sh,0 1px 2px rgba(0,0,0,.05))!important}
+.bt-sel{box-shadow:0 0 0 2px #7b5cff,0 18px 40px -18px rgba(108,77,246,.55)!important;transition:box-shadow .3s}
+/* speech bubble */
+#apBub{position:fixed;left:0;top:0;z-index:251;width:min(340px,calc(100vw - 24px));max-height:min(70vh,520px);display:flex;flex-direction:column;background:var(--bg,#fff);border:1px solid light-dark(#e6e0ff,#34314a);border-radius:18px;box-shadow:0 26px 60px -18px rgba(40,24,120,.45);opacity:0;transform:translateY(6px) scale(.98);transition:opacity .2s,transform .2s;pointer-events:none;font-size:13px}
+#apBub.on{opacity:1;transform:none;pointer-events:auto}
+.bb-h{display:flex;align-items:center;gap:8px;padding:12px 14px 8px}.bb-h b{font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bb-h .bb-ai{font-size:10px;font-weight:700;color:#5b3fd6;background:light-dark(#efebff,#2a2540);border-radius:6px;padding:2px 6px}
+.bb-x{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:0;background:none;color:var(--mut);cursor:pointer}.bb-x:hover{background:light-dark(#f3f0ff,#24212f)}.bb-x .vi{width:14px;height:14px}
+.bb-c{overflow:auto;padding:0 14px 10px;display:flex;flex-direction:column;gap:8px;line-height:1.55}
+.bb-m{padding:9px 11px;border-radius:12px;background:light-dark(#f7f5ff,#1b1926)}.bb-m.me{align-self:flex-end;background:#6c4df6;color:#fff;max-width:85%}.bb-m b{color:var(--ink)}.bb-m.me b{color:#fff}
+.bb-m ul{margin:4px 0 0;padding-left:18px}.bb-m li{margin:2px 0}
+.bb-m .bb-tg{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 2px}.bb-tg.g{background:color-mix(in srgb,#2f7d5b 14%,transparent);color:#2f7d5b}.bb-tg.r{background:color-mix(in srgb,#c2413a 12%,transparent);color:#c2413a}
+.bb-ty{display:inline-flex;gap:4px}.bb-ty i{width:6px;height:6px;border-radius:50%;background:#7b5cff;animation:btDot 1s infinite}.bb-ty i:nth-child(2){animation-delay:.15s}.bb-ty i:nth-child(3){animation-delay:.3s}
+@keyframes btDot{0%,100%{opacity:.3}50%{opacity:1}}
+.bb-q{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}.bb-q button{border:1px solid light-dark(#e6e0ff,#34314a);background:none;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;color:#5b3fd6;cursor:pointer}.bb-q button:hover{background:light-dark(#f3f0ff,#24212f)}
+html[data-theme=dark] .bb-q button{color:#c9bbff}
+.bb-f{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}.bb-f input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:13px;background:var(--bg);color:var(--ink)}
+.bb-f button{display:grid;place-items:center;width:36px;border:0;border-radius:12px;background:#6c4df6;color:#fff;cursor:pointer}.bb-f button:disabled{opacity:.5}.bb-f .vi{width:15px;height:15px}
+.bb-n{padding:0 14px 10px;font-size:11px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){#apBot,#apBot .bt-in,#apBub{transition:none!important;animation:none!important}}
+#apBub.meas{visibility:hidden;opacity:0;transition:none}
+#apBub .bb-h{padding-left:44px}
+#apBot.act{z-index:252}
+@media (max-width:700px){#apBub{width:calc(100vw - 24px);max-height:52vh}#apBub .bb-c{max-height:30vh}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4609,6 +4662,8 @@ window.__stgLoad=()=>stgLoad();async function stgLoad(){const box=document.getEl
  box.innerHTML=h;box.onclick=e=>{const b=e.target.closest('[data-stg]');if(!b)return;if(b.dataset.stg!=='re'){try{localStorage.setItem('ap-plan',b.dataset.stg);}catch(x){}}stgLoad();};}
 window.__aiImage=async(prompts,ratio)=>{if(!sb)throw new Error('ต้องล็อกอินแอปผ่าน Google ก่อน');const r=await sb.functions.invoke('ai-image',{body:{prompts,ratio}});
  if(r.error){let m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.error)m=j.error;}catch(e){}if(/Failed to send|not found|404/i.test(m))m='ยังไม่ได้ติดตั้งตัวสร้างภาพ (ai-image) ใน Supabase';throw new Error(m);}return r.data;};
+window.__aiChat=async(q,ctx)=>{if(!sb)throw new Error('ต้องล็อกอินแอปผ่าน Google ก่อน');const r=await sb.functions.invoke('ai-chat',{body:{q,ctx}});
+ if(r.error){let m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.error)m=j.error;}catch(e){}if(/Failed to send|not found|404/i.test(m))m='ยังไม่ได้ติดตั้งผู้ช่วยตอบคำถาม (ai-chat) ใน Supabase';throw new Error(m);}return r.data;};
 async function loadPerm(uid){
  const [a,n,p,m,c]=await Promise.all([sb.from('app_admins').select('user_id').eq('user_id',uid),sb.from('app_admins').select('user_id'),
   sb.from('profiles').select('*').eq('id',uid),sb.from('company_members').select('*').eq('user_id',uid),sb.from('companies').select('*')]);
@@ -7146,4 +7201,137 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=per
  const x=e.clientX+6,y=e.clientY+16,dx=(Math.random()-.5)*36,r=(Math.random()-.5)*300;
  const an=el.animate([{transform:'translate('+x+'px,'+y+'px) rotate(0deg) scale(.6)',opacity:0},{transform:'translate('+(x+dx*.3)+'px,'+(y+6)+'px) rotate('+r*.2+'deg) scale(1.3)',opacity:1,offset:.15},{transform:'translate('+(x+dx)+'px,'+(y+58+Math.random()*24)+'px) rotate('+r+'deg) scale(1.1)',opacity:0}],{duration:700+Math.random()*250,easing:'cubic-bezier(.35,.1,.7,1)'});
  an.onfinish=an.oncancel=()=>{el.remove();live--;};},{passive:true});})();
+/* R259 AI assistant robot: rests in the bottom-right dock, flies to a clicked card, explains it, answers questions */
+(()=>{
+const SVG='<svg viewBox="0 0 80 100" aria-hidden="true"><defs>'+
+ '<radialGradient id="btHd" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ece7ff"/><stop offset="1" stop-color="#b9a8ff"/></radialGradient>'+
+ '<radialGradient id="btBd" cx="40%" cy="25%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e4ddff"/><stop offset="1" stop-color="#9f8bff"/></radialGradient>'+
+ '<linearGradient id="btVs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f66"/><stop offset="1" stop-color="#120d33"/></linearGradient>'+
+ '<radialGradient id="btEy" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#e9e4ff"/><stop offset=".5" stop-color="#9d8cff"/><stop offset="1" stop-color="#6c4df6" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="btOrb" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#a996ff"/><stop offset="1" stop-color="#6c4df6"/></radialGradient>'+
+ '<linearGradient id="btJet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a8ff"/><stop offset="1" stop-color="#6c4df6" stop-opacity="0"/></linearGradient>'+
+ '<radialGradient id="btDk" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#4a32c4"/></radialGradient></defs>'+
+ '<circle class="bt-dock" cx="40" cy="50" r="39" fill="url(#btDk)"/>'+
+ '<g class="bt-in-g">'+
+ '<ellipse cx="40" cy="96" rx="16" ry="3" fill="#2a1f66" opacity=".18"/>'+
+ '<path class="bt-jet" d="M33 80 Q40 99 47 80 Z" fill="url(#btJet)"/>'+
+ '<g class="bt-arm-l"><rect x="10" y="56" width="9" height="18" rx="4.5" fill="url(#btBd)"/><circle cx="14.5" cy="75" r="4" fill="#8d78ff"/></g>'+
+ '<g class="bt-arm-r"><rect x="61" y="56" width="9" height="18" rx="4.5" fill="url(#btBd)"/><circle cx="65.5" cy="75" r="4" fill="#8d78ff"/></g>'+
+ '<rect x="21" y="52" width="38" height="30" rx="15" fill="url(#btBd)"/>'+
+ '<circle cx="40" cy="66" r="6" fill="#1b1540"/><circle cx="40" cy="66" r="3.6" fill="url(#btOrb)"/>'+
+ '<g class="bt-ant"><rect x="38.6" y="6" width="2.8" height="10" rx="1.4" fill="#a996ff"/><circle cx="40" cy="6" r="4.2" fill="url(#btOrb)"/></g>'+
+ '<rect x="12" y="14" width="56" height="42" rx="20" fill="url(#btHd)"/>'+
+ '<rect x="8" y="28" width="6" height="14" rx="3" fill="#8d78ff"/><rect x="66" y="28" width="6" height="14" rx="3" fill="#8d78ff"/>'+
+ '<rect x="18" y="22" width="44" height="26" rx="13" fill="url(#btVs)"/>'+
+ '<path d="M22 27 Q30 22 44 23" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+ '<g class="bt-eye"><rect x="27" y="30" width="8" height="10" rx="4" fill="url(#btEy)"/><rect x="29" y="32" width="4" height="6" rx="2" fill="#f2efff"/></g>'+
+ '<g class="bt-eye"><rect x="45" y="30" width="8" height="10" rx="4" fill="url(#btEy)"/><rect x="47" y="32" width="4" height="6" rx="2" fill="#f2efff"/></g>'+
+ '<text class="bt-zz" x="62" y="14" font-size="11" font-weight="700" fill="#fff" font-family="Prompt,sans-serif">z</text>'+
+ '</g></svg>';
+const B=document.createElement('div');B.id='apBot';B.className='rest';B.tabIndex=0;B.setAttribute('role','button');B.setAttribute('aria-label','ผู้ช่วย AI (กดเพื่อเรียก)');B.innerHTML='<div class="bt-in">'+SVG+'</div>';
+const T=document.createElement('div');T.className='bt-tip';T.textContent='ผู้ช่วย AI · กดเพื่อเรียก';
+const U=document.createElement('div');U.id='apBub';U.setAttribute('role','dialog');U.setAttribute('aria-label','ผู้ช่วย AI');
+document.body.append(B,T,U);
+const S={st:'rest',card:null,idle:0,busy:0,hist:[]};
+const BW=()=>B.offsetWidth,BH=()=>B.offsetHeight;
+const esc2=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICN={x:'<path d="M6 6l12 12M18 6L6 18"/>',send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/>'};const ic=n=>'<svg class="vi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICN[n]||'')+'</svg>';
+// keep clear of fixed bars at the bottom (mobile tab bar etc.)
+function bottomGap(){let g=0;document.querySelectorAll('.tabbar,.mbar').forEach(el=>{const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return;const r=el.getBoundingClientRect();if(r.height&&r.bottom>=innerHeight-2)g=Math.max(g,innerHeight-r.top);});return g;}
+function place(x,y,nt){x=Math.max(8,Math.min(innerWidth-BW()-8,x));y=Math.max(8,Math.min(innerHeight-BH()-8-bottomGap(),y));if(nt)B.classList.add('nt');B.style.setProperty('--bx',x+'px');B.style.setProperty('--by',y+'px');if(nt){B.offsetWidth;B.classList.remove('nt');}S.x=x;S.y=y;}
+function home(nt){const g=bottomGap();document.documentElement.style.setProperty('--pb',(g+96)+'px');T.style.setProperty('--tb',(g+38)+'px');place(innerWidth-58-18,innerHeight-58-18-g,nt);}
+function setState(st){S.st=st;B.classList.toggle('rest',st==='rest');B.classList.toggle('act',st!=='rest');document.body.classList.toggle('bot-on',st!=='rest');B.setAttribute('aria-label',st==='rest'?'ผู้ช่วย AI (กดเพื่อเรียก)':'ผู้ช่วย AI (กดเพื่อให้กลับไปพัก)');}
+function flyTo(x,y,done){const dx=x-(S.x||0);B.style.setProperty('--tilt',(Math.max(-14,Math.min(14,dx/30)))+'deg');B.classList.add('fly');place(x,y);clearTimeout(S.ft);S.ft=setTimeout(()=>{B.classList.remove('fly');done&&done();},780);}
+// the robot rides on the top-left corner of its speech bubble; the pair is placed outside the selected card when there is room
+const RX=34,RY=50;
+function contentLeft(){const v=[...document.querySelectorAll('main.view')].find(m=>!m.hidden);return v?Math.max(8,v.getBoundingClientRect().left):8;}
+function unitPos(r){const w=U.offsetWidth||340,h=U.offsetHeight||300,g=bottomGap(),T=64,Bm=innerHeight-12-g,L=contentLeft(),Rm=innerWidth-10;
+ const fit=(x,y)=>x-RX>=L-4&&x+w<=Rm&&y-RY>=T-10&&y+h<=Bm;
+ if(innerWidth<700)return{x:Math.max(12,(innerWidth-w)/2),y:Bm-h,side:'u'};
+ if(!r)return{x:Rm-w-6,y:Math.max(T+RY,Bm-h-70),side:'d'};
+ const cy=Math.max(T+RY,Math.min(r.top,Bm-h));
+ const C=[{x:r.right+RX+12,y:cy,side:'l'},{x:r.left-w-14,y:cy,side:'r'},{x:Math.max(L+RX,Math.min(r.right-w,Rm-w)),y:r.bottom+RY+10,side:'u'},{x:Math.max(L+RX,Math.min(r.right-w,Rm-w)),y:r.top-h-12,side:'d'}];
+ const ok=C.find(c=>fit(c.x,c.y));if(ok)return ok;
+ // no free side: sit inside the card's right part, clamped to the screen
+ return{x:Math.max(L+RX,Math.min(r.right-w-12,Rm-w)),y:Math.max(T+RY,Math.min(Math.max(r.top+12,T+RY),Bm-h)),side:'l'};}
+function setUnit(p,nt){U.style.left=p.x+'px';U.style.top=p.y+'px';B.classList.remove('pt-l','pt-r','pt-u','pt-d');B.classList.add('pt-'+p.side);if(nt)place(p.x-RX,p.y-RY,true);}
+function follow(){if(S.st!=='card'||!S.card)return;if(!document.body.contains(S.card)){S.card=null;return;}if(!U.classList.contains('on'))return;setUnit(unitPos(S.card.getBoundingClientRect()),true);}
+let raf=0;addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(S.st==='card')follow();});},{passive:true,capture:true});
+addEventListener('resize',()=>{if(S.st==='rest')home(true);else if(S.st==='card')follow();else if(U.classList.contains('on'))setUnit(unitPos(null),true);else awake(true);});
+function bubPos(){if(!U.classList.contains('on'))return;const p=unitPos(S.card&&S.st==='card'?S.card.getBoundingClientRect():null);setUnit(p,false);if(S.x!==p.x-RX||S.y!==p.y-RY)place(p.x-RX,p.y-RY,!B.classList.contains('fly'));}
+function awake(nt){const g=bottomGap();place(innerWidth-BW()-20,innerHeight-BH()-20-g,nt);B.classList.remove('pt-l','pt-r','pt-u','pt-d');}
+function bub(title,html,quick){U.innerHTML='<div class="bb-h"><b>'+esc2(title)+'</b><span class="bb-ai">AI</span><button type="button" class="bb-x" aria-label="ปิดกล่องข้อความ">'+ic('x')+'</button></div><div class="bb-c">'+html+'</div>'+(quick&&quick.length?'<div class="bb-q">'+quick.map(q=>'<button type="button" data-bq="'+esc2(q)+'">'+esc2(q)+'</button>').join('')+'</div>':'')+
+ '<form class="bb-f"><input type="text" maxlength="300" placeholder="พิมพ์ถามเกี่ยวกับการ์ดนี้หรือบัญชีนี้…" aria-label="คำถาม"><button type="submit" aria-label="ส่ง">'+ic('send')+'</button></form><div class="bb-n">กดที่การ์ดอื่นเพื่อให้ไปอธิบาย · กดที่ตัวหุ่นเพื่อให้กลับไปพัก</div>';
+ U.classList.add('meas');const p=unitPos(S.st==='card'&&S.card?S.card.getBoundingClientRect():null);U.classList.remove('meas');U.style.left=p.x+'px';U.style.top=p.y+'px';
+ flyTo(p.x-RX,p.y-RY,()=>{setUnit(p,false);U.classList.add('on');});}
+function bubClose(){U.classList.remove('on');if(S.st!=='rest'){if(S.sel){S.sel.classList.remove('bt-sel');S.sel=null;}S.card=null;setState('idle');B.classList.add('fly');awake();setTimeout(()=>B.classList.remove('fly'),780);}}
+function addMsg(h,me){const c=U.querySelector('.bb-c');if(!c)return null;const d=document.createElement('div');d.className='bb-m'+(me?' me':'');d.innerHTML=h;c.appendChild(d);c.scrollTop=c.scrollHeight;bubPos();return d;}
+// ---- card understanding ----
+const GL=[
+ [/ต้นทุน\/แชท|ทุน\/แชท|ต้นทุนต่อแชท|฿\/แชท/,'ต้นทุน/แชท','เงินที่จ่ายเฉลี่ยเพื่อให้ได้ 1 แชท','ยิ่งต่ำยิ่งดี','ถ้าสูงกว่าเป้า ลองปิดโฆษณาที่ต้นทุนแชทสูงสุด แล้วย้ายงบไปชุดโฆษณาที่ได้แชทถูกกว่า'],
+ [/ต้นทุน\/การซื้อ|ทุน\/การซื้อ|ทุนต่อการซื้อ|฿\/ซื้อ/,'ต้นทุน/การซื้อ','เงินที่ใช้เฉลี่ยต่อ 1 การซื้อ','ยิ่งต่ำยิ่งดี','ดูว่าชุดโฆษณาไหนได้การซื้อจริง แล้วเพิ่มงบให้ชุดนั้น ส่วนชุดที่ใช้เงินมากแต่ไม่มีการซื้อ ควรลดงบ'],
+ [/ซื้อ\/แชท/,'ซื้อ/แชท','สัดส่วนแชทที่ปิดการขายได้','ยิ่งสูงยิ่งดี','ถ้าต่ำ อาจเป็นที่การตอบแชทหรือข้อเสนอ ไม่ใช่ที่โฆษณา'],
+ [/แชท/,'แชท','จำนวนคนที่ทักเข้ามาจากโฆษณา','ยิ่งมากยิ่งดี เมื่อต้นทุนต่อแชทยังอยู่ในเป้า','ดูคู่กับต้นทุน/แชท เสมอ แชทมากแต่แพงเกินไปก็ไม่คุ้ม'],
+ [/การซื้อ|ซื้อ/,'การซื้อ','จำนวนการซื้อที่ Meta วัดได้จากโฆษณา','ยิ่งมากยิ่งดี','ถ้า 0 ทั้งที่ใช้เงินเยอะ ลองเช็กการติดตามการซื้อและข้อเสนอ'],
+ [/ยอดใช้จ่าย|ใช้จ่าย|เงินที่ใช้|ใช้เงิน/,'ยอดใช้จ่าย','เงินที่ Meta หักไปจริงในช่วงนี้','ดูว่าตรงกับงบที่ตั้งไว้ไหม','ถ้าใช้ไม่ถึงงบ อาจเพราะกลุ่มเป้าหมายแคบไปหรือครีเอทีฟไม่ผ่านการประมูล'],
+ [/CPM/,'CPM','ค่าโฆษณาต่อการแสดงผล 1,000 ครั้ง','ยิ่งต่ำยิ่งดี','ถ้าพุ่งขึ้น อาจเพราะกลุ่มเป้าหมายแคบไปหรือการแข่งขันสูงช่วงนั้น'],
+ [/CTR/,'CTR','สัดส่วนคนที่กดโฆษณาเมื่อเห็น','ยิ่งสูงยิ่งดี','ถ้าต่ำ ให้ลองเปลี่ยน 3 วินาทีแรกของวิดีโอหรือภาพหลัก'],
+ [/ต้นทุน\/คลิก|CPC/,'ต้นทุน/คลิก','เงินที่จ่ายต่อ 1 คลิก','ยิ่งต่ำยิ่งดี','ถ้าสูง ดู CTR ก่อน ครีเอทีฟที่คนไม่กดจะทำให้ต้นทุนคลิกแพง'],
+ [/Frequency|ความถี่/,'Frequency','โดยเฉลี่ยแต่ละคนเห็นโฆษณากี่ครั้ง','ช่วง 1.5–3 ต่อสัปดาห์ถือว่าปกติ','ถ้าสูงเกิน 3–4 คนเริ่มเบื่อ ควรเปลี่ยนครีเอทีฟหรือขยายกลุ่มเป้าหมาย'],
+ [/Reach|การเข้าถึง|คนเห็น/,'Reach','จำนวนคนที่เห็นโฆษณาแบบไม่นับซ้ำ','ยิ่งมากยิ่งเข้าถึงคนใหม่','ถ้า Reach ไม่ขึ้นแต่ Imp. ขึ้น แปลว่าคนเดิมเห็นซ้ำ'],
+ [/Imp/,'Imp.','จำนวนครั้งที่โฆษณาแสดงทั้งหมด (นับซ้ำ)','ใช้ดูปริมาณการแสดงผล','ดูคู่กับ Reach เพื่อรู้ว่าเห็นซ้ำมากแค่ไหน'],
+ [/คลิก/,'คลิก','จำนวนคลิกบนโฆษณา','ยิ่งมากยิ่งดี','ดูคู่กับ CTR และต้นทุน/คลิก'],
+ [/Hook/,'Hook rate','สัดส่วนคนที่ดูวิดีโอเกิน 3 วินาที','ยิ่งสูงยิ่งดี (เกิน 25% ถือว่าดี)','ถ้าต่ำ ให้ปรับช่วงเปิดคลิปให้ดึงสายตาเร็วขึ้น'],
+ [/Hold|ThruPlay/,'Hold rate / ThruPlay','สัดส่วนคนที่ดูวิดีโอจนจบหรือเกิน 15 วินาที','ยิ่งสูงยิ่งดี','ถ้าต่ำ ลองตัดคลิปให้สั้นลงและเอาจุดขายมาไว้ต้นคลิป'],
+ [/Active|ขึ้นใหม่|ปิด|ครีเอทีฟ/,'ครีเอทีฟ','จำนวนโฆษณาที่ขึ้นใหม่ ปิด และยังเปิดอยู่','ควรมีครีเอทีฟใหม่เข้ามาสม่ำเสมอ','ถ้าแทบไม่มีครีเอทีฟใหม่หลายสัปดาห์ ผลมักตกเพราะคนเห็นซ้ำ'],
+ [/งบ/,'งบประมาณ','งบที่ตั้งไว้ต่อวันหรือตลอดอายุ','ควรสอดคล้องกับผลที่ได้','ย้ายงบจากชุดที่แพงไปชุดที่คุ้มกว่า'],
+ [/จังหวัด/,'จังหวัด','ผลแยกตามจังหวัดของคนที่เห็นโฆษณา','ดูว่าที่ไหนได้แชทถูก','ถ้าบางจังหวัดแพงมากและไม่ใช่พื้นที่บริการ ตัดออกจากกลุ่มเป้าหมายได้'],
+ [/อายุ|เพศ/,'กลุ่มอายุ/เพศ','ผลแยกตามอายุและเพศ','ดูว่ากลุ่มไหนได้ผลคุ้มที่สุด','ใช้ข้อมูลนี้ปรับข้อความและภาพให้ตรงกลุ่มที่ได้ผล'],
+ [/แนวโน้ม|รายวัน|รายสัปดาห์/,'แนวโน้ม','ตัวเลขเปลี่ยนไปอย่างไรตามเวลา','ดูทิศทางมากกว่าวันเดียว','ถ้าแย่ลงต่อเนื่อง 2–3 สัปดาห์ ควรเปลี่ยนครีเอทีฟหรือกลุ่มเป้าหมาย']];
+const CARD='.card,.wk-hc,.wk-cs,.cmp-ac,.cmp-ty,.cmp-crk,.cmp-tc,.cmp-dw,.cmp-gc,.cmp-smc,.kpi,.kc';
+function cardOf(t){const c=t.closest(CARD);if(!c||c.closest('#apBub,#apBot,.wk-mo,.sb,nav,header,.tabbar'))return null;return c;}
+function titleOf(c){const h=c.querySelector('h2,h3,.cmp-h b,.wk-hl-l,.wk-csl,.cmp-tyh b,.cmp-ah b,.cmp-smh b,.cmp-dwh b,.cmp-crkh b');let t=(h?h.innerText:c.innerText.split('\n')[0]).replace(/\s+/g,' ').replace(/โฟกัส/,'').trim();return t.slice(0,60)||'การ์ดนี้';}
+function viewName(){const v=[...document.querySelectorAll('main.view')].find(m=>!m.hidden);const h=v&&v.querySelector('h1');return h?h.innerText.trim():'';}
+function textOf(c){return c.innerText.replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim().slice(0,1800);}
+function explain(c){const t=titleOf(c),all=textOf(c);let g=GL.filter(x=>x[0].test(t));if(!g.length)g=GL.filter(x=>x[0].test(all)).slice(0,2);g=g.slice(0,2);
+ const up=c.querySelectorAll('.wk-d.up,.kd.up,.cmp-up,.up:not(.wk-d):not(button)').length,dn=c.querySelectorAll('.wk-d.dn,.kd.dn,.cmp-dn2,.w3').length;
+ const big=[...c.querySelectorAll('b.num,.num b,b')].map(b=>b.innerText.trim()).filter(x=>/\d/.test(x)&&x.length<18)[0];
+ let h='<div><b>'+esc2(t)+'</b>'+(big?' ตอนนี้ <b>'+esc2(big)+'</b>':'')+'</div>';
+ if(g.length)h+='<ul>'+g.map(x=>'<li><b>'+x[1]+'</b> คือ'+x[2]+' · '+x[3]+'</li>').join('')+'</ul>';else h+='<div>การ์ดนี้แสดงข้อมูล '+esc2(t)+' ของ'+(viewName()||'หน้านี้')+'</div>';
+ if(up||dn)h+='<div>ในการ์ดนี้มีค่าที่ดีขึ้น <span class="bb-tg g">'+up+'</span> และแย่ลง <span class="bb-tg r">'+dn+'</span>'+(dn>up?' ควรดูจุดที่เป็นสีแดงก่อน':up>dn?' ภาพรวมไปในทางที่ดี':'')+'</div>';
+ if(g.length)h+='<div><b>ทำอะไรต่อ:</b> '+g[0][4]+'</div>';
+ return{t,h,ctx:'หน้า: '+viewName()+'\nการ์ด: '+t+'\nข้อมูลบนการ์ด:\n'+all};}
+// ---- AI answer ----
+let SMP;async function sampler(){if(SMP!==undefined)return SMP;try{SMP=window.claude&&typeof window.claude.use==='function'?await window.claude.use('sample'):null;}catch(e){SMP=null;}return SMP;}
+async function ask(q,ctx){const sys='คุณคือผู้ช่วยวิเคราะห์โฆษณา Meta ในแอป AdPilot ตอบเป็นภาษาไทย สั้น กระชับ เข้าใจง่าย ไม่เกิน 6 บรรทัด ใช้เฉพาะข้อมูลที่ให้ ถ้าข้อมูลไม่พอให้บอกตรงๆ ห้ามแต่งตัวเลข แนะนำสิ่งที่ทำได้จริงในแอดเมต้า';
+ if(typeof window.__aiChat==='function'){const r=await window.__aiChat(q,ctx);return(r&&(r.text||r.answer))||'';}
+ const s=await sampler();if(s){const r=await s(sys+'\n\n'+ctx+'\n\nคำถาม: '+q,{modelTier:'quick'});return r&&r.text||'';}
+ throw new Error('offline');}
+function fmtAns(t){return esc2(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');}
+async function send(q){q=String(q||'').trim();if(!q||S.busy)return;const ctx=S.ctx||('หน้า: '+viewName());addMsg(esc2(q),1);const w=addMsg('<span class="bb-ty"><i></i><i></i><i></i></span>');S.busy=1;S.idle=Date.now();
+ try{const a=await ask(q,ctx);w.innerHTML=a?fmtAns(a):'ยังตอบไม่ได้ ลองถามใหม่อีกครั้งครับ';}
+ catch(e){w.innerHTML=e&&e.message==='offline'?'ไฟล์นี้เปิดแบบออฟไลน์ เลยยังตอบคำถามที่พิมพ์ไม่ได้ ถามได้เมื่อเปิดผ่านลิงก์ GitHub (ล็อกอินแล้ว) หรือลิงก์ Claude ครับ ส่วนคำอธิบายการ์ดใช้ได้ทุกที่':'ตอบไม่ได้: '+esc2(e&&e.message||'เกิดข้อผิดพลาด');}
+ S.busy=0;bubPos();}
+// ---- flows ----
+function wake(){setState('idle');S.idle=Date.now();S.ctx='หน้า: '+viewName();S.card=null;
+ setTimeout(()=>bub('สวัสดีครับ ผมคือผู้ช่วย AI','<div>กดที่การ์ดไหนก็ได้ ผมจะไปชี้และอธิบายให้ว่าการ์ดนั้นคืออะไร ตัวเลขดีหรือแย่ และควรทำอะไรต่อ</div><div>หรือพิมพ์ถามเรื่องในหน้านี้ได้เลยครับ</div>',['สรุปหน้านี้ให้หน่อย','ควรโฟกัสอะไรก่อน']),60);}
+function sleep(){U.classList.remove('on');if(S.sel){S.sel.classList.remove('bt-sel');S.sel=null;}S.card=null;setState('rest');B.className='rest fly';const g=bottomGap();place(innerWidth-58-18,innerHeight-58-18-g);setTimeout(()=>B.classList.remove('fly'),780);}
+function goCard(c){if(S.sel)S.sel.classList.remove('bt-sel');S.sel=c;c.classList.add('bt-sel');S.card=c;S.idle=Date.now();U.classList.remove('on');setState('card');
+ const r=c.getBoundingClientRect();let mv=0;if(innerWidth<700||r.top<70||r.top>innerHeight*.45){const dy=r.top-(innerWidth<700?72:90);if(Math.abs(dy)>8){scrollBy({top:dy,behavior:'smooth'});mv=1;}}
+ setTimeout(()=>{const E=explain(c);S.ctx=E.ctx;bub(E.t,'<div class="bb-m">'+E.h+'</div>',['ทำไมเป็นแบบนี้','ควรทำอะไรต่อ','เทียบกับสัปดาห์ก่อน']);},mv?420:0);}
+B.addEventListener('click',e=>{e.stopPropagation();if(S.st==='rest')wake();else sleep();});
+B.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();B.click();}});
+document.addEventListener('click',e=>{if(S.st==='rest')return;const t=e.target;if(t.closest('#apBub')){const x=t.closest('.bb-x');if(x){bubClose();return;}const q=t.closest('[data-bq]');if(q)send(q.dataset.bq);return;}
+ if(t.closest('button,a,input,select,textarea,label,summary,[role=tab],[data-wcr],[data-cbase],.wk-hit,.seg,.dtabs'))return;const c=cardOf(t);if(c)goCard(c);},true);
+U.addEventListener('submit',e=>{e.preventDefault();const i=U.querySelector('.bb-f input');const v=i.value;i.value='';send(v);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&U.classList.contains('on'))bubClose();});
+// mark cards for the hover hint while active
+new MutationObserver(()=>{if(S.st!=='rest')document.querySelectorAll(CARD).forEach(c=>c.classList.add('bt-card'));}).observe(document.body,{childList:true,subtree:true});
+const markAll=()=>document.querySelectorAll(CARD).forEach(c=>c.classList.add('bt-card'));B.addEventListener('click',markAll);
+// go back to rest after 2 minutes without use
+setInterval(()=>{if(S.st!=='rest'&&!S.busy&&Date.now()-S.idle>120000)sleep();},15000);
+addEventListener('hashchange',()=>{if(S.st!=='rest'&&U.classList.contains('on'))bubClose();});
+home(true);window.__apBot={wake,sleep,goCard,explain};
+})();
+
 </script>
