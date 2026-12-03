@@ -4227,6 +4227,18 @@ main.view.ttl-up>.hd::before,main.view.ttl-up>.hd::after{display:none!important}
 #v-dashboard.ttl-up>.hd>*{pointer-events:auto}
 main.view.ttl-up>.hd:not(:has(>:not(div:first-child:has(>h1))))){display:none!important}
 @media (max-width:760px){header.top .ttl.ttl2 .tt-h{font-size:15px}header.top .ttl.ttl2 .tt-s{font-size:10.5px}}
+
+/* R271 header tools slot */
+header.top .hdt{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto;margin-right:10px;min-width:0}
+header.top .hdt[hidden],header.top .hdt-v[hidden]{display:none!important}
+header.top .hdt-v{display:flex;align-items:center;gap:8px}
+header.top .hdt-v .d-r{flex-wrap:nowrap;width:auto;align-items:center;justify-content:flex-end;gap:8px}
+header.top .hdt-v .pill{white-space:nowrap}
+header.top>.r{flex:none}
+@media (max-width:1360px) and (min-width:761px){header.top .live-b{max-width:32px;min-width:32px;overflow:hidden;white-space:nowrap;padding-left:9px!important;padding-right:0!important;justify-content:flex-start!important;color:transparent!important}header.top .live-b svg{color:#3f9a72!important}header.top .live-b:is(.wn,.nw,.sy) svg{color:#d9822b!important}}
+header.top .ttl.ttl2{flex:1 1 120px!important}
+@media (max-width:1680px){header.top .hdt-v .pill.ok{display:none}}
+@media (max-width:760px){header.top .hdt{order:5;flex:1 1 100%;margin:6px 0 0;justify-content:flex-start}header.top .hdt-v .pill.ok{display:none}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -7744,6 +7756,11 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 (function(){
  let raf=0;
  function sync(){raf=0;const t=document.getElementById('ttl');const v=document.querySelector('main.view:not([hidden])');if(!t||!v)return;
+  /* R271: the page's header tools (date picker, status pills) live in the top bar too */
+  let slot=document.getElementById('hdt');if(!slot){slot=document.createElement('div');slot.id='hdt';slot.className='hdt';t.after(slot);}
+  const hd=v.querySelector(':scope>.hd');let hv=slot.querySelector(':scope>[data-v="'+v.id+'"]');
+  if(hd){const mv=[...hd.children].filter(c=>!(c===hd.firstElementChild&&c.querySelector(':scope>h1')));if(mv.length){if(!hv){hv=document.createElement('div');hv.className='hdt-v';hv.dataset.v=v.id;slot.appendChild(hv);}mv.forEach(c=>hv.appendChild(c));}}
+  slot.querySelectorAll(':scope>.hdt-v').forEach(x=>{x.hidden=x.dataset.v!==v.id;});slot.hidden=!hv||!hv.children.length;
   const blk=v.querySelector(':scope>.hd>div:first-child');const h=blk&&blk.querySelector(':scope>h1');
   if(!h){v.classList.remove('ttl-up');if(t.classList.contains('ttl2')){t.classList.remove('ttl2');t.removeAttribute('title');}return;}
   const ht=h.textContent.trim(),pe=blk.querySelector(':scope>p'),pt=pe?pe.textContent.trim().replace(/\s+/g,' '):'';
