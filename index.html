@@ -3762,6 +3762,52 @@ td .bdg-l{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px
 #chatAs .bcat-i[data-bk]:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px var(--cc)}
 #chatAs .bcat-i.sel,#buyAs .bcat-i.sel{box-shadow:0 0 0 2px var(--cc),0 10px 22px -14px var(--cc)!important}
 #chatAs .bcat-i.dim,#buyAs .bcat-i.dim{opacity:.5}
+
+/* R188 list motion when a group is picked */
+.bas>li.bk-l{animation:bkInL .38s cubic-bezier(.2,.8,.3,1) both}.bas>li.bk-r{animation:bkInR .38s cubic-bezier(.2,.8,.3,1) both}
+@keyframes bkInL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes bkInR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bas>li.bk-l,.bas>li.bk-r{animation:none}}
+/* R188 weekly KPI page */
+.wk-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin:14px 0 16px;padding:10px 12px;border-radius:16px;background:light-dark(#f5f2ff,#1b1a24);border:1px solid light-dark(#e6e0ff,#2c2a3a)}
+.wk-g{display:flex;flex-direction:column;gap:4px;min-width:0}.wk-g .fl{font-size:11px;font-weight:600;color:#5b3fd6}html[data-theme=dark] .wk-g .fl{color:#b9a8ff}
+.wk-g select.inp{height:36px;padding:0 30px 0 12px;border-radius:10px;font-size:13px;min-width:170px}
+.wk-cg{flex:1 1 240px}.wk-cg select.inp{width:100%;max-width:520px}
+.wk-g .seg{min-height:36px}.wk-g .seg button{min-height:30px;padding:0 10px;font-size:12.5px}
+.wk-empty{display:flex;align-items:center;gap:10px;padding:22px}
+.wk-sh{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px}.wk-sh h2{display:flex;align-items:center;gap:8px;font-size:15px;margin:0}
+.wk-sum{padding:16px 18px;margin-bottom:14px}
+.wk-scs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.wk-sc{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:light-dark(#faf9ff,#1f1d29);border:1px solid var(--line)}
+.wk-sc>span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}.wk-sc>b{font-size:22px;font-weight:700}.wk-sc small{font-size:11px;color:var(--mut)}
+.wk-d{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;width:max-content;line-height:1.3}
+.wk-d.up{color:#2f7d5b;background:color-mix(in srgb,#3f9a72 12%,transparent)}.wk-d.dn{color:#b3413a;background:color-mix(in srgb,#c0392b 10%,transparent)}.wk-d.eq{color:var(--mut);background:color-mix(in srgb,var(--mut) 10%,transparent)}
+.wk-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:14px;align-items:start}
+.wk-tbl,.wk-ch{padding:16px 18px}
+.wk-t2{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.wk-t2 th,.wk-t2 td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.wk-t2 thead th{font-weight:600;background:light-dark(#f5f2ff,#1b1a24);border-bottom:1px solid light-dark(#e6e0ff,#2c2a3a)}
+.wk-t2 thead th:first-child{border-radius:12px 0 0 0}.wk-t2 thead th:last-child{border-radius:0 12px 0 0}
+.wk-t2 thead th b{display:block;font-size:13px}.wk-t2 thead th small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
+.wk-t2 .wk-pt{display:inline-block;margin-top:3px;font-style:normal;font-size:10px;font-weight:600;color:#a4501f;background:#fff3ea;border-radius:6px;padding:1px 6px}
+html[data-theme=dark] .wk-t2 .wk-pt{background:rgba(255,150,80,.14);color:#ffb38a}
+.wk-t2 th.wk-k{text-align:left;font-weight:500;color:var(--ink);display:table-cell}.wk-t2 tbody th.wk-k .vi{width:14px;height:14px;margin-right:6px;vertical-align:-2px;color:var(--mut)}
+.wk-t2 td b{display:block;font-weight:600}.wk-t2 td .wk-d{margin-top:3px}
+.wk-t2 .wk-t{background:color-mix(in srgb,#6c4df6 5%,transparent)}.wk-t2 thead .wk-t{background:color-mix(in srgb,#6c4df6 12%,var(--bg))}
+.wk-t2 td.wk-best{box-shadow:inset 0 0 0 2px color-mix(in srgb,#6c4df6 45%,transparent);border-radius:10px}
+.wk-t2 tbody tr:hover td,.wk-t2 tbody tr:hover th{background:color-mix(in srgb,#6c4df6 4%,transparent)}
+.wk-svg{width:100%;height:auto;display:block}
+.wk-b{fill:color-mix(in srgb,#6c4df6 70%,transparent)}.wk-ln{fill:none;stroke:#d0708a;stroke-width:2.5;stroke-linejoin:round}.wk-dt{fill:#fff;stroke:#d0708a;stroke-width:2.5}
+.wk-bl,.wk-ll,.wk-xl{font:600 11px Prompt,sans-serif;text-anchor:middle}.wk-bl{fill:#5b3fd6}.wk-ll{fill:#b3546f}.wk-xl{fill:var(--mut);font-weight:500}
+html[data-theme=dark] .wk-bl{fill:#b9a8ff}html[data-theme=dark] .wk-dt{fill:#111017}
+.wk-lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}.wk-lg.b{background:#6c4df6}.wk-lg.l{background:#d0708a;height:3px;border-radius:2px;vertical-align:3px}
+.wk-note{margin:8px 0 0}
+@media(max-width:1200px){.wk-grid{grid-template-columns:1fr}.wk-scs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.wk-scs{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-g select.inp{min-width:0;width:100%}.wk-g{flex:1 1 100%}}
+
+/* R188b weekly chart + per-day marker */
+.wk-bl,.wk-ll{font-size:13px!important}.wk-xl{font-size:12px!important}.wk-zl{font:500 11px Prompt,sans-serif;fill:var(--mut)}.wk-sep{stroke:var(--line);stroke-dasharray:3 4}
+.wk-d .wk-pd{font-style:normal;font-weight:500;opacity:.75;margin-right:3px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3821,9 +3867,11 @@ td .bdg-l{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px
   <nav>
     <div class="grp lbl">สร้าง</div>
     <a href="#setup" data-v="setup" title="สร้างแคมเปญ"><svg class="vi"><use href="#i-wand"/></svg><span class="lbl">สร้างแคมเปญ</span></a>
+    <div class="grp lbl">Ads Performance</div>
+    <a href="#performance" data-v="performance" title="Performance"><svg class="vi"><use href="#i-chart"/></svg><span class="lbl">Performance</span></a>
+    <a href="#weekly" data-v="weekly" title="เทียบ KPI รายสัปดาห์"><svg class="vi"><use href="#i-history"/></svg><span class="lbl">เทียบ KPI รายสัปดาห์</span></a>
     <div class="grp lbl">ติดตามและจัดการ</div>
     <a href="#dashboard" data-v="dashboard" title="แดชบอร์ด"><svg class="vi"><use href="#i-home"/></svg><span class="lbl">แดชบอร์ด</span></a>
-    <a href="#performance" data-v="performance" title="Performance"><svg class="vi"><use href="#i-chart"/></svg><span class="lbl">Performance</span></a>
     <a href="#compare" data-v="compare" title="เทียบบัญชี"><svg class="vi"><use href="#i-layers"/></svg><span class="lbl">เทียบบัญชี</span></a>
     <a href="#control" data-v="control" title="ควบคุมแอดและกฎ"><svg class="vi"><use href="#i-power"/></svg><span class="lbl">ควบคุมแอดและกฎ</span></a>
     <div class="grp lbl">การตั้งค่า</div>
@@ -4092,6 +4140,11 @@ td .bdg-l{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px
 
 
 <!-- ============ CONTROL ============ -->
+<main id="v-weekly" class="view pad" hidden>
+  <div class="hd"><div><h1>เทียบ KPI รายสัปดาห์</h1><p class="mut">ดูผลทีละสัปดาห์ในเดือนที่เลือก เทียบกับสัปดาห์ก่อนหน้า ใช้ข้อมูลรายวันชุดเดียวกับแดชบอร์ดและ Performance</p></div></div>
+  <div class="wk-bar" id="wkBar"></div>
+  <div id="wkBody"></div>
+</main>
 <main id="v-compare" class="view pad" hidden>
   <div class="hd"><div><h1>เทียบบัญชีโฆษณา</h1><p class="mut">ดูผลของแต่ละบัญชีเคียงกัน ใช้ช่วงวันที่เดียวกับแดชบอร์ด</p></div></div>
   <div id="cmpBody"></div>
@@ -5624,11 +5677,11 @@ function renderBuy(){const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
 /* R159 click an audience card to highlight its ad sets below */
 /* R187 audience group cards filter the list below: tap a group to show only its ad sets, tap again to show all (buy + top chat) */
 const BKM={buyAs:'',chatAs:''},BKLIM={chatAs:10};
-function bkApply(id){if(!id){bkApply('buyAs');bkApply('chatAs');return;}const ea=$(id);if(!ea)return;let K=BKM[id];const L=[...ea.querySelectorAll('.bas>li')],ol=ea.querySelector('.bas'),h=ea.querySelector('.bas-h');if(K&&!ea.querySelector('.bcat-i[data-bk="'+K+'"]'))K=BKM[id]='';
+function bkApply(id,anim){if(!id){bkApply('buyAs');bkApply('chatAs');return;}const ea=$(id);if(!ea)return;let K=BKM[id];const L=[...ea.querySelectorAll('.bas>li')],ol=ea.querySelector('.bas'),h=ea.querySelector('.bas-h');if(K&&!ea.querySelector('.bcat-i[data-bk="'+K+'"]'))K=BKM[id]='';
  ea.querySelectorAll('.bcat-i[data-bk]').forEach(c=>{c.classList.toggle('sel',c.dataset.bk===K);c.classList.toggle('dim',!!K&&c.dataset.bk!==K);c.setAttribute('aria-pressed',c.dataset.bk===K);});
- const lim=BKLIM[id]||1e9;let shown=0;L.forEach(li=>{const m=!K||li.dataset.bk===K,v=m&&shown<lim;if(v)shown++;li.hidden=!v;li.classList.remove('hl','dim');const no=li.querySelector('.bno');if(no)no.textContent=v?shown:'';});if(ol)ol.classList.toggle('flt',!!K);
+ const lim=BKLIM[id]||1e9;let shown=0;L.forEach(li=>{const m=!K||li.dataset.bk===K,v=m&&shown<lim;if(v)shown++;li.hidden=!v;li.classList.remove('hl','dim');if(anim){li.classList.remove('bk-l','bk-r');if(v){void li.offsetWidth;li.classList.add(shown%2?'bk-l':'bk-r');li.style.animationDelay=Math.min(shown-1,8)*45+'ms';}}const no=li.querySelector('.bno');if(no)no.textContent=v?shown:'';});if(ol)ol.classList.toggle('flt',!!K);
  if(h){if(!h.dataset.t)h.dataset.t=h.textContent;const lab=K?(ACAT.find(x=>x[0]===K)||ACAT[5])[1]:'';h.innerHTML=esc(K?h.dataset.t.replace(/\d+ (ชุด|อันดับ)/,shown+' $1'):h.dataset.t)+(K?' <span class="bas-f">เฉพาะ '+lab+' <button type="button" data-bkx aria-label="แสดงทั้งหมด">'+I('x','s')+'</button></span>':'');}}
-document.addEventListener('click',e=>{const box=e.target.closest('#buyAs,#chatAs');if(!box)return;const id=box.id;if(e.target.closest('[data-bkx]')){BKM[id]='';bkApply(id);return;}const c=e.target.closest('.bcat-i[data-bk]');if(!c)return;BKM[id]=BKM[id]===c.dataset.bk?'':c.dataset.bk;bkApply(id);});
+document.addEventListener('click',e=>{const box=e.target.closest('#buyAs,#chatAs');if(!box)return;const id=box.id;if(e.target.closest('[data-bkx]')){BKM[id]='';bkApply(id,1);return;}const c=e.target.closest('.bcat-i[data-bk]');if(!c)return;BKM[id]=BKM[id]===c.dataset.bk?'':c.dataset.bk;bkApply(id,1);});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#buyAs .bcat-i[data-bk],#chatAs .bcat-i[data-bk]')){e.preventDefault();e.target.click();}});
 renderBuy();
 let DT='ov';try{const v=localStorage.getItem('ap-dtab');if(['ov','buy','chat','fix','aud'].includes(v))DT=v;}catch(e){}
@@ -6110,7 +6163,7 @@ $('pfSort').onchange=e=>{const v=e.target.value;SORT=v==='__on'?['__st',-1]:v===
 $('perf').onclick=e=>{if(e.target.closest('a'))return;const ab=e.target.closest('[data-ai]');if(ab){const r=pfRows()[+ab.dataset.ai];if(r)openPf(LV,r.n,r.par||'');return;}const ck=e.target.closest('[data-ck]');if(ck||e.target.closest('td.ck,th.ck')){if(!ck)return;const rows=pfRows();const SS=SELX[LV];if(ck.dataset.ck==='all'){const all=rows.every(r=>SS.has(rowKey(r)));rows.forEach(r=>all?SS.delete(rowKey(r)):SS.add(rowKey(r)));}else{const r=rows[+ck.dataset.ck];const k=rowKey(r);SS.has(k)?SS.delete(k):SS.add(k);}if(LV==='c')SELX.a.clear();if(LV!=='d')SELX.d.clear();renderPerf();return;}const hlb=e.target.closest('[data-hl]');if(hlb){const k=hlb.dataset.hl;HLC.has(k)?HLC.delete(k):HLC.add(k);try{localStorage.setItem('ap-hlc',JSON.stringify([...HLC]));}catch(_){}renderPerf();return;}const hlx=e.target.closest('[data-hlx]');if(hlx){HLC.clear();try{localStorage.removeItem('ap-hlc');}catch(_){}renderPerf();return;}const sts=e.target.closest('[data-stsort]');if(sts){SORT=!SORT||SORT[0]!=='__st'?['__st',-1]:SORT[1]<0?['__st',1]:null;SEL=0;renderPerf();return;}const th=e.target.closest('th.sortable');if(th){const k=th.dataset.k;SORT=SORT&&SORT[0]===k?[k,-SORT[1]]:[k,-1];SEL=0;renderPerf();return;}const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=pfRows()[+tr.dataset.i];if(r)openPf(LV,r.n,r.par||'');};
 
 /* ---- shell: theme + sidebar ---- */
-const VIEWS={setup:'สร้างแคมเปญ',templates:'เทมเพลตข้อความ',naming:'โครงสร้างชื่อแคมเปญ',dashboard:'แดชบอร์ด',performance:'Performance',compare:'เทียบบัญชี',control:'ควบคุมแอดและกฎ',access:'สิทธิ์และบัญชีแอด'};
+const VIEWS={setup:'สร้างแคมเปญ',templates:'เทมเพลตข้อความ',naming:'โครงสร้างชื่อแคมเปญ',dashboard:'แดชบอร์ด',performance:'Performance',weekly:'เทียบ KPI รายสัปดาห์',compare:'เทียบบัญชี',control:'ควบคุมแอดและกฎ',access:'สิทธิ์และบัญชีแอด'};
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('ap-theme',t);}catch(e){}
  [...$('thm').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('thBtn').innerHTML=I(t==='dark'?'sun':'moon');if(!$('v-dashboard').hidden)draw();}
 $('thm').onclick=e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.t);};
@@ -6438,8 +6491,53 @@ $('accBody').addEventListener('submit',e=>{const f=e.target;if(f.id==='coNew')re
  renderAccess();renderActSel();toast(!own&&c.approve?'ส่งคำขอแล้ว รอผู้ดูแลอนุมัติ':'เพิ่มบัญชีแล้ว',1);});
 
 /* ---- routing ---- */
+
+/* R188 Weekly KPI: weeks in a month, start day chosen by the user, per campaign type or campaign; data = REAL.cdaily (same daily data as dashboard) */
+const WK={m:'',st:'d1',ty:'all',cid:''};try{Object.assign(WK,JSON.parse(localStorage.getItem('ap-wk')||'{}'));}catch(e){}
+const WKD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],WKM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],WKMF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const wkD=d=>new Date(d+'T00:00:00'),wkS=d=>{const x=wkD(d);return x.getDate()+' '+WKM[x.getMonth()];};
+function wkSave(){try{localStorage.setItem('ap-wk',JSON.stringify(WK));}catch(e){}}
+function wkWeeks(m,st){const [y,mo]=m.split('-').map(Number),last=new Date(y,mo,0).getDate(),ds=i=>m+'-'+String(i).padStart(2,'0'),W=[];
+ if(st==='d1'){for(let a=1;a<=last;a+=7){const b=Math.min(a+6,last);W.push([ds(a),ds(b)]);}return W;}
+ const wd=+st.slice(1);for(let i=1;i<=last;i++){const d=ds(i);if(wkD(d).getDay()===wd)W.push([d,addD(d,6)]);}return W;}
+function wkAgg(ids,a,b){const o={sp:0,imp:0,clk:0,chat:0,pur:0,days:new Set()};ids.forEach(id=>(REAL.cdaily[id]||[]).forEach(x=>{if(x[0]<a||x[0]>b)return;o.sp+=x[1];o.imp+=x[2];o.clk+=x[4];o.chat+=x[5];o.pur+=x[6];o.days.add(x[0]);}));
+ o.cpchat=o.chat?o.sp/o.chat:null;o.cpa=o.pur?o.sp/o.pur:null;o.cvr=o.chat?o.pur/o.chat*100:null;o.cpm=o.imp?o.sp/o.imp*1000:null;o.ctr=o.imp?o.clk/o.imp*100:null;o.n=o.days.size;return o;}
+const WKK=[['sp','ยอดใช้จ่าย',v=>fm(v)+' ฿',0,'wallet'],['chat','แชท',v=>fm(v),1,'msg'],['cpchat','ต้นทุน/แชท',v=>fm(v)+' ฿',-1,'coin'],['pur','ซื้อ',v=>fm(v),1,'cart'],['cpa','ต้นทุน/การซื้อ',v=>fm(v)+' ฿',-1,'coin'],['cvr','ซื้อ/แชท',v=>v.toFixed(1)+'%',1,'up'],['imp','Imp.',v=>fm(v),1,'eye'],['cpm','CPM',v=>fm(v)+' ฿',-1,'tag'],['clk','คลิก',v=>fm(v),1,'click'],['ctr','CTR',v=>v.toFixed(2)+'%',1,'click']];
+const WKV={sp:1,chat:1,pur:1,imp:1,clk:1};
+function wkDelta(c,p,g,cn,pn,k){if(c==null||p==null||!p)return'';let pd=0;if(WKV[k]&&cn&&pn&&cn!==pn){c=c/cn;p=p/pn;pd=1;}const pc=(c-p)/p*100,r=Math.round(pc),cl=!r||!g?'eq':(Math.sign(r)*g>0?'up':'dn');return'<span class="wk-d '+cl+'"'+(pd?' title="จำนวนวันไม่เท่ากัน จึงเทียบค่าเฉลี่ยต่อวัน"':'')+'>'+(pd?'<i class="wk-pd">/วัน</i>':'')+(r===0?'±0%':(pc>0?'▲':'▼')+' '+(Math.abs(pc)<10?Math.abs(pc).toFixed(1):Math.round(Math.abs(pc)))+'%')+'</span>';}
+function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;
+ if(!REALON||!REAL.cdaily||!Object.keys(REAL.cdaily).length){bar.innerHTML='';body.innerHTML='<div class="card wk-empty">'+I('history','s')+'<p>ยังไม่มีข้อมูลรายวันของแคมเปญ ดึงข้อมูลจาก Facebook ก่อนแล้วกลับมาที่หน้านี้</p></div>';return;}
+ let lo='9',hi='0';Object.values(REAL.cdaily).forEach(L=>L.forEach(x=>{if(x[0]<lo)lo=x[0];if(x[0]>hi)hi=x[0];}));
+ const months=[];for(let m=lo.slice(0,7);m<=hi.slice(0,7);){months.push(m);const[y,mo]=m.split('-').map(Number);m=mo===12?(y+1)+'-01':y+'-'+String(mo+1).padStart(2,'0');}
+ if(!months.includes(WK.m))WK.m=months[months.length-1];
+ const camps=(REAL.campaigns||[]).filter(c=>(WK.ty==='all'||ctyOf(c)===WK.ty)&&(REAL.cdaily[c.id]||[]).some(x=>x[0].startsWith(WK.m)&&x[1]>0));if(WK.cid&&!camps.some(c=>c.id===WK.cid))WK.cid='';
+ const ids=WK.cid?[WK.cid]:camps.map(c=>c.id),tcnt=t=>(REAL.campaigns||[]).filter(c=>(t==='all'||ctyOf(c)===t)&&(REAL.cdaily[c.id]||[]).some(x=>x[0].startsWith(WK.m)&&x[1]>0)).length;
+ const stOpt=[['d1','วันที่ 1–7, 8–14 … ของเดือน']].concat([1,2,3,4,5,6,0].map(d=>['w'+d,WKD[d]+' – '+WKD[(d+6)%7]]));
+ bar.innerHTML='<div class="wk-g"><span class="fl">เดือน</span><select class="inp" id="wkM">'+months.slice().reverse().map(m=>{const[y,mo]=m.split('-').map(Number);return'<option value="'+m+'"'+(m===WK.m?' selected':'')+'>'+WKMF[mo-1]+' '+(y+543)+'</option>';}).join('')+'</select></div>'+
+  '<div class="wk-g"><span class="fl">รอบ 7 วัน</span><select class="inp" id="wkSt">'+stOpt.map(o=>'<option value="'+o[0]+'"'+(o[0]===WK.st?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'+
+  '<div class="wk-g"><span class="fl">ประเภทแคมเปญ</span><div class="seg typ" id="wkTy">'+[['all','ทั้งหมด']].concat(Object.entries(PT).map(([k,x])=>[k,x.c])).map(([k,t])=>'<button type="button" data-wt="'+k+'" class="'+(WK.ty===k?'on':'')+'"'+(k!=='all'?' style="--tc:'+PT[k].col+'"':'')+'>'+(k!=='all'?'<i class="tdot"></i>':'')+t+' <span class="xs mut">'+tcnt(k)+'</span></button>').join('')+'</div></div>'+
+  '<div class="wk-g wk-cg"><span class="fl">แคมเปญ</span><select class="inp" id="wkC"><option value="">ทุกแคมเปญ ('+camps.length+')</option>'+camps.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===WK.cid?' selected':'')+'>'+esc(c.n)+'</option>').join('')+'</select></div>';
+ const W=wkWeeks(WK.m,WK.st),rows=W.map(([a,b])=>wkAgg(ids,a,b)),p0=wkAgg(ids,addD(W[0][0],-7),addD(W[0][0],-1)),tot=wkAgg(ids,W[0][0],W[W.length-1][1]);
+ const full=(a,b)=>Math.round((wkD(b)-wkD(a))/864e5)+1;
+ const head='<tr><th class="wk-k">KPI</th>'+W.map(([a,b],i)=>{const r=rows[i],need=full(a,b);return'<th><b>สัปดาห์ '+(i+1)+'</b><small>'+wkS(a)+' – '+wkS(b)+'</small>'+(r.n<need?'<em class="wk-pt" title="มีข้อมูล '+r.n+' จาก '+need+' วัน">'+(r.n?r.n+'/'+need+' วัน':'ไม่มีข้อมูล')+'</em>':need<7?'<em class="wk-pt" title="สัปดาห์สั้น เทียบแบบเฉลี่ยต่อวัน">'+need+' วัน</em>':'')+'</th>';}).join('')+'<th class="wk-t"><b>รวม '+W.length+' สัปดาห์</b><small>'+wkS(W[0][0])+' – '+wkS(W[W.length-1][1])+'</small></th></tr>';
+ const best=k=>{const g=WKK.find(x=>x[0]===k)[3];if(!g)return-1;let bi=-1,bv=null;rows.forEach((r,i)=>{let v=r[k];if(v==null||!r.n)return;if(WKV[k])v=v/r.n;if(bv==null||(g>0?v>bv:v<bv)){bv=v;bi=i;}});return bi;};
+ const tb=WKK.map(([k,l,f,g,ic])=>{const bi=best(k);return'<tr><th class="wk-k">'+I(ic,'s')+l+'</th>'+rows.map((r,i)=>{const q=i?rows[i-1]:p0,v=r[k],pv=q[k];return'<td class="'+(i===bi&&rows.filter(x=>x.n).length>1?'wk-best':'')+'">'+(r.n&&v!=null?'<b class="num">'+f(v)+'</b>'+wkDelta(v,pv,g,r.n,q.n,k):'<span class="mut">-</span>')+'</td>';}).join('')+'<td class="wk-t">'+(tot[k]!=null&&tot.n?'<b class="num">'+f(tot[k])+'</b>':'<span class="mut">-</span>')+'</td></tr>';}).join('');
+ // chart: chats (bars) + cost/chat (line) per week
+ const cw=460,ch=300,pl=18,pr=18,pt=150,pb=30,bw=(cw-pl-pr)/W.length,mx=Math.max(1,...rows.map(r=>r.chat)),cps=rows.map(r=>r.cpchat).filter(v=>v!=null),mc=Math.max(1,...cps);
+ const bars=rows.map((r,i)=>{const h=(ch-pt-pb)*r.chat/mx,x=pl+i*bw+bw*.22,w=bw*.56,y=ch-pb-h;return'<rect class="wk-b" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="6"/><text class="wk-bl" x="'+(x+w/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'">'+(r.n?fm(r.chat):'')+'</text><text class="wk-xl" x="'+(x+w/2).toFixed(1)+'" y="'+(ch-10)+'">สัปดาห์ '+(i+1)+'</text>';}).join('');
+ const mn=cps.length?Math.min(...cps):0,rg=Math.max(1,mc-mn);const pts=rows.map((r,i)=>r.cpchat==null||!r.n?null:[pl+i*bw+bw/2,34+(1-(r.cpchat-mn)/rg)*78]);const seg=pts.filter(Boolean);
+ const line=seg.length>1?'<polyline class="wk-ln" points="'+seg.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>':'';
+ const dots=pts.map((q,i)=>q?'<circle class="wk-dt" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4"/><text class="wk-ll" x="'+q[0].toFixed(1)+'" y="'+(q[1]-9).toFixed(1)+'">'+fm(rows[i].cpchat)+' ฿</text>':'').join('');
+ const L=rows.map((r,i)=>[r,i]).filter(([r,i])=>r.n&&r.n>=full(W[i][0],W[i][1])&&full(W[i][0],W[i][1])===7);const last=L.length?L[L.length-1]:null,prev=last?[last[1]?rows[last[1]-1]:p0,last[1]-1]:null;
+ const sumc=last?['sp','chat','cpchat','pur','cpa'].map(k=>{const d=WKK.find(x=>x[0]===k);const v=last[0][k],pv=prev[0][k];return'<div class="wk-sc"><span>'+I(d[4],'s')+d[1]+'</span><b class="num">'+(v!=null?d[2](v):'-')+'</b>'+(prev[0].n?wkDelta(v,pv,d[3],last[0].n,prev[0].n,k)+'<small>'+(prev[1]<0?'เทียบ 7 วันก่อนหน้า':'เทียบสัปดาห์ '+(prev[1]+1))+'</small>':'')+'</div>';}).join(''):'';
+ body.innerHTML=(last?'<section class="card wk-sum"><div class="wk-sh"><h2>'+I('history','s')+'สัปดาห์ล่าสุดที่ครบ 7 วัน · สัปดาห์ '+(last[1]+1)+'</h2><small class="mut">'+wkS(W[last[1]][0])+' – '+wkS(W[last[1]][1])+'</small></div><div class="wk-scs">'+sumc+'</div></section>':'')+
+  '<div class="wk-grid"><section class="card wk-tbl"><div class="wk-sh"><h2>'+I('chart','s')+'KPI แต่ละสัปดาห์</h2><small class="mut">▲▼ เทียบกับสัปดาห์ก่อนหน้า · เขียว = ดีขึ้น · แดง = แย่ลง · กรอบม่วง = ดีที่สุดของเดือน</small></div><div class="scroll"><table class="wk-t2"><thead>'+head+'</thead><tbody>'+tb+'</tbody></table></div></section>'+
+  '<section class="card wk-ch"><div class="wk-sh"><h2>'+I('msg','s')+'แชทและต้นทุน/แชท</h2><small class="mut"><i class="wk-lg b"></i>แชท <i class="wk-lg l"></i>ต้นทุน/แชท</small></div><svg viewBox="0 0 '+cw+' '+ch+'" class="wk-svg" role="img" aria-label="กราฟแชทและต้นทุนต่อแชทรายสัปดาห์"><line class="wk-sep" x1="'+pl+'" x2="'+(cw-pr)+'" y1="132" y2="132"/><text class="wk-zl" x="'+pl+'" y="14">ต้นทุน/แชท</text><text class="wk-zl" x="'+pl+'" y="148">แชท</text>'+bars+line+dots+'</svg>'+
+  '<p class="xs mut wk-note">'+(WK.cid?'แคมเปญ: '+esc((camps.find(c=>c.id===WK.cid)||{}).n||''):'รวม '+ids.length+' แคมเปญ'+(WK.ty!=='all'?' ประเภท '+PT[WK.ty].c:''))+' · ข้อมูลรายวันมีช่วง '+wkS(lo)+' – '+wkS(hi)+'</p></section></div>';}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='wkM'){WK.m=t.value;WK.cid='';}else if(t.id==='wkSt')WK.st=t.value;else if(t.id==='wkC')WK.cid=t.value;else return;wkSave();renderWk();});
+document.addEventListener('click',e=>{const b=e.target.closest('#wkTy [data-wt]');if(!b)return;WK.ty=b.dataset.wt;WK.cid='';wkSave();renderWk();});
 function route(){{const h=document.documentElement;h.classList.remove('settled');clearTimeout(window.__stT);window.__stT=setTimeout(()=>h.classList.add('settled'),900);}const v=(location.hash||'#setup').slice(1);const ok=VIEWS[v]?v:'setup';
- Object.keys(VIEWS).forEach(n=>{$('v-'+n).hidden=n!==ok;});$('ttl').textContent=VIEWS[ok];if(ok==='naming')renderNList();if(ok==='access')renderAccess();document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));$('mbar').hidden=ok!=='setup';scrollTo(0,0);if(ok==='dashboard')draw();if(ok==='compare')renderCmp();}
+ Object.keys(VIEWS).forEach(n=>{$('v-'+n).hidden=n!==ok;});$('ttl').textContent=VIEWS[ok];if(ok==='naming')renderNList();if(ok==='access')renderAccess();document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));$('mbar').hidden=ok!=='setup';scrollTo(0,0);if(ok==='dashboard')draw();if(ok==='compare')renderCmp();if(ok==='weekly')try{renderWk();}catch(e){console.warn(e);}}
 /* R69 compare ad accounts (needs 2+ linked accounts pulled together) */
 const CPAL=['#6c4df6','#e0699a','#1f9e8a','#d9822b','#3b82f6','#a855f7','#c23b4e','#64748b'];
 let CMK='cpchat';
@@ -6700,7 +6798,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('.rid[data-cp]');
 (function(){
 const D={
 /* navigation and page titles */
-'ตั้งค่าแคมเปญด้วย AI':'AI campaign setup','ตั้งชื่อแคมเปญ':'Naming','เทมเพลต':'Templates','สร้างแคมเปญ':'Create campaign','โครงสร้างชื่อแคมเปญ':'Campaign naming structure','เทมเพลตข้อความ':'Message templates','การตั้งค่า':'Settings','วัตถุประสงค์แคมเปญ':'Campaign objective','2. วัตถุประสงค์และงบประมาณ':'2. Objective & budget','วัตถุประสงค์':'Objective','แดชบอร์ด':'Dashboard','ควบคุมแอดและกฎ':'Ads & rules','ควบคุมแอดและกฎอัตโนมัติ':'Ad controls & automated rules','สิทธิ์และบัญชีแอด':'Permissions & ad accounts','บัญชีแอดของฉัน':'My ad accounts','Performance และคำแนะนำ':'Performance & recommendations','เข้าสู่ระบบ':'Log in','ออกจากระบบ':'Log out','สร้าง':'Create','ติดตามและจัดการ':'Monitor & manage','ผู้ดูแลระบบ':'Admins','เจ้าของระบบ':'System owner','กลางวัน':'Light','กลางคืน':'Dark','โหมดกลางวัน':'Light mode','โหมดกลางคืน':'Dark mode','สลับโหมดกลางวัน/กลางคืน':'Switch light/dark mode','ซ่อน/แสดงเมนู':'Show/hide menu','เลือกบัญชีโฆษณา':'Select ad account',
+'ตั้งค่าแคมเปญด้วย AI':'AI campaign setup','ตั้งชื่อแคมเปญ':'Naming','เทมเพลต':'Templates','สร้างแคมเปญ':'Create campaign','โครงสร้างชื่อแคมเปญ':'Campaign naming structure','เทมเพลตข้อความ':'Message templates','การตั้งค่า':'Settings','วัตถุประสงค์แคมเปญ':'Campaign objective','2. วัตถุประสงค์และงบประมาณ':'2. Objective & budget','วัตถุประสงค์':'Objective','แดชบอร์ด':'Dashboard','เทียบ KPI รายสัปดาห์':'Weekly KPI','Ads Performance':'Ads Performance','ควบคุมแอดและกฎ':'Ads & rules','ควบคุมแอดและกฎอัตโนมัติ':'Ad controls & automated rules','สิทธิ์และบัญชีแอด':'Permissions & ad accounts','บัญชีแอดของฉัน':'My ad accounts','Performance และคำแนะนำ':'Performance & recommendations','เข้าสู่ระบบ':'Log in','ออกจากระบบ':'Log out','สร้าง':'Create','ติดตามและจัดการ':'Monitor & manage','ผู้ดูแลระบบ':'Admins','เจ้าของระบบ':'System owner','กลางวัน':'Light','กลางคืน':'Dark','โหมดกลางวัน':'Light mode','โหมดกลางคืน':'Dark mode','สลับโหมดกลางวัน/กลางคืน':'Switch light/dark mode','ซ่อน/แสดงเมนู':'Show/hide menu','เลือกบัญชีโฆษณา':'Select ad account',
 'อยากยิงแอดแบบไหน เล่าให้ฟังได้เลย':'Describe the ads you want to run','ภาพรวม':'Overview','ล่าสุด':'last',
 /* levels and structure */
 'แคมเปญ':'Campaigns','ชุดโฆษณา':'Ad sets','โฆษณา':'Ads','กลุ่มเป้าหมาย':'Audience','ประเภทแคมเปญ':'Campaign type','วัตถุประสงค์แคมเปญ':'Campaign objective','วัตถุประสงค์':'Objective','ประเภท Audience ของชุดโฆษณา นี้':'Audience type of this ad set','ตำแหน่งการแสดงผล':'Placements','ตำแหน่ง':'Placements','พื้นที่':'Locations','จังหวัด':'Provinces','ทั่วประเทศ':'Entire country','อายุ':'Age','ช่วงอายุ':'Age range','เพศ':'Gender','ทุกเพศ':'All genders','ผู้หญิง':'Women','ผู้ชาย':'Men','หญิง':'Women','ชาย':'Men','ไม่ระบุ':'Unknown','เพศและอายุ':'Age and gender','กลุ่มคน เพศและอายุ':'Audience, age & gender','ใครเห็นโฆษณา':'Who saw the ads','ใครซื้อ ใครทัก':'Who bought, who messaged','ใครซื้อ':'Who bought',
