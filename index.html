@@ -4184,31 +4184,16 @@ html[data-theme=dark] .wl-nm span{background:linear-gradient(180deg,#fff,#c9bbff
 .acc-f .acc-fl{white-space:nowrap}
 header.top .acc-f{max-width:260px!important}
 
-/* R264 motion: soft, one-shot */
+/* R264 motion: soft, one-shot (R265: toned down, fade only) */
 @media (prefers-reduced-motion:no-preference){
- main.view.v-enter .card,main.view.v-enter .kgs>*,main.view.v-enter .crst,main.view.v-enter .hd,main.view.v-enter .cmp-top,main.view.v-enter .wk-bar{animation:moUp .5s cubic-bezier(.2,.8,.2,1) both}
- main.view.v-enter .card:nth-child(2),main.view.v-enter .kgs>*:nth-child(2){animation-delay:.05s}
- main.view.v-enter .card:nth-child(3),main.view.v-enter .kgs>*:nth-child(3){animation-delay:.1s}
- main.view.v-enter .card:nth-child(4),main.view.v-enter .kgs>*:nth-child(4){animation-delay:.15s}
- main.view.v-enter .card:nth-child(n+5){animation-delay:.2s}
- .p-enter{animation:moFade .38s ease both}
- .p-enter>*,.p-enter .card{animation:moUp .42s cubic-bezier(.2,.8,.2,1) both}
- .p-enter>*:nth-child(2){animation-delay:.04s}.p-enter>*:nth-child(3){animation-delay:.08s}.p-enter>*:nth-child(n+4){animation-delay:.12s}
- main.view.v-enter .card svg:not(.vi),.p-enter svg:not(.vi){animation:moDraw .9s cubic-bezier(.3,.7,.2,1) both .1s}
- @keyframes moUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
- @keyframes moFade{from{opacity:.4}to{opacity:1}}
- @keyframes moDraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+ main.view.v-enter .card,main.view.v-enter .kgs>*,main.view.v-enter .crst,main.view.v-enter .cmp-top,main.view.v-enter .wk-bar{animation:moUp .32s ease-out both}
+ .p-enter{animation:moFade .25s ease-out both}
+ @keyframes moUp{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+ @keyframes moFade{from{opacity:.75}to{opacity:1}}
  .mo-n{font-variant-numeric:tabular-nums}
- /* buttons, chips, tabs, icons: gentle hover and press */
- button,.btn,.seg button,.dtabs [role=tab],.cmp-pick button,.tchip{transition:background-color .2s,color .2s,box-shadow .25s,transform .18s cubic-bezier(.3,.7,.3,1.4),border-color .2s}
- .btn:not(:disabled):active,.seg button:active,.dtabs [role=tab]:active,.ibtn:active{transform:scale(.96)}
- .dtabs [role=tab] .vi,.seg button .vi,.btn .vi,nav a .vi{transition:transform .3s cubic-bezier(.3,.7,.3,1.6)}
- .dtabs [role=tab]:hover .vi,.seg button:hover .vi,.btn:hover .vi,nav a:hover .vi{transform:translateY(-1px) scale(1.12) rotate(-4deg)}
- .dtabs [role=tab].on .vi,.seg button.on .vi{animation:moPop .45s cubic-bezier(.3,.7,.3,1.6)}
- @keyframes moPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
- .card{transition:box-shadow .3s,transform .3s}
- .kgs .kpi:hover,.cmp-ac:hover,.bc2:hover,.fx-mc:hover,.wk-ci:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(60,40,140,.35)}
- .kpi,.cmp-ac,.bc2,.fx-mc,.wk-ci{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+ button,.btn,.seg button,.dtabs [role=tab],.cmp-pick button,.tchip{transition:background-color .2s,color .2s,box-shadow .2s,border-color .2s}
+ .kpi,.cmp-ac,.bc2,.fx-mc,.wk-ci{transition:box-shadow .2s}
+ .kgs .kpi:hover,.cmp-ac:hover,.bc2:hover,.fx-mc:hover,.wk-ci:hover{box-shadow:0 8px 20px -16px rgba(60,40,140,.3)}
  tbody tr{transition:background-color .15s}
 }
 .dvt-t td.ac{white-space:nowrap}
@@ -7680,7 +7665,7 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
  const SKIP='#perf,.dvt,input,textarea,select,option,.rg,.qchip,.tchip,.rg-m,#apBub,.ap-rp,.cmp-pick,.dtabs button,nav,.sb';
  const done=new WeakMap();let io=null;
  function roll(el){const t=el.textContent;if(done.get(el)===t)return;const m=t.trim().match(RX);if(!m)return;done.set(el,t);const raw=m[2].replace(/,/g,''),end=parseFloat(raw);if(!isFinite(end)||Math.abs(end)<2&&!raw.includes('.'))return;
-  const dec=(raw.split('.')[1]||'').length,com=m[2].includes(','),st=performance.now(),D=750;
+  const dec=(raw.split('.')[1]||'').length,com=m[2].includes(','),st=performance.now(),D=450;
   const f=n=>{let v=dec?n.toFixed(dec):String(Math.round(n));if(com){const [a,b]=v.split('.');v=a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b?'.'+b:'');}return v;};
   el.classList.add('mo-n');const step=now=>{const k=Math.min(1,(now-st)/D),e=1-Math.pow(1-k,3);if(el.textContent!==t&&k>0&&done.get(el)!==t){return;}el.firstChild&&(el.firstChild.nodeValue=m[1]+f(end*e)+m[3]);if(k<1)requestAnimationFrame(step);else{el.textContent=t;done.set(el,t);}};
   if(el.childNodes.length===1&&el.firstChild.nodeType===3)requestAnimationFrame(step);}
@@ -7689,10 +7674,10 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
  let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(scan,90);};
  const start=()=>{const host=document.querySelector('.mainw')||document.body;new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList'&&m.addedNodes.length){const n=m.target;if(n.closest&&n.closest(SKIP))continue;later();return;}}}).observe(host,{childList:true,subtree:true});later();};
  /* page entrance: cards rise in once per page switch */
- const enter=()=>{const v=document.querySelector('main.view:not([hidden])');if(!v)return;v.classList.remove('v-enter');void v.offsetWidth;v.classList.add('v-enter');setTimeout(()=>v.classList.remove('v-enter'),900);later();};
+ const enter=()=>{const v=document.querySelector('main.view:not([hidden])');if(!v)return;v.classList.remove('v-enter');void v.offsetWidth;v.classList.add('v-enter');setTimeout(()=>v.classList.remove('v-enter'),500);later();};
  addEventListener('hashchange',()=>setTimeout(enter,20));
  /* sub-tabs: soft fade of the new pane */
- document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.dtabs [role=tab],.wk-tabs button,[data-cmt],[data-wkt],[data-dt]');if(!t)return;setTimeout(()=>{const v=document.querySelector('main.view:not([hidden])');if(!v)return;v.querySelectorAll('.wk-pane,.cmp-pane,.dgrid').forEach(p=>{p.classList.remove('p-enter');void p.offsetWidth;p.classList.add('p-enter');setTimeout(()=>p.classList.remove('p-enter'),700);});later();},30);},true);
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.dtabs [role=tab],.wk-tabs button,[data-cmt],[data-wkt],[data-dt]');if(!t)return;setTimeout(()=>{const v=document.querySelector('main.view:not([hidden])');if(!v)return;v.querySelectorAll('.wk-pane,.cmp-pane,.dgrid').forEach(p=>{p.classList.remove('p-enter');void p.offsetWidth;p.classList.add('p-enter');setTimeout(()=>p.classList.remove('p-enter'),350);});later();},30);},true);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{start();enter();});else{start();setTimeout(enter,60);}
 })();
 </script>
