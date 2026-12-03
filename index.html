@@ -4069,6 +4069,20 @@ html[data-theme=dark] .wl-nm span{background:linear-gradient(180deg,#fff,#c9bbff
 @media (prefers-reduced-motion:reduce){#apWel *{animation-duration:.01s!important;animation-delay:0s!important}}
 /* login page (prototype) gets the same motion background */
 .login>.ap-aur{position:fixed}.login .lg-card{position:relative;z-index:1;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px}
+
+/* R261 desktop header = floating card aligned with the sidebar dock; clear "hide/show menu" button */
+.sb-pan{display:none;width:20px;height:20px}
+@media (min-width:761px){
+ header.top{position:sticky!important;top:12px!important;margin:12px 12px 0 12px!important;min-height:64px!important;padding:0 12px 0 14px!important;border-radius:22px!important;background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 1px 2px rgba(30,27,75,.04),0 10px 30px -14px rgba(60,40,140,.16)!important;backdrop-filter:blur(18px) saturate(1.3)!important;-webkit-backdrop-filter:blur(18px) saturate(1.3)!important}
+ #sb .logo{margin-top:-5px}
+ #sbBtn .sb-ham{display:none}#sbBtn .sb-pan{display:block}
+ #sbBtn{width:40px!important;height:40px!important;border-radius:13px!important;background:#f5f2ff!important;border:1px solid #e6e0ff!important;color:#6c4df6!important;box-shadow:none!important;transition:background .2s,transform .15s}
+ #sbBtn:hover{background:#ece6ff!important}#sbBtn:active{transform:scale(.94)}
+ #sbBtn .sb-chev{transition:transform .25s;transform-origin:14px 12px}
+ body.sb-min #sbBtn .sb-chev{transform:scaleX(-1)}
+ [data-theme=dark] header.top{background:rgba(17,16,23,.72)!important;border-color:rgba(255,255,255,.07)!important}
+ [data-theme=dark] #sbBtn{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.1)!important;color:#c9bdff!important}
+}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4149,7 +4163,7 @@ html[data-theme=dark] .wl-nm span{background:linear-gradient(180deg,#fff,#c9bbff
 <div class="scrim" id="scrim"></div>
 <div class="mainw">
 <header class="top pad">
-  <button class="ibtn" id="sbBtn" aria-label="ซ่อน/แสดงเมนู"><svg class="vi"><use href="#i-menu"/></svg></button>
+  <button class="ibtn" id="sbBtn" aria-label="ซ่อน/แสดงเมนู" title="ซ่อนเมนู"><svg class="vi sb-ham"><use href="#i-menu"/></svg><svg class="sb-pan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M9 4v16"/><path class="sb-chev" d="M15.5 9.5 13 12l2.5 2.5"/></svg></button>
   <div class="ttl" id="ttl">สร้างแคมเปญ</div>
   <div class="r"><button class="ibtn" id="thBtn" aria-label="สลับโหมดกลางวัน/กลางคืน"><svg class="vi"><use href="#i-moon"/></svg></button><label class="actsw"><span class="dot"></span><select id="actSel" aria-label="เลือกบัญชีโฆษณา"></select></label></div>
 </header>
@@ -7406,4 +7420,5 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
  W.innerHTML='<div class="ap-aur"><i></i><i></i><i></i><s></s><b></b></div><div class="wl-c"><span class="wl-ring"></span>'+LO+'<div class="wl-nm">'+'AdPilot'.split('').map((c,i)=>'<span style="--i:'+i+'">'+c+'</span>').join('')+'</div><div class="wl-ln"></div><div class="wl-hi">ยินดีต้อนรับ</div>'+(name?'<div class="wl-who">คุณ'+e(name)+'</div>':'')+'</div><div class="wl-sk">แตะเพื่อเข้าสู่ระบบทันที</div>';
  document.body.appendChild(W);let done=0;const end=()=>{if(done)return;done=1;W.classList.add('out');setTimeout(()=>W.remove(),850);};
  W.addEventListener('click',end);addEventListener('keydown',function k(ev){if(ev.key==='Escape'||ev.key==='Enter'){end();removeEventListener('keydown',k);}});setTimeout(end,3900);};
+;/* R261 sbBtn tooltip follows state */(function(){const b=document.getElementById('sbBtn');if(!b)return;const f=()=>{const m=document.body.classList.contains('sb-min');b.title=m?'แสดงเมนู':'ซ่อนเมนู';};f();b.addEventListener('click',()=>setTimeout(f,0));})();
 </script>
