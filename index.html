@@ -4427,12 +4427,18 @@ window.__fetchHist=async acc=>{if(!TOK)throw new Error('ยังไม่ได
  const d=(Array.isArray(A)?A:[]).map(x=>{const cr=x.creative||{},KS=[],so=cr.effective_object_story_id||cr.object_story_id||'';if(so){KS.push('s:'+so);const q=String(so).split('_')[1];if(q)KS.push('p:'+q);}const nm=String(x.name||'').match(/id\.?\s*(\d{10,})/i);if(nm)KS.push('p:'+nm[1]);if(cr.video_id)KS.push('v:'+cr.video_id);const k=[...new Set(KS)].join('|');const r=M[x.id]||(NOI?[-1,-1]:[0,0]);return[x.id,k,x.adset_id||'',(x.adset&&x.adset.name)||'',x.effective_status==='ACTIVE'?1:0,(x.created_time||'').slice(0,10),x.effective_status==='ACTIVE'?'':(x.updated_time||'').slice(0,10),r[0]<0?-1:Math.round(r[0]),r[1]];}).filter(r=>r[1]);
  window.__HIST[acc]=d;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){try{localStorage.removeItem(K);}catch(_){}}return d;};
 /* R189 weekly KPI page: per-campaign daily insights for a fixed window (4 weeks back + this week), independent of the dashboard range; cached 1 h */
-window.__wkFetch=async(since,until)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');const d=window.__REAL||{},acc=d.account||{};
- const ids=(window.__ACCSEL&&window.__ACCSEL.length)?window.__ACCSEL.slice():acc.id==='__all'?Object.keys(d.byAcc||{}):[acc.id];const K='ap-wk2-'+ids.join(',')+'-'+since+'-'+until;
+window.__wkFetch=async(since,until,WR,TR)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');const d=window.__REAL||{},acc=d.account||{};
+ const ids=(window.__ACCSEL&&window.__ACCSEL.length)?window.__ACCSEL.slice():acc.id==='__all'?Object.keys(d.byAcc||{}):[acc.id];const K='ap-wk3-'+ids.join(',')+'-'+since+'-'+until+'-'+JSON.stringify(WR||[]);
  try{const c=JSON.parse(sessionStorage.getItem(K)||'null');if(c&&Date.now()-c.t<3600e3)return c.d;}catch(e){}
  const cd={},nm={};await Promise.all(ids.filter(Boolean).map(async id=>{const L=await G('act_'+String(id).replace(/^act_/,'')+'/insights',{level:'campaign',time_range:JSON.stringify({since,until}),time_increment:1,fields:'campaign_id,campaign_name,objective,date_start,spend,impressions,reach,clicks,actions',limit:500});
   (Array.isArray(L)?L:[]).forEach(x=>{nm[x.campaign_id]=[x.campaign_name,x.objective||''];const pu=act(x.actions,'omni_purchase')||act(x.actions,'onsite_conversion.purchase')||act(x.actions,'purchase');(cd[x.campaign_id]=cd[x.campaign_id]||[]).push([x.date_start,+num(x.spend).toFixed(2),num(x.impressions),num(x.reach),num(x.clicks),act(x.actions,'onsite_conversion.messaging_conversation_started_7d'),pu]);});}));
- const out={cd,nm,accs:ids};try{sessionStorage.setItem(K,JSON.stringify({t:Date.now(),d:out}));}catch(e){}return out;};
+ /* R253 unique reach per week + whole window (account and campaign level) */
+ const wr={w:{},t:{}};const tr=(WR||[]).map(([s,u])=>({since:s,until:u})),tt=TR?[{since:TR[0],until:TR[1]}]:[];
+ const addR=(o,k,a,cid,v)=>{const e=o[k][a]||(o[k][a]={a:0,c:{}});if(cid)e.c[cid]=(e.c[cid]||0)+v;else e.a+=v;};
+ try{await Promise.all(ids.filter(Boolean).map(async id=>{const A='act_'+String(id).replace(/^act_/,'')+'/insights';
+  const q=async(lv,rg,k)=>{if(!rg.length)return;const L=await G(A,{level:lv,time_ranges:JSON.stringify(rg),fields:(lv==='campaign'?'campaign_id,':'')+'reach,date_start',limit:500});(Array.isArray(L)?L:[]).forEach(x=>addR(wr,k,x.date_start,lv==='campaign'?x.campaign_id:'',num(x.reach)));};
+  await Promise.all([q('campaign',tr,'w'),q('account',tr,'w'),q('campaign',tt,'t'),q('account',tt,'t')]);}));}catch(e){}
+ const out={cd,nm,accs:ids,wr};try{sessionStorage.setItem(K,JSON.stringify({t:Date.now(),d:out}));}catch(e){}return out;};
 /* R148 lifetime spend + chats for given ad ids (any date), 50 per call */
 window.__LIFE=window.__LIFE||{};
 window.__adLife=async ids=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');const L=window.__LIFE;let bad=0;
@@ -6605,7 +6611,7 @@ function wkAgg(cd,ids,a,b,anchor){const o={sp:0,imp:0,clk:0,chat:0,pur:0,n:0};co
 const fB=v=>fm(v)+' ฿',fP=d=>v=>v.toFixed(d)+'%',fN=v=>fm(v),fD=v=>v<10?(Math.round(v*10)/10).toLocaleString('th-TH'):fm(v);
 const WKG=[
  {id:'msg',t:'ข้อความและการซื้อ',ic:'msg',c:'#6c4df6',d:'ผลลัพธ์หลักที่ควรดูทุกสัปดาห์',rows:[['sp','ยอดใช้จ่าย',fB,0,0,'wallet'],['chat','แชท',fN,1,0,'msg'],['cpchat','ต้นทุน/แชท',fB,-1,1,'coin'],['pur','ซื้อ',fN,1,1,'cart'],['cpa','ต้นทุน/การซื้อ',fB,-1,1,'coin'],['cvr','ซื้อ/แชท',fP(1),1,0,'up']]},
- {id:'vis',t:'การมองเห็นและการคลิก',ic:'eye',c:'#3a9aa3',d:'คนเห็นแอดและกดเข้ามามากแค่ไหน',rows:[['imp','Imp.',fN,1,0,'eye'],['cpm','CPM',fB,-1,0,'tag'],['clk','คลิก',fN,1,0,'click'],['ctr','CTR',fP(2),1,0,'click'],['cpc','ต้นทุน/คลิก',v=>v.toFixed(2)+' ฿',-1,0,'coin']]},
+ {id:'vis',t:'การมองเห็นและการคลิก',ic:'eye',c:'#3a9aa3',d:'คนเห็นแอดและกดเข้ามามากแค่ไหน',rows:[['imp','Imp.',fN,1,0,'eye'],['cpm','CPM',fB,-1,0,'tag'],['clk','คลิก',fN,1,0,'click'],['ctr','CTR',fP(2),1,0,'click'],['cpc','ต้นทุน/คลิก',v=>v.toFixed(2)+' ฿',-1,0,'coin'],['reach','Reach',fN,1,0,'users'],['freq','Frequency',v=>v.toFixed(2),0,0,'repeat']]},
  {id:'avg',t:'ค่าเฉลี่ยต่อวัน',ic:'clock',c:'#c8933a',d:'เทียบกันได้แม้สัปดาห์มีจำนวนวันไม่เท่ากัน',rows:[['spD','ใช้จ่าย/วัน',fB,0,0,'wallet'],['chatD','แชท/วัน',fD,1,1,'msg'],['purD','ซื้อ/วัน',fD,1,0,'cart']]}];
 const WKV={sp:1,chat:1,pur:1,imp:1,clk:1};
 function wkDelta(c,p,g,cn,pn,k){if(c==null||p==null||!p)return'';let pd=0;if(WKV[k]&&cn&&pn&&cn!==pn){c=c/cn;p=p/pn;pd=1;}const pc=(c-p)/p*100,r=Math.round(pc),cl=!r||!g?'eq':(Math.sign(r)*g>0?'up':'dn');
@@ -6627,13 +6633,15 @@ function wkChart(rows,W,tot,ci){const CH={chat:['chat','cpchat','แชท','ต
  P.forEach((q,i)=>{if(!q)return;g+='<circle class="wk-pt3'+(rows[i].run?' run':'')+'" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4"/><text class="wk-lv3" x="'+q[0].toFixed(1)+'" y="'+(q[1]-10).toFixed(1)+'">'+lf(lv[i])+'</text>';});
  rows.forEach((r,i)=>{g+='<rect class="wk-hit" data-wi="'+i+'" x="'+(ml+bw*i).toFixed(1)+'" y="'+mt+'" width="'+bw.toFixed(1)+'" height="'+ih+'"/>';});
  return'<svg viewBox="0 0 '+cw+' '+ch+'" class="wk-svg2" role="img" aria-label="กราฟ'+bl+'และ'+ll+'รายสัปดาห์">'+g+'</svg>';}
+function wkRch(ids,k,a,all){const src=(WKF.d&&WKF.d.wr)||REAL.wreach;const r=src&&src[k]&&src[k][a];if(!r)return null;if(all)return r.a??null;let t=0;ids.forEach(id=>{t+=(r.c&&r.c[id])||0;});return t;}
+function wkRF(o,v){o.reach=v;o.freq=v&&o.imp&&(o.run||o.n>=o.need)?o.imp/v:null;}
 function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;if(!REALON){bar.innerHTML='';body.innerHTML='';return;}
  const S=wkSrc();let lo='9',hi='0';Object.values(S.cd).forEach(L=>L.forEach(x=>{if(x[0]<lo)lo=x[0];if(x[0]>hi)hi=x[0];}));
  const months=[];if(hi>'0'){for(let m=lo.slice(0,7);m<=hi.slice(0,7);){months.push(m);const[y,mo]=m.split('-').map(Number);m=mo===12?(y+1)+'-01':y+'-'+String(mo+1).padStart(2,'0');}}
  if(WK.rng!=='roll'&&!months.includes(WK.rng))WK.rng='roll';if(WK.rng==='roll'&&WK.st==='d1')WK.st='w1';
  const {W,anchor}=wkRange(hi);
  // own fetch for the rolling window
- if(WK.rng==='roll'&&typeof window.__wkFetch==='function'){const since=addD(W[0][0],-7),until=ymdL(new Date()),key=since+'|'+until+'|'+((REAL.account||{}).id||'');if(WKF.key!==key&&WKF.st!=='load'){WKF.key=key;WKF.st='load';WKF.err='';window.__wkFetch(since,until).then(d=>{WKF.d=d;WKF.st='ok';renderWk();}).catch(e=>{WKF.st='err';WKF.err=e&&e.message||'ดึงข้อมูลไม่สำเร็จ';renderWk();});}}
+ if(WK.rng==='roll'&&typeof window.__wkFetch==='function'){const since=addD(W[0][0],-7),until=ymdL(new Date()),key=since+'|'+until+'|'+((REAL.account||{}).id||'')+'|'+WK.st;if(WKF.key!==key&&WKF.st!=='load'){WKF.key=key;WKF.st='load';WKF.err='';window.__wkFetch(since,until,[[since,addD(since,6)]].concat(W).filter(w=>w[0]<=until).map(w=>[w[0],w[1]>until?until:w[1]]),[W[0][0],until]).then(d=>{WKF.d=d;WKF.st='ok';renderWk();}).catch(e=>{WKF.st='err';WKF.err=e&&e.message||'ดึงข้อมูลไม่สำเร็จ';renderWk();});}}
  try{histKick(()=>{try{if(!$('v-weekly').hidden)renderWk();}catch(e){}});}catch(e){}
  const cn=id=>{const c=(REAL.campaigns||[]).find(x=>x.id===id);if(c)return c;const q=S.nm[id];return q?{id,n:q[0],rt:/VIDEO|THRUPLAY/i.test(q[1])?'tp':''}:{id,n:id};};
  const used=Object.keys(S.cd).filter(id=>S.cd[id].some(x=>x[0]>=W[0][0]&&x[0]<=W[W.length-1][1]&&x[1]>0)).map(cn);
@@ -6647,6 +6655,7 @@ function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;
   '<div class="wk-g"><span class="fl">ประเภทแคมเปญ</span><div class="seg typ" id="wkTy">'+[['all','ทั้งหมด']].concat(Object.entries(PT).map(([k,x])=>[k,x.c])).map(([k,t])=>'<button type="button" data-wt="'+k+'" class="'+(WK.ty===k?'on':'')+'"'+(k!=='all'?' style="--tc:'+PT[k].col+'"':'')+'>'+(k!=='all'?'<i class="tdot"></i>':'')+t+' <span class="xs mut">'+tcnt(k)+'</span></button>').join('')+'</div></div>'+
   '<div class="wk-g wk-cg"><span class="fl">แคมเปญ</span><select class="inp" id="wkC"><option value="">ทุกแคมเปญ ('+camps.length+')</option>'+camps.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===WK.cid?' selected':'')+'>'+esc(c.n)+'</option>').join('')+'</select></div>'+live;
  const rows=W.map(([a,b])=>wkAgg(S.cd,ids,a,b,anchor)),p0=wkAgg(S.cd,ids,addD(W[0][0],-7),addD(W[0][0],-1),anchor),tot=wkAgg(S.cd,ids,W[0][0],W[W.length-1][1],anchor),nw=rows.filter(r=>r.n).length||1;
+ const rAll=!WK.cid&&WK.ty==='all';W.forEach(([a],i)=>wkRF(rows[i],wkRch(ids,'w',a,rAll)));wkRF(p0,wkRch(ids,'w',addD(W[0][0],-7),rAll));wkRF(tot,wkRch(ids,'t',W[0][0],rAll));
  if(!tot.n){body.innerHTML='<div class="card wk-empty">'+I('history','s')+'<p>'+(WKF.st==='load'?'กำลังดึงข้อมูล…':'ยังไม่มีข้อมูลในช่วงนี้ '+(typeof window.__wkFetch==='function'?'ลองเข้าสู่ระบบ Facebook แล้วเปิดหน้านี้อีกครั้ง':'ข้อมูลในไฟล์มีถึง '+(hi>'0'?wkS(hi):'-')+' เปิดผ่านลิงก์ GitHub เพื่อดึงข้อมูลสด'))+'</p></div>';return;}
  // headline: last complete week vs the week before
  const ci=(()=>{for(let i=rows.length-1;i>=0;i--)if(!rows[i].run&&rows[i].n&&rows[i].len===7)return i;return-1;})(),cur=ci>=0?rows[ci]:null,prv=ci>0?rows[ci-1]:p0;
@@ -6664,9 +6673,9 @@ function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;
  // tables
  const thW=W.map(([a,b],i)=>{const r=rows[i];return'<th class="'+(r.run?'wk-run':'')+'"><b>สัปดาห์ '+(i+1)+'</b><small>'+wkS(a)+' – '+wkS(b)+'</small>'+(r.run?'<em class="wk-pt run">กำลังวิ่ง '+r.n+'/7 วัน</em>':r.n<r.need?'<em class="wk-pt">'+(r.n?'มีข้อมูล '+r.n+'/'+r.need+' วัน':'ไม่มีข้อมูล')+'</em>':r.len<7?'<em class="wk-pt">'+r.len+' วัน</em>':'')+'</th>';}).join('');
  const tbl=G=>{const isA=G.id==='avg';const best=(k,g)=>{if(!g)return-1;let bi=-1,bv=null;rows.forEach((r,i)=>{let v=r[k];if(v==null||!r.n||r.run)return;if(WKV[k])v=v/r.n;if(bv==null||(g>0?v>bv:v<bv)){bv=v;bi=i;}});return bi;};
-  const body=G.rows.map(([k,l,f,g,fo,ic])=>{const bi=best(k,g),avg=isA?(tot.n?tot[k.replace(/D$/,'')]/tot.n:null):WKV[k]?(tot.n?tot[k]/tot.n*7:null):tot[k];
-   return'<tr class="'+(fo?'wk-fo':'')+'"><th class="wk-k">'+I(ic,'s')+'<span>'+l+'</span>'+(fo?'<em>โฟกัส</em>':'')+'</th>'+rows.map((r,i)=>{const q=i?rows[i-1]:p0,v=r[k];return'<td class="'+(i===bi&&rows.filter(x=>x.n&&!x.run).length>1?'wk-best ':'')+(r.run?'wk-run':'')+'">'+(r.n&&v!=null?'<b class="num">'+f(v)+'</b>'+wkDelta(v,q[k],g,r.n,q.n,k):'<span class="mut">-</span>')+'</td>';}).join('')+
-   '<td class="wk-av">'+(avg!=null&&isFinite(avg)?'<b class="num">'+f(avg)+'</b>':'<span class="mut">-</span>')+'</td>'+(isA?'':'<td class="wk-tt">'+(WKV[k]&&tot[k]!=null?'<b class="num">'+f(tot[k])+'</b>':'<span class="mut">·</span>')+'</td>')+'</tr>';}).join('');
+  const body=G.rows.map(([k,l,f,g,fo,ic])=>{const bi=best(k,g),avg=isA?(tot.n?tot[k.replace(/D$/,'')]/tot.n:null):k==='reach'?(()=>{const L=rows.filter(r=>!r.run&&r.reach!=null).map(r=>r.reach);return L.length?L.reduce((x,y)=>x+y,0)/L.length:null;})():WKV[k]?(tot.n?tot[k]/tot.n*7:null):tot[k];
+   return'<tr class="'+(fo?'wk-fo':'')+'"><th class="wk-k">'+I(ic,'s')+'<span>'+l+'</span>'+(fo?'<em>โฟกัส</em>':'')+'</th>'+rows.map((r,i)=>{const q=i?rows[i-1]:p0,v=r[k];return'<td class="'+(i===bi&&rows.filter(x=>x.n&&!x.run).length>1?'wk-best ':'')+(r.run?'wk-run':'')+'">'+(r.n&&v!=null?'<b class="num">'+f(v)+'</b>'+(r.run&&(k==='reach'||k==='freq')?'':wkDelta(v,q[k],g,r.n,q.n,k)):'<span class="mut">-</span>')+'</td>';}).join('')+
+   '<td class="wk-av">'+(avg!=null&&isFinite(avg)?'<b class="num">'+f(avg)+'</b>':'<span class="mut">-</span>')+'</td>'+(isA?'':'<td class="wk-tt">'+((WKV[k]||k==='reach')&&tot[k]!=null?'<b class="num">'+f(tot[k])+'</b>':'<span class="mut">·</span>')+'</td>')+'</tr>';}).join('');
   return'<section class="card wk-tb" style="--gc:'+G.c+'"><div class="wk-sh"><h2><span class="wk-gi">'+I(G.ic,'s')+'</span>'+G.t+'</h2><small class="mut">'+G.d+'</small></div><div class="scroll"><table class="wk-t3"><thead><tr><th class="wk-k">KPI</th>'+thW+'<th class="wk-av"><b>'+(isA?'เฉลี่ยทั้งช่วง':'เฉลี่ย/สัปดาห์')+'</b><small>'+(isA?'รวม ÷ จำนวนวัน':'คิดต่อ 7 วัน · อัตรา = ทั้งช่วง')+'</small></th>'+(isA?'':'<th class="wk-tt"><b>รวม</b><small>'+wkS(W[0][0])+' – '+wkS(W[W.length-1][1])+'</small></th>')+'</tr></thead><tbody>'+body+'</tbody></table></div></section>';};
  const note='<p class="xs mut wk-foot">▲▼ เทียบกับสัปดาห์ก่อนหน้า (สัปดาห์แรกเทียบกับ 7 วันก่อนหน้า) · เขียว = ดีขึ้น · แดง = แย่ลง · กรอบม่วง = สัปดาห์ที่ดีที่สุด · '+(WK.cid?'แคมเปญ: '+esc(cn(WK.cid).n):'รวม '+ids.length+' แคมเปญ'+(WK.ty!=='all'?' ประเภท '+PT[WK.ty].c:''))+' · ข้อมูลรายวันชุดเดียวกับแดชบอร์ด</p>';
  const TB=[['ov','chart','ภาพรวม'],['msg',WKG[0].ic,WKG[0].t],['vis',WKG[1].ic,WKG[1].t],['avg',WKG[2].ic,WKG[2].t],['cr','image','ครีเอทีฟ']];if(!TB.some(t=>t[0]===WK.tab))WK.tab='ov';
