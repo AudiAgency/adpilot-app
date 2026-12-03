@@ -3866,6 +3866,35 @@ html[data-theme=dark] .wk-hl-l em,html[data-theme=dark] .wk-t3 .wk-k em{color:#b
 @media(max-width:1280px){.wk-r3{grid-template-columns:1fr}.wk-hl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1000px){.wk-r2{grid-template-columns:1fr}}
 @media(max-width:700px){.wk-hl{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-live{margin-left:0}}
+
+/* R252 weekly minimal + sub-tabs */
+.wk-tabs{margin:2px 0 16px}
+.wk-pane{animation:wkIn .25s ease both}@keyframes wkIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.wk-hl{gap:12px;margin-bottom:14px}
+.wk-hc,.wk-hc.fo{background:var(--lx-card,var(--bg));border:1px solid var(--line);box-shadow:none;border-radius:16px;padding:14px 16px;min-height:108px;justify-content:space-between}
+.wk-hc.fo{border-color:light-dark(#ddd4ff,#3b3460);box-shadow:inset 0 3px 0 #6c4df6}
+.wk-hc>b{font-size:24px}.wk-hc.fo>b{color:var(--ink)}
+.wk-chc{padding:18px 22px 14px}
+.wk-chc .wk-sh{align-items:flex-start}.wk-chc h2{font-size:15px;margin:0}
+.wk-lg3{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0;font-size:12px;color:var(--mut)}.wk-lg3 span{display:inline-flex;align-items:center;gap:6px}
+.wk-lg3 i{display:inline-block;width:10px;height:10px;border-radius:3px}.wk-lg3 i.b{background:#cfc4ff}.wk-lg3 i.l{width:14px;height:2px;border-radius:2px;background:#d6517d}.wk-lg3 i.a{width:14px;height:0;border-top:1.5px dashed #b9b4c8;border-radius:0}
+.wk-base{stroke:var(--line);stroke-width:1}
+.wk-b3{fill:light-dark(#e4ddff,#2e2a48)}.wk-b3.cur{fill:#6c4df6}.wk-b3.run{fill:light-dark(#f4f1ff,#1f1c2c);stroke:#b9a8ff;stroke-width:1.2;stroke-dasharray:4 3}
+.wk-bv3{font:600 12.5px Prompt,sans-serif;text-anchor:middle;fill:var(--ink)}.wk-bv3.cur{fill:#5b3fd6}html[data-theme=dark] .wk-bv3.cur{fill:#c9bbff}.wk-bv3.run{fill:var(--mut)}
+.wk-ln3{fill:none;stroke:#d6517d;stroke-width:2;stroke-linecap:round}
+.wk-pt3{fill:var(--bg,#fff);stroke:#d6517d;stroke-width:2}.wk-pt3.run{stroke-dasharray:2 2}
+.wk-lv3{font:600 11.5px Prompt,sans-serif;text-anchor:middle;fill:#b8406a;paint-order:stroke;stroke:var(--bg,#fff);stroke-width:4px}html[data-theme=dark] .wk-lv3{fill:#f08bb0}
+.wk-xl3{font:500 12px Prompt,sans-serif;text-anchor:middle;fill:var(--mut)}.wk-xl3.cur{fill:var(--ink);font-weight:700}
+#v-weekly .wk-avg{stroke:#b9b4c8;stroke-width:1;stroke-dasharray:4 4;opacity:1}#v-weekly .wk-avgt{fill:var(--mut);font-weight:500}
+.wk-hit.on{fill-opacity:.04}
+.wk-crg{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:14px;align-items:start}
+.wk-crs{padding:18px;display:flex;flex-direction:column;gap:12px}.wk-crs .wk-act{margin:0}
+.wk-crt{display:grid;grid-template-columns:1fr 1fr;gap:10px;}.wk-crt>div{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px 14px;border-radius:14px;background:light-dark(#f7f5ff,#1b1926);border:1px solid var(--line)}
+.wk-crt small{font-size:11.5px;color:var(--mut)}.wk-crt b{font-size:24px;font-weight:700}.wk-crt b.nw{color:#2f7d5b}.wk-crt b.of{color:#7a8496}
+.wk-crc{padding:18px 22px}.wk-crc h2{font-size:15px}
+.wk-tb{border-top:1px solid var(--line)!important;box-shadow:inset 0 3px 0 var(--gc)}
+@media (max-width:900px){.wk-crg{grid-template-columns:1fr}}
+@media (max-width:700px){#v-weekly .wk-chw{overflow-x:auto;scrollbar-width:thin}#v-weekly .wk-svg2{min-width:760px}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6558,7 +6587,7 @@ $('accBody').addEventListener('submit',e=>{const f=e.target;if(f.id==='coNew')re
 /* ---- routing ---- */
 
 /* R189 Weekly KPI v2: always 4 weeks back + this week (own fetch), or a chosen month; 3 KPI tables with averages; pro combo chart; creative launches/offs per week */
-const WK={rng:'roll',st:'w1',ty:'all',cid:'',ch:'chat'};try{Object.assign(WK,JSON.parse(localStorage.getItem('ap-wk2')||'{}'));}catch(e){}
+const WK={rng:'roll',st:'w1',ty:'all',cid:'',ch:'chat',tab:'ov'};try{Object.assign(WK,JSON.parse(localStorage.getItem('ap-wk2')||'{}'));}catch(e){}
 const WKD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],WKM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],WKMF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const wkD=d=>new Date(d+'T00:00:00'),wkS=d=>{const x=wkD(d);return x.getDate()+' '+WKM[x.getMonth()];},wkN=(a,b)=>Math.round((wkD(b)-wkD(a))/864e5)+1;
 function wkSave(){try{localStorage.setItem('ap-wk2',JSON.stringify(WK));}catch(e){}}
@@ -6577,7 +6606,7 @@ const fB=v=>fm(v)+' ฿',fP=d=>v=>v.toFixed(d)+'%',fN=v=>fm(v),fD=v=>v<10?(Math.
 const WKG=[
  {id:'msg',t:'ข้อความและการซื้อ',ic:'msg',c:'#6c4df6',d:'ผลลัพธ์หลักที่ควรดูทุกสัปดาห์',rows:[['sp','ยอดใช้จ่าย',fB,0,0,'wallet'],['chat','แชท',fN,1,0,'msg'],['cpchat','ต้นทุน/แชท',fB,-1,1,'coin'],['pur','ซื้อ',fN,1,1,'cart'],['cpa','ต้นทุน/การซื้อ',fB,-1,1,'coin'],['cvr','ซื้อ/แชท',fP(1),1,0,'up']]},
  {id:'vis',t:'การมองเห็นและการคลิก',ic:'eye',c:'#3a9aa3',d:'คนเห็นแอดและกดเข้ามามากแค่ไหน',rows:[['imp','Imp.',fN,1,0,'eye'],['cpm','CPM',fB,-1,0,'tag'],['clk','คลิก',fN,1,0,'click'],['ctr','CTR',fP(2),1,0,'click'],['cpc','ต้นทุน/คลิก',v=>v.toFixed(2)+' ฿',-1,0,'coin']]},
- {id:'avg',t:'ค่าเฉลี่ยต่อวัน',ic:'clock',c:'#c8933a',d:'เทียบกันได้แม้สัปดาห์มีจำนวนวันไม่เท่ากัน',rows:[['spD','ใช้จ่าย/วัน',fB,0,0,'wallet'],['chatD','แชท/วัน',fD,1,1,'msg'],['purD','ซื้อ/วัน',fD,1,0,'cart'],['impD','Imp./วัน',fN,1,0,'eye'],['clkD','คลิก/วัน',fN,1,0,'click']]}];
+ {id:'avg',t:'ค่าเฉลี่ยต่อวัน',ic:'clock',c:'#c8933a',d:'เทียบกันได้แม้สัปดาห์มีจำนวนวันไม่เท่ากัน',rows:[['spD','ใช้จ่าย/วัน',fB,0,0,'wallet'],['chatD','แชท/วัน',fD,1,1,'msg'],['purD','ซื้อ/วัน',fD,1,0,'cart']]}];
 const WKV={sp:1,chat:1,pur:1,imp:1,clk:1};
 function wkDelta(c,p,g,cn,pn,k){if(c==null||p==null||!p)return'';let pd=0;if(WKV[k]&&cn&&pn&&cn!==pn){c=c/cn;p=p/pn;pd=1;}const pc=(c-p)/p*100,r=Math.round(pc),cl=!r||!g?'eq':(Math.sign(r)*g>0?'up':'dn');
  return'<span class="wk-d '+cl+'"'+(pd?' title="จำนวนวันไม่เท่ากัน จึงเทียบค่าเฉลี่ยต่อวัน"':'')+'>'+(pd?'<i class="wk-pd">/วัน</i>':'')+(r===0?'±0%':(pc>0?'▲':'▼')+' '+(Math.abs(pc)<10?Math.abs(pc).toFixed(1):Math.round(Math.abs(pc)))+'%')+'</span>';}
@@ -6585,20 +6614,17 @@ function wkCr(ids,W,allC){const H=(window.__HIST||{})[histAct()];const as={};(RE
  let L;if(H&&H.length)L=H.map(r=>({aid:r[2],on:!!r[4],ct:r[5],off:r[6]}));else L=(REAL.ads||[]).map(d=>({aid:d.aid,on:d.st==='ACTIVE',ct:d.ct,off:d.st==='ACTIVE'?'':(d.et||'')}));
  L=L.filter(x=>okA(x.aid));return{src:H&&H.length?'hist':'snap',act:L.filter(x=>x.on).length,tot:L.length,wk:W.map(([a,b])=>({nw:L.filter(x=>x.ct&&x.ct>=a&&x.ct<=b).length,off:L.filter(x=>!x.on&&x.off&&x.off>=a&&x.off<=b).length}))};}
 function wkNice(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
-function wkChart(rows,W,tot){const CH={chat:['chat','cpchat','แชท','ต้นทุน/แชท',fN,fB],pur:['pur','cpa','ซื้อ','ต้นทุน/การซื้อ',fN,fB],sp:['sp','cpm','ยอดใช้จ่าย','CPM',fB,fB]}[WK.ch]||[];const [bk,lk,bl,ll,bf,lf]=CH;
- const cw=760,ch=330,ml=54,mr=62,mt=30,mb=62,iw=cw-ml-mr,ih=ch-mt-mb,n=rows.length,bw=iw/n;
- const bv=rows.map(r=>r.n?r[bk]:0),lv=rows.map(r=>r.n?r[lk]:null),bmax=wkNice(Math.max(1,...bv)*1.12),lvals=lv.filter(v=>v!=null),lmax=wkNice(Math.max(1,...lvals)*1.2);
- const by=v=>mt+ih*(1-v/bmax),ly=v=>mt+ih*(1-v/lmax),cx=i=>ml+bw*i+bw/2;
- let g='<defs><linearGradient id="wkBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#6c4df6" stop-opacity=".55"/></linearGradient><linearGradient id="wkAr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0668c" stop-opacity=".22"/><stop offset="1" stop-color="#e0668c" stop-opacity="0"/></linearGradient><pattern id="wkHt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#6c4df6" fill-opacity=".18"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6c4df6" stroke-width="3" stroke-opacity=".45"/></pattern></defs>';
- for(let k=0;k<=4;k++){const y=mt+ih*k/4;g+='<line class="wk-gr" x1="'+ml+'" x2="'+(cw-mr)+'" y1="'+y+'" y2="'+y+'"/><text class="wk-ax l" x="'+(ml-8)+'" y="'+(y+4)+'">'+bf(bmax*(1-k/4)).replace(' ฿','')+'</text><text class="wk-ax r" x="'+(cw-mr+8)+'" y="'+(y+4)+'">'+lf(lmax*(1-k/4)).replace(' ฿','')+'</text>';}
- g+='<text class="wk-at l" x="'+(ml-8)+'" y="'+(mt-14)+'">'+bl+(bk==='sp'?' (฿)':'')+'</text><text class="wk-at r" x="'+(cw-mr+8)+'" y="'+(mt-14)+'">'+ll+' (฿)</text>';
- rows.forEach((r,i)=>{const v=bv[i],w=Math.min(64,bw*.5),x=cx(i)-w/2,y=by(v),h=mt+ih-y;g+='<rect class="wk-bar2" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="8" fill="'+(r.run?'url(#wkHt)':'url(#wkBg)')+'"/>'+(r.n?'<text class="wk-bv" x="'+cx(i).toFixed(1)+'" y="'+(y-8).toFixed(1)+'">'+bf(v)+'</text>':'');
-  g+='<text class="wk-xl2" x="'+cx(i).toFixed(1)+'" y="'+(ch-mb+22)+'">สัปดาห์ '+(i+1)+(r.run?' · กำลังวิ่ง':'')+'</text><text class="wk-xd" x="'+cx(i).toFixed(1)+'" y="'+(ch-mb+38)+'">'+wkS(W[i][0])+' – '+wkS(W[i][1])+'</text>';});
- const P=lv.map((v,i)=>v==null?null:[cx(i),ly(v)]),Q=P.filter(Boolean);
- if(Q.length>1){let d='M'+Q[0][0].toFixed(1)+','+Q[0][1].toFixed(1);for(let i=1;i<Q.length;i++){const [x0,y0]=Q[i-1],[x1,y1]=Q[i],mx=(x0+x1)/2;d+=' C'+mx.toFixed(1)+','+y0.toFixed(1)+' '+mx.toFixed(1)+','+y1.toFixed(1)+' '+x1.toFixed(1)+','+y1.toFixed(1);}
-  g+='<path class="wk-area" d="'+d+' L'+Q[Q.length-1][0].toFixed(1)+','+(mt+ih)+' L'+Q[0][0].toFixed(1)+','+(mt+ih)+' Z" fill="url(#wkAr)"/><path class="wk-ln2" d="'+d+'"/>';}
- const av=tot[lk];if(av!=null){const y=ly(av);g+='<line class="wk-avg" x1="'+ml+'" x2="'+(cw-mr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"/><text class="wk-avgt" x="'+(cw-mr-4)+'" y="'+(y-6).toFixed(1)+'">เฉลี่ย '+lf(av)+'</text>';}
- P.forEach((q,i)=>{if(!q)return;g+='<circle class="wk-pt2" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5"/><text class="wk-lv" x="'+q[0].toFixed(1)+'" y="'+(q[1]-11).toFixed(1)+'">'+lf(lv[i])+'</text>';});
+function wkChart(rows,W,tot,ci){const CH={chat:['chat','cpchat','แชท','ต้นทุน/แชท',fN,fB],pur:['pur','cpa','ซื้อ','ต้นทุน/การซื้อ',fN,fB],sp:['sp','cpm','ยอดใช้จ่าย','CPM',fB,fB]}[WK.ch]||[];const [bk,lk,bl,ll,bf,lf]=CH;
+ const cw=1160,ch=290,ml=16,mr=16,mt=26,mb=46,iw=cw-ml-mr,ih=ch-mt-mb,n=rows.length,bw=iw/n,lt=mt+10,lh=ih*.24,bt=mt+ih*.48;
+ const bv=rows.map(r=>r.n?r[bk]:0),lv=rows.map(r=>r.n?r[lk]:null),bmax=Math.max(1,...bv),lvals=lv.filter(v=>v!=null&&isFinite(v)),lmin=Math.min(...lvals,tot[lk]??Infinity),lmax=Math.max(...lvals,tot[lk]??-Infinity),lr=(lmax-lmin)||1;
+ const by=v=>mt+ih-(mt+ih-bt)*(v/bmax),ly=v=>lt+lh*(1-(v-lmin)/lr),cx=i=>ml+bw*i+bw/2,base=mt+ih;
+ let g='<line class="wk-base" x1="'+ml+'" x2="'+(cw-mr)+'" y1="'+base+'" y2="'+base+'"/>';
+ const av=tot[lk];if(av!=null&&isFinite(av)&&lvals.length){const y=ly(av);g+='<line class="wk-avg" x1="'+ml+'" x2="'+(cw-mr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"/><text class="wk-avgt" x="'+(cw-mr)+'" y="'+(y-6).toFixed(1)+'">เฉลี่ย '+lf(av)+'</text>';}
+ rows.forEach((r,i)=>{const v=bv[i],w=Math.min(72,bw*.36),x=cx(i)-w/2,y=by(v),h=base-y,cl=r.run?'run':i===ci?'cur':'';g+='<rect class="wk-b3 '+cl+'" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(r.n?2:0,h).toFixed(1)+'" rx="6"/>'+(r.n?'<text class="wk-bv3 '+cl+'" x="'+cx(i).toFixed(1)+'" y="'+(y-8).toFixed(1)+'">'+bf(v)+'</text>':'');
+  g+='<text class="wk-xl3'+(i===ci?' cur':'')+'" x="'+cx(i).toFixed(1)+'" y="'+(base+20)+'">สัปดาห์ '+(i+1)+(r.run?' · '+r.n+'/7 วัน':'')+'</text><text class="wk-xd" x="'+cx(i).toFixed(1)+'" y="'+(base+36)+'">'+wkS(W[i][0])+' – '+wkS(W[i][1])+'</text>';});
+ const P=lv.map((v,i)=>v==null||!isFinite(v)?null:[cx(i),ly(v)]),Q=P.filter(Boolean);
+ if(Q.length>1){let d='M'+Q[0][0].toFixed(1)+','+Q[0][1].toFixed(1);for(let i=1;i<Q.length;i++){const [x0,y0]=Q[i-1],[x1,y1]=Q[i],mx=(x0+x1)/2;d+=' C'+mx.toFixed(1)+','+y0.toFixed(1)+' '+mx.toFixed(1)+','+y1.toFixed(1)+' '+x1.toFixed(1)+','+y1.toFixed(1);}g+='<path class="wk-ln3" d="'+d+'"/>';}
+ P.forEach((q,i)=>{if(!q)return;g+='<circle class="wk-pt3'+(rows[i].run?' run':'')+'" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4"/><text class="wk-lv3" x="'+q[0].toFixed(1)+'" y="'+(q[1]-10).toFixed(1)+'">'+lf(lv[i])+'</text>';});
  rows.forEach((r,i)=>{g+='<rect class="wk-hit" data-wi="'+i+'" x="'+(ml+bw*i).toFixed(1)+'" y="'+mt+'" width="'+bw.toFixed(1)+'" height="'+ih+'"/>';});
  return'<svg viewBox="0 0 '+cw+' '+ch+'" class="wk-svg2" role="img" aria-label="กราฟ'+bl+'และ'+ll+'รายสัปดาห์">'+g+'</svg>';}
 function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;if(!REALON){bar.innerHTML='';body.innerHTML='';return;}
@@ -6629,11 +6655,11 @@ function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;
  const headT=cur?'<div class="wk-cap">'+I('history','s')+'<b>สัปดาห์ล่าสุดที่ครบ 7 วัน</b> สัปดาห์ '+(ci+1)+' · '+wkS(W[ci][0])+' – '+wkS(W[ci][1])+'</div>':'';
  // creative
  const CR=wkCr(ids,W,!WK.cid&&WK.ty==='all');const crMax=Math.max(1,...CR.wk.map(x=>Math.max(x.nw,x.off)));
- const crc='<section class="card wk-crc"><div class="wk-sh"><h2>'+I('image','s')+'ครีเอทีฟ ขึ้นใหม่ / ปิด</h2></div><div class="wk-act"><span class="stw sd on"><i></i></span><div><b class="num">'+fm(CR.act)+'</b><small>โฆษณาที่ Active อยู่ตอนนี้'+(!WK.cid&&WK.ty==='all'?' ทั้งบัญชี':' ในแคมเปญที่เลือก')+'</small></div></div>'+
-  '<ul class="wk-crl">'+CR.wk.map((x,i)=>'<li><span class="wk-crw">สัปดาห์ '+(i+1)+'<small>'+wkS(W[i][0])+' – '+wkS(W[i][1])+'</small></span><span class="wk-crb"><i class="nw" style="--w:'+(x.nw/crMax*100).toFixed(0)+'%"></i><b>+'+x.nw+'</b></span><span class="wk-crb"><i class="of" style="--w:'+(x.off/crMax*100).toFixed(0)+'%"></i><b>−'+x.off+'</b></span></li>').join('')+'</ul><p class="xs mut wk-crn"><i class="wk-lg nw"></i>ขึ้นใหม่ <i class="wk-lg of"></i>ปิด'+(CR.src==='snap'?' · นับจากโฆษณาที่มียอดใช้จ่ายในข้อมูลชุดนี้':' · นับจากประวัติโฆษณาทั้งบัญชี')+'</p></section>';
+ const crN=CR.wk.reduce((a,x)=>a+x.nw,0),crO=CR.wk.reduce((a,x)=>a+x.off,0);const crc='<div class="wk-crg"><section class="card wk-crs"><div class="wk-act"><span class="stw sd on"><i></i></span><div><b class="num">'+fm(CR.act)+'</b><small>โฆษณาที่ Active อยู่ตอนนี้'+(!WK.cid&&WK.ty==='all'?' ทั้งบัญชี':' ในแคมเปญที่เลือก')+'</small></div></div><div class="wk-crt"><div><small>ขึ้นใหม่ใน 5 สัปดาห์</small><b class="num nw">+'+crN+'</b><small>เฉลี่ย '+(crN/CR.wk.length).toFixed(1)+' / สัปดาห์</small></div><div><small>ปิดใน 5 สัปดาห์</small><b class="num of">−'+crO+'</b><small>เฉลี่ย '+(crO/CR.wk.length).toFixed(1)+' / สัปดาห์</small></div></div></section><section class="card wk-crc"><div class="wk-sh"><h2>ครีเอทีฟ ขึ้นใหม่ / ปิด รายสัปดาห์</h2></div>'+
+  '<ul class="wk-crl">'+CR.wk.map((x,i)=>'<li><span class="wk-crw">สัปดาห์ '+(i+1)+'<small>'+wkS(W[i][0])+' – '+wkS(W[i][1])+'</small></span><span class="wk-crb"><i class="nw" style="--w:'+(x.nw/crMax*100).toFixed(0)+'%"></i><b>+'+x.nw+'</b></span><span class="wk-crb"><i class="of" style="--w:'+(x.off/crMax*100).toFixed(0)+'%"></i><b>−'+x.off+'</b></span></li>').join('')+'</ul><p class="xs mut wk-crn"><i class="wk-lg nw"></i>ขึ้นใหม่ <i class="wk-lg of"></i>ปิด'+(CR.src==='snap'?' · นับจากโฆษณาที่มียอดใช้จ่ายในข้อมูลชุดนี้':' · นับจากประวัติโฆษณาทั้งบัญชี')+'</p></section></div>';
  // chart
- const chs=[['chat','แชท · ต้นทุน/แชท'],['pur','ซื้อ · ต้นทุน/การซื้อ'],['sp','ยอดใช้จ่าย · CPM']];
- const chart='<section class="card wk-chc"><div class="wk-sh"><h2>'+I('chart','s')+'แนวโน้มรายสัปดาห์</h2><div class="seg wk-chs">'+chs.map(c=>'<button type="button" data-wch="'+c[0]+'" class="'+(WK.ch===c[0]?'on':'')+'">'+c[1]+'</button>').join('')+'</div></div><div class="wk-chw">'+wkChart(rows,W,tot)+'<div class="wk-tip" hidden></div></div><p class="xs mut wk-lgd"><i class="wk-lg b"></i>แท่ง = '+chs.find(c=>c[0]===WK.ch)[1].split(' · ')[0]+' <i class="wk-lg l"></i>เส้น = '+chs.find(c=>c[0]===WK.ch)[1].split(' · ')[1]+' <i class="wk-lg a"></i>เส้นประ = ค่าเฉลี่ยทั้งช่วง <i class="wk-lg h"></i>ลายทาง = สัปดาห์ที่ยังวิ่งไม่ครบ · ชี้ที่แต่ละสัปดาห์เพื่อดูรายละเอียด</p></section>';
+ const chs=[['chat','แชท · ต้นทุน/แชท'],['pur','ซื้อ · ต้นทุน/การซื้อ'],['sp','ยอดใช้จ่าย · CPM']],chB={chat:'แชท',pur:'ซื้อ',sp:'ยอดใช้จ่าย'};
+ const chL=chs.find(c=>c[0]===WK.ch)[1].split(' · ');const chart='<section class="card wk-chc"><div class="wk-sh"><div><h2>แนวโน้มรายสัปดาห์</h2><p class="wk-lg3"><span><i class="b"></i>'+chL[0]+'</span><span><i class="l"></i>'+chL[1]+'</span><span><i class="a"></i>ค่าเฉลี่ยทั้งช่วง</span></p></div><div class="seg wk-chs">'+chs.map(c=>'<button type="button" data-wch="'+c[0]+'" class="'+(WK.ch===c[0]?'on':'')+'">'+chB[c[0]]+'</button>').join('')+'</div></div><div class="wk-chw">'+wkChart(rows,W,tot,ci)+'<div class="wk-tip" hidden></div></div></section>';
  window.__wkRows={rows,W,CR};
  // tables
  const thW=W.map(([a,b],i)=>{const r=rows[i];return'<th class="'+(r.run?'wk-run':'')+'"><b>สัปดาห์ '+(i+1)+'</b><small>'+wkS(a)+' – '+wkS(b)+'</small>'+(r.run?'<em class="wk-pt run">กำลังวิ่ง '+r.n+'/7 วัน</em>':r.n<r.need?'<em class="wk-pt">'+(r.n?'มีข้อมูล '+r.n+'/'+r.need+' วัน':'ไม่มีข้อมูล')+'</em>':r.len<7?'<em class="wk-pt">'+r.len+' วัน</em>':'')+'</th>';}).join('');
@@ -6643,9 +6669,12 @@ function renderWk(){const bar=$('wkBar'),body=$('wkBody');if(!bar||!body)return;
    '<td class="wk-av">'+(avg!=null&&isFinite(avg)?'<b class="num">'+f(avg)+'</b>':'<span class="mut">-</span>')+'</td>'+(isA?'':'<td class="wk-tt">'+(WKV[k]&&tot[k]!=null?'<b class="num">'+f(tot[k])+'</b>':'<span class="mut">·</span>')+'</td>')+'</tr>';}).join('');
   return'<section class="card wk-tb" style="--gc:'+G.c+'"><div class="wk-sh"><h2><span class="wk-gi">'+I(G.ic,'s')+'</span>'+G.t+'</h2><small class="mut">'+G.d+'</small></div><div class="scroll"><table class="wk-t3"><thead><tr><th class="wk-k">KPI</th>'+thW+'<th class="wk-av"><b>'+(isA?'เฉลี่ยทั้งช่วง':'เฉลี่ย/สัปดาห์')+'</b><small>'+(isA?'รวม ÷ จำนวนวัน':'คิดต่อ 7 วัน · อัตรา = ทั้งช่วง')+'</small></th>'+(isA?'':'<th class="wk-tt"><b>รวม</b><small>'+wkS(W[0][0])+' – '+wkS(W[W.length-1][1])+'</small></th>')+'</tr></thead><tbody>'+body+'</tbody></table></div></section>';};
  const note='<p class="xs mut wk-foot">▲▼ เทียบกับสัปดาห์ก่อนหน้า (สัปดาห์แรกเทียบกับ 7 วันก่อนหน้า) · เขียว = ดีขึ้น · แดง = แย่ลง · กรอบม่วง = สัปดาห์ที่ดีที่สุด · '+(WK.cid?'แคมเปญ: '+esc(cn(WK.cid).n):'รวม '+ids.length+' แคมเปญ'+(WK.ty!=='all'?' ประเภท '+PT[WK.ty].c:''))+' · ข้อมูลรายวันชุดเดียวกับแดชบอร์ด</p>';
- body.innerHTML=headT+head+'<div class="wk-r2">'+chart+crc+'</div>'+tbl(WKG[0])+'<div class="wk-r3">'+tbl(WKG[1])+tbl(WKG[2])+'</div>'+note;}
+ const TB=[['ov','chart','ภาพรวม'],['msg',WKG[0].ic,WKG[0].t],['vis',WKG[1].ic,WKG[1].t],['avg',WKG[2].ic,WKG[2].t],['cr','image','ครีเอทีฟ']];if(!TB.some(t=>t[0]===WK.tab))WK.tab='ov';
+ const tabs='<div class="dtabs wk-tabs" role="tablist" aria-label="เมนูย่อย">'+TB.map(t=>'<button type="button" role="tab" data-wkt="'+t[0]+'" class="'+(WK.tab===t[0]?'on':'')+'" aria-selected="'+(WK.tab===t[0])+'">'+I(t[1],'s')+t[2]+'</button>').join('')+'</div>';
+ const pane=WK.tab==='ov'?headT+head+chart:WK.tab==='cr'?crc:tbl(WKG[{msg:0,vis:1,avg:2}[WK.tab]])+note;
+ body.innerHTML=tabs+'<div class="wk-pane">'+pane+'</div>';}
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='wkR'){WK.rng=t.value;WK.cid='';}else if(t.id==='wkSt')WK.st=t.value;else if(t.id==='wkC')WK.cid=t.value;else return;wkSave();renderWk();});
-document.addEventListener('click',e=>{const b=e.target.closest('#wkTy [data-wt]');if(b){WK.ty=b.dataset.wt;WK.cid='';wkSave();renderWk();return;}const c=e.target.closest('[data-wch]');if(c){WK.ch=c.dataset.wch;wkSave();renderWk();}});
+document.addEventListener('click',e=>{const tb=e.target.closest('[data-wkt]');if(tb){WK.tab=tb.dataset.wkt;wkSave();renderWk();return;}const b=e.target.closest('#wkTy [data-wt]');if(b){WK.ty=b.dataset.wt;WK.cid='';wkSave();renderWk();return;}const c=e.target.closest('[data-wch]');if(c){WK.ch=c.dataset.wch;wkSave();renderWk();}});
 document.addEventListener('mousemove',e=>{const h=e.target.closest&&e.target.closest('.wk-hit'),w=e.target.closest&&e.target.closest('.wk-chw');document.querySelectorAll('.wk-hit.on').forEach(x=>{if(x!==h)x.classList.remove('on');});if(!w)return;const tip=w.querySelector('.wk-tip');if(!h){tip.hidden=true;return;}
  const D=window.__wkRows;if(!D)return;const i=+h.dataset.wi,r=D.rows[i],[a,b]=D.W[i],cr=D.CR.wk[i];h.classList.add('on');
  tip.innerHTML='<b>สัปดาห์ '+(i+1)+'</b><small>'+wkS(a)+' – '+wkS(b)+(r.run?' · กำลังวิ่ง '+r.n+' วัน':'')+'</small><dl><dt>ยอดใช้จ่าย</dt><dd>'+fB(r.sp)+'</dd><dt>แชท</dt><dd>'+fN(r.chat)+'</dd><dt>ต้นทุน/แชท</dt><dd>'+(r.cpchat!=null?fB(r.cpchat):'-')+'</dd><dt>ซื้อ</dt><dd>'+fN(r.pur)+'</dd><dt>ต้นทุน/การซื้อ</dt><dd>'+(r.cpa!=null?fB(r.cpa):'-')+'</dd><dt>CPM</dt><dd>'+(r.cpm!=null?fB(r.cpm):'-')+'</dd><dt>ครีเอทีฟ</dt><dd>+'+cr.nw+' / −'+cr.off+'</dd></dl>';
