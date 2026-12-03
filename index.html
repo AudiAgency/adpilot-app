@@ -4083,6 +4083,18 @@ html[data-theme=dark] .wl-nm span{background:linear-gradient(180deg,#fff,#c9bbff
  [data-theme=dark] header.top{background:rgba(17,16,23,.72)!important;border-color:rgba(255,255,255,.07)!important}
  [data-theme=dark] #sbBtn{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.1)!important;color:#c9bdff!important}
 }
+
+/* R262 creative-status card: one compact row per campaign type */
+.crst{padding:10px 14px}
+.crst-l{margin-top:8px;gap:8px}
+.crst-c{display:grid;grid-template-columns:auto auto minmax(60px,1fr) auto;align-items:center;gap:14px;padding:7px 12px}
+.crst-t{white-space:nowrap}
+.crst-n{margin:0;gap:12px}
+.crst-n span{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.crst-n small{display:inline}
+.crst-n b{font-size:16px}
+.crst-s{margin:0;white-space:nowrap}
+@media (max-width:760px){.crst-c{grid-template-columns:auto 1fr;gap:6px 10px}.crst-b{grid-column:1/-1}.crst-s{grid-column:1/-1}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
