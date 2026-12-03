@@ -4206,6 +4206,11 @@ header.top .acc-f{max-width:260px!important}
 .fx-btn:hover .vi:last-child,.aib:hover .aim .vi,.crc-v .crl:hover .vi,.cg-btn:hover .vi:last-child{animation:none!important}
 #apBot.act .bt-in{animation:none!important}
 .mo-n{font-variant-numeric:tabular-nums}
+
+/* R267 calm: entrance animations play only right after a page or tab switch; any later re-render shows instantly (no re-fade flicker) */
+main.view.ap-calm *:not(.lb-sp){animation:none!important}
+.parsed span,.log div,.dts,.cac,.ct-i,.gs,.csr,.rrow,.tr-r.l1,.tr-r.l2,.life,.vr,.fx-btn .vi:last-child,.aib .aim .vi{animation:none!important}
+.ap-cnt{font-variant-numeric:tabular-nums}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6887,7 +6892,7 @@ document.addEventListener('pointerdown',e=>{const b=$('briefCard');if(b&&b.class
 goStep('s1',1);
 document.addEventListener('click',e=>{const w=e.target.closest('.step .why');if(w)w.classList.toggle('open');});
 /* ---- motion: count-up numbers ---- */
-function countUp(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('.kpi .v').forEach(el=>{const t=el.textContent;const m=t.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;const end=parseFloat(m[2].replace(/,/g,''));const dec=(m[2].split('.')[1]||'').length;const st=performance.now(),D=450;
+function countUp(root){return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('.kpi .v').forEach(el=>{const t=el.textContent;const m=t.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;const end=parseFloat(m[2].replace(/,/g,''));const dec=(m[2].split('.')[1]||'').length;const st=performance.now(),D=450;
  const f=n=>(dec?n.toFixed(dec):Math.round(n).toLocaleString('th-TH'));const step=now=>{const k=Math.min(1,(now-st)/D);const e=1-Math.pow(1-k,3);el.textContent=m[1]+f(end*e)+m[3];if(k<1)requestAnimationFrame(step);else el.textContent=t;};requestAnimationFrame(step);});}
 addEventListener('hashchange',()=>setTimeout(()=>{const v=document.querySelector('.view:not([hidden])');if(v)countUp(v);},30));
 const NVAR=[['brand','แบรนด์'],['obj','วัตถุประสงค์'],['date','วันที่'],['aud','กลุ่มเป้าหมาย'],['age','อายุ'],['gender','เพศ'],['geo','พื้นที่'],['place','ตำแหน่ง'],['cr','รหัสครีเอทีฟ'],['format','รูปแบบ'],['hook','Hook'],['ver','เวอร์ชัน']],NDSC=['สั้น อ่านง่าย ใช้ทั่วไป','ครบทุกรายละเอียด เหมาะกับทีมใหญ่','สั้นที่สุด สำหรับทดสอบเร็ว'];let NFOC=null;
@@ -7687,5 +7692,35 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
  /* sub-tabs: soft fade of the new pane */
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.dtabs [role=tab],.wk-tabs button,[data-cmt],[data-wkt],[data-dt]');if(!t)return;setTimeout(()=>{const v=document.querySelector('main.view:not([hidden])');if(!v)return;v.querySelectorAll('.wk-pane,.cmp-pane,.dgrid').forEach(p=>{p.classList.remove('p-enter');void p.offsetWidth;p.classList.add('p-enter');setTimeout(()=>p.classList.remove('p-enter'),350);});later();},30);},true);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{start();enter();});else{start();setTimeout(enter,60);}
+})();
+
+/* R267 calm + soft number count. Entrance animations only in the first moments after a page/tab switch.
+   Numbers: soft count from 0 when a page or tab opens; when data changes, glide from the old value to the new one; same value = untouched */
+(function(){
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const RX=/^(\D{0,3}?)(-?[\d,]*\d(?:\.\d+)?)(\s?(?:%|฿|x|เท่า|วัน|ครั้ง|ชิ้น|แชท|k|K|M)?\s?฿?)$/;
+ const SEL='.kpi .v,.v,.num,.kpi-v,.dt-n,b,strong,.cmp-t2 td';
+ const SKIP='#perf,.dvt,table:not(.cmp-t2),input,textarea,select,option,.rg,.qchip,.tchip,.rg-m,#apBub,.ap-rp,.cmp-pick,.dtabs,nav,.sb,button:not(.kpi),.seg';
+ const MEM=new Map();let calmT=0,busy=false;
+ const view=()=>document.querySelector('main.view:not([hidden])');
+ function key(el,v){const a=[];let n=el;while(n&&n!==v&&a.length<14){const pa=n.parentElement;if(!pa)break;a.push([].indexOf.call(pa.children,n));n=pa;}return v.id+'/'+a.reverse().join('.');}
+ function parse(t){const m=t.trim().match(RX);if(!m)return null;const raw=m[2].replace(/,/g,'');const n=parseFloat(raw);if(!isFinite(n))return null;return{pre:m[1],num:n,dec:(raw.split('.')[1]||'').length,com:m[2].includes(','),suf:m[3]};}
+ function ok(el){if(el.childNodes.length!==1||el.firstChild.nodeType!==3)return false;const t=el.textContent.trim();if(!t||t.length>16||!/\d/.test(t))return false;if(el.closest(SKIP))return false;if(el.matches('b:not(.num):not(.v),strong:not(.num):not(.v)')&&!el.closest('.card,.kpi,.kg,.wk-ci,.wk-hc,.cmp-ac,.bc2,.fx-mc'))return false;return !!parse(t);}
+ function cands(root){const out=[];if(root.nodeType!==1)return out;if(root.matches&&root.matches(SEL)&&ok(root))out.push(root);root.querySelectorAll(SEL).forEach(el=>{if(out.length<160&&ok(el))out.push(el);});return out;}
+ function fmt(P,n){let v=P.dec?n.toFixed(P.dec):String(Math.round(n));if(P.com){const [a,b]=v.split('.');v=a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b?'.'+b:'');}return P.pre+v+P.suf;}
+ function run(el,from,final,D,A){const P=parse(final);if(!P)return;if(A&&A.com)P.com=true;if(Math.abs(P.num)>=1000)P.com=true;if(Math.abs(P.num-from)<1e-9)return;el.classList.add('ap-cnt');const st=performance.now();let last=null;el.__apRun=1;
+  const step=now=>{if(!el.isConnected||(last!==null&&el.textContent!==last)){el.__apRun=0;return;}const k=Math.max(0,Math.min(1,(now-st)/D)),e=1-Math.pow(1-k,4);last=k<1?fmt(P,from+(P.num-from)*e):final;busy=true;el.firstChild.nodeValue=last;busy=false;if(k<1)requestAnimationFrame(step);else el.__apRun=0;};
+  busy=true;last=fmt(P,from);el.firstChild.nodeValue=last;busy=false;requestAnimationFrame(step);}
+ function vis(el){const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight;}
+ function enter(){const v=view();if(!v)return;v.classList.remove('ap-calm');clearTimeout(calmT);calmT=setTimeout(()=>{const w=view();if(w)w.classList.add('ap-calm');},1300);
+  setTimeout(()=>{const w=view();if(!w)return;cands(w).forEach(el=>{const t=el.textContent;MEM.set(key(el,w),t);if(!RM&&!el.__apRun&&vis(el))run(el,0,t,1100);});},60);}
+ function changed(nodes){const v=view();if(!v)return;const seen=new Set();nodes.forEach(n=>{const el=n.nodeType===3?n.parentElement:n;if(!el||!v.contains(el))return;cands(el).forEach(c=>{if(seen.has(c)||c.__apRun)return;seen.add(c);const k=key(c,v),t=c.textContent,old=MEM.get(k);MEM.set(k,t);if(RM||old===undefined||old===t)return;const A=parse(old),B=parse(t);if(!A||!B||A.suf!==B.suf||!vis(c))return;run(c,A.num,t,800,A);});});}
+ let Q=[],qt=0;
+ const mo=new MutationObserver(ms=>{if(busy)return;for(const m of ms){if(m.type==='characterData')Q.push(m.target);else m.addedNodes.forEach(n=>Q.push(n));}if(!qt)qt=requestAnimationFrame(()=>{qt=0;const L=Q;Q=[];changed(L);});});
+ const go=()=>{mo.observe(document.querySelector('.mainw')||document.body,{childList:true,subtree:true,characterData:true});setTimeout(enter,120);};
+ addEventListener('hashchange',()=>setTimeout(enter,40));
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.dtabs [role=tab],.wk-tabs button,[data-cmt],[data-wkt],[data-dt],[data-dvw]'))setTimeout(enter,40);},true);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+ window.__apNum={enter};
 })();
 </script>
