@@ -3555,6 +3555,14 @@ html[data-theme=dark] #lvl button.on .pt-k{color:#4b4860!important}
 .nt-r .prev span{color:var(--mut)!important}.nt-r .prev code{color:light-dark(#5b3fd6,#b9a8ff)!important}
 .nt-set{background:light-dark(#fff,#24222e)!important;color:light-dark(#5b3fd6,#b9a8ff)!important;border:1px solid light-dark(#d9cfff,#3d3858)!important;font-weight:600}
 .nt-set:hover{background:light-dark(#ece6ff,#2c2a3a)!important}
+
+/* R171 level tabs sit on top of the table as compact folder tabs */
+#lvl{margin:12px 0 0!important;padding:0 4px!important;border-bottom:0!important;gap:4px!important;align-items:flex-end!important}
+#lvl button{height:38px!important;min-height:0!important;padding:0 14px!important;border-radius:12px 12px 0 0!important;border-bottom:0!important;box-shadow:none!important;transform:none!important}
+#lvl button:not(.on):hover{transform:none!important}
+#lvl button .pt-n{padding:1px 7px!important;font-size:11.5px!important}
+#lvl+#pfTable{border-top-left-radius:6px!important;margin-top:0!important;border-top:2px solid #6c4df6}
+html[data-theme=dark] #lvl+#pfTable{border-top-color:#cfcdd8}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3874,11 +3882,11 @@ html[data-theme=dark] #lvl button.on .pt-k{color:#4b4860!important}
     <div class="fg pf-qf"><span class="fl">ค้นหา</span><label class="pf-q"><svg class="vi s"><use href="#i-search"/></svg><input id="pfQ" type="search" autocomplete="off" placeholder="ชื่อ หรือ ID · กด Enter เพื่อค้นหลายคำ" aria-label="ค้นหาชื่อหรือ ID"><button type="button" class="pf-qx" data-qx hidden aria-label="ล้างคำค้น"><svg class="vi s"><use href="#i-x"/></svg></button></label></div><button type="button" class="pdf-btn" data-pdf hidden><svg class="vi s"><use href="#i-dl"/></svg>PDF แนวทางปรับ ตัวที่ปิด <b class="pdf-n"></b></button>
     <div class="fg fg-r"><input type="checkbox" id="pfAll" hidden><select class="inp pf-sort" id="pfSort" aria-label="เรียงตาม"></select></div>
   </div>
-  <div class="pf-tabs" id="lvl" role="tablist"></div>
   <div class="kpis pfk" id="pfk"></div>
   <div class="ptree" id="pfTree"></div>
   <div class="pf-cards" id="pfCards"></div>
   <div class="pfcb" id="pfColBar"><div class="colw"><button type="button" class="colb" id="colBtn" aria-haspopup="menu" aria-expanded="false"><svg class="vi s"><use href="#i-layout"/></svg>คอลัมน์: <b id="colNm"></b><span class="colb-n" id="colBn"></span><svg class="vi s cv"><use href="#i-chev"/></svg></button><div class="colp" id="colP" hidden role="menu"></div></div><div class="pfcb-c" id="pfPre"></div></div>
+  <div class="pf-tabs" id="lvl" role="tablist"></div>
   <div class="card" id="pfTable" style="padding:0;overflow:hidden" hidden><div class="scroll"><table class="stack pft" id="perf"></table></div></div>
   <p class="xs mut" style="margin-top:8px" id="pfNote"></p>
   <p class="xs mut" style="margin-top:12px"><span class="dsrc">ข้อมูลตัวอย่าง</span> · Hook rate = วิดีโอดู 3 วินาที / Impressions · Hold rate = ThruPlay / ดู 3 วินาที · การเข้าถึง ระดับแคมเปญรวมจากโฆษณา แบบประมาณ</p>
