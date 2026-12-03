@@ -4025,6 +4025,50 @@ html[data-theme=dark] .bb-q button{color:#c9bbff}
 #apBub .bb-h{padding-left:44px}
 #apBot.act{z-index:252}
 @media (max-width:700px){#apBub{width:calc(100vw - 24px);max-height:52vh}#apBub .bb-c{max-height:30vh}}
+/* R260 premium motion background (aurora orbs, transform-only, slow) */
+.ap-aur{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(1200px 800px at 50% -20%,#efeaff 0%,transparent 60%),linear-gradient(160deg,#f6f3ff 0%,#f1edff 45%,#fbf1ea 100%)}
+.ap-aur i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;will-change:transform}
+.ap-aur i:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:radial-gradient(circle at 40% 40%,#b9a8ff,#7b5cff 55%,transparent 70%);animation:aurA 22s ease-in-out infinite alternate}
+.ap-aur i:nth-child(2){width:44vmax;height:44vmax;right:-12vmax;bottom:-16vmax;background:radial-gradient(circle at 50% 50%,#ffd9c2,#f4a98a 50%,transparent 70%);opacity:.55;animation:aurB 26s ease-in-out infinite alternate}
+.ap-aur i:nth-child(3){width:34vmax;height:34vmax;left:38%;top:30%;background:radial-gradient(circle at 50% 50%,#d9ceff,#9d8cff 50%,transparent 70%);opacity:.45;animation:aurC 18s ease-in-out infinite alternate}
+.ap-aur b{position:absolute;inset:-1px;background-image:radial-gradient(rgba(91,63,214,.16) 1px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,transparent 70%)}
+.ap-aur s{position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;background:conic-gradient(from 0deg,transparent 0 70%,rgba(123,92,255,.10) 80%,transparent 90%);animation:aurR 30s linear infinite;text-decoration:none}
+@keyframes aurA{to{transform:translate(18vmax,12vmax) scale(1.12)}}
+@keyframes aurB{to{transform:translate(-16vmax,-10vmax) scale(1.18)}}
+@keyframes aurC{to{transform:translate(-22vmax,14vmax) scale(.85)}}
+@keyframes aurR{to{transform:rotate(360deg)}}
+html[data-theme=dark] .ap-aur{background:radial-gradient(1200px 800px at 50% -20%,#1d1830 0%,transparent 60%),linear-gradient(160deg,#0b0a12,#100e1a 50%,#120f16)}
+html[data-theme=dark] .ap-aur i{opacity:.35}html[data-theme=dark] .ap-aur b{background-image:radial-gradient(rgba(185,168,255,.12) 1px,transparent 1.2px)}
+@media (prefers-reduced-motion:reduce){.ap-aur i,.ap-aur s{animation:none}}
+/* R260 welcome splash */
+#apWel{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;cursor:pointer;opacity:1;transition:opacity .7s ease,transform .8s cubic-bezier(.6,0,.2,1)}
+#apWel.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.wl-c{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;font-family:Prompt,system-ui,sans-serif;color:#1e1b4b}
+html[data-theme=dark] .wl-c{color:#f2efff}
+.wl-lo{width:96px;height:96px;overflow:visible;filter:drop-shadow(0 22px 34px rgba(90,63,224,.45))}
+.wl-lo .sq{transform-origin:50% 50%;animation:wlIn .8s cubic-bezier(.2,.9,.25,1.25) both}
+.wl-lo .wv{stroke-dasharray:580;stroke-dashoffset:580;animation:wlDraw 1s .4s cubic-bezier(.65,0,.35,1) forwards}
+.wl-lo .dt{transform-origin:416px 182px;transform:scale(0);animation:wlPop .5s 1.2s cubic-bezier(.2,.9,.3,1.6) forwards}
+.wl-lo .sh{animation:wlSh 1.2s 1s ease-out both}
+.wl-ring{position:absolute;top:24px;left:50%;width:96px;height:96px;margin-left:-48px;border-radius:30px;border:2px solid rgba(123,92,255,.5);animation:wlRing 1.4s .9s ease-out both}
+.wl-nm{display:flex;margin:22px 0 0;font-size:clamp(34px,6vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.wl-nm span{display:inline-block;opacity:0;transform:translateY(18px) rotateX(70deg);animation:wlL .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.95s + var(--i)*.06s);background:linear-gradient(180deg,#2a1f66,#5b3fd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=dark] .wl-nm span{background:linear-gradient(180deg,#fff,#c9bbff);-webkit-background-clip:text;background-clip:text}
+.wl-ln{width:0;height:2px;margin:18px 0 16px;border-radius:2px;background:linear-gradient(90deg,transparent,#7b5cff,transparent);animation:wlLn .8s 1.45s cubic-bezier(.2,.8,.2,1) forwards}
+.wl-hi{font-size:15px;font-weight:500;color:#6e6a8f;opacity:0;animation:wlUp .6s 1.6s both}
+.wl-who{margin-top:6px;font-size:clamp(22px,3.4vw,30px);font-weight:700;opacity:0;animation:wlUp .7s 1.8s both;background:linear-gradient(90deg,#5b3fd6,#8b6cff,#e0668c,#5b3fd6);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wlUp .7s 1.8s both,wlShine 3s 1.8s linear}
+.wl-sk{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:1;text-align:center;font:12px Prompt,sans-serif;color:#8a86a8;opacity:0;animation:wlUp .5s 2.2s both}
+@keyframes wlIn{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes wlDraw{to{stroke-dashoffset:0}}@keyframes wlPop{to{transform:scale(1)}}
+@keyframes wlSh{from{transform:translateX(-520px)}to{transform:translateX(620px)}}
+@keyframes wlRing{0%{opacity:0;transform:scale(.8)}30%{opacity:1}100%{opacity:0;transform:scale(1.9)}}
+@keyframes wlL{to{opacity:1;transform:none}}
+@keyframes wlLn{to{width:min(240px,50vw)}}
+@keyframes wlUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes wlShine{from{background-position:100% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){#apWel *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* login page (prototype) gets the same motion background */
+.login>.ap-aur{position:fixed}.login .lg-card{position:relative;z-index:1;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4444,6 +4488,7 @@ html[data-theme=dark] .bb-q button{color:#c9bbff}
 <div class="modal" id="pfM" hidden role="dialog" aria-modal="true" aria-labelledby="pfMt"><div class="mbox pfm"><header class="mhd"><span class="mic" id="pfMi"><svg class="vi"><use href="#i-chart"/></svg></span><div style="min-width:0"><div class="pfm-bc" id="pfMbc"></div><h2 id="pfMt"></h2></div><button class="ibtn" id="pfMx" aria-label="ปิด"><svg class="vi"><use href="#i-x"/></svg></button></header><div class="mbody" id="pfMB"></div></div></div>
 <div class="modal" id="tplM" hidden role="dialog" aria-modal="true" aria-labelledby="tplMt"><div class="mbox"><header class="mhd"><span class="mic"><svg class="vi"><use href="#i-doc"/></svg></span><div><h2 id="tplMt">เทมเพลตข้อความ</h2><p>แก้แล้วกดบันทึกครีเอทีฟ ที่ใช้เทมเพลตนี้จะอัปเดตทันที</p></div><button class="ibtn" id="tplX" aria-label="ปิด"><svg class="vi"><use href="#i-x"/></svg></button></header><div class="mbody" id="tplMB"></div></div></div>
 <div class="login" id="login" hidden>
+  <div class="ap-aur"><i></i><i></i><i></i><s></s><b></b></div>
   <div class="lg-card">
     <div class="lg-brand"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 17c3-9 6-11 9-4s6 5 9-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20.5" cy="8.5" r="1.7" fill="#ffd9c2"/></svg></i><b>AdPilot</b></div>
     <h1>เข้าสู่ระบบ</h1>
@@ -4523,8 +4568,26 @@ html[data-theme=dark] .bb-q button{color:#c9bbff}
 #fbg .fbi input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;border:2px solid #c9c2ea;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .15s,border-color .15s}
 #fbg .fbi input:checked{background:#6c4df6;border-color:#6c4df6;box-shadow:inset 0 0 0 3px #fff}
 #fbg .fbi.on{background:#efebff!important;border-color:#d8cffd!important}
+/* R260 premium motion background (aurora orbs, transform-only, slow) */
+#fbg .ap-aur{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(1200px 800px at 50% -20%,#efeaff 0%,transparent 60%),linear-gradient(160deg,#f6f3ff 0%,#f1edff 45%,#fbf1ea 100%)}
+#fbg .ap-aur i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;will-change:transform}
+#fbg .ap-aur i:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:radial-gradient(circle at 40% 40%,#b9a8ff,#7b5cff 55%,transparent 70%);animation:aurA 22s ease-in-out infinite alternate}
+#fbg .ap-aur i:nth-child(2){width:44vmax;height:44vmax;right:-12vmax;bottom:-16vmax;background:radial-gradient(circle at 50% 50%,#ffd9c2,#f4a98a 50%,transparent 70%);opacity:.55;animation:aurB 26s ease-in-out infinite alternate}
+#fbg .ap-aur i:nth-child(3){width:34vmax;height:34vmax;left:38%;top:30%;background:radial-gradient(circle at 50% 50%,#d9ceff,#9d8cff 50%,transparent 70%);opacity:.45;animation:aurC 18s ease-in-out infinite alternate}
+#fbg .ap-aur b{position:absolute;inset:-1px;background-image:radial-gradient(rgba(91,63,214,.16) 1px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,transparent 70%)}
+#fbg .ap-aur s{position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;background:conic-gradient(from 0deg,transparent 0 70%,rgba(123,92,255,.10) 80%,transparent 90%);animation:aurR 30s linear infinite;text-decoration:none}
+@keyframes aurA{to{transform:translate(18vmax,12vmax) scale(1.12)}}
+@keyframes aurB{to{transform:translate(-16vmax,-10vmax) scale(1.18)}}
+@keyframes aurC{to{transform:translate(-22vmax,14vmax) scale(.85)}}
+@keyframes aurR{to{transform:rotate(360deg)}}
+html[data-theme=dark] .ap-aur{background:radial-gradient(1200px 800px at 50% -20%,#1d1830 0%,transparent 60%),linear-gradient(160deg,#0b0a12,#100e1a 50%,#120f16)}
+html[data-theme=dark] .ap-aur i{opacity:.35}html[data-theme=dark] .ap-aur b{background-image:radial-gradient(rgba(185,168,255,.12) 1px,transparent 1.2px)}
+@media (prefers-reduced-motion:reduce){.ap-aur i,.ap-aur s{animation:none}}
+#fbg .bx{position:relative;z-index:1}
+#fbg .fbb{background:linear-gradient(135deg,#7b5cff,#5b3fd6)!important;box-shadow:0 14px 28px -14px rgba(91,63,214,.8)!important}
+#fbg .fbb.fbac,#fbg .fbb.fbsec{background:#f1edff!important;box-shadow:none!important}
 </style>
-<div id="fbg"><div class="bx">
+<div id="fbg"><div class="ap-aur"><i></i><i></i><i></i><s></s><b></b></div><div class="bx">
  <svg class="lo" viewBox="0 0 512 512" role="img" aria-label="AdPilot"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset=".55" stop-color="#5a3fe0"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient><linearGradient id="lg2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lc"><rect width="512" height="512" rx="116"/></clipPath></defs><g class="sq"><rect width="512" height="512" rx="116" fill="url(#lg1)"/><g clip-path="url(#lc)"><rect class="sh" x="-200" y="-100" width="220" height="720" fill="url(#lg2)" transform="rotate(20)"/></g><path class="wv" d="M96 326c54-160 108-196 160-72s106 88 160-72" fill="none" stroke="#fff" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><circle class="dt" cx="416" cy="182" r="30" fill="#ffd9c2"/></g></svg>
  <h1>AdPilot</h1>
  <p>เข้าสู่ระบบด้วย Facebook ที่มีสิทธิ์ในบัญชีโฆษณา<br>ระบบจะดึงข้อมูลสดจาก Meta แบบอ่านอย่างเดียว</p>
@@ -4877,8 +4940,8 @@ async function pull(acc,quiet){
  try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d}));}catch(e){}
  return d;}
 function start(d){window.__REALALL=d&&d.byAcc?d:null;d=accView(d);window.__REAL=d;const lr=liveRange();window.__RANGE={k:lr.k,since:d.range.since,until:d.range.until};window.__onRange=r=>{if(window.__apRangeChange)return window.__apRangeChange(r);try{localStorage.setItem('ap-range',JSON.stringify(r));}catch(e){}location.reload();return true;};try{sessionStorage.setItem('ap-user','owner.adpilot@gmail.com');}catch(e){}
- const sc=document.createElement('script');sc.textContent=$g('appMain').textContent;document.body.appendChild(sc);
- $g('fbg').hidden=true;
+ window.__apWelName=ME;const sc=document.createElement('script');sc.textContent=$g('appMain').textContent;document.body.appendChild(sc);
+ $g('fbg').hidden=true;try{window.__apWelcome&&window.__apWelcome(ME);}catch(_){}
  const sw=document.querySelector('.actsw');if(sw&&!$g('swAcct')){sw.insertAdjacentHTML('afterend','<button class="ibtn sw-acct" id="swAcct" title="เปลี่ยนหรือเพิ่มบัญชีโฆษณา"><svg class="vi"><use href="#i-repeat"/></svg><span>เปลี่ยนบัญชี</span></button>');$g('swAcct').onclick=()=>window.__onAcct&&window.__onAcct('__manage');}
  /* R68 in-page account filter (merged pull only): pick which account to view without fetching again */
  const AL=window.__ACCTS||[];if(AL.length&&!$g('accQ')){/* R93 the account picker is always in the header: switch between linked accounts, or add/change accounts */const mg=d.account.id==='__all'||d.account.merged,SEL=(window.__ACCSEL||[]).map(x=>'act_'+x),cur=SEL.length>1?'__multi':window.__ACCF?'act_'+window.__ACCF:mg?'act___all':'act_'+String(d.account.id).replace(/^act_/,''),multi=AL.length>2,isOn=a=>a.id==='act___all'?cur==='act___all':cur==='act___all'&&multi?true:cur==='__multi'?SEL.includes(a.id):a.id===cur,tt=document.getElementById('ttl')||document.querySelector('header.top'),cl=t=>String(t).replace(/[<>&"]/g,''),ca=AL.find(a=>a.id===cur)||AL[0];
@@ -6645,7 +6708,7 @@ function login(email){if(!/^[^@\s]+@(gmail\.com|googlemail\.com)$/.test(email)){
   if(!inHours(c)){renderLogin(c.n+' เข้าใช้งานได้เฉพาะ '+c.hours.join('-')+' น. (ตอนนี้ '+nowHM()+' น.)');return;}
   USER={email,role:'company',name:c.n,co:c.id};}
  try{sessionStorage.setItem('ap-user',email);}catch(e){}
- $('login').hidden=true;ACT=null;applyUser();toast('เข้าสู่ระบบแล้ว: '+(USER.role==='owner'?'เจ้าของระบบ':USER.name),1);}
+ $('login').hidden=true;ACT=null;applyUser();(window.__apWelcome&&window.__apWelcome(USER.role==='owner'?'':USER.name),toast('เข้าสู่ระบบแล้ว: '+(USER.role==='owner'?'เจ้าของระบบ':USER.name),1));}
 function applyUser(){$('uAv').textContent=USER.role==='owner'?'OW':USER.name.slice(0,2).toUpperCase();$('uName').textContent=USER.role==='owner'?'เจ้าของระบบ':USER.name;$('uRole').textContent=String(USER.email||'').replace('@','@\u200b');$('uName').title=$('uName').textContent;$('uRole').title=USER.email||'';
  $('grpAdm').textContent=USER.role==='owner'?'ผู้ดูแลระบบ':'บัญชีของฉัน';$('navAcc').textContent=USER.role==='owner'?'สิทธิ์และบัญชีแอด':'บัญชีแอดของฉัน';VIEWS.access=$('navAcc').textContent;
  renderActSel();renderAccess();route();}
@@ -7334,4 +7397,13 @@ addEventListener('hashchange',()=>{if(S.st!=='rest'&&U.classList.contains('on'))
 home(true);window.__apBot={wake,sleep,goCard,explain};
 })();
 
+/* R260 welcome splash after sign-in: animated logo, app name, "ยินดีต้อนรับ คุณ…"; once per browser session, click to skip */
+window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return;sessionStorage.setItem('ap-wel','1');}catch(e){}
+ if(document.getElementById('apWel'))return;name=String(window.__apWelName||name||'').trim();
+ const e=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const LO='<svg class="wl-lo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="wlg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset=".55" stop-color="#5a3fe0"/><stop offset="1" stop-color="#2a1f8f"/></linearGradient><linearGradient id="wlg2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="wlc"><rect width="512" height="512" rx="116"/></clipPath></defs><g class="sq"><rect width="512" height="512" rx="116" fill="url(#wlg1)"/><g clip-path="url(#wlc)"><rect class="sh" x="-200" y="-100" width="220" height="720" fill="url(#wlg2)" transform="rotate(20)"/></g><path class="wv" d="M96 326c54-160 108-196 160-72s106 88 160-72" fill="none" stroke="#fff" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><circle class="dt" cx="416" cy="182" r="30" fill="#ffd9c2"/></g></svg>';
+ const W=document.createElement('div');W.id='apWel';W.setAttribute('role','status');W.setAttribute('aria-label','ยินดีต้อนรับ'+(name?' คุณ'+name:''));
+ W.innerHTML='<div class="ap-aur"><i></i><i></i><i></i><s></s><b></b></div><div class="wl-c"><span class="wl-ring"></span>'+LO+'<div class="wl-nm">'+'AdPilot'.split('').map((c,i)=>'<span style="--i:'+i+'">'+c+'</span>').join('')+'</div><div class="wl-ln"></div><div class="wl-hi">ยินดีต้อนรับ</div>'+(name?'<div class="wl-who">คุณ'+e(name)+'</div>':'')+'</div><div class="wl-sk">แตะเพื่อเข้าสู่ระบบทันที</div>';
+ document.body.appendChild(W);let done=0;const end=()=>{if(done)return;done=1;W.classList.add('out');setTimeout(()=>W.remove(),850);};
+ W.addEventListener('click',end);addEventListener('keydown',function k(ev){if(ev.key==='Escape'||ev.key==='Enter'){end();removeEventListener('keydown',k);}});setTimeout(end,3900);};
 </script>
