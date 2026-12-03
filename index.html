@@ -4198,6 +4198,14 @@ header.top .acc-f{max-width:260px!important}
 }
 .dvt-t td.ac{white-space:nowrap}
 @media (max-width:760px){.cmp-top{background:rgba(255,255,255,.95)}}
+
+/* R266 calm: no looping pulses/shines/pings on content (Audi: flicker hurts the eyes) */
+.ai-glow::after,.br-av::after,#run::after,.dot::after,.sb nav a.on::after,.think::after,.card.brief::before,.aig::before,#thMap .ar circle{animation:none!important}
+.stw.on i::before,.stw.sd.on i::before{animation:none!important;box-shadow:none!important}
+.brief{animation:none!important}
+.fx-btn:hover .vi:last-child,.aib:hover .aim .vi,.crc-v .crl:hover .vi,.cg-btn:hover .vi:last-child{animation:none!important}
+#apBot.act .bt-in{animation:none!important}
+.mo-n{font-variant-numeric:tabular-nums}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6879,7 +6887,7 @@ document.addEventListener('pointerdown',e=>{const b=$('briefCard');if(b&&b.class
 goStep('s1',1);
 document.addEventListener('click',e=>{const w=e.target.closest('.step .why');if(w)w.classList.toggle('open');});
 /* ---- motion: count-up numbers ---- */
-function countUp(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('.kpi .v').forEach(el=>{const t=el.textContent;const m=t.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;const end=parseFloat(m[2].replace(/,/g,''));const dec=(m[2].split('.')[1]||'').length;const st=performance.now(),D=900;
+function countUp(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('.kpi .v').forEach(el=>{const t=el.textContent;const m=t.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;const end=parseFloat(m[2].replace(/,/g,''));const dec=(m[2].split('.')[1]||'').length;const st=performance.now(),D=450;
  const f=n=>(dec?n.toFixed(dec):Math.round(n).toLocaleString('th-TH'));const step=now=>{const k=Math.min(1,(now-st)/D);const e=1-Math.pow(1-k,3);el.textContent=m[1]+f(end*e)+m[3];if(k<1)requestAnimationFrame(step);else el.textContent=t;};requestAnimationFrame(step);});}
 addEventListener('hashchange',()=>setTimeout(()=>{const v=document.querySelector('.view:not([hidden])');if(v)countUp(v);},30));
 const NVAR=[['brand','แบรนด์'],['obj','วัตถุประสงค์'],['date','วันที่'],['aud','กลุ่มเป้าหมาย'],['age','อายุ'],['gender','เพศ'],['geo','พื้นที่'],['place','ตำแหน่ง'],['cr','รหัสครีเอทีฟ'],['format','รูปแบบ'],['hook','Hook'],['ver','เวอร์ชัน']],NDSC=['สั้น อ่านง่าย ใช้ทั่วไป','ครบทุกรายละเอียด เหมาะกับทีมใหญ่','สั้นที่สุด สำหรับทดสอบเร็ว'];let NFOC=null;
@@ -7670,7 +7678,7 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
   el.classList.add('mo-n');const step=now=>{const k=Math.min(1,(now-st)/D),e=1-Math.pow(1-k,3);if(el.textContent!==t&&k>0&&done.get(el)!==t){return;}el.firstChild&&(el.firstChild.nodeValue=m[1]+f(end*e)+m[3]);if(k<1)requestAnimationFrame(step);else{el.textContent=t;done.set(el,t);}};
   if(el.childNodes.length===1&&el.firstChild.nodeType===3)requestAnimationFrame(step);}
  function cand(root){const out=[];root.querySelectorAll('b,strong,.v,td,.num,.kpi-v,.dt-n').forEach(el=>{if(out.length>260)return;if(el.childNodes.length!==1||el.firstChild.nodeType!==3)return;if(el.closest(SKIP))return;const t=el.textContent.trim();if(!t||t.length>14||!/\d/.test(t))return;if(done.get(el)===el.textContent)return;if(RX.test(t))out.push(el);});return out;}
- function scan(){const v=document.querySelector('main.view:not([hidden])');if(!v)return;if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);roll(e.target);}}),{rootMargin:'0px 0px -5% 0px'});cand(v).forEach(el=>io.observe(el));}
+ function scan(){return;const v=document.querySelector('main.view:not([hidden])');if(!v)return;if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);roll(e.target);}}),{rootMargin:'0px 0px -5% 0px'});cand(v).forEach(el=>io.observe(el));}
  let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(scan,90);};
  const start=()=>{const host=document.querySelector('.mainw')||document.body;new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList'&&m.addedNodes.length){const n=m.target;if(n.closest&&n.closest(SKIP))continue;later();return;}}}).observe(host,{childList:true,subtree:true});later();};
  /* page entrance: cards rise in once per page switch */
